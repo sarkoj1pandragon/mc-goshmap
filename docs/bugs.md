@@ -22,3 +22,11 @@
 - 根因：	ick.mcfunction 里用 unless entity @s[type=...] 白名单清理安全区，TaCZ 的子弹是自定义实体（无 Health、非 player/item），不在白名单 → **子弹一出生就被 kill**，永远到不了墙面。
 - 修复：改成只清「有生命值的实体」：execute as @e[...] if data entity @s Health unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s。子弹/箭/掉落物/展示框/盔甲架都不带 Health，自动放行。
 - 教训：数据包的"实体清理"永远不要用类型白名单穷举——第三方 Mod 的实体类型是黑盒。用「有没有 Health」「有没有 xxx 标签」这类**性质判断**更稳。
+## B-005 NPC 名字乱码 + 配置硬链接断开（2026-12-11）
+
+- 现象：生成的 NPC 头顶名字是乱码。
+- 根因：config/tacznpc_loadouts.json 最初进了带中文 `names` 的草案；之后仓库侧被改成无 names 版本，但实例侧**硬链接已断**（Copy-Item 覆盖会掐断硬链接），游戏一直读的是旧的那份，且 `names` 的中文字节在被写回时编码不一致。
+- 修复：
+  1. 彻底删掉 `names` 字段，改用**原版 CustomName**：summon 时写 `CustomName:'{"text":"放哨兵","color":"yellow"}'` + `CustomNameVisible:1b`，名字由数据包控制，不再依赖 Mod 的字段语义。
+  2. 重新建立硬链接，并用 `fsutil hardlink list` 复核 links=2。
+- 教训：硬链接不是"永远同步"——任何"删除后重建""另存为""Copy-Item 覆盖"都可能把它掐断；改配置后用 `fsutil hardlink list` 或哈希核对一遍。

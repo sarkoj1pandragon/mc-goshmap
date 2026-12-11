@@ -20,6 +20,16 @@
       "villagers"
     ],
     "primary": "%tacz:glock_17",
+    "equipment": {
+      "table": "minecraft:empty",
+      "dropChances": {
+        "mainhand": 0.2,
+        "head": 0.05,
+        "chest": 0.05,
+        "legs": 0.05,
+        "feet": 0.05
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",
@@ -37,6 +47,16 @@
       "villagers"
     ],
     "primary": "%tacz:rhino357",
+    "equipment": {
+      "table": "minecraft:empty",
+      "dropChances": {
+        "mainhand": 0.2,
+        "head": 0.05,
+        "chest": 0.05,
+        "legs": 0.05,
+        "feet": 0.05
+      }
+    },
     "skin": [
       {
         "id": "minecraft:textures/entity/player/wide/steve.png",
@@ -56,6 +76,16 @@
     "primary": "%tacz:m870",
     "helmet": "minecraft:iron_helmet",
     "chestplate": "minecraft:iron_chestplate",
+    "equipment": {
+      "table": "minecraft:empty",
+      "dropChances": {
+        "mainhand": 0.15,
+        "head": 0.05,
+        "chest": 0.05,
+        "legs": 0.05,
+        "feet": 0.05
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager2.png",
@@ -74,6 +104,16 @@
     ],
     "primary": "%tacz:ak47",
     "helmet": "minecraft:iron_helmet",
+    "equipment": {
+      "table": "minecraft:empty",
+      "dropChances": {
+        "mainhand": 0.15,
+        "head": 0.05,
+        "chest": 0.05,
+        "legs": 0.05,
+        "feet": 0.05
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",

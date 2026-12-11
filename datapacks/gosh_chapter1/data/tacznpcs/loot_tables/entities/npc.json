@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 40,
+          "functions": [
+            { "function": "minecraft:set_nbt", "tag": "{AmmoId:\"762x39\"}" },
+            { "function": "minecraft:set_count", "count": { "min": 6, "max": 12 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 25,
+          "functions": [
+            { "function": "minecraft:set_nbt", "tag": "{AmmoId:\"9mm\"}" },
+            { "function": "minecraft:set_count", "count": { "min": 6, "max": 12 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 20,
+          "functions": [
+            { "function": "minecraft:set_nbt", "tag": "{AmmoId:\"12g\"}" },
+            { "function": "minecraft:set_count", "count": { "min": 4, "max": 8 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo",
+          "weight": 15,
+          "functions": [
+            { "function": "minecraft:set_nbt", "tag": "{AmmoId:\"308\"}" },
+            { "function": "minecraft:set_count", "count": { "min": 3, "max": 6 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": { "min": 0, "max": 1 },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "weight": 1,
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "min": 1, "max": 2 } }
+          ]
+        }
+      ]
+    }
+  ]
+}
