@@ -4,4 +4,5 @@ summon tacznpcs:npc ~ ~ ~ {template:"gosh_raider_heavy",PersistenceRequired:1b,C
 attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.follow_range base set 28
 attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.max_health base set 20
 data merge entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] {Health:20.0f}
+item replace entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] weapon.mainhand with tacz:modern_kinetic_gun{GunId:"tacz:m870",GunCurrentAmmoCount:9999,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 tag @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] remove gosh.new

@@ -98,3 +98,37 @@
 - 视线遮挡（现在只有距离判定，隔墙也会「知道」玩家在环内）。
 - 脱战回血、掩体寻路（依赖 mod 能力）。
 - 点位 > 8：在 `engine.mcfunction` 里按现有格式加 4 行（每种环宽一行），并新增 `spawn_ptN.mcfunction`。
+
+## 9. 在指定坐标生成敌人（做场景就靠这个）
+
+环带只适合「大地图自然刷」。做具体场景（关卡布点、剧情演出、必经路口）直接**按坐标点名生成**，不依赖 marker、不依赖引擎：
+
+```mcfunction
+# 一整队 4 人（命令执行位置 = 队中心，按 ±2~3 格摆开）
+/execute positioned 100 64 200 run function gosh_enemy_core:squad_sentry
+/execute positioned 100 64 200 run function gosh_enemy_core:squad_heavy
+/execute positioned 100 64 200 run function gosh_enemy_core:squad_lt
+/execute positioned 100 64 200 run function gosh_enemy_core:squad_boss
+/execute positioned 100 64 200 run function gosh_enemy_core:squad_mixed
+
+# 单个（精确到人）
+/execute positioned 100 64 200 run function gosh_enemy_sentry:spawn
+/execute positioned 100 64 200 run function gosh_enemy_heavy:spawn
+/execute positioned 100 64 200 run function gosh_enemy_lt:spawn
+/execute positioned 100 64 200 run function gosh_enemy_boss:spawn
+```
+
+- 命令方块里直接写 `execute positioned <x> <y> <z> run function ...`，放在哪都能刷；`y` 取地面**上一格**。
+- 4 人小队需要落点附近 5×5 空地，否则有人卡墙里。
+- 刷出来的兵会**主动追玩家**（mod 自带 AI），所以坐标只是出生点；要「驻守」可以刷完 `tp` 到固定点或用栅栏。
+- 想让它们原地不动只能靠封锁，mod 没提供「驻守」指令（见 `bugs.md` B-012 同类限制）。
+
+### 以后做地图场景的三种做法
+
+| 做法 | 适用 | 怎么写 |
+|---|---|---|
+| **命令方块布点**（推荐） | 单场景、演出、必经路口 | 每个点一个命令方块：`execute positioned X Y Z run function gosh_enemy_<兵种>:spawn`，红石/压力板/区域触发 |
+| **场景函数** | 连续剧情（开门→刷人→推进） | 新建 `gosh:scene/xxx.mcfunction`，里面按顺序写多条 `execute positioned ... run function ...`，由触发点 `function` 调用 |
+| **生成点环**（引擎） | 大地图自由推进 | `place_test_spawns` 或手放 `gosh.spawn_point` marker，玩家进环自动刷 |
+
+**结论：做场景不用碰引擎，按坐标写 `execute positioned ... run function ...` 即可；** 引擎只是「懒得布点」时的兜底。

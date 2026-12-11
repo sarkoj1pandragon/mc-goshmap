@@ -19,45 +19,12 @@
       "gosh_civilians",
       "villagers"
     ],
-    "equipment": {
-      "table": "gosh:loadout/raider_sentry",
-      "dropChances": {
-        "mainhand": 0.008,
-        "head": 0.002,
-        "chest": 0.002,
-        "legs": 0.002,
-        "feet": 0.002
-      }
-    },
+    "primary": "%tacz:glock_17",
+    "helmet": "minecraft:leather_helmet",
+    "chestplate": "minecraft:leather_chestplate",
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",
-        "slim": false
-      }
-    ]
-  },
-  "gosh_raider_suit_boss": {
-    "aligned": [
-      "gosh_raiders"
-    ],
-    "opposed": [
-      "players",
-      "gosh_civilians",
-      "villagers"
-    ],
-    "equipment": {
-      "table": "gosh:loadout/raider_suit_boss",
-      "dropChances": {
-        "mainhand": 0.008,
-        "head": 0.002,
-        "chest": 0.002,
-        "legs": 0.002,
-        "feet": 0.002
-      }
-    },
-    "skin": [
-      {
-        "id": "minecraft:textures/entity/player/wide/steve.png",
         "slim": false
       }
     ]
@@ -71,16 +38,11 @@
       "gosh_civilians",
       "villagers"
     ],
-    "equipment": {
-      "table": "gosh:loadout/raider_heavy",
-      "dropChances": {
-        "mainhand": 0.008,
-        "head": 0.002,
-        "chest": 0.002,
-        "legs": 0.002,
-        "feet": 0.002
-      }
-    },
+    "primary": "%tacz:m870",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:iron_chestplate",
+    "leggings": "minecraft:iron_leggings",
+    "boots": "minecraft:iron_boots",
     "skin": [
       {
         "id": "tacznpcs:entity/illager2.png",
@@ -97,19 +59,33 @@
       "gosh_civilians",
       "villagers"
     ],
-    "equipment": {
-      "table": "gosh:loadout/raider_lt",
-      "dropChances": {
-        "mainhand": 0.008,
-        "head": 0.002,
-        "chest": 0.002,
-        "legs": 0.002,
-        "feet": 0.002
-      }
-    },
+    "primary": "%tacz:ak47",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:leather_chestplate",
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_suit_boss": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:rhino357",
+    "helmet": "minecraft:leather_helmet",
+    "chestplate": "minecraft:leather_chestplate",
+    "leggings": "minecraft:leather_leggings",
+    "boots": "minecraft:leather_boots",
+    "skin": [
+      {
+        "id": "minecraft:textures/entity/player/wide/steve.png",
         "slim": false
       }
     ]

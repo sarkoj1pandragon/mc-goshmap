@@ -307,6 +307,8 @@ tools\install_module.ps1 -World "我的场景" -Instance "D:\MC\1.20.1"
 | `/function gosh_enemy_core:install` | 启动敌人小队引擎（敌人是独立模块，单独装） |
 | `/function gosh:module/status` | 查锚点位置与模块状态 |
 | `/function gosh:module/remove` | 停用：清锚点/守卫/掉落物，方块保留 |
+| `/execute positioned X Y Z run function gosh_enemy_core:squad_sentry` | 在指定坐标刷一整队 4 人（heavy/lt/boss/mixed 同理） |
+| `/execute positioned X Y Z run function gosh_enemy_sentry:spawn` | 在指定坐标刷单个兵（heavy/lt/boss 同理） |
 | `/function gosh:debug/build_safehouse` | 旧别名，等于 `module/place` |
 
 坐标约定：模块内所有坐标都是 `~` 相对 `marker tag=gosh.anchor`（放置点脚下那格地板）；

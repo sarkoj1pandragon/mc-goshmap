@@ -215,28 +215,47 @@ if npc_lt.exists():
 
 # ---------- 4. 配置与模板 ----------
 loadouts = load_json(ROOT / "instance" / "config" / "tacznpc_loadouts.json") or {}
-sql = PACK / "data" / "gosh" / "loot_tables"
 for tname, t in loadouts.items():
-    table = (t.get("equipment") or {}).get("table")
-    if not table:
-        if tname != "default":
-            warn(f"模板 {tname} 没有 equipment.table")
+    if tname == "default":
         continue
-    ns, path = table.split(":", 1)
-    rel = Path("data") / ns / "loot_tables" / f"{path}.json"
-    if not any((m / rel).exists() for m in MODDIR.iterdir() if m.is_dir()):
-        fail(f"模板 {tname} 引用的战利品表不存在 {table}")
-if not fails:
-    ok(f"{len(loadouts)} 个 NPC 模板引用的战利品表都存在")
+    table = (t.get("equipment") or {}).get("table")
+    primary = t.get("primary")
+    # TACZ: Npcs 只有 primary/secondary 会「拿在手里」，只配 equipment 表会让 NPC 空手只能近战
+    if not table and not primary:
+        if not tname.startswith("gosh_civilian"):
+            warn(f"模板 {tname} 既没有 primary 也没有 equipment.table，NPC 会空手只能近战")
+        continue
+    if primary:
+        if not primary.startswith("%"):
+            fail(f"模板 {tname} 的 primary 要写成 %tacz:xxx（`%` 前缀才会变成枪），实际 {primary}")
+        elif primary[1:].split(":", 1)[-1] not in GUNS:
+            fail(f"模板 {tname} 的 primary 枪 id 不在枪包 {primary}")
+    if table:
+        ns, path = table.split(":", 1)
+        rel = Path("data") / ns / "loot_tables" / f"{path}.json"
+        if not any((m / rel).exists() for m in MODDIR.iterdir() if m.is_dir()):
+            fail(f"模板 {tname} 引用的战利品表不存在 {table}")
+if not any("primary 要写成" in f or "primary 枪 id" in f or "战利品表不存在" in f for f in fails):
+    ok(f"{len(loadouts)} 个 NPC 模板的 primary / 战利品表引用合法")
 
-# 生成函数用的模板名必须在配置里
-spawn_text = "\n".join(p.read_text(encoding="utf-8")
-                       for p in (PACK / "data" / "gosh" / "functions" / "chapter1").glob("spawn_*.mcfunction"))
-for tname in re.findall(r'template:"([a-z0-9_]+)"', spawn_text):
+# 每个兵种模块的 spawn.mcfunction：模板名存在 + 手上真给枪（item replace ... modern_kinetic_gun）
+before = len(fails)
+for spawn in sorted(MODDIR.glob("gosh_enemy_*/data/gosh_enemy_*/functions/spawn.mcfunction")):
+    text = spawn.read_text(encoding="utf-8")
+    mod = spawn.parent.parent.parent.name
+    m = re.search(r'template:"([a-z0-9_]+)"', text)
+    if not m:
+        fail(f"{mod}/spawn 没有 template")
+        continue
+    tname = m.group(1)
     if tname not in loadouts:
-        fail(f"生成函数用了配置里不存在的模板 {tname}")
-if spawn_text:
-    ok("生成函数模板名全部在 tacznpc_loadouts.json 中")
+        fail(f"{mod}/spawn 模板 {tname} 不在配置里")
+        continue
+    gun = (loadouts[tname].get("primary") or "")[1:]
+    if "modern_kinetic_gun" not in text or (gun and f'GunId:"{gun}"' not in text):
+        fail(f"{mod}/spawn 没给 NPC 装枪（缺 item replace ... GunId:\"{gun}\"）")
+if len(fails) == before:
+    ok("4 个兵种 spawn 函数都给了枪，模板名与配置一致")
 
 factions = load_json(ROOT / "instance" / "config" / "tacznpc_factions.json") or {}
 for tname, t in loadouts.items():
