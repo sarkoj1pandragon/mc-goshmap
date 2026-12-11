@@ -13,9 +13,9 @@
 #      生在玩家脚下的，生成当 tick 就被这条命令清掉了；屋外的工作台则一切正常。
 #      修法：再排除带 Item 复合标签的实体（掉落物 ItemEntity、展示框 ItemFrame 都有）。
 # ============================================================
-execute as @a[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] run effect give @s minecraft:resistance 2 254 true
-execute as @a[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] run effect give @s minecraft:regeneration 2 4 true
-execute as @e[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] if data entity @s Health unless data entity @s Item unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] as @a[x=~-6,y=~0,z=~-6,dx=13,dy=7,dz=13] run effect give @s minecraft:resistance 2 254 true
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] as @a[x=~-6,y=~0,z=~-6,dx=13,dy=7,dz=13] run effect give @s minecraft:regeneration 2 4 true
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] as @e[x=~-6,y=~0,z=~-6,dx=13,dy=7,dz=13] if data entity @s Health unless data entity @s Item unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s
 
 # ============================================================
 # 2) 1.5 警报：每 tick 检测「无消音开枪」

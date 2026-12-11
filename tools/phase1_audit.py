@@ -104,6 +104,9 @@ AMMOID_RE = re.compile(r"AmmoId\s*:\s*\"(tacz:[a-z0-9_]+)\"")
 ATT_RE = re.compile(r"AttachmentId\s*:\s*\"(tacz:[a-z0-9_]+)\"")
 BLOCK_RE = re.compile(r"\b(?:setblock\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+|fill\s+[-\d]\S*\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+)(tacz:[a-z0-9_]+)")
 WITH_RE = re.compile(r"item replace (?:block|entity)\s+\S+\s+container\.\d+\s+with\s+(tacz:[a-z0-9_]+)\s+(\d+)")
+ABS_COORD_RE = re.compile(r"\b(?:setblock|fill|tp|positioned)\s+-?\d")
+ALLOW_ABSOLUTE = re.compile(r"^debug/goto_(?:10|20|30|40|50)\.mcfunction$")
+
 BARE_NS_RE = re.compile('(?<!["\'])([A-Za-z_][A-Za-z0-9_]*):([a-z0-9_.+-]+:[a-z0-9_./+-]+)')
 SCORE_CMP_RE = re.compile(r"\bif score \S+ \S+ [<>] ")
 
@@ -170,6 +173,14 @@ for f in mcfuncs:
         if SCORE_CMP_RE.search(line):
             fail(f"{rel}:{i} execute if score 用了比较符（1.20.1 不支持），改用差值 + matches 区间")
             problems += 1
+    # 模块化要求：场景/逻辑函数必须是锚点相对（~），不允许写死绝对坐标
+    if not ALLOW_ABSOLUTE.match(rel):
+        for i, line in enumerate(text.splitlines(), 1):
+            if line.lstrip().startswith("#"):
+                continue
+            if ABS_COORD_RE.search(line):
+                fail(f"{rel}:{i} 硬编码绝对坐标（模块化要求用 ~ 相对锚点）：{line.strip()[:70]}")
+                problems += 1
     for m in WITH_RE.finditer(text):
         if int(m.group(2)) > 64:
             fail(f"{rel} 单格数量超过 64：{m.group(1)} x{m.group(2)}")

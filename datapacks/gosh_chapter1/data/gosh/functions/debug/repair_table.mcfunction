@@ -5,5 +5,5 @@
 #   /function gosh:debug/repair_table
 # 执行后请右键「靠南那一格」(z=3) 打开工作台界面。
 
-setblock -3 1 3 tacz:gun_smith_table[facing=north,part=foot]{BlockId:"tacz:gun_smith_table"} replace
-setblock -3 1 2 tacz:gun_smith_table[facing=north,part=head]{BlockId:"tacz:gun_smith_table"} replace
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setblock ~-3 ~1 ~3 tacz:gun_smith_table[facing=north,part=foot]{BlockId:"tacz:gun_smith_table"} replace
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setblock ~-3 ~1 ~2 tacz:gun_smith_table[facing=north,part=head]{BlockId:"tacz:gun_smith_table"} replace

@@ -310,5 +310,29 @@ python tools\check_release.py 1.0.0
 | `GoshMap-1.0.0.zip` | 手动装 / 老启动器 | 整份实例目录 + `mods.json` + `fetch-mods.ps1` + `安装说明.txt` |
 
 - 发布版数据包会自动去掉 `data/gosh/functions/debug/` 和 `chapter1/give_kit.mcfunction`，玩家开作弊也拿不到跳关/发枪命令。
-- `init.mcfunction` 会执行 `setworldspawn 0 1 4`，把出生点钉在安全屋门口。
+- `init.mcfunction` 不再写死出生点；出生点由 `gosh:module/place` 按锚点设置（见下节）。
+
+## 模块化：安全屋 + 敌人当拼图用
+
+| 命令 | 作用 |
+|---|---|
+| `/function gosh:module/place` | 站在哪里就拼在哪里：打锚点（marker, tag=`gosh.anchor`）→ 造房 → 设出生点 → 把你放到北门外 |
+| `/function gosh:module/install` | `place` + `garrison` + `give_kit` + 打印验收步骤（新世界最快上手） |
+| `/function gosh:module/garrison` | 只在锚点周围放 3 名守卫（2 放哨兵 + 1 重装） |
+| `/function gosh:module/status` | 查有没有锚点、守卫数 |
+| `/function gosh:module/remove` | 停用模块：清锚点/守卫/掉落物，方块保留 |
+| `/function gosh:debug/build_safehouse` | 旧别名，等于 `module/place` |
+
+装进任意世界：
+
+```powershell
+.\tools\install_module.ps1 -World "新的世界"        # 复制；-Link 用 junction
+```
+
+进游戏后 `/reload` →（未启用时）`/datapack enable "file/gosh_chapter1"` → `/function gosh:module/install`。
+细节见 `docs/module/README.md`。
+
+坐标约定：`safehouse_kit.mcfunction` 里所有坐标都是 `~`，相对锚点；锚点 = 地板层。
+`safehouse_kit` 由快照工具生成后，用 `python tools/make_module.py --fix` 转成相对坐标。
+`tools/phase1_audit.py` 会拦截任何写死绝对坐标的函数（`debug/goto_10..50` 除外，它们是整张地图的关卡跳点）。
 - mod 版本在打包时按 Modrinth API 实时解析（当前 14 个，见 `modrinth.index.json`）；要锁版本就改 `dist/GoshMap-1.0.0/modrinth.index.json` 后重新压缩。
