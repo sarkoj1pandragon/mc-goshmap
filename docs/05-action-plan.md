@@ -75,33 +75,40 @@ options.txt
 
 ### 1.3 TaCZ 枪械池 + 关闭方块破坏（第 2 天）
 
-- [ ] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
-- [ ] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；删枪包文件会导致联机校验失败，也会给后续更新添麻烦。
-- [ ] 拿到枪的 NBT：游戏内先 `/give` 手工配好（枪 + 倍镜 + 消音器 + 弹药），开 `F3+H` 高级提示，复制 NBT 字符串，后续写进 KubeJS 发枪脚本。**不要手写 NBT 猜字段。**
-- [ ] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与全服 `adventure` 兜底。
-- [ ] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
+- [x] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
+  - 定为：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_phantom_s1`）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
+- [x] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；删枪包文件会导致联机校验失败，也会给后续更新添麻烦。
+  - 展示点：`5 1 -3` / `5 1 -1` / `5 1 1` 三个 `tacz:gun_display_case[facing=west]`（柜内 5 把枪），`-5 1 -3` / `-5 1 0` / `-5 1 3` 三块 `tacz:gun_pegboard[facing=east]`（挂板留空当装饰）。
+- [x] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
+  - 配件值是完整 ItemStack：`AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}`。
+- [x] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与全服 `adventure` 兜底。
+  - 实测 `config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
+- [x] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
+  - 脚本：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
 
 ### 1.4 TACZ: Npcs 阵营 / 配装 / 数值降维（第 2~3 天）
 
-- [ ] 配 `tacznpc_factions.json`（敌对帮派）与 `tacznpc_loadouts.json`（兵种：放哨兵 / 西装头目 / 重装保安 / 小头目）。
-- [ ] **第一轮降维调参**（TaCZ 原版伤害会让人露头半秒暴毙，必须砍）：
+- [x] 配 `tacznpc_factions.json`（敌对帮派）与 `tacznpc_loadouts.json`（兵种：放哨兵 / 西装头目 / 重装保安 / 小头目）。
+- [x] **第一轮降维调参**（TaCZ 原版伤害会让人露头半秒暴毙，必须砍）：
 
-| 参数 | 建议起点 | 目标手感 |
-| :--- | :--- | :--- |
-| 反应/开火延迟 | 0.6~1.2 秒 | 玩家先手能赢 |
-| 命中精度 | 0.35~0.5 | 会打中，但不是激光 |
-| 伤害倍率 | 0.4~0.6 | 露头 1 秒不死，站 3 秒才危险 |
-| 视野/索敌距离 | 24~32 格 | 狙击位不会被隔图锁 |
-| 普通兵血量 | 爆头一枪死 | 潜行有意义 |
-| 重装保安血量 | 2~3 发爆头 / 一梭子 | 需要集火 |
+| 参数 | 建议起点 | 目标手感 | 本轮实际值 / 手段 |
+| :--- | :--- | :--- | :--- |
+| 反应/开火延迟 | 0.6~1.2 秒 | 玩家先手能赢 | **mod 内常量，无配置入口**（`FireAtNearestTargetGoal` 硬编码），本轮不改 |
+| 命中精度 | 0.35~0.5 | 会打中，但不是激光 | **同上**，只能靠血量/倍率补偿 |
+| 伤害倍率 | 0.4~0.6 | 露头 1 秒不死，站 3 秒才危险 | **0.4**，`kubejs/startup_scripts/npc_balance.js`（`GOSH_NPC_BULLET_DAMAGE_SCALE`） |
+| 视野/索敌距离 | 24~32 格 | 狙击位不会被隔图锁 | 放哨兵 26 / 重装 28 / 小头目 32 / 西装头目 24（生成函数里 `follow_range`） |
+| 普通兵血量 | 爆头一枪死 | 潜行有意义 | **9 血**（M700 爆头 10.5，M9A4 爆头 9.45 → 一枪死） |
+| 重装保安血量 | 2~3 发爆头 / 一梭子 | 需要集火 | **20 血**（M700 爆头 2 发；M9A4 爆头 3 发；MP5A5 一梭子） |
 
-- [ ] **固定靶场测试法**：站在固定点不还手，掐表记「敌人发现→玩家死亡」秒数；每个兵种测 5 次取中位数，写进表里。
-- [ ] 验收：普通兵爆头一枪死；重装需 2~3 发；玩家站着不动 3 秒才会被打死。
+- [ ] **固定靶场测试法**：站在固定点不还手，掐表记「敌人发现→玩家死亡」秒数；每个兵种测 5 次取中位数，写进表里。（**待验收时做**）
+- [ ] 验收：普通兵爆头一枪死；重装需 2~3 发；玩家站着不动 3 秒才会被打死。（**待验收**）
 
-> **2026-12-11 当前状态（1.4 第一轮实现已落地，待验收）**
+> **2026-12-11 当前状态（1.4 第二轮调参已落地，待验收；第一轮实现更早已入仓）**
 > - 阵营/兵种/生成函数/子弹掉落表已入仓，见 `docs/npc-draft/README.md` 第 9 节；
 > - 掉落已调低：枪 0.5%、重装/小头目 0.4%、护甲 0.2%，子弹 2~5 发、火药 0~2；
 > - 弹药 `AmmoId` 必须写 `tacz:` 命名空间（否则紫黑方块，见 `bugs.md` B-006）；
+> - 本轮：放哨兵 20→**9 血**、重装保安 40→**20 血**；新增 `kubejs/startup_scripts/npc_balance.js` 把「NPC 子弹打玩家」的伤害 ×0.4（**改这个文件要重启游戏，KubeJS startup 脚本不热重载**）；
+> - 精度/反应延迟 TACZ: Npcs 2.1.0 没暴露配置，已记入 `docs/06-reserve-plan.md` 待办（要么改 mod，要么接受「靠血量+倍率」的近似手感）；
 > - 「装备等级/稀有度」设计已存入 `docs/06-reserve-plan.md` RP-1（暂不排期）；
 > - 全部可跑命令见 `docs/commands.md`。
 

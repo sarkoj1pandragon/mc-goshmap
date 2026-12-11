@@ -63,3 +63,24 @@
 - 根因链：safehouse_kit.mcfunction 被 PowerShell Set-Content 写成了 **带 UTF-8 BOM**；去 BOM 时又用 ReadAllText（会自动吞掉 BOM）再 Substring(1)，把首行的 `#` 也删了 → 首行变成非法命令 → 整个函数 `Failed to load function gosh:chapter1/safehouse_kit` → 安全屋内部家具根本没生成。
 - 修复：确保首行是 `# ====` 注释、文件无 BOM（用 [System.IO.File]::WriteAllLines + UTF8Encoding($false)）。
 - 教训：mcfunction 必须「无 BOM、注释以 # 开头」；改完用 `git diff` 看首字节，别用 Set-Content -Encoding UTF8（PS5.1 会加 BOM）。
+
+## B-011 TaCZ 枪包 index/*.json 带 `//` 注释，严格 JSON 解析会失败（2026-12-11）
+- 现象：写了个数据包校验脚本去读 `tacz_default_gun/data/tacz/index/guns/*.json`，结果全读不到，误报"AmmoId 不存在 / GunId 不在枪包 index 里"。
+- 根因：TaCZ 枪包 JSON 是 Gson lenient 风格，文件里有 `// 中文注释`；Python `json.loads` 直接抛 `Expecting property name enclosed in double quotes`。
+- 两个坑叠在一起：① 严格 JSON 解析器读不了枪包原文件；② index 里的 `id` 字段经常省略，文件名才是真 id（`ak47.json` → `tacz:ak47`）。
+- 修复：`tools/validate_chapter1.py` 改成"用文件名当 id，不解析 index JSON"。
+- 教训：枪包文件是"游戏能读、严格 JSON 读不了"的方言；不要用 VSCode 的 JSON 校验去"修"它，也不要让脚本依赖 index 里的字段。
+
+## B-012 TACZ: Npcs 的 1.4 数值降维没有配置入口（2026-12-11）
+- 现象：想按 §1.4 的表格调"反应延迟 / 命中精度 / 伤害倍率 / 视野距离"，在 `tacznpc_loadouts.json` 里找不到任何字段。
+- 根因（反编译 `tacznpcs-2.1.0`）：
+  - `NPCTemplate` 是 record，只有 `aligned/opposed/names/equipment/helmet/chestplate/leggings/boots/primary/secondary/texture`，**没有血量/精度/延迟字段**；
+  - `AutoGunOperator.createAttributes()` 里 `follow_range=48`、`movement=0.3`、`attack_damage=1.0` 是硬编码，要靠 summon 后的 `/attribute` 覆盖；
+  - `FireAtNearestTargetGoal` 的 `attackDelay/attackBurst/seeTime` 也是内部常量，无配置；
+  - 命中精度由枪数据本身决定，不能按 NPC 调。
+- 本轮手段：
+  1. 血量：生成函数里 `attribute max_health base set` + `data merge {Health:...}`（9 / 20 血）；
+  2. 伤害：`kubejs/startup_scripts/npc_balance.js` 监听 `LivingHurtEvent`，玩家被 `bullet` 打时 `setAmount(amount*0.4)`；
+  3. 视野：生成函数里 `follow_range` 分别 24~32 格。
+- 额外坑：KubeJS 的 `ForgeEvents` **只在 startup 作用域绑定**（反编译 `BuiltinKubeJSForgePlugin` 里 `if (event.getType().isStartup())`），写在 `server_scripts` 里是 undefined；且 startup 脚本改了必须重启游戏，`/reload` 不生效。
+- 教训：这三个指标（延迟/精度/伤害倍率）在 TACZ: Npcs 2.1.0 只有"血量 + 事件倍率 + 索敌距离"能调；真要调精度/延迟只能改 mod 或换方案，别在 JSON 里白找。

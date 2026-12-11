@@ -1,4 +1,4 @@
-﻿# 测试与调试命令手册（每轮迭代都翻这一页）
+# 测试与调试命令手册（每轮迭代都翻这一页）
 
 > 世界：`新的世界`（超平坦，地表 y=0）　实例：`E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29`
 > 数据包：`E:\自制地图\mc-goshmap\datapacks\gosh_chapter1` → 软链到 `saves\新的世界\datapacks\gosh_chapter1`
@@ -47,9 +47,10 @@
 ### 章节 1 内容（会真实改变世界/存档，慎用）
 | 命令 | 作用 |
 | :--- | :--- |
-| `/function gosh:chapter1/safehouse_kit` | 安全屋（外壳+内部+展示柜） |
-| `/function gosh:chapter1/spawn_raider_sentry` | 生成 1 个放哨兵（手枪，26 格索敌，20 血） |
-| `/function gosh:chapter1/spawn_raider_heavy` | 重装保安（霰弹枪，28 格，40 血） |
+| `/function gosh:chapter1/safehouse_kit` | 安全屋（外壳+内部+3 个枪柜+挂板+工作台+补给箱）。**会先清场再重建**，站远点执行 |
+| `/function gosh:chapter1/give_kit` | **1.3 验收用**：一次发齐 5 把枪（M700+倍镜 / M9A4+消音 / MP5A5+消音 / M870 / AK47+倍镜）+ 4 类备弹 + 4 个备用配件 |
+| `/function gosh:chapter1/spawn_raider_sentry` | 生成 1 个放哨兵（手枪，26 格索敌，**9 血**：普通兵爆头一枪死） |
+| `/function gosh:chapter1/spawn_raider_heavy` | 重装保安（霰弹枪，28 格，**20 血**：爆头 2~3 发） |
 | `/function gosh:chapter1/spawn_raider_lt` | 小头目（AK，32 格，30 血） |
 | `/function gosh:chapter1/spawn_raider_suit_boss` | 西装头目（左轮，24 格，30 血） |
 
@@ -61,12 +62,20 @@
 
 ### 发枪
 ```mcfunction
-/function gosh:debug/give_test                      # 推荐：AK47 + M700
+/function gosh:chapter1/give_kit                    # 推荐：5 把枪 + 配件 + 备弹（1.3 验收用）
+/function gosh:debug/give_test                      # AK47 + M700
 /give @s tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b}
 /give @s tacz:modern_kinetic_gun{GunId:"tacz:glock_17",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 /give @s tacz:modern_kinetic_gun{GunId:"tacz:m870",GunCurrentAmmoCount:8,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 /give @s tacz:knife
 ```
+
+### 带配件的枪（NBT 结构，反编译确认）
+```mcfunction
+/give @s tacz:modern_kinetic_gun{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}}
+```
+- 配件槽键名 = `Attachment` + 类型大写：`SCOPE` / `MUZZLE` / `GRIP` / `EXTENDED_MAG` / `STOCK` / `LASER`。
+- 能装什么由枪数据 `allow_attachment_types` 决定（例：M700 = `extended_mag,scope,muzzle`；M9A4 = `muzzle,scope,extended_mag,laser`）。
 
 ### 改开火模式（单发/连发/三连）
 ```mcfunction
@@ -77,10 +86,10 @@
 
 ### 给子弹（必须带命名空间，踩过的坑）
 ```mcfunction
-/give @s tacz:ammo{AmmoId:"tacz:762x39"} 60
-/give @s tacz:ammo{AmmoId:"tacz:9mm"} 60
-/give @s tacz:ammo{AmmoId:"tacz:308"} 30
-/give @s tacz:ammo{AmmoId:"tacz:12g"} 24
+/give @s tacz:ammo{AmmoId:"tacz:762x39"} 60      # AK47
+/give @s tacz:ammo{AmmoId:"tacz:9mm"} 60         # M9A4 / MP5A5
+/give @s tacz:ammo{AmmoId:"tacz:30_06"} 30       # M700（不是 308！见 bugs.md B-010）
+/give @s tacz:ammo{AmmoId:"tacz:12g"} 24         # M870
 ```
 > ❌ 错：`AmmoId:"762x39"` → 地上显示紫黑方块（找不到贴图）或 GUI 空图标。
 > ✅ 对：`AmmoId:"tacz:762x39"`（jar 里官方掉落示例就是这么写的）。
@@ -111,8 +120,16 @@
 ```mcfunction
 /summon tacznpcs:npc ~ ~ ~1 {template:"gosh_raider_sentry",PersistenceRequired:1b,CustomName:'{"text":"放哨兵","color":"yellow"}',CustomNameVisible:1b}
 ```
+
+### 属性微调
 - 模板名：`gosh_raider_sentry` / `gosh_raider_suit_boss` / `gosh_raider_heavy` / `gosh_raider_lt` / `gosh_civilian_villager` / `gosh_civilian_trader`
-- 属性微调：`/attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 40`
+- 属性微调：`/attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 9`
+  - 只改 `max_health` 不改 `Health` 的话，当前血量还停在旧上限，得补一条 `data merge entity <目标> {Health:9.0f}`。
+
+### 1.4 伤害降维（NPC 打玩家 ×0.4）
+脚本：`kubejs/startup_scripts/npc_balance.js`（常量 `GOSH_NPC_BULLET_DAMAGE_SCALE = 0.4`）。
+- **改了必须重启游戏**（KubeJS startup 脚本不热重载），重启后日志里应出现 `[gosh] npc_balance.js loaded`。
+- 若日志是 `ForgeEvents 不可用`，说明脚本没绑上，伤害会恢复 TaCZ 原值 → 回来改脚本，别改血量硬凑。
 
 ### 看 NPC 当前数据
 ```mcfunction
@@ -151,4 +168,6 @@
 | NPC 名字乱码 | 旧 NPC 的 NBT 是旧模板，杀掉重生成；配置里别用 `names` |
 | NPC 生成到地下 | 用 `spawn_test_range`（内部 `rotated ~ 0`），别手动低头 summon |
 | 改了 config 没反应 | 实例 `config\` 与仓库是硬链接：`fsutil hardlink list 文件` 看 links 是否 =2 |
+| NPC 一枪把玩家打死 / 改 `npc_balance.js` 没生效 | startup 脚本改了要**重启游戏**；日志搜 `[gosh] npc_balance.js` 看是 loaded 还是 ForgeEvents 不可用 |
+| 展示柜里没有枪 / 柜子朝向反了 | `tacz:gun_display_case[facing=...]` 的 facing 是「正面朝向」；贴东墙要 `facing=west`。柜内是 BE 的 `Items` 列表，`data merge block <x y z> {Items:[...]}` 可改 |
 | 掉落概率感觉不对 | 概率本来就是"多次平均"，一次没掉正常；要快速验证就刷 100 个打 |

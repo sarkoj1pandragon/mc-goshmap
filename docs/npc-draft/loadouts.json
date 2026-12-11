@@ -19,11 +19,16 @@
       "gosh_civilians",
       "villagers"
     ],
-    "names": [
-      "放哨兵",
-      "帮派枪手"
-    ],
-    "primary": "%tacz:glock_17",
+    "equipment": {
+      "table": "gosh:loadout/raider_sentry",
+      "dropChances": {
+        "mainhand": 0.008,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",
@@ -40,11 +45,16 @@
       "gosh_civilians",
       "villagers"
     ],
-    "names": [
-      "接头人",
-      "西装头目"
-    ],
-    "primary": "%tacz:rhino357",
+    "equipment": {
+      "table": "gosh:loadout/raider_suit_boss",
+      "dropChances": {
+        "mainhand": 0.008,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
+      }
+    },
     "skin": [
       {
         "id": "minecraft:textures/entity/player/wide/steve.png",
@@ -61,13 +71,16 @@
       "gosh_civilians",
       "villagers"
     ],
-    "names": [
-      "重装保安",
-      "防弹保安"
-    ],
-    "primary": "%tacz:m870",
-    "helmet": "minecraft:iron_helmet",
-    "chestplate": "minecraft:iron_chestplate",
+    "equipment": {
+      "table": "gosh:loadout/raider_heavy",
+      "dropChances": {
+        "mainhand": 0.008,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager2.png",
@@ -84,12 +97,16 @@
       "gosh_civilians",
       "villagers"
     ],
-    "names": [
-      "货仓小头目",
-      "小头目"
-    ],
-    "primary": "%tacz:ak47",
-    "helmet": "minecraft:iron_helmet",
+    "equipment": {
+      "table": "gosh:loadout/raider_lt",
+      "dropChances": {
+        "mainhand": 0.008,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
+      }
+    },
     "skin": [
       {
         "id": "tacznpcs:entity/illager1.png",
@@ -104,9 +121,6 @@
     "opposed": [
       "gosh_raiders"
     ],
-    "names": [
-      "平民"
-    ],
     "skin": [
       {
         "id": "tacznpcs:entity/villager1.png",
@@ -120,10 +134,6 @@
     ],
     "opposed": [
       "gosh_raiders"
-    ],
-    "names": [
-      "商贩",
-      "路人"
     ],
     "skin": [
       {

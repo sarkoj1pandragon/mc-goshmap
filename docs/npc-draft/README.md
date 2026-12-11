@@ -141,7 +141,9 @@ Mod 不会从 jar 里读玩家配置，而是**首次启动时**把内置默认�
 **不含**发现目标与转身瞄准的时间，实际"发现→开火"会更长，以实测为准。
 
 `gosh_raider_heavy` / `gosh_raider_lt` 的血量在 JSON 里改不了（默认 20 HP），
-需要生成后执行 `/attribute` 把 `max_health` 提到 40 / 30（见 6.3）。
+需要生成后执行 `/attribute` 改 `max_health`（见 6.3）。**2026-12-11 起已改由生成函数统一设置：
+放哨兵 9 血、重装 20 血、小头目 30 血、西装头目 30 血**，直接跑
+`/function gosh:chapter1/spawn_raider_*` 即可，不用再手工补。
 
 ---
 
@@ -170,14 +172,23 @@ Mod 不会从 jar 里读玩家配置，而是**首次启动时**把内置默认�
 
 ### 6.3 补属性（JSON 做不到的部分）
 
+> 2026-12-11 更新：**推荐直接用章节函数**，它已经把血量和索敌一起设好（含 `Health`）：
+> `/function gosh:chapter1/spawn_raider_sentry`（9 血 / 26 格）、`spawn_raider_heavy`（20 血 / 28 格）、
+> `spawn_raider_lt`（30 血 / 32 格）、`spawn_raider_suit_boss`（30 血 / 24 格）。
+> 下面手工命令只用于临时改单个 NPC。
+
 ```mcfunction
-# 重装保安：40 血、索敌 28 格
-/attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 40
+# 重装保安：20 血、索敌 28 格
+/attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 20
+/data merge entity @e[type=tacznpcs:npc,limit=1,sort=nearest] {Health:20.0f}
 /attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.follow_range base set 28
 # 小头目：30 血、索敌 32 格
 /attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 30
+/data merge entity @e[type=tacznpcs:npc,limit=1,sort=nearest] {Health:30.0f}
 /attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.follow_range base set 32
-# 普通兵：20 血、索敌 24~28 格
+# 普通兵：9 血（爆头一枪死）、索敌 26 格
+/attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.max_health base set 9
+/data merge entity @e[type=tacznpcs:npc,limit=1,sort=nearest] {Health:9.0f}
 /attribute @e[type=tacznpcs:npc,limit=1,sort=nearest] minecraft:generic.follow_range base set 26
 ```
 
@@ -194,19 +205,19 @@ Mod 不会从 jar 里读玩家配置，而是**首次启动时**把内置默认�
    - 太快 → 换慢枪（霰弹/狙击类冷却更长）或把 `follow_range` 再降；
    - 太慢 → 换快枪（步枪/冲锋枪冷却更短）；
    - 太准 → 换散布大的枪（精度不可直接配，见 6.5）；
-   - 太疼 → 换低伤枪或给玩家加护甲；
-   - 太肉 → 降 `max_health` 或去掉 `chestplate`。
+   - 太疼 → **改 `kubejs/startup_scripts/npc_balance.js` 的 `GOSH_NPC_BULLET_DAMAGE_SCALE`**（当前 0.4；改完要重启游戏）；
+   - 太肉 → 降生成函数里的 `max_health` 或去掉 `chestplate`。
 
 ### 6.5 §1.4 六项指标的可达性对照
 
-| §1.4 目标 | 能否用本 schema 直接配 | 实际手段 |
+| §1.4 目标 | 能否用本 schema 直接配 | 实际手段（2026-12-11 已落地） |
 | --- | --- | --- |
 | 反应延迟 0.6~1.2 s | 否（无字段） | 选枪种（冷却 2~12 tick 固定表）+ 索敌距离（`follow_range` 影响 `min(距离/12,8)` 项） |
 | 命中精度 0.35~0.5 | 否（无字段） | 无逐 NPC 精度参数，只能换散布不同的枪【推测：最终精度≈枪械自身 spread】 |
-| 伤害倍率 0.4~0.6 | 否（无字段） | 换低伤枪 / 给玩家穿甲；真要倍率得改 TaCZ 枪械数据包或上脚本，**本草案未实现** |
-| 索敌 24~32 格 | 否（默认 48） | `/attribute ... follow_range base set 26~32` |
-| 普通兵爆头一枪死 | 间接 | 选手枪类 + 玩家无头盔，实测确认 |
-| 重装 2~3 发爆头 | 间接 | `max_health 40` + 铁甲，实测微调 |
+| 伤害倍率 0.4~0.6 | 否（JSON 无字段） | **已用 KubeJS 事件实现**：`npc_balance.js` 把「NPC 子弹打玩家」×0.4（改完重启生效） |
+| 索敌 24~32 格 | 否（默认 48） | 生成函数里 `/attribute ... follow_range base set 24~32`（放哨26/重装28/小头目32/西装24） |
+| 普通兵爆头一枪死 | 间接 | 9 血 + 玩家无头盔；M700 爆头 10.5、M9A4 爆头 9.45 |
+| 重装 2~3 发爆头 | 间接 | 20 血 + 铁甲：M700 2 发、M9A4 3 发、MP5A5 一梭子 |
 
 ---
 
@@ -221,7 +232,7 @@ Mod 不会从 jar 里读玩家配置，而是**首次启动时**把内置默认�
 7. **【确认但易踩】文件名没有 s**：`tacznpc_*.json`；写成 `tacznpcs_*` 会被当成不存在而重新生成默认文件，表现为"改了没效果"。
 8. **【确认但易踩】JSON 要严格合法**：Gson 解析失败会抛 `RuntimeException`，可能让世界加载/重载中断。改完先用 `ConvertFrom-Json` 或 jsonlint 校验。
 9. **【确认】factions 不能按兵种分类**：所有 NPC 同为 `tacznpcs:npc`；不要在 factions 里给 `tacznpcs:npc` 归阵营。
-10. **精度与伤害倍率是硬缺口**：schema 无字段、代码里 `shoot(..., 1.0F, 1.0F)` 写死。若实测偏差大，需要改 TaCZ 枪械数据或加 KubeJS 脚本，属于下一阶段工作。
+10. **精度是硬缺口，伤害倍率已补上**：schema 无字段，代码里 `shoot(..., 1.0F, 1.0F)` 写死；精度只能靠换枪种近似。伤害倍率已用 KubeJS（`npc_balance.js`，×0.4）实现；反应延迟仍无解，要么改 mod，要么接受当前手感。
 11. **【待验证】弹药与换弹**：NPC 有独立的换弹/后撤逻辑，但"是否消耗弹药、弹药是否无限、换弹时会不会卡住"未验证。若出现"只打一枪就不动了"，优先怀疑弹药。
 12. **【待验证】枪械 id 拼写**：`%tacz:xxx` 里的 id 必须与 TaCZ 枪包 `tacz:` 命名空间下的枪 id 完全一致。本草案用到的 `glock_17`/`rhino357`/`m870`/`ak47` 均来自本 Mod 自带 loot table 的 `GunId`，可信度较高；写错不会崩，但会拿到空枪或原版物品。
 13. **【待验证】重载是否影响已存在实体**：`/tacznpcs_reload` 重建的是模板表；已生成 NPC 是继续用旧模板对象还是按 NBT 里的模板名重新查表，代码里未逐行确认。保守做法：改完配置重新 summon，或重进世界再看。
