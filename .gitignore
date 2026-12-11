@@ -34,3 +34,6 @@ desktop.ini
 
 # ---- Mod jar 不入库（用 mods.json + fetch-mods.ps1 复现）----
 mods/*.jar
+
+tools/decomp/
+tools/cfr.jar
