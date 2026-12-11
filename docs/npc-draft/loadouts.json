@@ -1,0 +1,135 @@
+{
+  "default": {
+    "primary": "%tacz:glock_17",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/default.png"
+      }
+    ],
+    "opposed": [
+      "monster"
+    ]
+  },
+  "gosh_raider_sentry": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "names": [
+      "放哨兵",
+      "帮派枪手"
+    ],
+    "primary": "%tacz:glock_17",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_suit_boss": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "names": [
+      "接头人",
+      "西装头目"
+    ],
+    "primary": "%tacz:rhino357",
+    "skin": [
+      {
+        "id": "minecraft:textures/entity/player/wide/steve.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_heavy": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "names": [
+      "重装保安",
+      "防弹保安"
+    ],
+    "primary": "%tacz:m870",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:iron_chestplate",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager2.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_lt": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "names": [
+      "货仓小头目",
+      "小头目"
+    ],
+    "primary": "%tacz:ak47",
+    "helmet": "minecraft:iron_helmet",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_villager": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "names": [
+      "平民"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_trader": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "names": [
+      "商贩",
+      "路人"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager2.png",
+        "slim": false
+      }
+    ]
+  }
+}

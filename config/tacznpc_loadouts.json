@@ -1,59 +1,112 @@
 {
-  "illagers": {
-    "aligned": [
-      "illagers",
-      "monster"
-    ],
-    "opposed": [
-      "villagers"
-    ],
-    "equipment": {
-      "table": "tacznpcs:npc/illager",
-      "dropChances": {
-        "mainhand": 1,
-        "head": 0.2,
-        "chest": 0.2,
-        "legs": 0.2,
-        "feet": 0.2
-      }
-    },
-    "skin": [
-      {"id": "tacznpcs:entity/illager1.png"},
-      {"id": "tacznpcs:entity/illager1.png"},
-      {"id": "tacznpcs:entity/illager1.png"},
-      {"id": "tacznpcs:entity/illager2.png"}
-    ]
-  },
-  "villagers": {
-    "aligned": [
-      "villagers"
-    ],
-    "opposed": [
-      "illagers",
-      "monster"
-    ],
-    "equipment": {
-      "table": "tacznpcs:npc/villager",
-      "dropChances": {
-        "mainhand": 1,
-        "head": 0.2,
-        "chest": 0.2,
-        "legs": 0.2,
-        "feet": 0.2
-      }
-    },
-    "skin": [
-      {"id": "tacznpcs:entity/villager2.png"},
-      {"id": "tacznpcs:entity/villager2.png"},
-      {"id": "tacznpcs:entity/villager2.png"},
-      {"id": "tacznpcs:entity/villager1.png"}
-    ]
-  },
   "default": {
     "primary": "%tacz:glock_17",
-    "skin": {"id": "tacznpcs:entity/default.png"},
+    "skin": [
+      {
+        "id": "tacznpcs:entity/default.png"
+      }
+    ],
     "opposed": [
       "monster"
+    ]
+  },
+  "gosh_raider_sentry": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:glock_17",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_suit_boss": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:rhino357",
+    "skin": [
+      {
+        "id": "minecraft:textures/entity/player/wide/steve.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_heavy": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m870",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:iron_chestplate",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager2.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_lt": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:ak47",
+    "helmet": "minecraft:iron_helmet",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_villager": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_trader": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager2.png",
+        "slim": false
+      }
     ]
   }
 }
