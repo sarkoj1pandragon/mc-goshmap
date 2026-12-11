@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # gosh:chapter1/safehouse_kit —— 安全屋骨架（P1.2 修正版）
 # 位置：以 (0,0,0) 为中心，内空 11(x) × 5(y) × 10(z)，门朝北 (z-)
 # 地面：地板与外部地面同高（都在 y=0），从门口平走进来，不用跳台阶
@@ -48,8 +48,8 @@ setblock 5 1 3 tacz:ammo_storage
 setblock 5 1 4 tacz:ammo_storage_gold
 
 # --- 11. 工作台（枪械改装，床式双块：foot 在南、head 在北）---
-setblock -3 1 3 tacz:gun_smith_table[part=foot,facing=north] replace
-setblock -3 1 2 tacz:gun_smith_table[part=head,facing=north] replace
+setblock -3 1 3 tacz:gun_smith_table[facing=north,part=foot]{BlockId:"tacz:gun_smith_table"} replace
+setblock -3 1 2 tacz:gun_smith_table[facing=north,part=head]{BlockId:"tacz:gun_smith_table"} replace
 
 # --- 12. 训练靶 ---
 setblock 2 1 -4 tacz:target

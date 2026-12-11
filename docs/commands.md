@@ -1,4 +1,4 @@
-# 测试与调试命令手册（每轮迭代都翻这一页）
+﻿# 测试与调试命令手册（每轮迭代都翻这一页）
 
 > 世界：`新的世界`（超平坦，地表 y=0）　实例：`E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29`
 > 数据包：`E:\自制地图\mc-goshmap\datapacks\gosh_chapter1` → 软链到 `saves\新的世界\datapacks\gosh_chapter1`
@@ -39,6 +39,7 @@
 | `/function gosh:debug/spawn_test_range` | 面前生成 4 个兵种（放哨兵/西装头目/重装/小头目）。**站平地、面向空地**；已锁定俯仰角，不会埋进地板 |
 | `/function gosh:debug/give_test` | 发 AK47（全自动）+ M700（栓动），验证枪械资源 |
 | `/function gosh:debug/build_safehouse` | 重建安全屋内部并把你放到门外 |
+| `/function gosh:debug/repair_table` | 原位修复安全屋的枪械工作台（床式双块结构，单块会消失）；修完右键**靠南那一格**(z=3) |
 | `/kill @e[tag=gosh.hostile]` | 清掉所有敌人 NPC |
 | `/kill @e[type=tacznpcs:npc]` | 清掉全部 NPC（含平民，慎用） |
 | `/kill @e[type=item]` | 清掉地上的掉落物（测掉落前先清场） |
