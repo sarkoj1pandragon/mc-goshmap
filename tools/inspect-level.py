@@ -1,7 +1,7 @@
 """inspect-level.py — 读取 level.dat，打印世界生成器与存档关键字段。
 
 用法：
-    python tools/inspect-level.py "E:\\Games\\.minecraft\\versions\\1.20.1-Forge_47.4.29\\saves\\新的世界\\level.dat"
+    tools\py.cmd tools\inspect-level.py "E:\\Games\\.minecraft\\versions\\1.20.1-Forge_47.4.29\\saves\\新的世界\\level.dat"
 
 为什么需要它：白盒阶段要确认「超平坦沙漠的顶层在哪个 Y」，才能决定 goto_XX 的传送高度；
 另外确认 gamemode / allowCommands / 生成器类型是否符合预期。
@@ -131,6 +131,6 @@ def main(path: str):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("usage: python tools/inspect-level.py <path-to-level.dat>")
+        print("usage: tools\py.cmd tools\inspect-level.py <path-to-level.dat>")
         raise SystemExit(1)
     main(sys.argv[1])

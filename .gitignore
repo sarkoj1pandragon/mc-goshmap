@@ -23,6 +23,9 @@ PCL.ini
 config/fancymenu/
 config/jei/world/
 config/*-client.toml
+instance/config/fancymenu/
+instance/config/jei/world/
+instance/config/*-client.toml
 
 # ---- 编辑器 / 系统 ----
 .vscode/

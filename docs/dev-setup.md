@@ -28,18 +28,22 @@ $repo     = 'E:\自制地图\mc-goshmap'
 New-Item -ItemType Junction -Path "$instance\kubejs" -Target "$repo\kubejs" -Force
 
 # 资源包（贴图/音效）
-New-Item -ItemType Junction -Path "$instance\resourcepacks\gosh_assets" -Target "$repo\resourcepacks\gosh_assets" -Force
+New-Item -ItemType Junction -Path "$instance\resourcepacks\gosh_assets" -Target "$repo\instance\resourcepacks\gosh_assets" -Force
+
+# config 不进 junction：拷一份，改完再拷
+Copy-Item "$repo\instance\config\*" "$instance\config\" -Recurse -Force
 ```
 
-数据包**不进实例根目录**，而是放在存档里，等世界建好后再链接（每次新增数据包都要链一次）：
+模块（数据包）**不进实例根目录**，而是放在每个世界自己的 `datapacks\` 里：
 
 ```powershell
-# 先建世界（超平坦沙漠，见下），再把存档里的 datapacks 指向仓库
-$world = "$instance\saves\新的世界"
-New-Item -ItemType Junction -Path "$world\datapacks\gosh_chapter1" -Target "$repo\datapacks\gosh_chapter1" -Force
+# 世界建好后，一条命令装（默认复制；加 -Link 用 junction）
+tools\install_module.ps1 -World "新的世界" [-Link]
+# 等价的手工链接：
+# New-Item -ItemType Junction -Path "$instance\saves\新的世界\datapacks\gosh_safehouse" -Target "$repo\module\gosh_safehouse" -Force
 ```
 
-> 本机已链好：`saves\新的世界\datapacks\gosh_chapter1` → 仓库 `datapacks\gosh_chapter1`。
+> 本机已链好：`saves\新的世界\datapacks\gosh_safehouse` → 仓库 `module\gosh_safehouse`。
 
 > 判断链接是否成功：`Get-Item "$instance\kubejs" | Select LinkType, Target`，`LinkType` 应显示 `Junction`。
 > 删除链接用 `cmd /c rmdir "$instance\kubejs"`（**不要**用 `Remove-Item -Recurse`，会删掉真实内容）。
@@ -54,7 +58,7 @@ New-Item -ItemType Junction -Path "$world\datapacks\gosh_chapter1" -Target "$rep
    powershell -ExecutionPolicy Bypass -File tools\fetch-mods.ps1 -ModsDir "<你的实例>\mods"
    ```
 5. 建世界：**超平坦**，预设选 **`Desert`**（沙漠），难度**普通**，游戏模式**创造**，**允许作弊**打开——调试期必须有命令权限。
-6. 完成第二节的 3 个 junction。
+6. 完成第二节的链接（kubejs / resourcepacks / 世界 datapacks）。
 7. 进游戏验证：`/reload` → 聊天栏出现 `[gosh] 第一章数据包已加载`；`/function gosh:debug/goto_10` → 传送成功。
 
 ## 三·五、当前存档参数（2026-12-11 实测）

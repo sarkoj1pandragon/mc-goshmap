@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """阶段1交付前的统一校验（只读，不改文件）。
 用法：
-    python tools/phase1_audit.py
+    tools\py.cmd tools\phase1_audit.py
 退出码：0 全部通过；1 存在 FAIL。
 """
 import json
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PACK = ROOT / "datapacks" / "gosh_chapter1"
+PACK = ROOT / "module" / "gosh_safehouse"
 INST = Path(os.environ.get(
     "MC_INSTANCE",
     r"E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29"))
@@ -210,7 +210,7 @@ if npc_lt.exists():
     ok("tacznpcs:entities/npc 掉落表可解析")
 
 # ---------- 4. 配置与模板 ----------
-loadouts = load_json(ROOT / "config" / "tacznpc_loadouts.json") or {}
+loadouts = load_json(ROOT / "instance" / "config" / "tacznpc_loadouts.json") or {}
 sql = PACK / "data" / "gosh" / "loot_tables"
 for tname, t in loadouts.items():
     table = (t.get("equipment") or {}).get("table")
@@ -233,7 +233,7 @@ for tname in re.findall(r'template:"([a-z0-9_]+)"', spawn_text):
 if spawn_text:
     ok("生成函数模板名全部在 tacznpc_loadouts.json 中")
 
-factions = load_json(ROOT / "config" / "tacznpc_factions.json") or {}
+factions = load_json(ROOT / "instance" / "config" / "tacznpc_factions.json") or {}
 for tname, t in loadouts.items():
     for key in ("aligned", "opposed"):
         for fac in t.get(key, []):
@@ -276,11 +276,11 @@ worlds = [p for p in saves.glob("*") if (p / "level.dat").exists()] if saves.is_
 if not worlds:
     warn("实例 saves/ 下没有可用世界：启动客户端后需先建世界并把数据包装进 <世界>/datapacks/")
 for w in worlds:
-    dp = w / "datapacks" / "gosh_chapter1"
+    dp = w / "datapacks" / "gosh_safehouse"
     if not dp.exists():
-        warn(f"世界 {w.name} 里没有数据包 gosh_chapter1")
+        warn(f"世界 {w.name} 里没有数据包 gosh_safehouse（跑 tools\\install_module.ps1 -World \"{w.name}\"）")
     else:
-        ok(f"世界 {w.name} 已挂载数据包")
+        ok(f"世界 {w.name} 已挂载安全屋模块")
 
 mods = sorted(p.name for p in (INST / "mods").glob("*.jar"))
 if len(mods) >= 14:
@@ -291,13 +291,76 @@ else:
 # 配置与实例一致性
 import hashlib
 for name in ("tacz-common.toml", "tacz-client.toml", "tacznpc_loadouts.json", "tacznpc_factions.json"):
-    a = ROOT / "config" / name
+    a = ROOT / "instance" / "config" / name
     b = INST / "config" / name
     if a.exists() and b.exists():
         if hashlib.sha256(a.read_bytes()).hexdigest() == hashlib.sha256(b.read_bytes()).hexdigest():
             ok(f"config/{name} 与实例一致")
         else:
             warn(f"config/{name} 与实例不一致（改完没同步）")
+
+# ---------- 模块目录结构（module/ 是唯一导入目录） ----------
+MODDIR = ROOT / "module"
+index_md = MODDIR / "INDEX.md"
+if index_md.exists():
+    ok("module/INDEX.md 使用清单存在")
+else:
+    fail("module/INDEX.md 缺失（模块使用清单）")
+
+if (ROOT / "datapacks").exists():
+    fail("根目录仍有 datapacks/（应只剩 module/<模块>，避免两套结构）")
+
+INDEX_TXT = index_md.read_text(encoding="utf-8") if index_md.exists() else ""
+mod_dirs = sorted(p for p in MODDIR.iterdir() if p.is_dir()) if MODDIR.is_dir() else []
+for mdir in mod_dirs:
+    name = mdir.name
+    if name.startswith("_"):
+        continue  # _template 骨架
+    if name not in INDEX_TXT:
+        fail(f"模块 {name} 没有登记到 module/INDEX.md")
+    meta = load_json(mdir / "pack.mcmeta")
+    if meta:
+        if meta.get("pack", {}).get("pack_format") == 15:
+            ok(f"模块 {name} pack_format=15")
+        else:
+            fail(f"模块 {name} pack_format 不是 15")
+    mj = load_json(mdir / "module.json")
+    if mj:
+        if mj.get("id") == name:
+            ok(f"模块 {name} module.json 的 id 与目录名一致")
+        else:
+            fail(f"模块 {name} module.json 的 id={mj.get('id')!r} 与目录名不一致")
+        for k in ("name", "version", "entrypoint", "commands"):
+            if not mj.get(k):
+                fail(f"模块 {name} module.json 缺字段 {k}")
+        ep = str(mj.get("entrypoint", ""))
+        if ":" in ep:
+            ns, fn = ep.split(":", 1)
+            if not (mdir / "data" / ns / "functions" / f"{fn}.mcfunction").exists():
+                fail(f"模块 {name} 的 entrypoint {ep} 指向不存在的函数文件")
+            else:
+                ok(f"模块 {name} entrypoint 存在：{ep}")
+    else:
+        fail(f"模块 {name} 缺 module.json")
+    if not (mdir / "README.md").exists():
+        warn(f"模块 {name} 缺 README.md（怎么装、怎么用）")
+
+tmpl = MODDIR / "_template"
+if (tmpl / "pack.mcmeta").exists() and (tmpl / "module.json").exists():
+    ok("module/_template 骨架可用")
+else:
+    warn("module/_template 骨架不完整")
+
+for d in ("instance/config", "instance/resourcepacks"):
+    if (ROOT / d).exists():
+        ok(f"{d} 存在")
+    else:
+        warn(f"{d} 缺失（实例级资源）")
+# kubejs 允许放在根目录（实例 junction 指向它，游戏运行时挪不动）
+if (ROOT / "kubejs").exists() or (ROOT / "instance" / "kubejs").exists():
+    ok("kubejs/ 存在")
+else:
+    warn("kubejs/ 缺失（NPC 伤害倍率脚本不会加载）")
 
 # ---------- 输出 ----------
 print("=" * 62)

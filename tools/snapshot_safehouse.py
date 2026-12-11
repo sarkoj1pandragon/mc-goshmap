@@ -9,11 +9,11 @@
 （palette + packed long data），再按坐标范围收集方块与 block entity。
 
 用法：
-    python tools/snapshot_safehouse.py                  # 打印统计 + 生成文件
-    python tools/snapshot_safehouse.py --dry-run        # 只打印统计
-    python tools/snapshot_safehouse.py --box -8,0,-8,8,8,7
+    tools\py.cmd tools\snapshot_safehouse.py                  # 打印统计 + 生成文件
+    tools\py.cmd tools\snapshot_safehouse.py --dry-run        # 只打印统计
+    tools\py.cmd tools\snapshot_safehouse.py --box -8,0,-8,8,8,7
 
-输出：datapacks/gosh_chapter1/data/gosh/functions/chapter1/safehouse_kit.mcfunction
+输出：module/gosh_safehouse/data/gosh/functions/chapter1/safehouse_kit.mcfunction
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SAVE = Path(r"E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29\saves\新的世界")
-OUT = ROOT / "datapacks/gosh_chapter1/data/gosh/functions/chapter1/safehouse_kit.mcfunction"
+OUT = ROOT / "module/gosh_safehouse/data/gosh/functions/chapter1/safehouse_kit.mcfunction"
 BOX = (-8, 0, -8, 8, 8, 7)  # x0,y0,z0,x1,y1,z1 —— 比屋子大一圈
 
 
@@ -335,7 +335,7 @@ HEADER = """# ============================================================
 #
 # 调用：/function gosh:debug/build_safehouse  （会先清空再重建，请站远点）
 # 手改安全屋之后重新生成：
-#   python tools/snapshot_safehouse.py
+#   tools\py.cmd tools\snapshot_safehouse.py
 # ============================================================
 
 # --- 1. 清场（比快照范围大一圈，避免残留）---

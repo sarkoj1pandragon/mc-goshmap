@@ -11,8 +11,8 @@
 # 统计：573 个非空气方块 / 14 个方块实体 / 72 条命令（已剔除地形杂物）
 #
 # 手改安全屋之后重新生成（两步）：
-#   python tools/snapshot_safehouse.py      # 从存档快照成绝对坐标
-#   python tools/make_module.py --fix       # 转成锚点相对
+#   tools\py.cmd tools\snapshot_safehouse.py      # 从存档快照成绝对坐标
+#   tools\py.cmd tools\make_module.py --fix       # 转成锚点相对
 # ============================================================
 
 # --- 1. 清场（比快照范围大一圈，避免残留）---

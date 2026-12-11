@@ -1,7 +1,7 @@
 # 测试与调试命令手册（每轮迭代都翻这一页）
 
 > 世界：`新的世界`（超平坦，地表 y=0）　实例：`E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29`
-> 数据包：`E:\自制地图\mc-goshmap\datapacks\gosh_chapter1` → 软链到 `saves\新的世界\datapacks\gosh_chapter1`
+> 数据包：`E:\自制地图\mc-goshmap\module\gosh_safehouse` → 软链到 `saves\新的世界\module\gosh_safehouse`
 > 改完数据包要 `/reload`；只在客户端看到的改动（资源包/模型）要重启游戏。
 
 ---
@@ -31,7 +31,7 @@
 
 ---
 
-## 2. 数据包命令（`gosh:` 命名空间，全部来自仓库 `datapacks/gosh_chapter1`）
+## 2. 数据包命令（`gosh:` 命名空间，全部来自仓库 `module/gosh_safehouse`）
 
 ### 调试类（随时可跑）
 | 命令 | 作用 |
@@ -126,7 +126,7 @@
 
 ### 配置生效
 ```mcfunction
-/tacznpcs_reload            # 改完 config/tacznpc_*.json 后
+/tacznpcs_reload            # 改完 instance/config/tacznpc_*.json 后
 ```
 > 已有 NPC 不会被重载：模板只在 summon 时读取。改配置后**杀掉重生成**。
 
@@ -182,7 +182,7 @@
 
 | 现象 | 先查 |
 | :--- | :--- |
-| 命令报"未知函数/未知物品" | 数据包是否在 `saves/新的世界/datapacks/gosh_chapter1`；`/reload` 了吗 |
+| 命令报"未知函数/未知物品" | 数据包是否在 `saves/新的世界/module/gosh_safehouse`；`/reload` 了吗 |
 | 枪不能连发 | G 键切模式；或看 NBT `GunFireMode` |
 | 子弹掉落是紫黑方块/空图标 | `AmmoId` 少了 `tacz:` 命名空间 |
 | NPC 名字乱码 | 旧 NPC 的 NBT 是旧模板，杀掉重生成；配置里别用 `names` |
@@ -193,7 +193,7 @@
 | 掉落概率感觉不对 | 概率本来就是"多次平均"，一次没掉正常；要快速验证就刷 100 个打 |
 ## 8. 验收前须知（2026-12-11 复查实例 `config/` 得出）
 
-- **创造模式也会扣子弹**：`config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo = true`。
+- **创造模式也会扣子弹**：`instance/config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo = true`。
   验收 1.3 时如果一直开枪，弹药会真的减少；嫌麻烦可以先跑 `/function gosh:chapter1/give_kit` 补弹，
   或者把这项改 `false`（改完要重启游戏）。
 - **单人正常死亡，联机/LAN 会进入流血倒地**：`config/playerrevive.json` 里
@@ -259,80 +259,58 @@ C:\Users\xuaid\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.
 
 - 脚本读 `saves/新的世界/region/*.mca`，解 `sections.block_states`（palette + packed long）与 `block_entities`，
   默认范围 `x -8..8, y 0..8, z -8..7`（覆盖屋子外一圈，`--box` 可改）。
-- 生成物 = `datapacks/gosh_chapter1/data/gosh/functions/chapter1/safehouse_kit.mcfunction`：
+- 生成物 = `module/gosh_safehouse/data/gosh/functions/chapter1/safehouse_kit.mcfunction`：
   53 个 `fill`/`setblock` + 14 条 `data merge block`（箱子里的枪、展示柜、告示牌、工作台 `BlockId` 全部保留）。
 - **手改安全屋后重新跑一次**，`/reload` + `/function gosh:debug/build_safehouse` 就能把你改的形态复现出来。
 - 注意：脚本会把「快照范围外 2 格」也清成空气（`fill ... air`），别在屋子正上方/正下方堆重要东西。
 
-### 10.4 阶段1交付校验（交付前/改完跑一次）
+### 10.4 交付前校验（改完必跑）
 
 ```powershell
-C:\Users\xuaid\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe tools\phase1_audit.py
+tools\audit.cmd
 ```
 
-- 19 项检查：pack_format、load/tick 标签 → 函数存在、28 个 mcfunction 的括号与函数引用、
-  枪/配件/弹药/方块 id 是否在枪包里、4 张配装战利品表的 id、7 个 NPC 模板 → 战利品表、
-  模板里的势力名 → `tacznpc_factions.json`、KubeJS 语法（`node --check`）、实例 mods 数量、
-  `config/` 与实例是否逐字节一致。
-- 退出码 0 = 可交付；1 = 有 FAIL，输出里会写清哪个文件哪一条。
+- 检查项：包结构 / load·tick 标签 → 函数存在 / 所有 mcfunction 的括号与函数引用 /
+  枪·配件·弹药·方块 id 是否在枪包里 / 配装战利品表 id / NPC 模板 → 战利品表 /
+  模板势力名 / KubeJS 语法 / 实例 mods / 配置与实例逐字节一致 /
+  **模块结构**（`module/INDEX.md` 是否登记、`module.json` 字段与 entrypoint、`_template` 是否完整）。
+- 退出码 0 = 可交付；1 = 有 FAIL，输出写明文件与原因。
 
-### 10.5 把数据包挂到某个存档（新建世界后必做）
+### 10.5 把模块装进某个世界（新建世界后必做）
 
 ```powershell
-# 目录链接（开发机推荐，改仓库即改世界）
-powershell -ExecutionPolicy Bypass -File tools\attach_datapack.ps1 -World "新的世界"
-# 复制一份（给同伴打包用）
-powershell -ExecutionPolicy Bypass -File tools\attach_datapack.ps1 -World "同伴的世界" -Copy
+# 复制（给同伴/发布用）
+tools\install_module.ps1 -World "新的世界"
+
+# junction（开发机推荐，改仓库即改世界）
+tools\install_module.ps1 -World "新的世界" -Link
+
+# 装指定模块 / 指定实例
+tools\install_module.ps1 -World "新的世界" -Module gosh_trap
+tools\install_module.ps1 -World "我的场景" -Instance "D:\MC\1.20.1"
 ```
 
-- 脚本会确认 `saves/<世界>/level.dat` 存在，再建 `datapacks\gosh_chapter1`；已存在且是链接时直接跳过。
-- 进游戏后 `/reload`，聊天栏出现 `[gosh] 第一章数据包已加载` 才算挂上。
+- 脚本校验 `level.dat`、`pack.mcmeta`，复制或链接到 `<世界>\datapacks\<模块名>`；同名旧内容会先清掉。
+- 进游戏 `/reload` → 必要时 `/datapack enable "file/gosh_safehouse"` → 跑模块入口（安全屋是 `/function gosh:module/install`）。
 
----
+## 11. 模块化：把内容当拼图用
 
-## 11. 发布打包（发给别人玩）
-
-`powershell
-# 1) 先退出游戏（session.lock 会被占用；脚本已容错，但建议退出）
-# 2) 确认开发世界里已经执行过一次 build_safehouse，并且房子/枪柜/箱子都在
-# 3) 打包
-python tools\release_datapack.py …   # 一般不用单独跑，build_release 会调用
-python tools\build_release.py --world "新的世界" --version 1.0.0
-# 4) 自检
-python tools\check_release.py 1.0.0
-`
-
-产出在 `dist/`：
-
-| 文件 | 给谁 | 内容 |
-|---|---|---|
-| `GoshMap-1.0.0.mrpack` | PCL2 / Modrinth App / Prism | `modrinth.index.json`（14 个 mod 的下载链接 + sha1/sha512/size，**不含 jar**）+ `overrides/`（世界/config/kubejs/tacz/resourcepacks） |
-| `GoshMap-1.0.0.zip` | 手动装 / 老启动器 | 整份实例目录 + `mods.json` + `fetch-mods.ps1` + `安装说明.txt` |
-
-- 发布版数据包会自动去掉 `data/gosh/functions/debug/` 和 `chapter1/give_kit.mcfunction`，玩家开作弊也拿不到跳关/发枪命令。
-- `init.mcfunction` 不再写死出生点；出生点由 `gosh:module/place` 按锚点设置（见下节）。
-
-## 模块化：安全屋 + 敌人当拼图用
+`module\` 是唯一导入目录，一个子文件夹 = 一个模块 = 一个数据包。清单见 `module\INDEX.md`。
 
 | 命令 | 作用 |
 |---|---|
-| `/function gosh:module/place` | 站在哪里就拼在哪里：打锚点（marker, tag=`gosh.anchor`）→ 造房 → 设出生点 → 把你放到北门外 |
-| `/function gosh:module/install` | `place` + `garrison` + `give_kit` + 打印验收步骤（新世界最快上手） |
-| `/function gosh:module/garrison` | 只在锚点周围放 3 名守卫（2 放哨兵 + 1 重装） |
-| `/function gosh:module/status` | 查有没有锚点、守卫数 |
-| `/function gosh:module/remove` | 停用模块：清锚点/守卫/掉落物，方块保留 |
+| `/function gosh:module/install` | 一条到位：拼房 + 放守卫 + 发枪 + 打印验收步骤 |
+| `/function gosh:module/place` | 只拼房子（柜里有枪、箱里有弹药），把你送到北门外 |
+| `/function gosh:module/garrison` | 只在锚点周围放 3 名守卫 |
+| `/function gosh:module/status` | 查锚点位置与守卫数量 |
+| `/function gosh:module/remove` | 停用：清锚点/守卫/掉落物，方块保留 |
 | `/function gosh:debug/build_safehouse` | 旧别名，等于 `module/place` |
 
-装进任意世界：
+坐标约定：模块内所有坐标都是 `~` 相对 `marker tag=gosh.anchor`（放置点脚下那格地板）；
+`safehouse_kit.mcfunction` 由 `tools/snapshot_safehouse.py` 生成，再用 `tools/make_module.py` 转相对坐标；
+`tools/phase1_audit.py` 会拦任何写死绝对坐标的函数（`debug/goto_10..50` 是整图关卡跳点，豁免）。
 
-```powershell
-.\tools\install_module.ps1 -World "新的世界"        # 复制；-Link 用 junction
-```
+## 12. 发布打包（暂缓）
 
-进游戏后 `/reload` →（未启用时）`/datapack enable "file/gosh_chapter1"` → `/function gosh:module/install`。
-细节见 `docs/module/README.md`。
-
-坐标约定：`safehouse_kit.mcfunction` 里所有坐标都是 `~`，相对锚点；锚点 = 地板层。
-`safehouse_kit` 由快照工具生成后，用 `python tools/make_module.py --fix` 转成相对坐标。
-`tools/phase1_audit.py` 会拦截任何写死绝对坐标的函数（`debug/goto_10..50` 除外，它们是整张地图的关卡跳点）。
-- mod 版本在打包时按 Modrinth API 实时解析（当前 14 个，见 `modrinth.index.json`）；要锁版本就改 `dist/GoshMap-1.0.0/modrinth.index.json` 后重新压缩。
+发布脚本（`build_release.py` / `release_datapack.py` / `check_release.py`）与 `dist/` 已回滚——
+阶段 1 尚未验收完，先不产出整合包。等模块清单稳定后，按 `module\` 逐条打包即可（每个模块都是独立数据包）。

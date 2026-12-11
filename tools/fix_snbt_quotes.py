@@ -5,7 +5,7 @@
 所以 `id:tacz:m700` 会在 `tacz` 处断开，整个函数加载失败
 （日志：Whilst parsing command on line N: 缺少 } at position ...）。
 
-用法：python tools/fix_snbt_quotes.py --check|--fix <file...>
+用法：tools\py.cmd tools\fix_snbt_quotes.py --check|--fix <file...>
 """
 from __future__ import annotations
 

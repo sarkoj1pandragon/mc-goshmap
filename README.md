@@ -1,8 +1,46 @@
 # mc-goshmap
 
-基于 **Minecraft 1.20.1 Forge** 的轻度 Mod 线性剧情射击地图（*Sift Heads* 灵感，美西荒漠赏金猎人）。首版交付**第一章垂直切片**：20~30 分钟，安全屋整备 → 高点消音狙击 → 货仓 CQB → 皮卡撤离。
+基于 **Minecraft 1.20.1 Forge** 的轻度 Mod 线性剧情射击地图（*Sift Heads* 灵感，美西荒漠赏金猎人）。
 
-## 文档
+内容以**模块**形式组织：每个可玩片段是一个独立数据包，能像拼图一样拼进任意世界。
+
+## 目录结构
+
+```
+module\                  ← 唯一导入目录：一个子文件夹 = 一个模块
+  INDEX.md               使用清单（模块表 / 安装方式 / 约定）
+  gosh_safehouse\        模块 1：安全屋 + 敌人守卫
+  _template\             新模块骨架（复制它开新功能）
+instance\                ← 实例级资源（跟模块一起拷进客户端）
+  config\                TaCZ / TACZ:Npcs / PlayerRevive / ModernFix
+  instance\resourcepacks\gosh_assets   自定义音效
+kubejs\                  KubeJS 脚本（实例用 junction 指向这里）
+docs\                    设计文档、行动清单、坑（bugs.md）
+tools\                   安装 / 审计 / 快照 / 取 mod 脚本
+mods.json                14 个 mod 的清单（Modrinth slug）
+```
+
+## 快速开始
+
+```powershell
+# 把安全屋模块装进某个世界
+.\tools\install_module.ps1 -World "新的世界"
+
+# 进游戏
+/reload
+/function gosh:module/install
+```
+
+模块用法、命令表、验收步骤见 [module/INDEX.md](module/INDEX.md) 与 [module/gosh_safehouse/README.md](module/gosh_safehouse/README.md)。
+
+## 模块化约定（新增功能必读）
+
+1. 新功能 = `module\` 下一个新文件夹，复制 `_template` 起手，**不改老模块**。
+2. 要「拼进场景」的模块用锚点（`marker tag=gosh.anchor`）定位，坐标全部 `~` 相对，禁止绝对坐标。
+3. 对外入口函数统一 `functions/module/<动词>.mcfunction`。
+4. 改完跑 `tools\audit.cmd`，必须 0 失败再提交。
+
+## 全部文档
 
 | 文档 | 内容 |
 | :--- | :--- |
@@ -10,10 +48,8 @@
 | [docs/02-style-guide.md](docs/02-style-guide.md) | 视觉风格、方块调色板、素材清单 |
 | [docs/03-gdd.md](docs/03-gdd.md) | 玩法循环、敌人与潜行、关卡蓝图、技术架构 |
 | [docs/04-mvp.md](docs/04-mvp.md) | 4 阶段路线图与验收标准 |
-| [docs/05-action-plan.md](docs/05-action-plan.md) | **可执行行动清单**（照着做，含每日步骤与卡关救援） |
-
-## 快速开始
-
-1. 读 [docs/05-action-plan.md](docs/05-action-plan.md) 第 0 节，30 分钟搭好环境与仓库骨架。
-2. 按 Phase 1 → 4 顺序推进，每个阶段过验收门禁再往下走。
-3. `world/` 不进 Git，只由房主开服共建并定时备份到 `backups/`。
+| [docs/05-action-plan.md](docs/05-action-plan.md) | 可执行行动清单 |
+| [docs/bugs.md](docs/bugs.md) | 踩坑与教训（B-001 ~ B-021） |
+| [docs/commands.md](docs/commands.md) | 命令速查 |
+| [docs/collab.md](docs/collab.md) | 协作与交接 |
+| [docs/acceptance/phase1-rehearsal.md](docs/acceptance/phase1-rehearsal.md) | 阶段 1 验收清单 |

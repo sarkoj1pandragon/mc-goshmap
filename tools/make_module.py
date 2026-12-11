@@ -7,8 +7,8 @@
      所以 `~` 就是「锚点 + 旧绝对坐标」。
 
 用法：
-  python tools/make_module.py --check   # 只看还剩多少绝对坐标
-  python tools/make_module.py --fix     # 就地改写
+  tools\py.cmd tools\make_module.py --check   # 只看还剩多少绝对坐标
+  tools\py.cmd tools\make_module.py --fix     # 就地改写
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import re
 import sys
 from pathlib import Path
 
-KIT = Path(__file__).resolve().parents[1] / "datapacks/gosh_chapter1/data/gosh/functions/chapter1/safehouse_kit.mcfunction"
+KIT = Path(__file__).resolve().parents[1] / "module/gosh_safehouse/data/gosh/functions/chapter1/safehouse_kit.mcfunction"
 
 # 形如 `setblock -3 5 -2 minecraft:...` / `fill -6 1 -6 6 5 -6 ...` / `data merge block 5 1 3 {...}`
 NUM = r"(-?\d+)"

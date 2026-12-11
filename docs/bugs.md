@@ -25,7 +25,7 @@
 ## B-005 NPC 名字乱码 + 配置硬链接断开（2026-12-11）
 
 - 现象：生成的 NPC 头顶名字是乱码。
-- 根因：config/tacznpc_loadouts.json 最初进了带中文 `names` 的草案；之后仓库侧被改成无 names 版本，但实例侧**硬链接已断**（Copy-Item 覆盖会掐断硬链接），游戏一直读的是旧的那份，且 `names` 的中文字节在被写回时编码不一致。
+- 根因：instance/config/tacznpc_loadouts.json 最初进了带中文 `names` 的草案；之后仓库侧被改成无 names 版本，但实例侧**硬链接已断**（Copy-Item 覆盖会掐断硬链接），游戏一直读的是旧的那份，且 `names` 的中文字节在被写回时编码不一致。
 - 修复：
   1. 彻底删掉 `names` 字段，改用**原版 CustomName**：summon 时写 `CustomName:'{"text":"放哨兵","color":"yellow"}'` + `CustomNameVisible:1b`，名字由数据包控制，不再依赖 Mod 的字段语义。
   2. 重新建立硬链接，并用 `fsutil hardlink list` 复核 links=2。
@@ -68,7 +68,7 @@
 - 现象：写了个数据包校验脚本去读 `tacz_default_gun/data/tacz/index/guns/*.json`，结果全读不到，误报"AmmoId 不存在 / GunId 不在枪包 index 里"。
 - 根因：TaCZ 枪包 JSON 是 Gson lenient 风格，文件里有 `// 中文注释`；Python `json.loads` 直接抛 `Expecting property name enclosed in double quotes`。
 - 两个坑叠在一起：① 严格 JSON 解析器读不了枪包原文件；② index 里的 `id` 字段经常省略，文件名才是真 id（`ak47.json` → `tacz:ak47`）。
-- 修复：`tools/validate_chapter1.py` 改成"用文件名当 id，不解析 index JSON"。
+- 修复：`tools/phase1_audit.py` 改成"用文件名当 id，不解析 index JSON"。
 - 教训：枪包文件是"游戏能读、严格 JSON 读不了"的方言；不要用 VSCode 的 JSON 校验去"修"它，也不要让脚本依赖 index 里的字段。
 
 ## B-012 TACZ: Npcs 的 1.4 数值降维没有配置入口（2026-12-11）
@@ -92,7 +92,7 @@
   `event => { const victim = ... }` 每次事件都重新声明一次 `const victim`，直接抛错。
 - 修复：改成传统 `function goshOnLivingHurt(event) {...}` 具名函数 + 函数体内只用 `var`；
   注册写成 `ForgeEvents.onEvent('...', goshOnLivingHurt)`。
-- 校验：`tools/validate_chapter1.py` 新增 lint——箭头函数体内出现 `const`/`let` 直接报错。
+- 校验：`tools/phase1_audit.py` 新增 lint——箭头函数体内出现 `const`/`let` 直接报错。
 - 教训：KubeJS 脚本"加载成功"不等于"能跑"；凡是用事件回调，必须实机触发一次看日志。
   另外 `ForgeEvents` 的入参可能是裸 Java 对象，也可能是 KubeJS 包装对象，
   判断"是不是玩家"要三重兜底：`isPlayer()` / `type === 'minecraft:player'` / 类名 `ServerPlayer`。
@@ -104,7 +104,7 @@
   弹药上限不是 64——30_06=36、9mm=60、12g=36、762x39=60。第 84 行 9mm 写了 120，
   解析阶段就失败 → `Failed to load function gosh:chapter1/safehouse_kit` → 后面所有 setblock 都没跑。
 - 修复：供给箱改为 30_06×36 / 9mm×60 / 12g×36 / 762x39×60；`give` 不受此限（会自动拆栈）。
-- 校验：`tools/validate_chapter1.py` 新增规则——按弹药 index 的 `stack_size` 校验 container 数量，
+- 校验：`tools/phase1_audit.py` 新增规则——按弹药 index 的 `stack_size` 校验 container 数量，
   同时校验 NBT 里 `Count:` ≤ 64。已用"故意写 120"回归验证，能准确报出 `container.6`。
 - 教训：mcfunction 是"整文件解析"，一行写错整段都不执行；容器发弹要按 stack_size 分格，
   不能按"想要多少发"直接写。
@@ -113,7 +113,7 @@
 - 现象：`data/tacznpcs/loot_tables/entities/npc.json` 第三档掉 `AmmoId:"tacz:308"`，本图没有 .308 枪。
 - 根因：早期照抄其他整合包的兵种掉落表，未按本图 5 把枪的弹药（30_06 / 9mm / 12g / 762x39）核对。
 - 修复：改成 `tacz:30_06`。
-- 校验：`tools/validate_chapter1.py` 新增——扫描数据包内所有 JSON 里的 `AmmoId` / `AttachmentId`，
+- 校验：`tools/phase1_audit.py` 新增——扫描数据包内所有 JSON 里的 `AmmoId` / `AttachmentId`，
   必须存在于枪包 index。教训：任何跨文件引用的 id 都要有校验脚本兜着，靠肉眼一定会漏。
 ## B-016 手枪配件「装不上」但游戏不报错（2026-12-11）
 - 现象：`give_kit` / 展示柜里的 M9A4 带了 `muzzle_silencer_phantom_s1`，进游戏打开改装台却看不到消音器，
@@ -124,7 +124,7 @@
   TaCZ 遇到不匹配的配件是**静默丢弃**（`GunItemDataAccessor` 只校验 id 存在，不校验 allow 列表）。
 - 修复：M9A4 改用 `tacz:muzzle_silencer_wraith`（safehouse 展示柜 + 补给箱 container.1、give_kit 手枪行）；
   备用配件补 `tacz:muzzle_silencer_wraith`（give_kit 多发一个，safehouse 放 container.13）。
-- 校验：`tools/validate_chapter1.py` 新增「枪 → 配件合法性」检查——递归展开
+- 校验：`tools/phase1_audit.py` 新增「枪 → 配件合法性」检查——递归展开
   `tacz_tags/attachments/allow_attachments/<枪>.json` 里的 `#tacz:xxx` tag，再按一行内每个
   `GunId:"..."` 切段，逐把核对 `AttachmentXXX` 里的 `AttachmentId`。展示柜一行放两把枪时
   必须按 GunId 位置切段，否则会把第二把枪的配件误判给第一把（首版就误报过 m700）。
@@ -151,13 +151,13 @@
 - 为什么屋外正常：屋外不在安全区，清理命令覆盖不到，成品能活下来。
 - 修法：清理条件加 `unless data entity @s Item`（ItemEntity 与 ItemFrame 都带 `Item` 复合标签）。
   现在只清有 `Health` 且不带 `Item` 且不是玩家/盔甲架的实体。
-- 校验：`tools/validate_chapter1.py` 新增 `check_kill_filters`——任何 `kill @s` 若用了
+- 校验：`tools/phase1_audit.py` 新增 `check_kill_filters`——任何 `kill @s` 若用了
   `if data entity @s Health` 却没排除 `Item`，直接报错。回归自测：旧行命中、新行不命中。
 - 教训：`if data entity @s Health` 不能当「是不是活物」用；NBT 判据要对着实际存档数据验，
   而不是按直觉。这条 bug 同时解释了「安全屋里丢东西捡不回来」的症状。
 
 ## B-019 `default` NPC 模板里两个低级笔误（2026-12-11，交付审计发现，未改）
-- `config/tacznpc_loadouts.json` 的 `default` 模板：
+- `instance/config/tacznpc_loadouts.json` 的 `default` 模板：
   - `"primary": "%tacz:glock_17"` —— 多了一个 `%` 前缀，枪 id 应该是 `tacz:glock_17`；
   - `"opposed": ["monster"]` —— `monster` 不是 `tacznpc_factions.json` 里的势力（已修：新增 `monsters` 势力并改指它）。
 - 影响面：我们所有生成函数都显式传 `template:`，`default` 只在裸 `summon tacznpcs:npc`（不写 template）时生效，

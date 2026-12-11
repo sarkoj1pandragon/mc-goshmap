@@ -67,7 +67,7 @@
 - **成员 B（整合包 + 脚本逻辑 + 音频）**：负责维护 1.20.1 Forge 整合包清单、`TaCZ` 枪械精选与 `TACZ: Npcs` 数值/皮肤配置、KubeJS 与数据包系统开发、轻量音频/贴图资源包封装。
 
 ### 代码与存档分离铁律
-- **文本资产全量走 Git**：`docs/`、`kubejs/`、`datapacks/`、`resourcepacks/`、`config/` 等全部纳入本仓库进行 Git 版本管理。
+- **文本资产全量走 Git**：`docs/`、`module/`、`kubejs/`、`instance/config/`、`instance/resourcepacks/` 等全部纳入本仓库进行 Git 版本管理。
 - **地图存档严禁离线双改合并**：`world/` 为二进制区域文件，搭建场景时由一人开启本地局域网或轻量开发服务端，两人实时进入同一存档共建；每次下线前由房主定时打包备份一次 `world/`。
 
 ---

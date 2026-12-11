@@ -7,7 +7,7 @@
 
 | 放（进 Git） | 不放（.gitignore 已排除） |
 | :--- | :--- |
-| `datapacks/` 全部（mcfunction / json / structures/*.nbt） | `saves/`、`world/`（存档本体，GB 级二进制） |
+| `module/` 全部（mcfunction / json / structures/*.nbt） | `saves/`、`world/`（存档本体，GB 级二进制） |
 | `kubejs/` 脚本 | `logs/`、`crash-reports/` |
 | `docs/`、`mods.json`、`tools/` | `mods/*.jar`（用 `fetch-mods.ps1` 还原） |
 | `config/` 中需要共享的配置 | `options.txt`、账号文件等本机差异 |
@@ -56,7 +56,7 @@ MC 的 `/structure` 可以把建筑导出成 `.nbt`，这是"建筑进 Git"的�
 # 建筑者在游戏里选中区域导出
 /structure save gas_station 0 0 -400 40 20 40
 # 导出位置：<存档>/generated/minecraft/structures/gas_station.nbt
-# 复制到仓库：datapacks/gosh_chapter1/data/gosh/structures/gas_station.nbt
+# 复制到仓库：module/gosh_safehouse/data/gosh/structures/gas_station.nbt
 ```
 
 ```mcfunction
@@ -90,6 +90,6 @@ content: 建筑/贴图/音效资源
 
 | 角色 | 负责 | 交付物 |
 | :--- | :--- | :--- |
-| 逻辑手 | 数据包函数、KubeJS、阶段机、AI 行为 | `datapacks/`、`kubejs/` |
+| 逻辑手 | 数据包函数、KubeJS、阶段机、AI 行为 | `module/`、`kubejs/` |
 | 建筑手 | 关卡场景、安全屋、掩体布置 | `structures/*.nbt` + 少量函数调用 |
 | 共同 | 联机测试、发布打包 | 每周一次 zip 备份 |

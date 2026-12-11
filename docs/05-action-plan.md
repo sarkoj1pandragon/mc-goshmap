@@ -19,8 +19,8 @@
 mc-goshmap/
 ├─ docs/                 # 已有 4 份设计 + 本文档
 ├─ kubejs/               # KubeJS 脚本（server_scripts / startup_scripts / client_scripts / assets）
-├─ datapacks/gosh_chapter1/   # 数据包：状态机、调试跳关、刷怪、检查点
-├─ resourcepacks/gosh_assets/ # 皮肤、物品贴图、音效、BGM
+├─ module/gosh_safehouse/   # 数据包：状态机、调试跳关、刷怪、检查点
+├─ instance/resourcepacks/gosh_assets/ # 皮肤、物品贴图、音效、BGM
 ├─ config/               # 双方共用的配置快照（tacz / tacznpcs / playerrevive 等）
 ├─ backups/              # world 定时备份（不进 Git）
 └─ README.md             # 改成"怎么装、怎么联机、怎么开玩"
@@ -82,7 +82,7 @@ options.txt
 - [x] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
   - 配件值是完整 ItemStack：`AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}`。
 - [x] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与全服 `adventure` 兜底。
-  - 实测 `config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
+  - 实测 `instance/config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
 - [x] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
   - 脚本：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
 
@@ -104,7 +104,7 @@ options.txt
 - [ ] 验收：普通兵爆头一枪死；重装需 2~3 发；玩家站着不动 3 秒才会被打死。（**待验收**）
 
 > **2026-12-11 当前状态（1.4 第二轮调参已落地，待验收；第一轮实现更早已入仓）**
-> - 阵营/兵种/生成函数/子弹掉落表已入仓，见 `docs/npc-draft/README.md` 第 9 节；
+> - 阵营/兵种/生成函数/子弹掉落表已入仓，见 `module/INDEX.md` 第 9 节；
 > - 掉落已调低：枪 0.5%、重装/小头目 0.4%、护甲 0.2%，子弹 2~5 发、火药 0~2；
 > - 弹药 `AmmoId` 必须写 `tacz:` 命名空间（否则紫黑方块，见 `bugs.md` B-006）；
 > - 本轮：放哨兵 20→**9 血**、重装保安 40→**20 血**；新增 `kubejs/startup_scripts/npc_balance.js` 把「NPC 子弹打玩家」的伤害 ×0.4（**改这个文件要重启游戏，KubeJS startup 脚本不热重载**）；
@@ -121,7 +121,7 @@ options.txt
 >   3. 兵种掉落表引用不存在的 `tacz:308`（B-015）。
 > - 三处已修：弹药改 30_06×36 / 9mm×60 / 12g×36 / 762x39×60；脚本改具名 `function` + `var` +
 >   三重玩家判定（`isPlayer()` / `type` / 类名）；掉落改 `tacz:30_06`。
-> - `tools/validate_chapter1.py` 规则从 6 类扩到 10 类（stack_size、NBT `Count`、整包 JSON、
+> - `tools/phase1_audit.py` 规则从 6 类扩到 10 类（stack_size、NBT `Count`、整包 JSON、
 >   function tag、loot 里的 id、KubeJS lint），并用「故意写错」做过回归验证。
 > - 教训：**此前上报的「1.3/1.4 已完成」名不副实**——函数解析失败和事件回调崩溃都不会挡住加载，
 >   必须看 `latest.log` 才算验证过。
@@ -138,7 +138,7 @@ options.txt
 - [ ] 切战斗 BGM：没做（没有音频素材，见 3.3）。
 - [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从门外跑进来。
   - 命令：`/function gosh:chapter1/alarm_on` 手动触发、`/function gosh:chapter1/alarm_reset` 手动复位。
-  - ⚠ 注意：警报靠「弹匣差分」检测，`config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo=true`（创造模式也扣弹），
+  - ⚠ 注意：警报靠「弹匣差分」检测，`instance/config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo=true`（创造模式也扣弹），
     所以创造模式也能测警报；但**创造模式玩家不掉血**，测「被打死/团灭重置」必须切生存。
 
 > **2026-12-11 实现说明（1.5）**
@@ -176,7 +176,7 @@ options.txt
   （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。
 - [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、PlayerRevive 倒地/拉起、展示柜与枪口火焰渲染、
   KubeJS 控制台日志。
-- 启动前必做：① 世界建好后把数据包挂进去 —— `tools\attach_datapack.ps1 -World "<世界名>"`；
+- 启动前必做：① 世界建好后把数据包挂进去 —— `tools\install_module.ps1 -World "<世界名>"`；
   ② **完全重启客户端**，让 `kubejs/startup_scripts/npc_balance.js` 生效（只 `/reload` 加载不到 startup 脚本）。
 
 ---
@@ -207,7 +207,7 @@ options.txt
 - [ ] 数据包结构（注意 1.20.1 是 `functions/`，不是 1.21 的 `function/`；`pack_format` 用 15）：
 
 ```
-datapacks/gosh_chapter1/
+module/gosh_safehouse/
 ├─ pack.mcmeta
 └─ data/gosh/functions/
    ├─ load.mcfunction        # 幂等：先 remove 再 add 计分板
@@ -276,7 +276,7 @@ datapacks/gosh_chapter1/
 - [ ] 4 张 16×16 物品贴图：`keycard_warehouse` / `c4_charge` / `medkit_field` / `intel_briefcase`（KubeJS `StartupEvents.registry('item')` 注册）。
 - [ ] 6~8 个 `.ogg` 音效：无线电、点火驶离、警报、C4 嘀嘀、爆炸、击杀提示、刷卡。
 - [ ] 2~3 首 BGM：安全屋/潜行、警报/火拼、章节结算（注意做**无缝循环点**）。
-- [ ] 全部塞进 `resourcepacks/gosh_assets/`：`pack.mcmeta` + `assets/gosh/sounds.json` + `sounds/*.ogg`，用 `/playsound gosh:radio_beep` 先单测。
+- [ ] 全部塞进 `instance/resourcepacks/gosh_assets/`：`pack.mcmeta` + `assets/gosh/sounds.json` + `sounds/*.ogg`，用 `/playsound gosh:radio_beep` 先单测。
 - [ ] 音量规范：BGM 比音效低 6~10 dB，警报不能刺耳（玩家会连续听 10 分钟）。
 - [ ] 文案定稿：《悬赏档案 #01》成书 + 全部无线电台词，单句 ≤25 字，统一 `[无线电 | 线人]` 前缀。
 - [ ] 验收：**不开光影**，普通核显跑三个场景，一眼能认出"美西荒漠公路"，音画反馈齐全，帧率稳。

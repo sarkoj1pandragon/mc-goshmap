@@ -13,7 +13,9 @@
 | [collab.md](collab.md) | 协作大原则（Git/存档/直连联机） | 定稿 |
 | [modlist.md](modlist.md) | 已装 Mod 清单（版本/用途） | 动态 |
 | [bugs.md](bugs.md) | 已知问题与踩坑记录（B-xxx） | 动态 |
-| [npc-draft/](npc-draft/) | NPC 方案调研与设计 | 参考 |
+| [acceptance/phase1-rehearsal.md](acceptance/phase1-rehearsal.md) | 阶段 1 验收清单 | 动态 |
+
+> 模块清单在仓库根 `module/INDEX.md`（不在 docs 里，因为它是可交付物的一部分）。
 
 ## 每轮迭代的固定动作
 1. 看 `05-action-plan.md` 当前阶段 → 做一项 → 按验收标准验 → 勾选。

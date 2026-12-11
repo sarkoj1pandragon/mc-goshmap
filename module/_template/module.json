@@ -1,0 +1,21 @@
+{
+  "id": "gosh_template",
+  "name": "新模块骨架",
+  "version": "0.1.0",
+  "pack_format": 15,
+  "namespace": "gosh_template",
+  "entrypoint": "gosh_template:install",
+  "commands": {
+    "install": "gosh_template:install"
+  },
+  "anchor": {
+    "type": "minecraft:marker",
+    "tag": "gosh.anchor",
+    "meaning": "放置点脚下那一格地板 = 局部坐标原点；坐标全部用 ~ 相对它算"
+  },
+  "requires": {
+    "mods": [],
+    "instance": []
+  },
+  "contains": ["占位：这个模块会往世界里拼什么，逐条写清"]
+}
