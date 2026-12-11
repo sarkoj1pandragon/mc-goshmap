@@ -16,5 +16,12 @@
     "minecraft:witch"
   ],
   "gosh_raiders": [],
-  "gosh_civilians": []
+  "gosh_civilians": [],
+  "monsters": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:pillager"
+  ]
 }

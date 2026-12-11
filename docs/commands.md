@@ -263,3 +263,27 @@ C:\Users\xuaid\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.
   53 个 `fill`/`setblock` + 14 条 `data merge block`（箱子里的枪、展示柜、告示牌、工作台 `BlockId` 全部保留）。
 - **手改安全屋后重新跑一次**，`/reload` + `/function gosh:debug/build_safehouse` 就能把你改的形态复现出来。
 - 注意：脚本会把「快照范围外 2 格」也清成空气（`fill ... air`），别在屋子正上方/正下方堆重要东西。
+
+### 10.4 阶段1交付校验（交付前/改完跑一次）
+
+```powershell
+C:\Users\xuaid\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe tools\phase1_audit.py
+```
+
+- 19 项检查：pack_format、load/tick 标签 → 函数存在、28 个 mcfunction 的括号与函数引用、
+  枪/配件/弹药/方块 id 是否在枪包里、4 张配装战利品表的 id、7 个 NPC 模板 → 战利品表、
+  模板里的势力名 → `tacznpc_factions.json`、KubeJS 语法（`node --check`）、实例 mods 数量、
+  `config/` 与实例是否逐字节一致。
+- 退出码 0 = 可交付；1 = 有 FAIL，输出里会写清哪个文件哪一条。
+
+### 10.5 把数据包挂到某个存档（新建世界后必做）
+
+```powershell
+# 目录链接（开发机推荐，改仓库即改世界）
+powershell -ExecutionPolicy Bypass -File tools\attach_datapack.ps1 -World "新的世界"
+# 复制一份（给同伴打包用）
+powershell -ExecutionPolicy Bypass -File tools\attach_datapack.ps1 -World "同伴的世界" -Copy
+```
+
+- 脚本会确认 `saves/<世界>/level.dat` 存在，再建 `datapacks\gosh_chapter1`；已存在且是链接时直接跳过。
+- 进游戏后 `/reload`，聊天栏出现 `[gosh] 第一章数据包已加载` 才算挂上。

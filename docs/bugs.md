@@ -155,3 +155,11 @@
   `if data entity @s Health` 却没排除 `Item`，直接报错。回归自测：旧行命中、新行不命中。
 - 教训：`if data entity @s Health` 不能当「是不是活物」用；NBT 判据要对着实际存档数据验，
   而不是按直觉。这条 bug 同时解释了「安全屋里丢东西捡不回来」的症状。
+
+## B-019 `default` NPC 模板里两个低级笔误（2026-12-11，交付审计发现，未改）
+- `config/tacznpc_loadouts.json` 的 `default` 模板：
+  - `"primary": "%tacz:glock_17"` —— 多了一个 `%` 前缀，枪 id 应该是 `tacz:glock_17`；
+  - `"opposed": ["monster"]` —— `monster` 不是 `tacznpc_factions.json` 里的势力（已修：新增 `monsters` 势力并改指它）。
+- 影响面：我们所有生成函数都显式传 `template:`，`default` 只在裸 `summon tacznpcs:npc`（不写 template）时生效，
+  阶段1不受影响；`primary` 的 `%` 语义（是不是"随机池"标记）没在反编译里坐实，先不动。
+- 教训：配置文件里的 id 也要进自动化校验（`phase1_audit.py` 现在会查模板 → 战利品表、模板 → 势力）。
