@@ -23,11 +23,11 @@
     "equipment": {
       "table": "minecraft:empty",
       "dropChances": {
-        "mainhand": 0.2,
-        "head": 0.05,
-        "chest": 0.05,
-        "legs": 0.05,
-        "feet": 0.05
+        "mainhand": 0.005,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
       }
     },
     "skin": [
@@ -50,11 +50,11 @@
     "equipment": {
       "table": "minecraft:empty",
       "dropChances": {
-        "mainhand": 0.2,
-        "head": 0.05,
-        "chest": 0.05,
-        "legs": 0.05,
-        "feet": 0.05
+        "mainhand": 0.005,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
       }
     },
     "skin": [
@@ -79,11 +79,11 @@
     "equipment": {
       "table": "minecraft:empty",
       "dropChances": {
-        "mainhand": 0.15,
-        "head": 0.05,
-        "chest": 0.05,
-        "legs": 0.05,
-        "feet": 0.05
+        "mainhand": 0.004,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
       }
     },
     "skin": [
@@ -107,11 +107,11 @@
     "equipment": {
       "table": "minecraft:empty",
       "dropChances": {
-        "mainhand": 0.15,
-        "head": 0.05,
-        "chest": 0.05,
-        "legs": 0.05,
-        "feet": 0.05
+        "mainhand": 0.004,
+        "head": 0.002,
+        "chest": 0.002,
+        "legs": 0.002,
+        "feet": 0.002
       }
     },
     "skin": [

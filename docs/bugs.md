@@ -30,3 +30,10 @@
   1. 彻底删掉 `names` 字段，改用**原版 CustomName**：summon 时写 `CustomName:'{"text":"放哨兵","color":"yellow"}'` + `CustomNameVisible:1b`，名字由数据包控制，不再依赖 Mod 的字段语义。
   2. 重新建立硬链接，并用 `fsutil hardlink list` 复核 links=2。
 - 教训：硬链接不是"永远同步"——任何"删除后重建""另存为""Copy-Item 覆盖"都可能把它掐断；改配置后用 `fsutil hardlink list` 或哈希核对一遍。
+## B-006 子弹掉落物/物品是紫黑方块（2026-12-11）
+
+- 现象：打死兵种掉落的子弹在地上是**紫黑缺失贴图方块**，拿在手里图标也不对。
+- 根因：TaCZ 的 AmmoId 是 **ResourceLocation**，必须带命名空间。我们写成 AmmoId:"762x39"，客户端按 minecraft:762x39 去查 → 查不到 → 渲染兜底成缺失贴图。
+- 证据：jar 内官方掉落注入示例写的是 "tag": "{AmmoId:\"tacz:22wmr\"}"（	acz_loot_injectors/spawn_bonus_chest_taurus943.json），以及弹药工作台示例 "AmmoId": "tacz:762x39"。
+- 修复：全部改为 	acz: 前缀（掉落表 4 处、安全屋弹药库 3 处）。
+- 教训：TaCZ 里凡是指向"枪/弹药/配件"的字符串 ID，一律写全命名空间。

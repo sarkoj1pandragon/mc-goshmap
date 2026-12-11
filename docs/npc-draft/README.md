@@ -252,3 +252,15 @@ ames 语义（原字段中文会乱码） | 各 spawn_raider_*.mcfunction |
 | 生成入口 | gosh:chapter1/spawn_raider_sentry / _suit_boss / _heavy / _lt | chapter1/*.mcfunction |
 
 调试入口：/function gosh:debug/spawn_test_range（在平地、面向空地方向执行）。
+---
+
+## 10. 2026-12-11 二次修订（按玩家实测反馈）
+
+| 项 | 调整 |
+| :--- | :--- |
+| 弹药 NBT | 所有 AmmoId 加 	acz: 前缀（否则紫黑方块，见 B-006） |
+| 掉落概率 | 枪 mainhand 0.5%（重装/小头目 0.4%）、护甲 0.2%，均 <1% |
+| 子弹数量 | 762x39/9mm 2~5 发、12g 2~4 发、308 1~3 发；火药 0~2 |
+| 掉落设计 | 枪/甲按稀有度"偶尔掉"，主要产出为子弹与火药 → 材料驱动（买/造/改装） |
+| 装备等级/稀有度 | 想法已转入 docs/06-reserve-plan.md RP-1，暂不排期 |
+| 命令文档 | 全部测试命令整理为 docs/commands.md |

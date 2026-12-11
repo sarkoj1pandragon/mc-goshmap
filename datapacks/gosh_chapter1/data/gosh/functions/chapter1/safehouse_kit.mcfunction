@@ -59,9 +59,9 @@ setblock 3 1 3 minecraft:chest
 item replace block 3 1 3 container.0 with tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b}
 item replace block 3 1 3 container.1 with tacz:modern_kinetic_gun{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 item replace block 3 1 3 container.2 with tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:15,HasBulletInBarrel:1b}
-item replace block 3 1 3 container.3 with tacz:ammo{AmmoId:"762x39"} 60
-item replace block 3 1 3 container.4 with tacz:ammo{AmmoId:"308"} 30
-item replace block 3 1 3 container.5 with tacz:ammo{AmmoId:"9mm"} 60
+item replace block 3 1 3 container.3 with tacz:ammo{AmmoId:"tacz:762x39"} 60
+item replace block 3 1 3 container.4 with tacz:ammo{AmmoId:"tacz:308"} 30
+item replace block 3 1 3 container.5 with tacz:ammo{AmmoId:"tacz:9mm"} 60
 
 # --- 14. 门口外的一片空地（防止门被土坡堵住）---
 fill -2 0 -8 1 0 -7 minecraft:smooth_stone
