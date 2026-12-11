@@ -56,6 +56,26 @@
 
 > 这些函数内部用 `~ ~ ~` 相对坐标，**在哪儿执行就在哪儿生成**。
 
+### 改完脚本后怎么生效（重要）
+| 改动内容 | 生效方式 |
+| :--- | :--- |
+| 数据包里的 `.mcfunction` / `.json` | `/reload`（或 `/datapack enable`） |
+| `kubejs/startup_scripts/*.js` | **必须完全退出游戏再启动**（`/reload` 不重跑 startup） |
+| `kubejs/server_scripts/*.js` | `/reload` |
+| `config/*.toml`、`tacznpc_*.json` | 退出游戏重开 |
+
+排错看 `logs/latest.log`，搜这几句：
+- `Failed to load function` → mcfunction 有语法错（B-010 / B-014）
+- `Whilst parsing command on line N:` → 第 N 行写错，通常后面就是真原因
+- `[gosh]` → KubeJS 脚本的自检输出（`npc_balance.js registered` 才算挂上）
+
+> **容器发弹有单格上限**：`item replace ... with tacz:ammo{AmmoId:"..."} <数量>` 的数量不能超过
+> 该弹药 `stack_size`（30_06=36 / 9mm=60 / 12g=36 / 762x39=60），超了不是少给几发，
+> 而是整条命令解析失败、**整个函数不加载**（B-014）。`/give` 不受此限（会自动拆栈）。
+>
+> **展示柜/挂板默认是锁的**：潜行 + 空手右键切换锁定；解锁后空手右键取下枪。
+
+
 ---
 
 ## 3. 枪械 / 子弹（TaCZ）
@@ -66,7 +86,7 @@
 /function gosh:debug/give_test                      # AK47 + M700
 /give @s tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b}
 /give @s tacz:modern_kinetic_gun{GunId:"tacz:glock_17",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b}
-/give @s tacz:modern_kinetic_gun{GunId:"tacz:m870",GunCurrentAmmoCount:8,GunFireMode:"SEMI",HasBulletInBarrel:1b}
+/give @s tacz:modern_kinetic_gun{GunId:"tacz:m870",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 /give @s tacz:knife
 ```
 
@@ -171,3 +191,13 @@
 | NPC 一枪把玩家打死 / 改 `npc_balance.js` 没生效 | startup 脚本改了要**重启游戏**；日志搜 `[gosh] npc_balance.js` 看是 loaded 还是 ForgeEvents 不可用 |
 | 展示柜里没有枪 / 柜子朝向反了 | `tacz:gun_display_case[facing=...]` 的 facing 是「正面朝向」；贴东墙要 `facing=west`。柜内是 BE 的 `Items` 列表，`data merge block <x y z> {Items:[...]}` 可改 |
 | 掉落概率感觉不对 | 概率本来就是"多次平均"，一次没掉正常；要快速验证就刷 100 个打 |
+## 8. 验收前须知（2026-12-11 复查实例 `config/` 得出）
+
+- **创造模式也会扣子弹**：`config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo = true`。
+  验收 1.3 时如果一直开枪，弹药会真的减少；嫌麻烦可以先跑 `/function gosh:chapter1/give_kit` 补弹，
+  或者把这项改 `false`（改完要重启游戏）。
+- **单人正常死亡，联机/LAN 会进入流血倒地**：`config/playerrevive.json` 里
+  `bleedInSingleplayer = false`，但双人 LAN 测试时被打倒会进入 `bleedTime: 1200`（20 秒）的倒地状态，
+  需要队友救。双人验收前先知道这一点，别以为卡死了。
+- **玩家之间会误伤**：`tacz-common.toml` 的 `IgnoreTeamFriendlyFire = false`，双人同屋开枪可能打到队友；
+  需要关掉的话把这项改 `true`。

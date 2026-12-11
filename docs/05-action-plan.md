@@ -76,7 +76,7 @@ options.txt
 ### 1.3 TaCZ 枪械池 + 关闭方块破坏（第 2 天）
 
 - [x] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
-  - 定为：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_phantom_s1`）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
+  - 定为：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_wraith`，手枪能装的消音器只有 mirage/ptilopsis/wraith 三款）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
 - [x] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；删枪包文件会导致联机校验失败，也会给后续更新添麻烦。
   - 展示点：`5 1 -3` / `5 1 -1` / `5 1 1` 三个 `tacz:gun_display_case[facing=west]`（柜内 5 把枪），`-5 1 -3` / `-5 1 0` / `-5 1 3` 三块 `tacz:gun_pegboard[facing=east]`（挂板留空当装饰）。
 - [x] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
@@ -111,6 +111,20 @@ options.txt
 > - 精度/反应延迟 TACZ: Npcs 2.1.0 没暴露配置，已记入 `docs/06-reserve-plan.md` 待办（要么改 mod，要么接受「靠血量+倍率」的近似手感）；
 > - 「装备等级/稀有度」设计已存入 `docs/06-reserve-plan.md` RP-1（暂不排期）；
 > - 全部可跑命令见 `docs/commands.md`。
+
+> **2026-12-11 16:45 实机日志复查（用户要求「重新检查现有脚本，找隐藏 bug」）**
+> - 用实例目录 `logs/latest.log` 反查，发现 3 个「静默失败」：
+>   1. `safehouse_kit` 第 84 行 `item replace ... 9mm 120` 超过弹药 `stack_size`(60) → 整段函数不加载，
+>      安全屋只建了外壳（B-014）；
+>   2. `npc_balance.js` 用箭头函数 + `const` → 首次中弹抛 `redeclaration of var victim`，
+>      **伤害倍率从上线起就没生效过**（B-013）；
+>   3. 兵种掉落表引用不存在的 `tacz:308`（B-015）。
+> - 三处已修：弹药改 30_06×36 / 9mm×60 / 12g×36 / 762x39×60；脚本改具名 `function` + `var` +
+>   三重玩家判定（`isPlayer()` / `type` / 类名）；掉落改 `tacz:30_06`。
+> - `tools/validate_chapter1.py` 规则从 6 类扩到 10 类（stack_size、NBT `Count`、整包 JSON、
+>   function tag、loot 里的 id、KubeJS lint），并用「故意写错」做过回归验证。
+> - 教训：**此前上报的「1.3/1.4 已完成」名不副实**——函数解析失败和事件回调崩溃都不会挡住加载，
+>   必须看 `latest.log` 才算验证过。
 
 ### 1.5 警报最小闭环（第 3~4 天）
 

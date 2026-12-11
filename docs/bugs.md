@@ -84,3 +84,59 @@
   3. 视野：生成函数里 `follow_range` 分别 24~32 格。
 - 额外坑：KubeJS 的 `ForgeEvents` **只在 startup 作用域绑定**（反编译 `BuiltinKubeJSForgePlugin` 里 `if (event.getType().isStartup())`），写在 `server_scripts` 里是 undefined；且 startup 脚本改了必须重启游戏，`/reload` 不生效。
 - 教训：这三个指标（延迟/精度/伤害倍率）在 TACZ: Npcs 2.1.0 只有"血量 + 事件倍率 + 索敌距离"能调；真要调精度/延迟只能改 mod 或换方案，别在 JSON 里白找。
+
+## B-013 KubeJS 箭头函数里写 `const` 会运行时抛 `redeclaration of var`（2026-12-11）
+- 现象：`/reload` 后日志显示 `npc_balance.js loaded`，但玩家第一次中弹就报
+  `TypeError: redeclaration of var victim: at line number 22`，伤害倍率完全没生效。
+- 根因：本版 Rhino（KubeJS 2001.6.5-build.26 自带）把箭头函数体内的局部声明塞进了外层作用域；
+  `event => { const victim = ... }` 每次事件都重新声明一次 `const victim`，直接抛错。
+- 修复：改成传统 `function goshOnLivingHurt(event) {...}` 具名函数 + 函数体内只用 `var`；
+  注册写成 `ForgeEvents.onEvent('...', goshOnLivingHurt)`。
+- 校验：`tools/validate_chapter1.py` 新增 lint——箭头函数体内出现 `const`/`let` 直接报错。
+- 教训：KubeJS 脚本"加载成功"不等于"能跑"；凡是用事件回调，必须实机触发一次看日志。
+  另外 `ForgeEvents` 的入参可能是裸 Java 对象，也可能是 KubeJS 包装对象，
+  判断"是不是玩家"要三重兜底：`isPlayer()` / `type === 'minecraft:player'` / 类名 `ServerPlayer`。
+
+## B-014 `item replace ... <count>` 超过物品 stack_size 会让整个函数加载失败（2026-12-11）
+- 现象：`build_safehouse` 只执行了 3 条命令就停住，安全屋家具一件没生成；`/reload` 日志：
+  `Whilst parsing command on line 84: 物品数量不能超过64，实际为120 at position 71: ...tacz:ammo{AmmoId:"tacz:9mm"} <--`
+- 根因：`item replace` 的 count 是**单格数量**，不能超过该物品的 `stack_size`；
+  弹药上限不是 64——30_06=36、9mm=60、12g=36、762x39=60。第 84 行 9mm 写了 120，
+  解析阶段就失败 → `Failed to load function gosh:chapter1/safehouse_kit` → 后面所有 setblock 都没跑。
+- 修复：供给箱改为 30_06×36 / 9mm×60 / 12g×36 / 762x39×60；`give` 不受此限（会自动拆栈）。
+- 校验：`tools/validate_chapter1.py` 新增规则——按弹药 index 的 `stack_size` 校验 container 数量，
+  同时校验 NBT 里 `Count:` ≤ 64。已用"故意写 120"回归验证，能准确报出 `container.6`。
+- 教训：mcfunction 是"整文件解析"，一行写错整段都不执行；容器发弹要按 stack_size 分格，
+  不能按"想要多少发"直接写。
+
+## B-015 兵种掉落表引用不存在的弹药 id（2026-12-11）
+- 现象：`data/tacznpcs/loot_tables/entities/npc.json` 第三档掉 `AmmoId:"tacz:308"`，本图没有 .308 枪。
+- 根因：早期照抄其他整合包的兵种掉落表，未按本图 5 把枪的弹药（30_06 / 9mm / 12g / 762x39）核对。
+- 修复：改成 `tacz:30_06`。
+- 校验：`tools/validate_chapter1.py` 新增——扫描数据包内所有 JSON 里的 `AmmoId` / `AttachmentId`，
+  必须存在于枪包 index。教训：任何跨文件引用的 id 都要有校验脚本兜着，靠肉眼一定会漏。
+## B-016 手枪配件「装不上」但游戏不报错（2026-12-11）
+- 现象：`give_kit` / 展示柜里的 M9A4 带了 `muzzle_silencer_phantom_s1`，进游戏打开改装台却看不到消音器，
+  枪口也没有模型——没有任何报错，命令执行也成功。
+- 根因：`allow_attachments` 里写的是 **tag 引用**（如 `#tacz:muzzle`、`#tacz:pistol_muzzle`），
+  而 `tacz:muzzle_silencer_phantom_s1` 只在通用 `#tacz:muzzle` 里，不在 `#tacz:pistol_muzzle` 里；
+  手枪能装的消音器只有 mirage / ptilopsis / wraith 三款。
+  TaCZ 遇到不匹配的配件是**静默丢弃**（`GunItemDataAccessor` 只校验 id 存在，不校验 allow 列表）。
+- 修复：M9A4 改用 `tacz:muzzle_silencer_wraith`（safehouse 展示柜 + 补给箱 container.1、give_kit 手枪行）；
+  备用配件补 `tacz:muzzle_silencer_wraith`（give_kit 多发一个，safehouse 放 container.13）。
+- 校验：`tools/validate_chapter1.py` 新增「枪 → 配件合法性」检查——递归展开
+  `tacz_tags/attachments/allow_attachments/<枪>.json` 里的 `#tacz:xxx` tag，再按一行内每个
+  `GunId:"..."` 切段，逐把核对 `AttachmentXXX` 里的 `AttachmentId`。展示柜一行放两把枪时
+  必须按 GunId 位置切段，否则会把第二把枪的配件误判给第一把（首版就误报过 m700）。
+- 教训：NBT 里的 id 存在 ≠ 这件装备能装；凡「列表/tag 白名单」类校验，必须在脚本里主动模拟，
+  游戏端不会帮你报错。
+
+## B-017 NPC 的枪带 9999 发，掉落后玩家捡到 = 无限子弹（2026-12-11，权衡未改）
+- 现象：兵种掉落表为让 NPC 持续开火写了 `GunCurrentAmmoCount:9999`（B-009），
+  但玩家 0.5% 捡起后这个 NBT 原样保留：HUD 显示 9999，可以连打不换弹。
+- 根因：TaCZ Npcs 的 `consumesAmmoOrNot()` 对非玩家返回 true，NPC 没有弹药物品就只打一梭子，
+  所以当初用 9999 绕过；而拾取逻辑不会清洗这个字段。
+- 现状：**未改数值**（属玩法权衡），两个可选方案：
+  ① 更干净：模板里主手 `dropChances.mainhand = 0`，只掉弹药不掉枪，彻底没有无限弹；
+  ② 接受彩蛋：把掉落率从 5% 降到 0.5% 以下（现状已是 0.5%）。
+- 教训：为"A 角色"写的 NBT 会在"B 角色"身上生效；跨角色复用的物品数据要想清楚落地后果。

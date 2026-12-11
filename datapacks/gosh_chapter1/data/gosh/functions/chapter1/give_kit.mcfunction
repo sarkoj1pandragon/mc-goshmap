@@ -14,7 +14,7 @@
 # 1. 栓动狙：M700 + 高倍镜（MK5HD）
 give @s tacz:modern_kinetic_gun{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}}
 # 2. 消音手枪：M9A4 + 消音器
-give @s tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}}}
+give @s tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}}
 # 3. SMG：HK MP5A5 + 消音器
 give @s tacz:modern_kinetic_gun{GunId:"tacz:hk_mp5a5",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}}
 # 4. 霰弹枪：M870
@@ -30,7 +30,7 @@ give @s tacz:ammo{AmmoId:"tacz:762x39"} 180
 
 # 备用配件（可在改装台上自己换）
 give @s tacz:attachment{AttachmentId:"tacz:scope_mk5hd"}
-give @s tacz:attachment{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}
+give @s tacz:attachment{AttachmentId:"tacz:muzzle_silencer_wraith"}
 give @s tacz:attachment{AttachmentId:"tacz:muzzle_silencer_ursus"}
 give @s tacz:attachment{AttachmentId:"tacz:scope_acog_ta31"}
 

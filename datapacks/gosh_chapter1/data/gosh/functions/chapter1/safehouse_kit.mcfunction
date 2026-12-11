@@ -50,7 +50,7 @@ setblock 5 1 -1 tacz:gun_display_case[facing=west]
 setblock 5 1 1 tacz:gun_display_case[facing=west]
 
 # 展示柜里的 5 把枪（槽位 0..3 是柜内 4×4 网格的第一排）
-data merge block 5 1 -3 {Items:[{Slot:0b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}}}},{Slot:1b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}}}}}]}
+data merge block 5 1 -3 {Items:[{Slot:0b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}}}},{Slot:1b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}}}}]}
 data merge block 5 1 -1 {Items:[{Slot:0b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_acog_ta31"}}}}}]}
 data merge block 5 1 1 {Items:[{Slot:0b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:hk_mp5a5",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}}}},{Slot:1b,Item:{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m870",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b}}}]}
 
@@ -75,19 +75,22 @@ setblock -2 1 -4 tacz:target
 setblock 3 1 3 minecraft:chest
 # 枪（满弹匣、已插配件，栓动/半自动/全自动按各自枪型写）
 item replace block 3 1 3 container.0 with tacz:modern_kinetic_gun{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}}
-item replace block 3 1 3 container.1 with tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}}}
+item replace block 3 1 3 container.1 with tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:17,GunFireMode:"SEMI",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}}
 item replace block 3 1 3 container.2 with tacz:modern_kinetic_gun{GunId:"tacz:hk_mp5a5",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b,AttachmentMUZZLE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}}
 item replace block 3 1 3 container.3 with tacz:modern_kinetic_gun{GunId:"tacz:m870",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 item replace block 3 1 3 container.4 with tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_acog_ta31"}}}
-# 对应弹药：30-06 / 9mm / 9mm / 12g / 7.62x39（AmmoId 必须带 tacz: 命名空间，见 bugs.md B-006）
-item replace block 3 1 3 container.5 with tacz:ammo{AmmoId:"tacz:30_06"} 20
-item replace block 3 1 3 container.6 with tacz:ammo{AmmoId:"tacz:9mm"} 120
-item replace block 3 1 3 container.7 with tacz:ammo{AmmoId:"tacz:12g"} 40
-item replace block 3 1 3 container.8 with tacz:ammo{AmmoId:"tacz:762x39"} 120
+# 对应弹药：30-06 / 9mm / 12g / 7.62x39（AmmoId 必须带 tacz: 命名空间，见 bugs.md B-006）
+# 数量必须 ≤ 各自 stack_size：30_06=36、9mm=60、12g=36、762x39=60。
+# 超了不是「少给几发」，而是整条命令报错、整个函数加载失败（bugs.md B-014）。
+item replace block 3 1 3 container.5 with tacz:ammo{AmmoId:"tacz:30_06"} 36
+item replace block 3 1 3 container.6 with tacz:ammo{AmmoId:"tacz:9mm"} 60
+item replace block 3 1 3 container.7 with tacz:ammo{AmmoId:"tacz:12g"} 36
+item replace block 3 1 3 container.8 with tacz:ammo{AmmoId:"tacz:762x39"} 60
 # 备用配件（拆下来能自己换：AttachmentId 是配件物品的 NBT）
 item replace block 3 1 3 container.9 with tacz:attachment{AttachmentId:"tacz:scope_mk5hd"}
 item replace block 3 1 3 container.10 with tacz:attachment{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}
 item replace block 3 1 3 container.11 with tacz:attachment{AttachmentId:"tacz:muzzle_silencer_ursus"}
+item replace block 3 1 3 container.13 with tacz:attachment{AttachmentId:"tacz:muzzle_silencer_wraith"}
 item replace block 3 1 3 container.12 with tacz:attachment{AttachmentId:"tacz:scope_acog_ta31"}
 
 # --- 15. 告示牌（补给箱旁，1.20.1 用 front_text）---
