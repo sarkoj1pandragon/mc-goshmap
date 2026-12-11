@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:modern_kinetic_gun",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:9999,GunFireMode:\"SEMI\",HasBulletInBarrel:1b}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -47,8 +47,9 @@ setblock -5 2 3 tacz:gun_pegboard
 setblock 5 1 3 tacz:ammo_storage
 setblock 5 1 4 tacz:ammo_storage_gold
 
-# --- 11. 工作台（枪械改装）---
-setblock -3 1 3 tacz:gun_smith_table
+# --- 11. 工作台（枪械改装，床式双块：foot 在南、head 在北）---
+setblock -3 1 3 tacz:gun_smith_table[part=foot,facing=north] replace
+setblock -3 1 2 tacz:gun_smith_table[part=head,facing=north] replace
 
 # --- 12. 训练靶 ---
 setblock 2 1 -4 tacz:target

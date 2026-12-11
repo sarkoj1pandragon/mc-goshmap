@@ -37,3 +37,23 @@
 - 证据：jar 内官方掉落注入示例写的是 "tag": "{AmmoId:\"tacz:22wmr\"}"（	acz_loot_injectors/spawn_bonus_chest_taurus943.json），以及弹药工作台示例 "AmmoId": "tacz:762x39"。
 - 修复：全部改为 	acz: 前缀（掉落表 4 处、安全屋弹药库 3 处）。
 - 教训：TaCZ 里凡是指向"枪/弹药/配件"的字符串 ID，一律写全命名空间。
+## B-007 敌人武器/装备 100% 掉落（2026-12-11）
+
+- 现象：打死兵种几乎必掉枪/甲，`equipment.dropChances` 调了没用。
+- 根因（反编译 `TemplateDataManager`）：`dropChances` **只对 `equipment.table` 抽出来的物品生效**；模板里的 `primary` / `helmet` / `chestplate` 走 `randomEquip()`→`Mob.equipItemIfPossible`，掉率固定 2.0f（>1 = 必掉）。
+- 修复：把枪和甲写进战利品表（`data/gosh/loot_tables/loadout/*.json`），模板只写 `equipment.table` 指向该表，`dropChances` 设 mainhand 0.008、四件甲 0.002（<1%）。
+- 教训：TACZ:Npcs 想控制掉率，装备必须"从 loot table 来"，不能从模板的快捷字段来。
+
+## B-008 枪械工作台无法使用（2026-12-11）
+
+- 现象：安全屋里的 tacz 枪械工作台打不开/没反应。
+- 根因（反编译 `GunSmithTableBlockB`）：`tacz:gun_smith_table` 是**床式双块**（`part=foot/head` + `facing`）。用单条 `/setblock` 只生成 foot，缺 head 时 `updateShape` 会把 foot 判为孤立方块而掉落/异常。
+- 修复：`safehouse_kit.mcfunction` 改两条 setblock：`part=foot,facing=north` 在 (-3,1,3)，`part=head,facing=north` 在 (-3,1,2)。
+- 教训：TaCZ 的工作台是多方块结构，数据包摆放必须一次把 foot+head 都放全。
+
+## B-009 敌人不攻击（2026-12-11）
+
+- 现象：兵种会靠近但不开火。
+- 根因（反编译 `AutoGunOperator` / `LivingEntityShoot`）：NPC 的 `needCheckAmmo()` 为 true、`consumesAmmoOrNot()` 对非玩家为 true → NPC 被当成"需要弹药的玩家"，武器弹匣为空又无弹药物品时 `canReload=false`，`reload()` 直接放弃目标，永远打不出第一发。
+- 临时修复：兵种战利品表里的枪写 `GunCurrentAmmoCount:9999`，保证有子弹可打；后续可换成"给 NPC 弹药储备"的正规方案。
+- 教训：给 TACZ:Npcs 的 NPC 配枪，枪 NBT 里必须自带满弹，否则 AI 会卡在 reload。
