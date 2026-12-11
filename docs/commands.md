@@ -287,3 +287,28 @@ powershell -ExecutionPolicy Bypass -File tools\attach_datapack.ps1 -World "同�
 
 - 脚本会确认 `saves/<世界>/level.dat` 存在，再建 `datapacks\gosh_chapter1`；已存在且是链接时直接跳过。
 - 进游戏后 `/reload`，聊天栏出现 `[gosh] 第一章数据包已加载` 才算挂上。
+
+---
+
+## 11. 发布打包（发给别人玩）
+
+`powershell
+# 1) 先退出游戏（session.lock 会被占用；脚本已容错，但建议退出）
+# 2) 确认开发世界里已经执行过一次 build_safehouse，并且房子/枪柜/箱子都在
+# 3) 打包
+python tools\release_datapack.py …   # 一般不用单独跑，build_release 会调用
+python tools\build_release.py --world "新的世界" --version 1.0.0
+# 4) 自检
+python tools\check_release.py 1.0.0
+`
+
+产出在 `dist/`：
+
+| 文件 | 给谁 | 内容 |
+|---|---|---|
+| `GoshMap-1.0.0.mrpack` | PCL2 / Modrinth App / Prism | `modrinth.index.json`（14 个 mod 的下载链接 + sha1/sha512/size，**不含 jar**）+ `overrides/`（世界/config/kubejs/tacz/resourcepacks） |
+| `GoshMap-1.0.0.zip` | 手动装 / 老启动器 | 整份实例目录 + `mods.json` + `fetch-mods.ps1` + `安装说明.txt` |
+
+- 发布版数据包会自动去掉 `data/gosh/functions/debug/` 和 `chapter1/give_kit.mcfunction`，玩家开作弊也拿不到跳关/发枪命令。
+- `init.mcfunction` 会执行 `setworldspawn 0 1 4`，把出生点钉在安全屋门口。
+- mod 版本在打包时按 Modrinth API 实时解析（当前 14 个，见 `modrinth.index.json`）；要锁版本就改 `dist/GoshMap-1.0.0/modrinth.index.json` 后重新压缩。

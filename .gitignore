@@ -43,3 +43,6 @@ __pycache__/
 *.pyc
 
 kubejs/*/example.js
+
+# ---- 发布产物 ----
+dist/

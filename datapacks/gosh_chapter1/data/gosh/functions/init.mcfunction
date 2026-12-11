@@ -21,7 +21,10 @@ scoreboard objectives setdisplay sidebar gosh.stage
 gamerule mobGriefing false
 gamerule doFireTick false
 
+# 出生点定在安全屋门口（x=0,z=4，朝 +z 看着屋门）
+setworldspawn 0 1 4
+
 # 1.6 章节状态：stage 0 = 安全屋检查点
 data merge storage gosh:state {stage:0}
-data merge storage gosh:meta {init:1b,version:2}
+data merge storage gosh:meta {init:1b,version:3}
 tellraw @a {"text":"[gosh] 第一章数据包已加载","color":"aqua"}
