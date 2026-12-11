@@ -19,6 +19,8 @@
     { "slug": "modernfix", "group": "优化", "note": "启动/内存优化" },
     { "slug": "ferrite-core", "group": "优化", "note": "内存优化" },
 
+    { "slug": "imblocker-original", "group": "客户端", "note": "IMBlocker 输入法冲突修复" },
+
     { "slug": "framedblocks", "group": "装饰", "note": "斜坡/异形结构/拼车", "enabled": false },
     { "slug": "saros-road-blocks", "group": "装饰", "note": "柏油路/护栏/路灯", "enabled": false }
   ]
