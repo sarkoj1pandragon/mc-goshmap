@@ -51,9 +51,24 @@ New-Item -ItemType Junction -Path "$world\datapacks" -Target "$repo\datapacks" -
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\fetch-mods.ps1 -ModsDir "<你的实例>\mods"
    ```
-5. 建世界：**超平坦**，预设用 `minecraft:desert` 地表（或自定义 `2;7,3,3,2;1;`），难度**普通**，游戏模式**生存**（进图后靠脚本切冒险），种子随意，**关闭「允许作弊」不要勾**——调试期勾上，发布前关。
+5. 建世界：**超平坦**，预设选 **`Desert`**（沙漠），难度**普通**，游戏模式**创造**，**允许作弊**打开——调试期必须有命令权限。
 6. 完成第二节的 3 个 junction。
-7. 进游戏验证：`/reload` → 聊天栏出现 `[gosh]` 日志；`/function gosh:debug/goto_10` → 传送成功。
+7. 进游戏验证：`/reload` → 聊天栏出现 `[gosh] 第一章数据包已加载`；`/function gosh:debug/goto_10` → 传送成功。
+
+## 三·五、当前存档参数（2026-12-11 实测）
+
+| 项目 | 值 |
+| :--- | :--- |
+| 存档名 | `新的世界`（`saves\新的世界`） |
+| 生成器 | `minecraft:flat`，`biome: minecraft:desert` |
+| 地层（从 y=-64 起） | 基岩×1 + 石头×3 + 砂岩×52 + 沙子×8 → **地表顶层 y=-1，站立面 y=0** |
+| 结构 | `features:1`，会生成村庄/沙漠神殿/废弃矿井/要塞 |
+| Spawn | `0, 0, 0` |
+| 游戏模式 / 难度 | 创造 / 普通，`allowCommands:1` |
+
+> **重要**：所有 `goto_XX` 的传送高度都是 **y=1**（站在 y=0 的地面上）。以后如果改了世界高度，记得同步这 6 个函数。
+> 生成结构目前是开着的；如果你发现村庄/神殿压到了搭建区，可以把 `level.dat` 的 `features` 改 0（需要重开世界或改 NBT）。
+
 
 ## 四、常用命令
 
