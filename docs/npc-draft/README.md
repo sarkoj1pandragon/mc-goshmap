@@ -232,3 +232,23 @@ Mod 不会从 jar 里读玩家配置，而是**首次启动时**把内置默认�
 
 把备份的 `tacznpc_factions.json`、`tacznpc_loadouts.json` 覆盖回去，`/tacznpcs_reload` 即可；
 或直接删掉这两个文件，Mod 会在下次加载时重新生成默认内容。
+
+---
+
+## 9. 已落地到仓库的实现（2026-12-11 修订）
+
+本节记录与上面"草案"不同的地方，**以本节为准**：
+
+| 项 | 落地内容 | 位置 |
+| :--- | :--- | :--- |
+| 阵营表 | players/villagers/illagers + 空数组 gosh_raiders / gosh_civilians | config/tacznpc_factions.json（与实例硬链接） |
+| 兵种模板 | 4 战斗兵种 + 2 平民；**已删除 
+ames 字段** | config/tacznpc_loadouts.json |
+| 名字 | 改用原版 CustomName + CustomNameVisible，由生成函数写 NBT（{"text":"放哨兵","color":"yellow"}），不再依赖 Mod 的 
+ames 语义（原字段中文会乱码） | 各 spawn_raider_*.mcfunction |
+| 装备掉落 | 各模板加 equipment.dropChances：手枪兵 mainhand 0.2、重装/小头目 mainhand 0.15、护甲 0.05。**【待验证】** Mod 是否真的按这个概率掉 | 同上 |
+| 死亡掉落 | 新增实体掉落表 	acznpcs:entities/npc：必掉 6~12 发当前口径子弹（762x39/9mm/12g/308 加权），另 50% 掉 1~2 火药 | datapacks/gosh_chapter1/data/tacznpcs/loot_tables/entities/npc.json |
+| 生成位置 | spawn_test_range 用 otated ~ 0 锁定俯仰角，避免低头时把 NPC 生成进地板 | debug/spawn_test_range.mcfunction |
+| 生成入口 | gosh:chapter1/spawn_raider_sentry / _suit_boss / _heavy / _lt | chapter1/*.mcfunction |
+
+调试入口：/function gosh:debug/spawn_test_range（在平地、面向空地方向执行）。
