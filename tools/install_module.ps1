@@ -39,6 +39,57 @@ if (-not (Test-Path (Join-Path $worldDir 'level.dat'))) {
     throw "不是世界目录（缺 level.dat）：$worldDir"
 }
 
+# TaCZ 服务端配置随世界加载。已有配置只改 [misc] 下的射击时间戳校验。
+if ($Module -like 'gosh_enemy_*') {
+    $configDir = Join-Path $worldDir 'serverconfig'
+    $configPath = Join-Path $configDir 'tacz-server.toml'
+    $worldPath = (Get-Item -LiteralPath $worldDir).FullName
+    $worldParent = Split-Path $worldPath -Parent
+    $instanceDir = $Instance
+    if ((Split-Path $worldParent -Leaf) -eq 'saves') {
+        $instanceDir = Split-Path $worldParent -Parent
+    }
+    $sourceConfig = $configPath
+    if (-not [IO.File]::Exists($sourceConfig)) {
+        $sourceConfig = Join-Path $instanceDir 'defaultconfigs\tacz-server.toml'
+    }
+    $content = ''
+    if ([IO.File]::Exists($sourceConfig)) {
+        $content = [IO.File]::ReadAllText($sourceConfig)
+    }
+    $newline = if ($content.Contains("`r`n")) { "`r`n" } elseif ($content.Contains("`n")) { "`n" } else { [Environment]::NewLine }
+    $setting = 'ServerShootNetworkCheck = false'
+    $misc = [regex]::Match($content, '(?ms)^[ \t]*\[misc\][ \t]*(?:#[^\r\n]*)?(?=\r?$).*?(?=^[ \t]*\[|\z)')
+    if ($misc.Success) {
+        $key = [regex]'(?m)^([ \t]*ServerShootNetworkCheck[ \t]*=[ \t]*)(?:true|false)(?=[ \t]*(?:#[^\r\n]*)?\r?$)'
+        if ($key.IsMatch($misc.Value)) {
+            $updatedSection = $key.Replace($misc.Value, '${1}false', 1)
+        } else {
+            $updatedSection = $misc.Value.TrimEnd("`r", "`n") + $newline + $setting + $newline
+        }
+        $updated = $content.Remove($misc.Index, $misc.Length).Insert($misc.Index, $updatedSection)
+    } else {
+        $updated = $content
+        if ($updated.Length -gt 0 -and -not $updated.EndsWith("`n")) { $updated += $newline }
+        $updated += '[misc]' + $newline + $setting + $newline
+    }
+    if (-not [IO.File]::Exists($configPath) -or $updated -cne $content) {
+        [IO.Directory]::CreateDirectory($configDir) | Out-Null
+        $tempConfig = Join-Path $configDir ([IO.Path]::GetRandomFileName())
+        try {
+            [IO.File]::WriteAllText($tempConfig, $updated)
+            if ([IO.File]::Exists($configPath)) {
+                [IO.File]::Replace($tempConfig, $configPath, [System.Management.Automation.Language.NullString]::Value)
+            } else {
+                [IO.File]::Move($tempConfig, $configPath)
+            }
+        } finally {
+            [IO.File]::Delete($tempConfig)
+        }
+    }
+    Write-Host "[OK] 敌人射击时间戳校验已关闭：$configPath" -ForegroundColor Green
+}
+
 $target = Join-Path $worldDir "datapacks\$Module"
 $dp = Split-Path -Parent $target
 if (-not (Test-Path $dp)) { New-Item -ItemType Directory -Path $dp | Out-Null }
