@@ -63,7 +63,10 @@ setblock -5 1 3 tacz:gun_pegboard[facing=east]
 setblock 5 1 3 tacz:ammo_storage
 setblock 5 1 4 tacz:ammo_storage_gold
 
-# --- 12. 枪械改装台（床式双块：foot 在南、head 在北）---
+# --- 12. 枪械工作台（床式双块：foot 在南、head 在北）---
+# 用法：右键 → 左边选配方 → 点制造。材料从背包直接扣，不够时**点了没有任何反应**（不报错）；
+# 成品掉在脚下地上，记得低头捡；创造模式跳过扣材料。材料不够时先跑
+# /function gosh:debug/give_materials（再不行按 docs/commands.md §9 排查）
 setblock -3 1 3 tacz:gun_smith_table[facing=north,part=foot]{BlockId:"tacz:gun_smith_table"}
 setblock -3 1 2 tacz:gun_smith_table[facing=north,part=head]{BlockId:"tacz:gun_smith_table"}
 

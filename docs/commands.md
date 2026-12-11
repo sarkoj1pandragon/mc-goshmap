@@ -201,3 +201,22 @@
   需要队友救。双人验收前先知道这一点，别以为卡死了。
 - **玩家之间会误伤**：`tacz-common.toml` 的 `IgnoreTeamFriendlyFire = false`，双人同屋开枪可能打到队友；
   需要关掉的话把这项改 `true`。
+## 9. 枪械工作台「做不出东西」怎么查（2026-12-11 反编译确认）
+
+工作台（`tacz:gun_smith_table`）的制造逻辑在 `GunSmithTableMenu.doCraft`，三个关键事实：
+
+1. **材料从背包直接扣**，不需要往界面里放东西；**材料不够时点了完全没反应**（代码里是 `return`，不报错、不提示）——
+   这是最容易误判成"工作台坏了"的情况。
+2. **创造模式跳过扣材料**（`if (!player.isCreative())`），所以创造模式下随便点都能造出来。
+3. **成品掉在脚下地上**（`ItemEntity`），不是直接进背包——造完低头捡。
+
+排查顺序：
+
+| 现象 | 先查什么 | 命令 |
+| :--- | :--- | :--- |
+| 点了配方没反应 | 是不是生存模式且材料不够 | `/gamemode creative` 再点一次；或 `/function gosh:debug/give_materials` |
+| 界面里根本没有配方列表 | 工作台方块 id 丢了 | 站在工作台前 `/data get block <x> <y> <z> BlockId`，应为 `"tacz:gun_smith_table"` |
+| 有配方但按钮灰 | 该配方的结果物品不存在 | 看 `logs/latest.log` 搜 `recipe`；重跑 `/reload` |
+| 造出来了但找不到 | 成品掉在脚下 | 低头看/`/kill @e[type=item]` 前的掉落物 |
+
+材料参考（实读 `data/tacz/recipes/gun/*.json`）：M700 = 45 铁 + 4 金 + 1 钻；AK47 = 38 铁 + 6 青金石 + 10 原木；MP5A5 = 36 铁 + 4 青金石；M870 = 25 铁 + 12 原木；M9A4 = 16 铁。
