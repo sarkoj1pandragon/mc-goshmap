@@ -166,6 +166,19 @@ options.txt
 - [ ] 录屏存档（`backups/` 同级放 `videos/`），后面每次回归测试对比。
 - [ ] 打 tag `phase1-done`。**没过就别开始搭场景。**
 
+### 1.8 交付验收（2026-12-11，自动化部分已过）
+
+- [x] `tools/phase1_audit.py` 全绿：**19 项通过 / 0 失败**（pack_format=15、load/tick 标签、
+  28 个 mcfunction 的括号与函数引用、枪/配件/弹药/方块 id、4 张配装战利品表、7 个 NPC 模板→
+  战利品表、势力名、KubeJS 语法、实例 mods 14 个、4 份 config 与实例逐字节一致）。
+- [x] 交付前修掉两处：`default` 模板的 `opposed` 引用了不存在的势力 `monster`
+  → `tacznpc_factions.json` 新增 `monsters` 势力并改指它；`default` 的 `primary` 多了个 `%`
+  （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。
+- [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、PlayerRevive 倒地/拉起、展示柜与枪口火焰渲染、
+  KubeJS 控制台日志。
+- 启动前必做：① 世界建好后把数据包挂进去 —— `tools\attach_datapack.ps1 -World "<世界名>"`；
+  ② **完全重启客户端**，让 `kubejs/startup_scripts/npc_balance.js` 生效（只 `/reload` 加载不到 startup 脚本）。
+
 ---
 
 ## 2. Phase 2：灰盒全流程跑通（第 6~19 天）
