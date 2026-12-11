@@ -104,6 +104,9 @@ AMMOID_RE = re.compile(r"AmmoId\s*:\s*\"(tacz:[a-z0-9_]+)\"")
 ATT_RE = re.compile(r"AttachmentId\s*:\s*\"(tacz:[a-z0-9_]+)\"")
 BLOCK_RE = re.compile(r"\b(?:setblock\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+|fill\s+[-\d]\S*\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+[-\d]+\s+)(tacz:[a-z0-9_]+)")
 WITH_RE = re.compile(r"item replace (?:block|entity)\s+\S+\s+container\.\d+\s+with\s+(tacz:[a-z0-9_]+)\s+(\d+)")
+BARE_NS_RE = re.compile('(?<!["\'])([A-Za-z_][A-Za-z0-9_]*):([a-z0-9_.+-]+:[a-z0-9_./+-]+)')
+SCORE_CMP_RE = re.compile(r"\bif score \S+ \S+ [<>] ")
+
 
 mcfuncs = sorted(PACK.rglob("*.mcfunction"))
 names = {f.relative_to(PACK).as_posix() for f in mcfuncs}
@@ -152,6 +155,20 @@ for f in mcfuncs:
         bid = m.group(1)
         if bid.replace("tacz:", "") not in BLOCK_IDS:
             fail(f"{rel} 方块 id 不存在 {bid}")
+            problems += 1
+    # SNBT 无引号字符串不允许冒号（1.20.1 解析到冒号就断），否则整个函数加载失败
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        for m in BARE_NS_RE.finditer(line):
+            fail(f"{rel}:{i} SNBT 未加引号：{m.group(0)}（应写 {m.group(1)}:\"{m.group(2)}\"）")
+            problems += 1
+    # 1.20.1 的 execute if score 不支持 < > 比较符，改用 gosh.diff 差值
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        if SCORE_CMP_RE.search(line):
+            fail(f"{rel}:{i} execute if score 用了比较符（1.20.1 不支持），改用差值 + matches 区间")
             problems += 1
     for m in WITH_RE.finditer(text):
         if int(m.group(2)) > 64:

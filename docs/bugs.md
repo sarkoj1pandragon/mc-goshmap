@@ -163,3 +163,26 @@
 - 影响面：我们所有生成函数都显式传 `template:`，`default` 只在裸 `summon tacznpcs:npc`（不写 template）时生效，
   阶段1不受影响；`primary` 的 `%` 语义（是不是"随机池"标记）没在反编译里坐实，先不动。
 - 教训：配置文件里的 id 也要进自动化校验（`phase1_audit.py` 现在会查模板 → 战利品表、模板 → 势力）。
+
+## B-020 安全屋生成函数整体加载失败：SNBT 里未加引号的 `ns:path`（2026-12-11，已修）
+- 症状：`/function gosh:debug/build_safehouse` 只回 3 条命令、房子不出现；`/function gosh:chapter1/give_kit`
+  也不生效。日志：`Failed to load function gosh:chapter1/safehouse_kit` →
+  `Whilst parsing command on line 79: 缺少"}" at position 38: ...ockId:tacz`。
+- 根因：1.20.1 的 SNBT **无引号字符串只允许 `[A-Za-z0-9_.+-]`，冒号不在其中**。快照工具把
+  `BlockId:tacz:gun_smith_table`、`id:tacz:modern_kinetic_gun`、`GunId:tacz:m700` 写成了裸值，
+  解析到 `tacz` 就断，整个函数（不是单条命令）加载失败。所以自 58e6dae 起安全屋从没生成成功过。
+- 修法：`tools/snapshot_safehouse.py` 的 `_BARE` 正则去掉 `:`；已生成的 kit 用
+  `tools/fix_snbt_quotes.py --fix` 批量加引号（本次 57 处）。
+- 校验：`tools/phase1_audit.py` 新增规则——任何 `key:ns:path` 形式未加引号直接 FAIL。
+- 教训：mcfunction 是「函数级原子加载」，一条语法错整份作废；改生成的函数必须**实机 `/reload` 看日志**，
+  不能只看脚本 stdout 的"已写入"。
+
+## B-021 `execute if score ... < @s ...` 在 1.20.1 不合法：警报永远不会响（2026-12-11，已修）
+- 症状：`Failed to load function gosh:chapter1/alarm_tick` → `Whilst parsing command on line 17: 不正确的参数`；
+  即使枪声触发，警报也永远不会进入激活态。
+- 根因：1.20.1 的 `execute if score` 只接受比较符两侧都是字面量（`if score A obj matches 1..` 或
+  `if score A obj = B obj`），`<`/`>` 是 1.20.2 才加的。
+- 修法：改成差值法——先把 `gosh.ammo_prev` 抄进 `gosh.diff`，再从 diff 里减掉当前 `gosh.ammo`，
+  用 `if score @s gosh.diff matches 1..` 判"这一 tick 少了一发以上"；`init.mcfunction` 新增 `gosh.diff` 计分项。
+- 校验：`tools/phase1_audit.py` 新增规则——`if score ... <|> ...` 直接 FAIL。
+- 教训：写命令前先在 1.20.1 命令树上确认语法版本；这类错误同样是函数级作废。

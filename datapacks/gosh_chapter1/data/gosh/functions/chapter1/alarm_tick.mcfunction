@@ -16,9 +16,11 @@ scoreboard players set @a gosh.had 0
 execute as @a if data entity @s SelectedItem.tag.GunCurrentAmmoCount run scoreboard players set @s gosh.had 1
 execute as @a[scores={gosh.had=1}] run execute store result score @s gosh.ammo from entity @s SelectedItem.tag.GunCurrentAmmoCount
 
-# --- 2. 弹数变小 = 开过枪 ---
+# --- 2. 弹数变小 = 开过枪（用差值，避免 `execute if score ... <` 的比较符写法）---
 scoreboard players set @a gosh.fired 0
-execute as @a[scores={gosh.had=1}] if score @s gosh.ammo < @s gosh.ammo_prev run scoreboard players set @s gosh.fired 1
+execute as @a[scores={gosh.had=1}] run scoreboard players operation @s gosh.diff = @s gosh.ammo_prev
+execute as @a[scores={gosh.had=1}] run scoreboard players operation @s gosh.diff -= @s gosh.ammo
+execute as @a[scores={gosh.diff=1..}] run scoreboard players set @s gosh.fired 1
 
 # --- 3. 消音器白名单 ---
 scoreboard players set @a gosh.silent 0

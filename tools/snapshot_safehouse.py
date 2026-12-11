@@ -240,7 +240,7 @@ def snap(box) -> tuple[dict, dict]:
 
 
 # ---------------------------------------------------------------- SNBT
-_BARE = re.compile(r"^[A-Za-z0-9_.:+-]+$")
+_BARE = re.compile(r"^[A-Za-z0-9_.+-]+$")  # 注意：不能含 `:`，SNBT 里带冒号的名字必须加引号
 _SUFFIX = {_TAG_BYTE: "b", _TAG_SHORT: "s", _TAG_INT: "", _TAG_LONG: "L",
            _TAG_FLOAT: "f", _TAG_DOUBLE: "d"}
 
@@ -348,6 +348,9 @@ def main() -> int:
     box = BOX
     args = sys.argv[1:]
     dry = "--dry-run" in args
+    if "--save" in args:
+        global SAVE
+        SAVE = Path(args[args.index("--save") + 1]).resolve()
     if "--box" in args:
         raw = args[args.index("--box") + 1]
         box = tuple(int(p) for p in raw.split(","))

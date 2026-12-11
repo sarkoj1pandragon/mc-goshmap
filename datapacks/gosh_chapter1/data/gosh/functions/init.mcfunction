@@ -7,6 +7,7 @@ scoreboard objectives add gosh.gear dummy "已领装备"
 # 1.5 警报用（每 tick 的弹数差分）
 scoreboard objectives add gosh.ammo dummy "本tick弹数"
 scoreboard objectives add gosh.ammo_prev dummy "上tick弹数"
+scoreboard objectives add gosh.diff dummy "弹数差"
 scoreboard objectives add gosh.had dummy "手持枪"
 scoreboard objectives add gosh.fired dummy "本tick开过枪"
 scoreboard objectives add gosh.silent dummy "装了消音器"
