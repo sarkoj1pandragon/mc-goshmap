@@ -15,3 +15,10 @@
 - **PowerShell 脚本必须是纯 ASCII**：本机 `powershell.exe` 是 5.1，BOM-less UTF-8 的中文会被按 ANSI 解析导致语法错误。中文放到 `.md` 模板里，脚本只做拼接。
 - **PCL 版本隔离**：实例的 `mods/` 不在 `.minecraft/mods`，在 `versions\<版本名>\mods`。装错地方表现为「Mod 没生效」。
 - **`%APPDATA%\.minecraft` 是空壳**：不要往那里装东西。
+
+## B-004 安全区清理把子弹也删了（2026-12-11）
+
+- 现象：安全屋内开枪打方块/靶子没有命中粒子，靶场变成摆设；屋外正常。
+- 根因：	ick.mcfunction 里用 unless entity @s[type=...] 白名单清理安全区，TaCZ 的子弹是自定义实体（无 Health、非 player/item），不在白名单 → **子弹一出生就被 kill**，永远到不了墙面。
+- 修复：改成只清「有生命值的实体」：execute as @e[...] if data entity @s Health unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s。子弹/箭/掉落物/展示框/盔甲架都不带 Health，自动放行。
+- 教训：数据包的"实体清理"永远不要用类型白名单穷举——第三方 Mod 的实体类型是黑盒。用「有没有 Health」「有没有 xxx 标签」这类**性质判断**更稳。
