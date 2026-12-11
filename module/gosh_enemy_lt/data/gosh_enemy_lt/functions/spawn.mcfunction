@@ -5,4 +5,6 @@ attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.f
 attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.max_health base set 30
 data merge entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] {Health:30.0f}
 item replace entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] weapon.mainhand with tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:9999,GunFireMode:"SEMI",HasBulletInBarrel:1b}
+# [TEMP] 掉落物临时关闭：Mob 装备/手持掉落概率清零，恢复掉落时删掉下一行
+data merge entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] {HandDropChances:[0f,0f],ArmorDropChances:[0f,0f,0f,0f]}
 tag @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] remove gosh.new
