@@ -57,3 +57,9 @@
 - 根因（反编译 `AutoGunOperator` / `LivingEntityShoot`）：NPC 的 `needCheckAmmo()` 为 true、`consumesAmmoOrNot()` 对非玩家为 true → NPC 被当成"需要弹药的玩家"，武器弹匣为空又无弹药物品时 `canReload=false`，`reload()` 直接放弃目标，永远打不出第一发。
 - 临时修复：兵种战利品表里的枪写 `GunCurrentAmmoCount:9999`，保证有子弹可打；后续可换成"给 NPC 弹药储备"的正规方案。
 - 教训：给 TACZ:Npcs 的 NPC 配枪，枪 NBT 里必须自带满弹，否则 AI 会卡在 reload。
+
+## B-010 安全屋整段函数加载失败（2026-12-11）
+- 现象：安全屋里"枪械制作台无法使用"，而屋外自己放的同一个工作台正常。
+- 根因链：safehouse_kit.mcfunction 被 PowerShell Set-Content 写成了 **带 UTF-8 BOM**；去 BOM 时又用 ReadAllText（会自动吞掉 BOM）再 Substring(1)，把首行的 `#` 也删了 → 首行变成非法命令 → 整个函数 `Failed to load function gosh:chapter1/safehouse_kit` → 安全屋内部家具根本没生成。
+- 修复：确保首行是 `# ====` 注释、文件无 BOM（用 [System.IO.File]::WriteAllLines + UTF8Encoding($false)）。
+- 教训：mcfunction 必须「无 BOM、注释以 # 开头」；改完用 `git diff` 看首字节，别用 Set-Content -Encoding UTF8（PS5.1 会加 BOM）。
