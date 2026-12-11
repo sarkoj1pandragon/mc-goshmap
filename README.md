@@ -55,6 +55,7 @@ mods.json                14 个 mod 的清单（Modrinth slug）
 | [docs/04-mvp.md](docs/04-mvp.md) | 4 阶段路线图与验收标准 |
 | [docs/05-action-plan.md](docs/05-action-plan.md) | 可执行行动清单 |
 | [docs/bugs.md](docs/bugs.md) | 踩坑与教训（B-001 ~ B-021） |
+| [docs/08-交接清单.md](docs/08-交接清单.md) | **交接/自查总清单（环境→装包→验收→命令→限制）** |
 | [docs/commands.md](docs/commands.md) | 命令速查 |
 | [docs/collab.md](docs/collab.md) | 协作与交接 |
 | [docs/acceptance/phase1-rehearsal.md](docs/acceptance/phase1-rehearsal.md) | 阶段 1 验收清单 |
