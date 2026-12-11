@@ -26,4 +26,4 @@ execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run tp @s ~0.5 ~1 ~
 
 # 5. 提示
 tellraw @s [{"text":"[gosh] ","color":"gray"},{"text":"安全屋模块已拼到当前位置（锚点已登记）","color":"green"}]
-tellraw @s [{"text":"[gosh] ","color":"gray"},{"text":"下一步：/function gosh:module/garrison 放守卫，/function gosh:chapter1/give_kit 领枪","color":"yellow"}]
+tellraw @s [{"text":"[gosh] ","color":"gray"},{"text":"下一步：/function gosh:chapter1/give_kit 领枪；敌人用 gosh_enemy_core 模块","color":"yellow"}]

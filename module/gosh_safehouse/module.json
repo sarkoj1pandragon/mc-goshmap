@@ -1,16 +1,18 @@
 {
   "id": "gosh_safehouse",
-  "name": "安全屋 + 敌人守卫",
-  "version": "0.2.0",
+  "name": "安全屋（关卡交接点）",
+  "version": "0.3.0",
   "pack_format": 15,
   "namespace": "gosh",
   "entrypoint": "gosh:module/install",
   "commands": {
     "install": "gosh:module/install",
     "place": "gosh:module/place",
-    "garrison": "gosh:module/garrison",
     "status": "gosh:module/status",
-    "remove": "gosh:module/remove"
+    "remove": "gosh:module/remove",
+    "handoff": "gosh:handoff/next",
+    "give_kit": "gosh:chapter1/give_kit",
+    "reset": "gosh:system/reset_checkpoint"
   },
   "anchor": {
     "type": "minecraft:marker",
@@ -19,6 +21,7 @@
   },
   "requires": {
     "mods": ["tacz", "tacz-npcs", "playerrevive"],
+    "modules": ["gosh_enemy_core", "gosh_enemy_sentry", "gosh_enemy_heavy"],
     "instance": [
       "instance/config/tacznpc_loadouts.json",
       "instance/config/tacznpc_factions.json",
@@ -30,8 +33,9 @@
     "东墙 3 个枪柜 + 5 把枪（M700/M9A4/MP5A5/M870/AK47）",
     "西墙 3 块挂板 + 双人床 + 公告牌 + 改装台 + 弹药库",
     "补给箱（5 枪 + 弹药 + 配件）",
-    "3 名守卫（放哨/重装/小头目）与警报系统（灯变红 + 3 名增援 + 20 秒复位）",
-    "检查点重置（死亡/失败后回到屋内）"
+    "警报系统（无消音开枪 → 灯变红 + 3 名增援 + 20 秒复位）",
+    "检查点重置（死亡/失败后回到屋内）",
+    "关卡交接：/function gosh:handoff/next（stage+1，送到 gosh.next 标记）"
   ],
-  "notes": "模块朝向固定（门朝北，局部 z=-6）；跨世界拼装只需 /function gosh:module/install"
+  "notes": "敌人已拆到 gosh_enemy_* 模块，本模块只保留安全屋与交接；朝向固定（门朝北，局部 z=-6）"
 }

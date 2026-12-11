@@ -9,7 +9,12 @@
 ```
 module\                  ← 唯一导入目录：一个子文件夹 = 一个模块
   INDEX.md               使用清单（模块表 / 安装方式 / 约定）
-  gosh_safehouse\        模块 1：安全屋 + 敌人守卫
+  gosh_safehouse\        模块：安全屋（关卡交接点）+ 警报 + 装备
+  gosh_enemy_core\       模块：敌人小队引擎（生成点 / 潜行外10格 / 4人小队）
+  gosh_enemy_sentry\     模块：放哨兵（手枪，9 血）
+  gosh_enemy_heavy\      模块：重装保安（霰弹，20 血）
+  gosh_enemy_lt\         模块：货仓小头目（AK，30 血）
+  gosh_enemy_boss\       模块：西装接头人（左轮，30 血）
   _template\             新模块骨架（复制它开新功能）
 instance\                ← 实例级资源（跟模块一起拷进客户端）
   config\                TaCZ / TACZ:Npcs / PlayerRevive / ModernFix

@@ -1,4 +1,4 @@
-# gosh:init — 只在首次加载 / 版本升级时运行（load.mcfunction 用 storage 版本号判断）
+﻿# gosh:init — 只在首次加载 / 版本升级时运行（load.mcfunction 用 storage 版本号判断）
 # 需要强制重建计分板时：/function gosh:init
 scoreboard objectives add gosh.stage dummy "章节进度"
 scoreboard objectives add gosh.alarm dummy "警报等级"
@@ -13,6 +13,8 @@ scoreboard objectives add gosh.fired dummy "本tick开过枪"
 scoreboard objectives add gosh.silent dummy "装了消音器"
 # 1.6 重置用
 scoreboard objectives add resetting dummy "重置中"
+# 关卡交接用
+scoreboard objectives add gosh.handoff dummy "关卡交接"
 
 scoreboard players set gosh_alarm gosh.alarm 0
 scoreboard players set gosh_state resetting 0
@@ -25,5 +27,5 @@ gamerule doFireTick false
 
 # 1.6 章节状态：stage 0 = 安全屋检查点
 data merge storage gosh:state {stage:0}
-data merge storage gosh:meta {init:1b,version:4}
+data merge storage gosh:meta {init:1b,version:5}
 tellraw @a {"text":"[gosh] 第一章数据包已加载","color":"aqua"}

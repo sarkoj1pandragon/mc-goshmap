@@ -1,0 +1,7 @@
+# gosh_enemy_lt:spawn —— 生成 1 名货仓小头目（32 格索敌 / 30 血）
+# 由小队引擎或场景脚本在「当前执行位置」调用；坐标由调用方用 ~ 给，不要写死。
+summon tacznpcs:npc ~ ~ ~ {template:"gosh_raider_lt",PersistenceRequired:1b,CustomName:'{"text":"货仓小头目","color":"light_purple"}',CustomNameVisible:1b,Tags:["gosh.hostile","gosh.squad","gosh.fresh","gosh.new"]}
+attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.follow_range base set 32
+attribute @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] minecraft:generic.max_health base set 30
+data merge entity @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] {Health:30.0f}
+tag @e[tag=gosh.new,sort=nearest,limit=1,distance=..3] remove gosh.new

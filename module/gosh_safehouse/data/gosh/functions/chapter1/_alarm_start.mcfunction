@@ -12,10 +12,10 @@ execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setblock ~-3 ~5
 execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setblock ~ ~5 ~-2 minecraft:redstone_lamp[lit=true]
 execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setblock ~3 ~5 ~-2 minecraft:redstone_lamp[lit=true]
 
-# 3 名增援，从北门外 (z=-8) 冲进来
-execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~-2 ~1 ~-8 run function gosh:chapter1/spawn_raider_sentry
-execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~ ~1 ~-8 run function gosh:chapter1/spawn_raider_heavy
-execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~2 ~1 ~-8 run function gosh:chapter1/spawn_raider_sentry
+# 3 名增援，从北门外 (z=-8) 冲进来（敌兵来自 gosh_enemy_* 模块）
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~-2 ~1 ~-8 run function gosh_enemy_sentry:spawn
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~ ~1 ~-8 run function gosh_enemy_heavy:spawn
+execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~2 ~1 ~-8 run function gosh_enemy_sentry:spawn
 
 # 20 秒后自动复位（再次触发要等复位；schedule 同名会覆盖，不会叠加）
 schedule function gosh:chapter1/alarm_reset 20s

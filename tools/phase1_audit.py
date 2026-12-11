@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "module" / "gosh_safehouse"
+MODDIR = ROOT / "module"
 INST = Path(os.environ.get(
     "MC_INSTANCE",
     r"E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29"))
@@ -189,8 +190,11 @@ if problems == 0:
     ok(f"{len(mcfuncs)} 个 mcfunction 全部通过静态检查（括号/函数引用/id/单格数量）")
 
 # ---------- 3. 战利品表 ----------
-lt_dir = PACK / "data" / "gosh" / "loot_tables" / "loadout"
-for f in sorted(lt_dir.glob("*.json")):
+lt_files = []
+for mdir in sorted(MODDIR.iterdir()):
+    if mdir.is_dir():
+        lt_files += sorted((mdir / "data" / "gosh" / "loot_tables" / "loadout").glob("*.json"))
+for f in lt_files:
     data = load_json(f)
     if not data:
         continue
@@ -219,7 +223,8 @@ for tname, t in loadouts.items():
             warn(f"模板 {tname} 没有 equipment.table")
         continue
     ns, path = table.split(":", 1)
-    if not (PACK / "data" / ns / "loot_tables" / f"{path}.json").exists():
+    rel = Path("data") / ns / "loot_tables" / f"{path}.json"
+    if not any((m / rel).exists() for m in MODDIR.iterdir() if m.is_dir()):
         fail(f"模板 {tname} 引用的战利品表不存在 {table}")
 if not fails:
     ok(f"{len(loadouts)} 个 NPC 模板引用的战利品表都存在")

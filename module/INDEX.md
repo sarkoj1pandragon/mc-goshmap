@@ -6,7 +6,12 @@
 
 | 模块 | 文件位置 | 内容 | 入口命令 | 依赖 |
 |---|---|---|---|---|
-| **gosh_safehouse** | `module\gosh_safehouse` | 安全屋 + 5 把枪的枪柜 + 补给箱 + 3 名守卫 + 警报 + 检查点重置 | `/function gosh:module/install` | TaCZ / TACZ: Npcs / PlayerRevive + `instance\config\tacznpc_loadouts.json` + `kubejs\startup_scripts\npc_balance.js` |
+| **gosh_safehouse** | `module\gosh_safehouse` | 安全屋（关卡交接点）+ 5 把枪的枪柜 + 补给箱 + 警报 + 检查点重置 + 交接命令 | `/function gosh:module/install` | TaCZ / TACZ: Npcs / PlayerRevive + `instance\config\tacznpc_loadouts.json` + `kubejs\startup_scripts\npc_balance.js` |
+| **gosh_enemy_core** | `module\gosh_enemy_core` | 敌人小队引擎：生成点扫描、潜行外 10 格刷怪、4 人小队、清场/状态 | `/function gosh_enemy_core:install` | 4 个敌兵模块 + TACZ: Npcs |
+| **gosh_enemy_sentry** | `module\gosh_enemy_sentry` | 放哨兵（手枪，26 格索敌，9 血） | `/function gosh_enemy_sentry:spawn` | TACZ: Npcs + 模板 `gosh_raider_sentry` |
+| **gosh_enemy_heavy** | `module\gosh_enemy_heavy` | 重装保安（霰弹 + 铁甲，28 格，20 血） | `/function gosh_enemy_heavy:spawn` | TACZ: Npcs + 模板 `gosh_raider_heavy` |
+| **gosh_enemy_lt** | `module\gosh_enemy_lt` | 货仓小头目（AK + 铁盔，32 格，30 血） | `/function gosh_enemy_lt:spawn` | TACZ: Npcs + 模板 `gosh_raider_lt` |
+| **gosh_enemy_boss** | `module\gosh_enemy_boss` | 西装接头人（左轮，24 格，30 血） | `/function gosh_enemy_boss:spawn` | TACZ: Npcs + 模板 `gosh_raider_suit_boss` |
 | _template | `module\_template` | 新模块骨架（复制它开始写下一个功能） | `/function gosh_template:install` | 无 |
 
 模块自带说明：每个模块文件夹里的 `README.md`（怎么装、怎么用）和 `module.json`（机器可读：id / 版本 / 命令 / 依赖 / 锚点约定）。

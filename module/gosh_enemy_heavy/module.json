@@ -1,0 +1,26 @@
+{
+  "id": "gosh_enemy_heavy",
+  "name": "敌兵：重装保安",
+  "version": "0.1.0",
+  "pack_format": 15,
+  "namespace": "gosh_enemy_heavy",
+  "entrypoint": "gosh_enemy_heavy:spawn",
+  "commands": [
+    "gosh_enemy_heavy:spawn"
+  ],
+  "anchor": {
+    "type": "none",
+    "tag": ""
+  },
+  "requires": {
+    "mods": [
+      "tacznpcs"
+    ],
+    "modules": []
+  },
+  "contains": [
+    "霰弹 + 铁甲，索敌 28 格，20 血（爆头 2~3 发）",
+    "模板 gosh_raider_heavy",
+    "掉落表 gosh:loadout/raider_heavy"
+  ]
+}

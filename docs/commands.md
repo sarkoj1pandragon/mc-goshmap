@@ -1,4 +1,4 @@
-# 测试与调试命令手册（每轮迭代都翻这一页）
+﻿# 测试与调试命令手册（每轮迭代都翻这一页）
 
 > 世界：`新的世界`（超平坦，地表 y=0）　实例：`E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29`
 > 数据包：`E:\自制地图\mc-goshmap\module\gosh_safehouse` → 软链到 `saves\新的世界\module\gosh_safehouse`
@@ -36,7 +36,9 @@
 ### 调试类（随时可跑）
 | 命令 | 作用 |
 | :--- | :--- |
-| `/function gosh:debug/spawn_test_range` | 面前生成 4 个兵种（放哨兵/西装头目/重装/小头目）。**站平地、面向空地**；已锁定俯仰角，不会埋进地板 |
+| `/function gosh_enemy_core:debug/place_test_spawns` | 在玩家四周放 5 个测试生成点，1 秒内各刷一队 4 人（潜行环规则见 `docs/07-enemy-spawn-logic.md`） |
+| `/function gosh_enemy_core:debug/here_mixed` | 就地刷一队（`here_sentry/heavy/lt/boss/mixed`），不用等生成环 |
+| `/function gosh_enemy_core:status` | 查生成点数量、存活敌人 |
 | `/function gosh:debug/give_test` | 发 AK47（全自动）+ M700（栓动），验证枪械资源 |
 | `/function gosh:debug/build_safehouse` | 重建安全屋内部并把你放到门外 |
 | `/function gosh:debug/repair_table` | 原位修复安全屋的枪械工作台（床式双块结构，单块会消失）；修完右键**靠南那一格**(z=3) |
@@ -49,10 +51,11 @@
 | :--- | :--- |
 | `/function gosh:chapter1/safehouse_kit` | 安全屋（外壳+内部+3 个枪柜+挂板+工作台+补给箱）。**会先清场再重建**，站远点执行 |
 | `/function gosh:chapter1/give_kit` | **1.3 验收用**：一次发齐 5 把枪（M700+倍镜 / M9A4+消音 / MP5A5+消音 / M870 / AK47+倍镜）+ 4 类备弹 + 4 个备用配件 |
-| `/function gosh:chapter1/spawn_raider_sentry` | 生成 1 个放哨兵（手枪，26 格索敌，**9 血**：普通兵爆头一枪死） |
-| `/function gosh:chapter1/spawn_raider_heavy` | 重装保安（霰弹枪，28 格，**20 血**：爆头 2~3 发） |
-| `/function gosh:chapter1/spawn_raider_lt` | 小头目（AK，32 格，30 血） |
-| `/function gosh:chapter1/spawn_raider_suit_boss` | 西装头目（左轮，24 格，30 血） |
+| `/function gosh_enemy_sentry:spawn` | 生成 1 个放哨兵（手枪，26 格索敌，**9 血**：爆头一枪死）— 来自 `module/gosh_enemy_sentry` |
+| `/function gosh_enemy_heavy:spawn` | 重装保安（霰弹枪，28 格，**20 血**）— `module/gosh_enemy_heavy` |
+| `/function gosh_enemy_lt:spawn` | 小头目（AK，32 格，30 血）— `module/gosh_enemy_lt` |
+| `/function gosh_enemy_boss:spawn` | 西装头目（左轮，24 格，30 血）— `module/gosh_enemy_boss` |
+| `/function gosh:handoff/next` | 关卡交接：stage +1，若地图上有 `gosh.next` 标记就把玩家送过去 |
 
 > 这些函数内部用 `~ ~ ~` 相对坐标，**在哪儿执行就在哪儿生成**。
 
@@ -132,7 +135,7 @@
 
 ### 生成/清理
 ```mcfunction
-/function gosh:debug/spawn_test_range    # 4 兵种（推荐）
+/function gosh_enemy_core:debug/place_test_spawns   # 放 5 个测试生成点（推荐）
 /kill @e[tag=gosh.hostile]               # 只清敌人
 ```
 
@@ -171,7 +174,7 @@
 
 ```mcfunction
 /kill @e[type=item]                # 清场
-/function gosh:debug/spawn_test_range
+/function gosh_enemy_core:debug/place_test_spawns
 # 打死它们，看掉落
 ```
 当前设定（调低后）：**枪 0.5%、重装/小头目 0.4%、护甲 0.2%**；子弹 **2~5 发**（按兵种 1~5）、火药 0~2。
@@ -186,7 +189,7 @@
 | 枪不能连发 | G 键切模式；或看 NBT `GunFireMode` |
 | 子弹掉落是紫黑方块/空图标 | `AmmoId` 少了 `tacz:` 命名空间 |
 | NPC 名字乱码 | 旧 NPC 的 NBT 是旧模板，杀掉重生成；配置里别用 `names` |
-| NPC 生成到地下 | 用 `spawn_test_range`（内部 `rotated ~ 0`），别手动低头 summon |
+| NPC 生成到地下 | 用 `gosh_enemy_core:debug/here_*`（就地按玩家朝向前方 2 格生成），别手动低头 summon |
 | 改了 config 没反应 | 实例 `config\` 与仓库是硬链接：`fsutil hardlink list 文件` 看 links 是否 =2 |
 | NPC 一枪把玩家打死 / 改 `npc_balance.js` 没生效 | startup 脚本改了要**重启游戏**；日志搜 `[gosh] npc_balance.js` 看是 loaded 还是 ForgeEvents 不可用 |
 | 展示柜里没有枪 / 柜子朝向反了 | `tacz:gun_display_case[facing=...]` 的 facing 是「正面朝向」；贴东墙要 `facing=west`。柜内是 BE 的 `Items` 列表，`data merge block <x y z> {Items:[...]}` 可改 |
@@ -299,10 +302,10 @@ tools\install_module.ps1 -World "我的场景" -Instance "D:\MC\1.20.1"
 
 | 命令 | 作用 |
 |---|---|
-| `/function gosh:module/install` | 一条到位：拼房 + 放守卫 + 发枪 + 打印验收步骤 |
+| `/function gosh:module/install` | 一条到位：拼安全屋 + 发枪 + 打印验收步骤（**不含敌人**） |
 | `/function gosh:module/place` | 只拼房子（柜里有枪、箱里有弹药），把你送到北门外 |
-| `/function gosh:module/garrison` | 只在锚点周围放 3 名守卫 |
-| `/function gosh:module/status` | 查锚点位置与守卫数量 |
+| `/function gosh_enemy_core:install` | 启动敌人小队引擎（敌人是独立模块，单独装） |
+| `/function gosh:module/status` | 查锚点位置与模块状态 |
 | `/function gosh:module/remove` | 停用：清锚点/守卫/掉落物，方块保留 |
 | `/function gosh:debug/build_safehouse` | 旧别名，等于 `module/place` |
 

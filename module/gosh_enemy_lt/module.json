@@ -1,0 +1,26 @@
+{
+  "id": "gosh_enemy_lt",
+  "name": "敌兵：货仓小头目",
+  "version": "0.1.0",
+  "pack_format": 15,
+  "namespace": "gosh_enemy_lt",
+  "entrypoint": "gosh_enemy_lt:spawn",
+  "commands": [
+    "gosh_enemy_lt:spawn"
+  ],
+  "anchor": {
+    "type": "none",
+    "tag": ""
+  },
+  "requires": {
+    "mods": [
+      "tacznpcs"
+    ],
+    "modules": []
+  },
+  "contains": [
+    "AK + 铁盔，索敌 32 格，30 血",
+    "模板 gosh_raider_lt",
+    "掉落表 gosh:loadout/raider_lt"
+  ]
+}

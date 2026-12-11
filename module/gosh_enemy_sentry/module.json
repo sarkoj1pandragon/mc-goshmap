@@ -1,0 +1,26 @@
+{
+  "id": "gosh_enemy_sentry",
+  "name": "敌兵：放哨兵",
+  "version": "0.1.0",
+  "pack_format": 15,
+  "namespace": "gosh_enemy_sentry",
+  "entrypoint": "gosh_enemy_sentry:spawn",
+  "commands": [
+    "gosh_enemy_sentry:spawn"
+  ],
+  "anchor": {
+    "type": "none",
+    "tag": ""
+  },
+  "requires": {
+    "mods": [
+      "tacznpcs"
+    ],
+    "modules": []
+  },
+  "contains": [
+    "手枪哨兵，索敌 26 格，9 血（爆头一枪死）",
+    "模板 gosh_raider_sentry",
+    "掉落表 gosh:loadout/raider_sentry"
+  ]
+}

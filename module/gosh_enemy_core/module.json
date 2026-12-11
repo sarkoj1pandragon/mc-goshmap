@@ -1,0 +1,37 @@
+{
+  "id": "gosh_enemy_core",
+  "name": "敌人小队引擎",
+  "version": "0.1.0",
+  "pack_format": 15,
+  "namespace": "gosh_enemy_core",
+  "entrypoint": "gosh_enemy_core:install",
+  "commands": [
+    "gosh_enemy_core:install",
+    "gosh_enemy_core:reset",
+    "gosh_enemy_core:status",
+    "gosh_enemy_core:debug/place_test_spawns",
+    "gosh_enemy_core:debug/clear"
+  ],
+  "anchor": {
+    "type": "minecraft:marker",
+    "tag": "gosh.spawnpoint"
+  },
+  "requires": {
+    "mods": [
+      "tacznpcs"
+    ],
+    "modules": [
+      "gosh_enemy_sentry",
+      "gosh_enemy_heavy",
+      "gosh_enemy_lt",
+      "gosh_enemy_boss"
+    ]
+  },
+  "contains": [
+    "生成点扫描（每 1 秒）",
+    "玩家进入「索敌半径 + 10」环才刷怪",
+    "4 人小队编成：sentry / heavy / lt / boss / mixed",
+    "清场与状态查询",
+    "测试用生成点与就地刷队"
+  ]
+}

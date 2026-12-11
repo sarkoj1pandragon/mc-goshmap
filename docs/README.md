@@ -8,6 +8,7 @@
 | [04-mvp.md](04-mvp.md) | MVP 范围与验收 | 草案 |
 | [05-action-plan.md](05-action-plan.md) | **主行动清单**（按阶段排期，含验收标准） | 执行中 |
 | [06-reserve-plan.md](06-reserve-plan.md) | **预备计划/设计储备**（装备等级、稀有度等想法） | 草案 |
+| [07-enemy-spawn-logic.md](07-enemy-spawn-logic.md) | **敌人生成逻辑**（生成点 / 潜行外10格 / 4人小队 / 布点规范） | 执行中 |
 | [commands.md](commands.md) | **测试与调试命令手册**（每轮必翻） | 常用 |
 | [dev-setup.md](dev-setup.md) | 开发环境搭建/复现 | 常用 |
 | [collab.md](collab.md) | 协作大原则（Git/存档/直连联机） | 定稿 |
