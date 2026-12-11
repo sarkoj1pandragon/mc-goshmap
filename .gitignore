@@ -41,3 +41,5 @@ tools/cfr.jar
 # Python
 __pycache__/
 *.pyc
+
+kubejs/*/example.js
