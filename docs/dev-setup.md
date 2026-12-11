@@ -31,13 +31,15 @@ New-Item -ItemType Junction -Path "$instance\kubejs" -Target "$repo\kubejs" -For
 New-Item -ItemType Junction -Path "$instance\resourcepacks\gosh_assets" -Target "$repo\resourcepacks\gosh_assets" -Force
 ```
 
-数据包**不进实例根目录**，而是放在存档里，等世界建好后再链接：
+数据包**不进实例根目录**，而是放在存档里，等世界建好后再链接（每次新增数据包都要链一次）：
 
 ```powershell
 # 先建世界（超平坦沙漠，见下），再把存档里的 datapacks 指向仓库
-$world = "$instance\saves\gosh_ch1"
-New-Item -ItemType Junction -Path "$world\datapacks" -Target "$repo\datapacks" -Force
+$world = "$instance\saves\新的世界"
+New-Item -ItemType Junction -Path "$world\datapacks\gosh_chapter1" -Target "$repo\datapacks\gosh_chapter1" -Force
 ```
+
+> 本机已链好：`saves\新的世界\datapacks\gosh_chapter1` → 仓库 `datapacks\gosh_chapter1`。
 
 > 判断链接是否成功：`Get-Item "$instance\kubejs" | Select LinkType, Target`，`LinkType` 应显示 `Junction`。
 > 删除链接用 `cmd /c rmdir "$instance\kubejs"`（**不要**用 `Remove-Item -Recurse`，会删掉真实内容）。
@@ -70,12 +72,48 @@ New-Item -ItemType Junction -Path "$world\datapacks" -Target "$repo\datapacks" -
 > 生成结构目前是开着的；如果你发现村庄/神殿压到了搭建区，可以把 `level.dat` 的 `features` 改 0（需要重开世界或改 NBT）。
 
 
-## 四、常用命令
+## 四、TaCZ 默认键位（实测，改键后以游戏内为准）
+
+| 功能 | 键 |
+| :--- | :--- |
+| 开火 | 鼠标左键 |
+| 瞄准 | 鼠标右键 |
+| 装填 | R |
+| **切换开火模式（半自动 / 全自动 / 连发）** | **G** |
+| 卸弹 | R + Alt |
+| 检视枪械 | H |
+| 改装界面 | Z |
+| 与枪交互（弹孔等） | O |
+| 匍匐 | C |
+| 近战（枪托砸） | V |
+
+> 新枪默认**半自动**。发枪时在 NBT 写 `GunFireMode:"AUTO"` 可直接给全自动枪（AK47 的 `fire_mode` 列表是 `["auto","semi"]`）。
+
+## 五、TaCZ 常用方块 / 物品 ID（已从 jar 核实）
+
+| 用途 | ID |
+| :--- | :--- |
+| 枪械物品 | `tacz:modern_kinetic_gun`（NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel`） |
+| 枪架挂钩板 | `tacz:gun_pegboard` / `tacz:glow_gun_pegboard` |
+| 展示柜 | `tacz:gun_display_case` |
+| 弹药库 | `tacz:ammo_storage` / `tacz:ammo_storage_gold` / `tacz:ammo_storage_diamond` |
+| 改装台 | `tacz:gun_smith_table` |
+| 训练靶 | `tacz:target` |
+| 弹药 | `tacz:762x39`（AK）/ `tacz:308`（M700）/ `tacz:9mm` / `tacz:556x45` / `tacz:12g` 等 |
+
+## 六、Git 纪律（重要）
+
+- 每次改数据包 / 脚本**前**先 `git add -A; git commit`，改完再提交，保证随时回滚。
+- 提交信息用 `phase0: …` / `fix: …` 前缀。
+- 事故教训见 `docs/bugs.md`（批量替换把文件写空的记录）。
+
+## 七、常用命令
 
 | 场景 | 命令 |
 | :--- | :--- |
 | 重载函数 + KubeJS | `/reload` |
 | 跳到某阶段 | `/function gosh:debug/goto_0` … `goto_50` |
 | 看清计分板 | `/scoreboard objectives setdisplay sidebar gosh_stage` |
-| 手动发枪（Phase 1 用） | 见 `docs/05-action-plan.md` Phase 1 |
-| 备份世界 | 退出游戏后复制整个 `saves\gosh_ch1` 到 `backups\` |
+| 发测试枪 | `/function gosh:debug/give_test` |
+| 盖安全屋骨架 | `/function gosh:debug/build_safehouse` |
+| 备份世界 | 退出游戏后复制整个 `saves\新的世界` 到 `backups\` |
