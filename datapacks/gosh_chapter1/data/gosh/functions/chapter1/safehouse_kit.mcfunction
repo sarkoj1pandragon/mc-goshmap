@@ -53,9 +53,9 @@ setblock 3 1 3 minecraft:chest
 item replace block 3 1 3 container.0 with tacz:modern_kinetic_gun{GunId:"tacz:ak47",GunCurrentAmmoCount:30,GunFireMode:"AUTO",HasBulletInBarrel:1b}
 item replace block 3 1 3 container.1 with tacz:modern_kinetic_gun{GunId:"tacz:m700",GunCurrentAmmoCount:5,GunFireMode:"SEMI",HasBulletInBarrel:1b}
 item replace block 3 1 3 container.2 with tacz:modern_kinetic_gun{GunId:"tacz:m9a4",GunCurrentAmmoCount:15,HasBulletInBarrel:1b}
-item replace block 3 1 3 container.3 with tacz:762x39 60
-item replace block 3 1 3 container.4 with tacz:308 30
-item replace block 3 1 3 container.5 with tacz:9mm 120
+item replace block 3 1 3 container.3 with tacz:ammo{AmmoId:"762x39"} 60
+item replace block 3 1 3 container.4 with tacz:ammo{AmmoId:"308"} 30
+item replace block 3 1 3 container.5 with tacz:ammo{AmmoId:"9mm"} 60
 
 # --- 13. 提示 ---
 tellraw @a [{"text":"[gosh] ","color":"gray"},{"text":"安全屋骨架已生成","color":"green"},{"text":" —— 进门左侧枪架、右侧弹药库，柜台展示柜可放枪","color":"white"}]
