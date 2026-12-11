@@ -37,3 +37,7 @@ mods/*.jar
 
 tools/decomp/
 tools/cfr.jar
+
+# Python
+__pycache__/
+*.pyc

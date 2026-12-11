@@ -323,6 +323,21 @@ def check_json_files(gun_ids: set[str], ammo_ids: set[str], att_ids: set[str]) -
                 err(f"{rel} 里的 AttachmentId {att.group(1)} 不在枪包配件 index 里")
 
 
+def check_kill_filters(path: Path, lineno: int, line: str) -> None:
+    """B-018：ItemEntity 自带 Health 字段，`if data entity @s Health` 会连掉落物一起 kill。
+
+    安全屋的每 tick 清理命令一度把玩家丢在地上的东西、以及工作台造出来的成品
+    （doCraft 是掉在脚下的）全部秒清，症状就是「工作台点制造没反应」。
+    """
+    if "kill @s" not in line:
+        return
+    if "if data entity @s Health" in line and "unless data entity @s Item" not in line:
+        err(
+            f"{path.name}:{lineno} kill 的筛选条件用了 Health 但没排除 Item："
+            "掉落物（ItemEntity）也有 Health，会被一起清掉（B-018）"
+        )
+
+
 def check_kubejs() -> None:
     """B-013：箭头函数体内 const/let 会让本版 Rhino 抛 redeclaration 错误。"""
     kdir = ROOT / "kubejs"
@@ -419,6 +434,7 @@ def main() -> int:
             check_item_replace_counts(path, lineno, line, ammo_sizes)
             check_nbt_counts(path, lineno, line)
             check_gun_attachments(path, lineno, line, att_allowed)
+            check_kill_filters(path, lineno, line)
 
     check_json_files(gun_ids, ammo_ids, att_ids)
     check_kubejs()

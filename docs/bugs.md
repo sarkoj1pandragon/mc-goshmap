@@ -140,3 +140,18 @@
   ① 更干净：模板里主手 `dropChances.mainhand = 0`，只掉弹药不掉枪，彻底没有无限弹；
   ② 接受彩蛋：把掉落率从 5% 降到 0.5% 以下（现状已是 0.5%）。
 - 教训：为"A 角色"写的 NBT 会在"B 角色"身上生效；跨角色复用的物品数据要想清楚落地后果。
+## B-018 安全屋每 tick 清理把掉落物和制造成品一起清掉了（2026-12-11）
+- 现象：站在安全屋里用枪械工作台，点「制造」没有任何反应（物品不出现、材料也不扣）；
+  同一个工作台放到安全屋外就能正常造。用户一度以为「安全屋里的台子被放坏了」。
+- 根因：`data/gosh/functions/tick.mcfunction` 的安全区清理是
+  `execute as @e[...] if data entity @s Health unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s`，
+  本意只清怪物。但原版 `ItemEntity` 的 NBT 里本来就有 `Health`（丢进岩浆烧毁用的字段），
+  于是**掉在地上的物品也满足条件**，被每 tick 秒清。而 `GunSmithTableMenu.doCraft` 的成品是
+  `new ItemEntity(...)` 直接掉在玩家脚下的 —— 生成当 tick 就被这条命令杀掉，表现为「点制造没反应」。
+- 为什么屋外正常：屋外不在安全区，清理命令覆盖不到，成品能活下来。
+- 修法：清理条件加 `unless data entity @s Item`（ItemEntity 与 ItemFrame 都带 `Item` 复合标签）。
+  现在只清有 `Health` 且不带 `Item` 且不是玩家/盔甲架的实体。
+- 校验：`tools/validate_chapter1.py` 新增 `check_kill_filters`——任何 `kill @s` 若用了
+  `if data entity @s Health` 却没排除 `Item`，直接报错。回归自测：旧行命中、新行不命中。
+- 教训：`if data entity @s Health` 不能当「是不是活物」用；NBT 判据要对着实际存档数据验，
+  而不是按直觉。这条 bug 同时解释了「安全屋里丢东西捡不回来」的症状。
