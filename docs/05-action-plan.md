@@ -128,26 +128,37 @@ options.txt
 
 ### 1.5 警报最小闭环（第 3~4 天）
 
-- [ ] `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`。
-- [ ] 判定逻辑（KubeJS `EntityEvents.hurt` 或 TaCZ 暴露的开火事件，优先用后者）：
-  1. 伤害来源是玩家 + 枪械是 TaCZ 子弹；
-  2. 检查枪械 NBT 是否装了消音器；
-  3. **无消音** 且半径 40~60 格内有存活敌方 NPC → `alarm_level = 1`。
-- [ ] 警报后果：`playsound` 警报音 + 红石灯点亮 + 切战斗 BGM + 从预设点刷 **3 名增援**。
-- [ ] **幂等**：脚本用 `if (alarm_level == 0)` 包住，别让一梭子刷出 30 个增援。
-- [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从后门跑出来。
+- [x] `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`，计分板持有者 `gosh_alarm`（1/0）。
+- [x] 判定逻辑（**没有用 KubeJS 事件，改成纯数据包「弹匣差分」**，原因见下）：
+  1. 每 tick 读玩家主手枪 NBT 的 `GunCurrentAmmoCount`，与上一 tick 比，**变小 = 这一 tick 开过枪**；
+  2. 检查枪械 `AttachmentMUZZLE.tag.AttachmentId` 是否属于消音器白名单（9 款：wraith / phantom_s1 / ursus / mirage / ptilopsis / sg / socom_rc1 / vulture / knight_qd）；
+  3. **无消音** 且 48 格内有存活 `tag=gosh.hostile` 的 NPC → `alarm=1`。
+- [x] 警报后果：`playsound event.raid.horn` + 天花板 3 盏灯换成 `redstone_lamp[lit=true]` + 从北门外 (-2/0/2, 1, -8) 刷 **3 名增援**（哨兵/重装/哨兵）。
+- [x] **幂等**：`alarm_on` 只在 `alarm==0` 时进入 `_alarm_start`；`schedule 20s` 后自动 `alarm_reset`，同名 schedule 会覆盖不叠加。
+- [ ] 切战斗 BGM：没做（没有音频素材，见 3.3）。
+- [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从门外跑进来。
+  - 命令：`/function gosh:chapter1/alarm_on` 手动触发、`/function gosh:chapter1/alarm_reset` 手动复位。
+  - ⚠ 注意：警报靠「弹匣差分」检测，`config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo=true`（创造模式也扣弹），
+    所以创造模式也能测警报；但**创造模式玩家不掉血**，测「被打死/团灭重置」必须切生存。
+
+> **2026-12-11 实现说明（1.5）**
+> - 为什么不用计划里写的 KubeJS 事件：`ForgeEvents`（TaCZ 的 `GunFireEvent` 就在这里）只能挂在 startup 脚本，
+>   而 startup 作用域拿不到 `server` 跑命令；绕路去反射 `ServerLifecycleHooks` 也能做，但一崩就是静默失败（见 B-013 教训）。
+>   弹匣差分是纯原版命令，出问题必定在 `latest.log` 里有红字，可调试性好得多。
+> - 已知误判：换枪 / 换弹那一 tick 弹数可能变小 → 理论上有极小概率误报警；靠「48 格内有敌人」+ 20 秒复位兜底。
 
 ### 1.6 倒地拉起 + 团灭重置（第 4~5 天）
 
-- [ ] PlayerRevive：0 血 → 倒地 30~45 秒，队友靠近长按拉起。
-- [ ] 写 `reset_checkpoint()`（数据包函数，不是只写在 KubeJS 里，方便调试时 `/function` 直接调）：
-  1. 先 `force revive` 所有倒地者，再回满血；
-  2. 全员传送到当前 `chapter_stage` 的安全位（用固定点 + 小范围散开，别叠在一起）；
-  3. 清除区域内 `tacznpcs:npc` 与 `item` 掉落；
-  4. `alarm_level = 0`、机关复位；
-  5. 按坐标重刷该检查点敌军。
-- [ ] **加防重入**：`resetting` 标志位 + 冷却，否则"全员倒地"那几 tick 会执行 20 次，刷出 20 倍怪。这是本项目最容易踩的坑之一。
-- [ ] 验收：单人死一次 → 回到检查点、怪重新出现、任务道具状态正确；两人同时倒地 → 只重置一次、不刷双份。
+- [x] PlayerRevive 已装（`PlayerRevive_FORGE_v2.0.31`），倒地/拉起是 mod 原生能力，本轮没改。
+- [x] 写 `reset_checkpoint()`（数据包函数，方便 `/function` 直接调）：
+  1. ~~先 `force revive` 所有倒地者~~ → **做不到**：PlayerRevive 2.0.31 没有命令、也没有对外的「强制拉起」入口（已查 jar，只有 `IBleeding` capability）。暂时靠队友拉起或自行放弃；
+  2. `tp` 全员到检查点 `0.5 1.0 0.5`（多人先叠一起，TODO 3 人以上分落点）；
+  3. `kill` 敌对 NPC + 64 格内 `item`；
+  4. 警报复位（灯恢复、`alarm=0`）、清空 `fired/silent/ammo_prev` 临时分；
+  5. 按 `storage gosh:state {stage:0}` 调 `gosh:chapter1/spawn_stage0` 重刷敌军。
+- [x] **加防重入**：`resetting` 分 + `schedule 2s` 后由 `gosh:system/reset_done` 解锁；期间再调只提示、不刷怪。
+- [ ] 验收：单人死一次 → 回到检查点、怪重新出现；两人同时倒地 → 只重置一次、不刷双份（**需实机**）。
+  - 命令：`/function gosh:system/reset_checkpoint`。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
 

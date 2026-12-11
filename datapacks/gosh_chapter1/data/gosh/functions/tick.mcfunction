@@ -17,6 +17,11 @@ execute as @a[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] run effect give @s minecraft:resis
 execute as @a[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] run effect give @s minecraft:regeneration 2 4 true
 execute as @e[x=-6,y=0,z=-6,dx=13,dy=7,dz=13] if data entity @s Health unless data entity @s Item unless entity @s[type=minecraft:player] unless entity @s[type=minecraft:armor_stand] run kill @s
 
+# ============================================================
+# 2) 1.5 警报：每 tick 检测「无消音开枪」
+# ============================================================
+function gosh:chapter1/alarm_tick
+
 # Phase 2 在此接入：
 #   TODO 脱战回血：6 秒未受伤且 <50% -> 缓慢回至 50%
 #   TODO 近距暴露：敌人锁定玩家 2 秒未清除 -> alarm=1

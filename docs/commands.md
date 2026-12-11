@@ -220,3 +220,46 @@
 | 造出来了但找不到 | 成品掉在脚下 | 低头看/`/kill @e[type=item]` 前的掉落物 |
 
 材料参考（实读 `data/tacz/recipes/gun/*.json`）：M700 = 45 铁 + 4 金 + 1 钻；AK47 = 38 铁 + 6 青金石 + 10 原木；MP5A5 = 36 铁 + 4 青金石；M870 = 25 铁 + 12 原木；M9A4 = 16 铁。
+## 10. 1.5 警报 / 1.6 团灭重置 / 安全屋自动生成（2026-12-11）
+
+### 10.1 警报（1.5）
+
+| 命令 | 作用 |
+| :--- | :--- |
+| `/function gosh:chapter1/alarm_on` | 按下图手动拉警报（幂等，已响则无效果） |
+| `/function gosh:chapter1/alarm_reset` | 手动复位警报（灯恢复、`alarm=0`） |
+| `/scoreboard players get gosh_alarm gosh.alarm` | 查当前警报等级（0/1） |
+| `/scoreboard players get <玩家> gosh.fired` | 查该玩家本 tick 是否开过枪（调试用） |
+
+- 自动触发条件：主手枪 `GunCurrentAmmoCount` 变小（开过枪）+ `AttachmentMUZZLE` 不是消音器白名单 + 48 格内有 `tag=gosh.hostile` 的 NPC + `alarm==0`。
+- 消音器白名单共 9 款，换了枪包版本要同步改 `alarm_tick.mcfunction` 里的 `if data entity` 行。
+- 触发后 20 秒自动复位；`schedule` 同名会覆盖，连开 30 枪也只会刷 3 个增援。
+
+### 10.2 团灭重置（1.6）
+
+| 命令 | 作用 |
+| :--- | :--- |
+| `/function gosh:system/reset_checkpoint` | 全队回检查点、清怪、清掉落、警报复位、按 stage 重刷敌军 |
+| `/data get storage gosh:state` | 看当前 `stage`（0 = 安全屋） |
+
+- 防重入：`gosh_state` 的 `resetting` 分为 1 时再调用只提示；2 秒后 `reset_done` 解锁。
+- **已知缺口**：PlayerRevive 2.0.31 没有命令、也没有对外「强制拉起」接口，`force revive` 这一步做不到；
+  倒地玩家只能等队友拉起或自行放弃。要补的话得写一个小 KubeJS/Forge 插件直接操作 `IBleeding`。
+
+### 10.3 安全屋生成脚本（随玩家手改自动同步）
+
+安全屋现在**不再手写**，而是从存档快照生成：
+
+```powershell
+# 在仓库根目录跑（游戏可以开着，改完 /reload 生效）
+C:\Users\xuaid\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe tools\snapshot_safehouse.py
+# 只看统计不写文件：
+... tools\snapshot_safehouse.py --dry-run
+```
+
+- 脚本读 `saves/新的世界/region/*.mca`，解 `sections.block_states`（palette + packed long）与 `block_entities`，
+  默认范围 `x -8..8, y 0..8, z -8..7`（覆盖屋子外一圈，`--box` 可改）。
+- 生成物 = `datapacks/gosh_chapter1/data/gosh/functions/chapter1/safehouse_kit.mcfunction`：
+  53 个 `fill`/`setblock` + 14 条 `data merge block`（箱子里的枪、展示柜、告示牌、工作台 `BlockId` 全部保留）。
+- **手改安全屋后重新跑一次**，`/reload` + `/function gosh:debug/build_safehouse` 就能把你改的形态复现出来。
+- 注意：脚本会把「快照范围外 2 格」也清成空气（`fill ... air`），别在屋子正上方/正下方堆重要东西。

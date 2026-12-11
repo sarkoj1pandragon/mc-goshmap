@@ -1,0 +1,21 @@
+# gosh:chapter1/_alarm_start —— 警报真正生效体（只由 alarm_on 调用）
+# 1.5 验收：无消音打一枪 → 1 秒内响警报 + 3 名增援从门外跑进来
+
+scoreboard players set gosh_alarm gosh.alarm 1
+
+# 声音 + 屏幕提示
+playsound minecraft:event.raid.horn master @a 0 1 1 1
+tellraw @a [{"text":"!!","color":"red","bold":true},{"text":" 警报响了——他们听见枪声了","color":"red"}]
+
+# 天花板灯变红（3 盏，与 safehouse 快照里的海晶灯同位）
+setblock -3 5 -2 minecraft:redstone_lamp[lit=true]
+setblock 0 5 -2 minecraft:redstone_lamp[lit=true]
+setblock 3 5 -2 minecraft:redstone_lamp[lit=true]
+
+# 3 名增援，从北门外 (z=-8) 冲进来
+execute positioned -2 1 -8 run function gosh:chapter1/spawn_raider_sentry
+execute positioned 0 1 -8 run function gosh:chapter1/spawn_raider_heavy
+execute positioned 2 1 -8 run function gosh:chapter1/spawn_raider_sentry
+
+# 20 秒后自动复位（再次触发要等复位；schedule 同名会覆盖，不会叠加）
+schedule function gosh:chapter1/alarm_reset 20s
