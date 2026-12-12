@@ -36,7 +36,7 @@ flowchart LR
   - **泵动/半自动霰弹枪**：货仓拐角近战爆发。
   - **卡宾/突击步枪**（可选第 5~6 把）：中距离全能火力。
 - **领取与携带上限**：
-  - 安全屋武器墙（展示框或 Easy NPC 武器箱）右键通过 KubeJS 发枪（附带预设配件 NBT 与初始备弹）。
+  - 安全屋武器墙（展示框或 Easy NPC 武器箱）右键通过 `gosh_loadout` 功能包发枪（KubeJS 负责右键事件，附带预设配件 NBT 与初始备弹）。
   - **携带上限**建议为 1 主武器、1 副武器和 2 个战地急救包。
   - 关卡中途设置少量固定**弹药补给箱**（每个检查点限补一次），防止持久战打光子弹卡关。
 
@@ -50,7 +50,7 @@ flowchart LR
 - **轻潜行双状态机制**：
   - **潜行状态（`alarm_level = 0`）**：敌人定点站岗或按简单路径巡逻。玩家使用**带消音器武器**远程爆头击杀时，不惊动其他区域敌人。
   - **触发警报条件（满足任一即置 `alarm_level = 1`）**：
-    1. **未消音开火**：KubeJS 监听玩家开火/武器伤害事件，若枪械 NBT 未装备消音器且半径 `R` 格（建议 40~60 格）内有存活敌方 NPC，立即触发警报。
+    1. **未消音开火**：KubeJS 监听玩家开火/武器伤害事件并写入公共状态，`gosh_alarm` 包在枪械 NBT 未装备消音器且半径 `R` 格（建议 40~60 格）内有存活敌方 NPC 时触发警报。
     2. **近距暴露超时**：敌方 NPC 锁定玩家进入攻击状态后，若 2 秒内未被迅速清除，拉响区域警报。
   - **警报后果**：播放 `alarm_siren.ogg`、点亮场景红石警报灯、切入战斗 BGM，并从预设隐藏刷怪点刷出 **1 波增援枪手**（若玩家此前在关卡 2 切断了外围配电箱，则增援数量减半且室内灯光变暗）。
 
@@ -115,30 +115,37 @@ flowchart LR
 | :--- | :--- | :--- |
 | **核心枪械** | `TaCZ (Timeless and Classics Zero)` + `Player Animator` + `Cloth Config` + `Accelerated Rendering` | 现代枪械手感、开镜、配件、爆头判定与第三人称动作 |
 | **敌我 NPC** | `TACZ: Npcs` (+ `GeckoLib`, `SmartBrainLib`), `Easy NPC` | 持枪敌方帮派 AI 与安全屋非战斗剧情 NPC |
-| **逻辑脚本** | `KubeJS` (+ `Rhino`, `Architectury`) | 事件监听、自定义物品注册、轻潜行报警与检查点控制 |
+| **逻辑脚本** | `KubeJS` (+ `Rhino`, `Architectury`) | 事件监听与自定义物品注册，向 GOSH 功能包提供开火/伤害等事件数据 |
 | **现代荒漠装饰** | `Saros's Road Blocks`, `FramedBlocks`, `MrCrayfish's Refurbished Furniture`, `Macaw's` 精选, `Chipped`, `Leo's Abandoned Cars` (可选) | 原版像素风公路、建筑、内饰与静态废车 |
 | **玩家端优化** | `Embeddium`, `ModernFix`, `FerriteCore` | 保障普通配置流畅运行 |
 | **开发期建造工具** | `WorldEdit`, `Effortless Building` | **仅开发期使用，正式打包发玩家前移出** |
 
-### 2. Datapack + KubeJS 6 大核心模块与状态机
-通过全局计分板 `chapter_stage` 统一驱动关卡进度，配合调试函数实现一秒跳关测试：
+### 2. GOSH 功能包体系与状态机
+
+逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，只通过 `api/` 公开接口协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
+
+| 功能包 | 负责内容 | 公开接口示例 | 依赖 |
+| :--- | :--- | :--- | :--- |
+| `gosh_core` | 注册、依赖检查、状态汇总、统一帮助/列表 | `gosh_core:api/status` | 必装 |
+| `gosh_chapter` | 章节状态机 `chapter_stage`、跳关与章节重置 | `gosh_chapter:api/goto_30` | `gosh_core`；跳关所需的其他包按安装情况可选 |
+| `gosh_hub` | 起始小屋/安全屋实例、全局设置、传送 | `gosh_hub:api/install`、`gosh_hub:api/teleport` | `gosh_core` |
+| `gosh_loadout` | 安全屋发枪、携枪上限、备弹 | `gosh_loadout:api/give_kit` | `gosh_core` |
+| `gosh_radio` | 无线电字幕与音效封装 | `gosh_radio:api/say` | `gosh_core` |
+| `gosh_alarm` | 轻潜行判定、警报声光、请求增援 | `gosh_alarm:api/alarm_on` | `gosh_core`；`gosh_enemy` 可选 |
+| `gosh_enemy` | 按检查点刷新/清理 `TACZ: Npcs` 小队 | `gosh_enemy:api/spawn_squad` | `gosh_core` |
+| `gosh_interact` | 静态车、门禁卡、配电箱、C4、账本 | `gosh_interact:api/...` | `gosh_core` |
+| `gosh_checkpoint` | 脱战回血、急救包、阵亡回档 | `gosh_checkpoint:api/reset_checkpoint` | `gosh_core`、`gosh_chapter` |
+
+`chapter_stage` 仍取 `0 / 10 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口读写，不直接改它的计分板。调试跳关入口相应改为 `gosh_chapter:api/goto_XX`：
 
 | `chapter_stage` | 对应节点 | 调试指令约定 |
 | :--- | :--- | :--- |
-| `0` | 场景 0：安全屋整备与读简报 | `/function gosh:debug/goto_0` |
-| `10` | 场景 1：加油站到达（潜行/架狙期） | `/function gosh:debug/goto_10` |
-| `20` | 场景 1：已取得门禁卡（准备乘车） | `/function gosh:debug/goto_20` |
-| `30` | 场景 2：货仓外围抵达（潜入/断电期） | `/function gosh:debug/goto_30` |
-| `40` | 场景 2：货仓室内清房 & C4 破门 | `/function gosh:debug/goto_40` |
-| `50` | 场景 2：已获账本，后门皮卡撤离与结算 | `/function gosh:debug/goto_50` |
-
-**6 个逻辑子模块职责**：
-1. `loadout`（安全屋整备发枪与上限控制）
-2. `radio`（无线电字幕与音效封装 `radio_say`）
-3. `stealth_alarm`（未消音开火检测、近距暴露计时、警报声光与增援刷新）
-4. `interactables`（静态车切关、门禁卡、配电箱、C4 倒计时爆破、账本拾取）
-5. `checkpoint`（脱战缓回血、急救包读条、阵亡检测与 `reset_checkpoint()` 场景复原）
-6. `spawner`（按 `chapter_stage` 与预设坐标动态生成与清理 `TACZ: Npcs` 敌人）
+| `0` | 场景 0：安全屋整备与读简报 | `/function gosh_chapter:api/goto_0` |
+| `10` | 场景 1：加油站到达（潜行/架狙期） | `/function gosh_chapter:api/goto_10` |
+| `20` | 场景 1：已取得门禁卡（准备乘车） | `/function gosh_chapter:api/goto_20` |
+| `30` | 场景 2：货仓外围抵达（潜入/断电期） | `/function gosh_chapter:api/goto_30` |
+| `40` | 场景 2：货仓室内清房 & C4 破门 | `/function gosh_chapter:api/goto_40` |
+| `50` | 场景 2：已获账本，后门皮卡撤离与结算 | `/function gosh_chapter:api/goto_50` |
 
 ---
 
@@ -146,3 +153,4 @@ flowchart LR
 - 项目宪法与硬性红线见 [01-constitution.md](01-constitution.md)
 - 美术风格与素材清单见 [02-style-guide.md](02-style-guide.md)
 - 4 阶段 MVP 实施计划见 [04-mvp.md](04-mvp.md)
+- 功能包拆分、注册与公开接口见 [06-功能包架构.md](06-功能包架构.md)

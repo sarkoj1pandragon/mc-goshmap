@@ -14,7 +14,7 @@
 - [ ] **装启动器**（Prism Launcher 或 HMCL 均可，推荐 Prism：方便复制实例、导出整合包）。
 - [ ] **建一个专用实例** `mc-goshmap-dev`，Minecraft **1.20.1 + Forge 47.x**（47.3.x 稳定版即可，写进 `docs/modlist.md` 后不再随便升级）。
 - [ ] **内存分配**：客户端先分配 4 GB。
-- [ ] **重新拟定项目结构**，划分文档、运行逻辑、场景数据、资源、配置和测试工具的职责，明确项目源码与本地客户端的边界。
+- [ ] **按 [06-功能包架构.md](06-功能包架构.md) 落地项目结构**：`gosh_core` 总管包 + 各 `gosh_<功能>` 包 + 功能模板/创建工具；划分文档、运行逻辑、场景数据、资源、配置和测试工具的职责，明确项目源码与本地客户端的边界。
 
 - [ ] **建 `.gitignore`**（关键：存档二进制永不进 Git）：
 
@@ -70,7 +70,7 @@ options.txt
 - [ ] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与玩家 `adventure` 模式 兜底。
   - 待核对的配置示例 `instance/config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
 - [ ] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
-  - 旧接口示例：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
+  - 接口：`/function gosh_loadout:api/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
 
 ### 1.4 TACZ: Npcs 阵营 / 配装 / 数值降维（第 2~3 天）
 
@@ -93,7 +93,7 @@ options.txt
 
 ### 1.5 警报最小闭环（第 3~4 天）
 
-- [ ] `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`，计分板持有者 `gosh_alarm`（1/0）。
+- [ ] `gosh_alarm` 包自建 `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`，计分板持有者 `gosh_alarm`（1/0）。
 - [ ] 验证警报触发方式。候选方案为数据包比较相邻两次采样的游戏数据，先排除换槽和换弹导致的误判。
   1. 每 tick 读玩家主手枪 NBT 的 `GunCurrentAmmoCount`，与上一 tick 比，**变小 = 这一 tick 开过枪**；
   2. 检查枪械 `AttachmentMUZZLE.tag.AttachmentId` 是否属于消音器白名单（9 款：wraith / phantom_s1 / ursus / mirage / ptilopsis / sg / socom_rc1 / vulture / knight_qd）；
@@ -102,16 +102,16 @@ options.txt
 - [ ] **幂等**：`alarm_on` 只在 `alarm==0` 时进入 `_alarm_start`；`schedule 20s` 后自动 `alarm_reset`，同名 schedule 会覆盖不叠加。
 - [ ] 切战斗 BGM（素材准备见 3.3）。
 - [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从门外跑进来。
-  - 命令：`/function gosh:chapter1/alarm_on` 手动触发、`/function gosh:chapter1/alarm_reset` 手动复位。
+  - 命令：`/function gosh_alarm:api/alarm_on` 手动触发、`/function gosh_alarm:api/alarm_reset` 手动复位。
   - 在新实例中分别验证正常使用、切换物品、重新装填和重复触发，记录实际结果。
 
 ### 1.6 安全屋接管：进门清场（第 4~5 天）
 
-- [ ] 新增 `gosh:system/clear_scene`：`kill @e[type=tacznpcs:npc,tag=gosh.hostile,tag=!gosh.guard]` —— 只清敌对 NPC，掉落物 / 展示框 / 展示柜 / 守军都不动。
-- [ ] `gosh:tick` 用 `gosh.in_safe` / `gosh.was_safe` 做「进门边沿」检测：本 tick 在屋内、上 tick 不在屋内 → 只调一次 `clear_scene`，不是每 tick 重复清。
+- [ ] 新增 `gosh_enemy:api/clear_scene`：`kill @e[type=tacznpcs:npc,tag=gosh.hostile,tag=!gosh.guard]` —— 只清敌对 NPC，掉落物 / 展示框 / 展示柜 / 守军都不动。
+- [ ] `gosh_hub` 的 tick 入口用 `gosh.in_safe` / `gosh.was_safe` 做「进门边沿」检测：本 tick 在屋内、上 tick 不在屋内 → 只调一次 `gosh_enemy:api/clear_scene`，不是每 tick 重复清。
 - [ ] 验证安全区清理仅影响本场景的敌对 NPC，保留守军、平民、展示实体与掉落物。
 - [ ] 实机验证：从外面走进安全屋 → 提示「场景里残留的敌人已清空」，屋外敌人消失；屋内掉落物 / 柜子 / 守军都在。
-  - 命令：走门即可；手动触发 `/function gosh:system/clear_scene`。
+  - 命令：走门即可；手动触发 `/function gosh_enemy:api/clear_scene`。
 - 阶段一仅验收进门清场和交接，暂缓自动阵亡回档。手动重置关卡须单独验证。每轮每个点位只生成一次，全灭、清场、重载或重登均不补兵。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
@@ -152,15 +152,15 @@ options.txt
 
 ### 2.2 状态机 + 调试跳关（第 6~8 天）
 
-- [ ] 计分板 `gosh.stage`，取值 `0 / 10 / 20 / 30 / 40 / 50`（与 GDD 一致）。
-- [ ] 设计新数据包入口和阶段状态保存方式，区分首次初始化、重载、手动重置和调试跳关。Minecraft 1.20.1 使用 pack_format 15。
+- [ ] 计分板 `gosh.stage`（由 `gosh_chapter` 包持有），取值 `0 / 10 / 20 / 30 / 40 / 50`（与 GDD 一致）。
+- [ ] 按 [06-功能包架构.md](06-功能包架构.md) 设计功能包入口与阶段状态保存方式：`gosh_core` 负责登记与依赖检查，`gosh_chapter` 持有 `chapter_stage`，区分首次初始化、重载、手动重置和调试跳关。Minecraft 1.20.1 使用 pack_format 15。
 - [ ] `goto_XX` 必须做到"一键到位"：传送 + 发对应道具 + 刷对应敌人 + 设 alarm=0 + 设 stage。
 - [ ] **load 函数幂等**：`/reload` 两次不能报"计分板已存在"、不能重复注册。
-- [ ] 验收：`/function gosh:debug/goto_30` 一秒进入货仓外围，状态全对。
+- [ ] 验收：`/function gosh_chapter:api/goto_30` 一秒进入货仓外围，状态全对。
 
 ### 2.3 五类战术互动（第 8~13 天）
 
-按这个顺序做，从简到繁，每做完一个就单独测一遍：
+统一放进 `gosh_interact` 包，按这个顺序做，从简到繁，每做完一个就单独测一遍：
 
 - [ ] **静态车切关**：右键车身 → 校验前置 → 3 秒倒计时 → 引擎音 + 黑屏 → 传送玩家 + 刷新检查点。
 - [ ] **门禁卡开门**：击杀头目/搜后屋拿到 `keycard_warehouse` → 右键刷卡器 → 开门 + 音效。
@@ -172,6 +172,8 @@ options.txt
 - [ ] 验收：连续点击同一个机关，只触发一次效果，进度正确。
 
 ### 2.4 回血 / 急救包 / 补给（第 13~15 天）
+
+统一放进 `gosh_checkpoint` 包：
 
 - [ ] 脱战 6 秒且血量 <50% → 缓慢回到 50%（用 `last_hurt_tick`，别写成无条件回血）。
 - [ ] 急救包：右键 2 秒读条 → 回满 + 包扎音；安全屋发 2 个，每个检查点限补给 1 次。
@@ -300,7 +302,7 @@ options.txt
 2. **NPC 不开枪 / 召唤出来是木头人** → TACZ: Npcs 版本与 TaCZ 版本不匹配；查它的 release notes 里"Update to TACZ x.x.x"，对齐后再测。
 3. **一梭子刷出几十个增援** → 警报逻辑没做幂等；用 `if alarm==0` 包住，或加 1 秒冷却。
 4. **回档后场景变空 / 刷出双份怪** → `reset_checkpoint()` 每 tick 重入；加 `resetting` 标志 + 冷却。
-5. **`/reload` 之后计分板报错或效果翻倍** → `load.mcfunction` 不幂等；先 `remove` 再 `add`。
+5. **`/reload` 之后计分板报错或效果翻倍** → 功能包登记不幂等；`gosh_core` 每次重载重建清单，各包注册函数先 `remove` 再 `add`，连续重载只登记一份。
 6. **冒险模式下右键没反应** → 互动要用 `interaction` 实体或带 tag 的方块，别依赖玩家能放方块。
 7. **天空/地面颜色不对、一直下雨** → 超平坦生物群系不是 `desert`；改预设 + `doWeatherCycle false`。
 8. **两人各改一份 world，合并后地形错乱** → 已发生就只能回滚备份；以后严格"同一时间由一人维护主存档，world 不进 Git"。
@@ -324,3 +326,4 @@ options.txt
 - 视觉与素材：[02-style-guide.md](02-style-guide.md)
 - 玩法与技术：[03-gdd.md](03-gdd.md)
 - 阶段与验收：[04-mvp.md](04-mvp.md)
+- 功能包架构：[06-功能包架构.md](06-功能包架构.md)
