@@ -13,7 +13,8 @@ effect clear @a minecraft:slowness
 
 # 3) 清场：敌对 NPC + 掉落物（只清敌对，别把展示柜里的东西玩了）
 kill @e[type=tacznpcs:npc,tag=gosh.hostile]
-kill @e[type=item,distance=..64]
+execute if entity @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] at @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] run kill @e[type=item,distance=..64]
+execute unless entity @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run kill @e[type=item,distance=..64]
 
 # 4) 回到检查点（优先玩家设的 gosh.checkpoint，否则安全屋门口）
 execute at @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] run tp @a ~ ~ ~
