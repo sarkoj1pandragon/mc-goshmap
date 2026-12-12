@@ -152,9 +152,9 @@ options.txt
 
 ### 2.2 状态机 + 调试跳关（第 6~8 天）
 
-- [ ] 计分板 `gosh.stage`（由 `gosh_chapter` 包持有），取值 `0 / 10 / 20 / 30 / 40 / 50`（与 GDD 一致）。
-- [ ] 按 [06-功能包架构.md](06-功能包架构.md) 设计功能包入口与阶段状态保存方式：`gosh_core` 负责登记与依赖检查，`gosh_chapter` 持有 `chapter_stage`，区分首次初始化、重载、手动重置和调试跳关。Minecraft 1.20.1 使用 pack_format 15。
-- [ ] `goto_XX` 必须做到"一键到位"：传送 + 发对应道具 + 刷对应敌人 + 设 alarm=0 + 设 stage。
+- [ ] 计分板 `chapter_stage`（由 `gosh_chapter` 包持有），取值 `0 / 10 / 20 / 30 / 40 / 50`（与 GDD 一致）。
+- [ ] 按 [06-功能包架构.md](06-功能包架构.md) 设计功能包入口与阶段状态保存方式：`gosh_core` 负责登记与依赖检查，`gosh_chapter` 持有 `chapter_stage`，区分首次初始化、重载、手动重置和调试跳关。其他包只能通过 `gosh_chapter` 的公开接口读写阶段，不直接改其计分板。Minecraft 1.20.1 使用 pack_format 15。
+- [ ] `goto_XX` 必须做到"一键到位"：传送 + 发对应道具 + 刷对应敌人 + 通过公开接口将警报复位并设置阶段。
 - [ ] **load 函数幂等**：`/reload` 两次不能报"计分板已存在"、不能重复注册。
 - [ ] 验收：`/function gosh_chapter:api/goto_30` 一秒进入货仓外围，状态全对。
 
