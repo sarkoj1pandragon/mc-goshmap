@@ -1,18 +1,118 @@
 # GOSH 地图工程
 
-《GOSH》单章沙漠小镇地图的工程仓库。
+《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。当前可以验收起始小屋、汽车旅馆 204 室和整备面板。章节切换与检查点医疗还未接入。
 
-## 目录
+## 选择数据包
 
-- `docs/` — [项目宪法](docs/01-constitution.md)、[风格](docs/02-style-guide.md)、[GDD](docs/03-gdd.md)、[MVP](docs/04-mvp.md)、[行动清单](docs/05-action-plan.md)、[功能包架构](docs/06-功能包架构.md)、[第一章剧情](docs/07-第一章剧情.md) 和 [模组台账](docs/modlist.md)
-- `packs/` — Minecraft Java 1.20.1 数据包。下列五个包已入库，设计文档中的其他玩法包仍在规划中。
-  - `packs/gosh_core/` — **总管包**（必装，负责功能注册、依赖检查与状态汇总）
-  - `packs/gosh_hub/` — **可选起始小屋**（全局设置终端和六槽传送终端，独立于第一章剧情，详见 [packs/gosh_hub/README.md](packs/gosh_hub/README.md)）
-  - `packs/gosh_safehouse/` — **第一章开场安全屋**（汽车旅馆 204 室、悬赏档案、整备墙与补给桌，详见 [packs/gosh_safehouse/README.md](packs/gosh_safehouse/README.md)）
-  - `packs/gosh_loadout/` — **第一章整备**（五选二、配件、补给难度与背包结算，依赖 TaCZ，详见 [packs/gosh_loadout/README.md](packs/gosh_loadout/README.md)）
-  - `packs/gosh_sample/` — **示例功能包**（最小功能包示例与建包参考，验证总管注册、手动启用、可选依赖与双实例隔离，详见 [packs/gosh_sample/README.md](packs/gosh_sample/README.md)）
+| 目录 | 用途 | 联合验收 |
+|---|---|---|
+| [gosh_core](packs/gosh_core/) | 总管，负责注册、依赖检查和状态汇总 | 必装 |
+| [gosh_hub](packs/gosh_hub/README.md) · 1.1 | 独立起始小屋、全局设置和六槽传送 | 装 |
+| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.0 | 第一章开场的 204 室、简报桌、展示墙、补给桌和车门 | 装 |
+| [gosh_loadout](packs/gosh_loadout/README.md) · 1.0 | 双槽整备、补给难度和背包结算 | 装，依赖 TaCZ |
+| [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
-## 安装到世界
+## 1. 准备测试存档
 
-把 `packs/gosh_core`（必装）以及需要的功能包（如 `packs/gosh_hub`、`packs/gosh_safehouse`、`packs/gosh_loadout`、`packs/gosh_sample`）复制到世界存档的 `datapacks/` 下，进入世界执行 `/reload`。
-可通过 `/function gosh_core:api/status` 确认各功能包运行状态；各包具体建造、启用与操作命令详见对应目录内的 README。
+使用允许命令的单人测试世界或**存档副本**。联合验收环境为 Java 17、Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。整备操作会改变背包，请用测试物品。
+
+退出世界，将表中前四个目录从 `packs/` 分别复制到测试存档的 `datapacks/`。同名包完整替换，每个包只留一份。检查路径形如 `datapacks/gosh_core/pack.mcmeta`，无需打包 ZIP。只更新仓库不会同步已安装的副本。
+
+进入世界，在聊天栏逐行执行。等重载完成再查状态。
+
+```mcfunction
+/reload
+/datapack list enabled
+/function gosh_core:api/status
+```
+
+启用列表应包含上述四包。总管清单应各登记一次小屋 1.1、安全屋 2.0、整备 1.0，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+
+## 2. 选择一种场景准备方式
+
+### 已有小屋和 204 室
+
+**跳过建造和重建。** 先靠近小屋，执行以下命令更新门牌和路牌。原位置材质不符的牌子会跳过。
+
+```mcfunction
+/function gosh_hub:api/repair_signs
+```
+
+再靠近 204 室，等待房间区块和锚点加载。旧版房间会自动迁移。执行刷新后稍等片刻再查版本。
+
+```mcfunction
+/function gosh_safehouse:api/refresh_rack
+/data get storage gosh_safehouse:state schema_version
+/function gosh_safehouse:api/tp
+```
+
+预期版本为 `2`，东墙有五个展示位，原建筑与容器内容保留。`refresh_rack` 只请求刷新展示，无法补回已迁移房间里被拆掉的展示框。若找不到锚点，先确认位置和区块加载情况。
+
+### 全新空白世界
+
+**以下命令会覆盖地形、修改世界规则和出生点。** 仅在主世界空白超平坦测试区执行。小屋的 Y 是地板层，204 室的 Y 是站立层。两处相隔 64 格，最后建造的 204 室会设置世界出生点。
+
+```mcfunction
+/gamemode spectator @s
+/tp @s 32 80 0
+```
+
+等待两侧区块加载后逐行执行。确认传送到房间内再切换模式。
+
+```mcfunction
+/function gosh_hub:api/install_default
+/execute positioned 64 65 0 run function gosh_safehouse:api/install
+/function gosh_safehouse:api/tp
+/gamemode adventure @s
+```
+
+## 3. 验收 204 室与整备
+
+在冒险模式下靠近交互点右键，验证实际点击能打开面板。聊天按钮使用 `/trigger`，普通玩家可用。管理命令仍需要权限。
+
+| 检查点 | 操作 | 通过条件 |
+|---|---|---|
+| 简报 | 右键北侧简报桌，选择补给难度 | 收到三页《悬赏档案 #01》，世界难度不变 |
+| 展示墙 | 右键东墙展示位，选择两个不同选项，再选另一槽已有的选项 | 能打开面板，两槽互换且背包无重复发放 |
+| 补给 | 连续右键两次东南角补给桌 | 只补差额。缺少检查点包时可提示医疗不可用 |
+| 车门 | 完成整备后右键门口车辆 | 未装章节包时提示暂不出车，不切关 |
+| 会话 | 打开面板，执行重载，再点击旧按钮 | 旧按钮失效，重新右键可打开，已保存选择保留 |
+
+可在选择前后分别执行以下命令。最后一行读取紧邻的检查结果，期间不要调用其他功能。
+
+```mcfunction
+/function gosh_safehouse:api/status
+/function gosh_loadout:api/status
+/function gosh_loadout:api/check_ready
+/data get storage gosh_protocol:call result
+```
+
+空白进度预期 `ready:0b` 和 `no_loadout`。选择后背包中有匹配的正式配发物品，预期 `ready:1b` 和 `ok`。已有选择但缺少对应物品时为 `missing_in_inventory`。
+
+## 4. 验收起始小屋与传送
+
+在 204 室内执行。小屋菜单和手册使用 `/function`，需要命令权限。
+
+```mcfunction
+/function gosh_hub:api/tp_hub
+/function gosh_hub:api/menu
+/function gosh_hub:api/tp/back
+```
+
+确认门牌为“起始小屋 / START HUB”，分别右键控制台和传送台，检查设置和六槽菜单。执行最后一行前不要再传送，预期回到刚才的 204 室位置。
+
+## 5. 验收可选依赖和重载
+
+站在 204 室东墙旁，逐条执行并观察展示。暂停整备包后应切换为五个原版占位物，重新启用后恢复。重载后检查每个功能包只有一条登记，已选槽位和补给难度保留。退出世界再进入，复查一次。
+
+```mcfunction
+/function gosh_loadout:api/disable
+/function gosh_loadout:api/enable
+/reload
+/function gosh_core:api/status
+/function gosh_loadout:api/status
+```
+
+## 设计与验收文档
+
+[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [模组台账](docs/modlist.md)
