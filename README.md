@@ -1,6 +1,6 @@
 # mc-goshmap
 
-基于 **Minecraft 1.20.1 Forge** 的轻度 Mod 线性剧情射击地图（*Sift Heads* 灵感，美西荒漠赏金猎人）。
+基于 **Minecraft 1.20.1 Forge** 的单人轻度 Mod 线性剧情射击地图（*Sift Heads* 灵感，美西荒漠赏金猎人）。
 
 内容以**模块**形式组织：每个可玩片段是一个独立数据包，能像拼图一样拼进任意世界。
 
@@ -17,12 +17,12 @@ module\                  ← 唯一导入目录：一个子文件夹 = 一个模
   gosh_enemy_boss\       模块：西装接头人（左轮，30 血）
   _template\             新模块骨架（复制它开新功能）
 instance\                ← 实例级资源（跟模块一起拷进客户端）
-  config\                TaCZ / TACZ:Npcs / PlayerRevive / ModernFix
+  config\                TaCZ / TACZ:Npcs / ModernFix
   instance\resourcepacks\gosh_assets   自定义音效
 kubejs\                  KubeJS 脚本（实例用 junction 指向这里）
 docs\                    设计文档、行动清单、坑（bugs.md）
 tools\                   安装 / 审计 / 快照 / 取 mod 脚本
-mods.json                14 个 mod 的清单（Modrinth slug）
+mods.json                默认与可选 Mod 清单（Modrinth slug）
 ```
 
 ## 快速开始
@@ -54,6 +54,7 @@ mods.json                14 个 mod 的清单（Modrinth slug）
 | [docs/03-gdd.md](docs/03-gdd.md) | 玩法循环、敌人与潜行、关卡蓝图、技术架构 |
 | [docs/04-mvp.md](docs/04-mvp.md) | 4 阶段路线图与验收标准 |
 | [docs/05-action-plan.md](docs/05-action-plan.md) | 可执行行动清单 |
+| [docs/06-reserve-plan.md](docs/06-reserve-plan.md) | 预备功能、实施进度与原验收用例 |
 | [docs/bugs.md](docs/bugs.md) | 踩坑与教训（B-001 ~ B-021） |
 | [docs/08-交接清单.md](docs/08-交接清单.md) | **交接/自查总清单（环境→装包→验收→命令→限制）** |
 | [docs/commands.md](docs/commands.md) | 命令速查 |

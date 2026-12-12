@@ -1,7 +1,6 @@
 # ============================================================
-# gosh:system/reset_checkpoint —— 团灭重置（1.6）
+# gosh:system/reset_checkpoint —— 检查点重置（1.6）
 # 调用：/function gosh:system/reset_checkpoint
-# 也可由以后的「全员倒地」检测自动调。
 #
 # 防重入：gosh_state 的 resetting 分数。
 #   进入时置 1，2 秒后由 gosh:system/reset_done 置回 0。

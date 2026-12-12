@@ -307,10 +307,12 @@ for w in worlds:
         ok(f"世界 {w.name} 已挂载安全屋模块")
 
 mods = sorted(p.name for p in (INST / "mods").glob("*.jar"))
-if len(mods) >= 14:
+manifest = load_json(ROOT / "mods.json") or {}
+enabled_count = sum(1 for mod in manifest.get("mods", []) if mod.get("enabled", True))
+if len(mods) >= enabled_count:
     ok(f"实例 mods/ 有 {len(mods)} 个 jar")
 else:
-    warn(f"实例 mods/ 只有 {len(mods)} 个 jar，docs 要求 14 个")
+    warn(f"实例 mods/ 只有 {len(mods)} 个 jar，mods.json 启用了 {enabled_count} 项")
 
 # 配置与实例一致性
 import hashlib

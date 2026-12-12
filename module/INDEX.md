@@ -6,7 +6,8 @@
 
 | 模块 | 文件位置 | 内容 | 入口命令 | 依赖 |
 |---|---|---|---|---|
-| **gosh_safehouse** | `module\gosh_safehouse` | 安全屋（关卡交接点）+ 5 把枪的枪柜 + 补给箱 + 警报 + 检查点重置 + 交接命令 | `/function gosh:module/install` | TaCZ / TACZ: Npcs / PlayerRevive + `instance\config\tacznpc_loadouts.json` + `kubejs\startup_scripts\npc_balance.js` |
+| **gosh_safehouse** | `module\gosh_safehouse` | 安全屋（关卡交接点）+ 5 把枪的枪柜 + 补给箱 + 警报 + 检查点重置 + 交接命令 | `/function gosh:module/install` | TaCZ / TACZ: Npcs + `instance\config\tacznpc_loadouts.json` + `kubejs\startup_scripts\npc_balance.js` |
+| **gosh_safehouse_2** | `module\gosh_safehouse_2` | 荒漠汽车旅馆（宽 15、深 13、室内净高 6），含北侧雨棚、高窗、东墙三个枪柜及客房家具 | `/function gosh_safehouse_2:install` | TaCZ |
 | **gosh_enemy_core** | `module\gosh_enemy_core` | 敌人小队引擎：生成点扫描、潜行外 10 格刷怪、4 人小队、清场/状态 | `/function gosh_enemy_core:install` | 4 个敌兵模块 + TACZ: Npcs |
 | **gosh_enemy_sentry** | `module\gosh_enemy_sentry` | 放哨兵（手枪，26 格索敌，9 血） | `/function gosh_enemy_sentry:spawn` | TACZ: Npcs + 模板 `gosh_raider_sentry` |
 | **gosh_enemy_heavy** | `module\gosh_enemy_heavy` | 重装保安（霰弹 + 铁甲，28 格，20 血） | `/function gosh_enemy_heavy:spawn` | TACZ: Npcs + 模板 `gosh_raider_heavy` |
@@ -51,9 +52,9 @@ Copy-Item module\_template module\gosh_<新功能> -Recurse
 
 | 路径 | 作用 |
 |---|---|
-| `instance\config\` | TaCZ 子弹破坏规则、TACZ: Npcs 模板/势力/结构、PlayerRevive、ModernFix 等配置 |
+| `instance\config\` | TaCZ 子弹破坏规则、TACZ: Npcs 模板/势力/结构、ModernFix 等配置 |
 | `instance\kubejs\` | 服务端/启动脚本（`npc_balance.js` = NPC 打玩家伤害 ×0.4） |
 | `instance\resourcepacks\gosh_assets` | 自定义音效（枪声/警报） |
-| `mods.json` | 14 个 mod 的清单（Modrinth slug，`tools\fetch-mods.ps1` 可复现） |
+| `mods.json` | 默认与可选 Mod 清单（Modrinth slug，`tools\fetch-mods.ps1` 可复现） |
 
 > 客户端实例里的 `kubejs` 目录当前是 junction 指向仓库根目录的 `kubejs\`（游戏运行时被占用，挪不动）。其余实例级资源已归到 `instance\`。

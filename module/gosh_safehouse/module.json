@@ -20,7 +20,7 @@
     "meaning": "放置点脚下那一格地板 = 局部坐标原点，房子/枪柜/警报灯/增援点全部相对它计算"
   },
   "requires": {
-    "mods": ["tacz", "tacz-npcs", "playerrevive"],
+    "mods": ["tacz", "tacz-npcs"],
     "modules": ["gosh_enemy_core", "gosh_enemy_sentry", "gosh_enemy_heavy"],
     "instance": [
       "instance/config/tacznpc_loadouts.json",
