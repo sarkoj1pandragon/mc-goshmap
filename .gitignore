@@ -49,3 +49,4 @@ kubejs/*/example.js
 
 # ---- 发布产物 ----
 dist/
+sift_heads_mc_blueprint.md

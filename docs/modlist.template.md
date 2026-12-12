@@ -17,6 +17,5 @@ powershell -ExecutionPolicy Bypass -File tools\fetch-mods.ps1 -ModsDir "E:\Games
 
 ## 铁律
 
-- 两人必须使用**同一批 jar**：队友复制整个 `mods/` 文件夹，不要各自去 CurseForge 点最新版。
 - 升级任何 Mod 前先提交一次台账，出问题能对比回滚。
 - `WorldEdit` / `Effortless Building` 等开发期 Mod **不写进 mods.json**，只在本地手动放，发布前必删。

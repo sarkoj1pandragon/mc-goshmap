@@ -161,12 +161,9 @@
 
 ---
 
-## 5. 联机测试（4 人）
+## 5. 单人流程测试
 
-1. 主机进游戏后 `Esc → 对局域网开放`（作弊开、模式自选）。
-2. 其他人 `多人游戏 → 直接连接`，输 `192.168.x.x:端口`。
-3. 上线后 `/gamemode survival`，在安全屋集合。
-4. 重点观察：4 人能否同时看到同一批 NPC、子弹命中/击杀是否同步、警报是否对每个人触发、掉落物归属。
+在本地测试世界按[阶段一彩排清单](acceptance/phase1-rehearsal.md)验证。死亡测试用生存模式，检查点重置命令见 §10.2。
 
 ---
 
@@ -199,11 +196,7 @@
 - **创造模式也会扣子弹**：`instance/config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo = true`。
   验收 1.3 时如果一直开枪，弹药会真的减少；嫌麻烦可以先跑 `/function gosh:chapter1/give_kit` 补弹，
   或者把这项改 `false`（改完要重启游戏）。
-- **单人正常死亡，联机/LAN 会进入流血倒地**：`config/playerrevive.json` 里
-  `bleedInSingleplayer = false`，但双人 LAN 测试时被打倒会进入 `bleedTime: 1200`（20 秒）的倒地状态，
-  需要队友救。双人验收前先知道这一点，别以为卡死了。
-- **玩家之间会误伤**：`tacz-common.toml` 的 `IgnoreTeamFriendlyFire = false`，双人同屋开枪可能打到队友；
-  需要关掉的话把这项改 `true`。
+
 ## 9. 枪械工作台「做不出东西」怎么查（2026-12-11 反编译确认）
 
 工作台（`tacz:gun_smith_table`）的制造逻辑在 `GunSmithTableMenu.doCraft`，三个关键事实：
@@ -223,7 +216,7 @@
 | 造出来了但找不到 | 成品掉在脚下 | 低头看/`/kill @e[type=item]` 前的掉落物 |
 
 材料参考（实读 `data/tacz/recipes/gun/*.json`）：M700 = 45 铁 + 4 金 + 1 钻；AK47 = 38 铁 + 6 青金石 + 10 原木；MP5A5 = 36 铁 + 4 青金石；M870 = 25 铁 + 12 原木；M9A4 = 16 铁。
-## 10. 1.5 警报 / 1.6 团灭重置 / 安全屋自动生成（2026-12-11）
+## 10. 1.5 警报 / 1.6 检查点重置 / 安全屋自动生成（2026-12-11）
 
 ### 10.1 警报（1.5）
 
@@ -238,16 +231,14 @@
 - 消音器白名单共 9 款，换了枪包版本要同步改 `alarm_tick.mcfunction` 里的 `if data entity` 行。
 - 触发后 20 秒自动复位；`schedule` 同名会覆盖，连开 30 枪也只会刷 3 个增援。
 
-### 10.2 团灭重置（1.6）
+### 10.2 检查点重置（1.6）
 
 | 命令 | 作用 |
 | :--- | :--- |
-| `/function gosh:system/reset_checkpoint` | 全队回检查点、清怪、清掉落、警报复位、按 stage 重刷敌军 |
+| `/function gosh:system/reset_checkpoint` | 玩家回检查点、清怪、清掉落、警报复位、按 stage 重刷敌军 |
 | `/data get storage gosh:state` | 看当前 `stage`（0 = 安全屋） |
 
 - 防重入：`gosh_state` 的 `resetting` 分为 1 时再调用只提示；2 秒后 `reset_done` 解锁。
-- **已知缺口**：PlayerRevive 2.0.31 没有命令、也没有对外「强制拉起」接口，`force revive` 这一步做不到；
-  倒地玩家只能等队友拉起或自行放弃。要补的话得写一个小 KubeJS/Forge 插件直接操作 `IBleeding`。
 
 ### 10.3 安全屋生成脚本（随玩家手改自动同步）
 

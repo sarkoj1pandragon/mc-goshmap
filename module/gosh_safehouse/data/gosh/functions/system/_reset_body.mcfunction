@@ -15,8 +15,7 @@ effect clear @a minecraft:slowness
 kill @e[type=tacznpcs:npc,tag=gosh.hostile]
 kill @e[type=item,distance=..64]
 
-# 4) 全队回到检查点（暂定安全屋中心；多人先叠一下，到位后自己走开）
-#    TODO：3 人以上再按玩家序号分固定落点
+# 4) 回到安全屋锚点
 execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run tp @a ~0.5 ~1.0 ~0.5
 
 # 5) 清空警报与临时标记，避免上一局的枪声残留

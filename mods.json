@@ -4,14 +4,12 @@
   "mods": [
     { "slug": "timeless-and-classics-zero", "group": "核心", "note": "TaCZ 枪械本体" },
     { "slug": "tacz-npcs", "group": "核心", "note": "持枪敌方 NPC" },
-    { "slug": "playerrevive", "group": "核心", "note": "联机倒地救援" },
     { "slug": "kubejs", "group": "核心", "note": "脚本逻辑" },
 
     { "slug": "playeranimator", "group": "前置", "note": "TaCZ 前置" },
     { "slug": "cloth-config", "group": "前置", "note": "TaCZ 前置" },
     { "slug": "geckolib", "group": "前置", "note": "TACZ: Npcs 前置" },
     { "slug": "smartbrainlib", "group": "前置", "note": "TACZ: Npcs 前置" },
-    { "slug": "creativecore", "group": "前置", "note": "PlayerRevive 前置" },
     { "slug": "architectury-api", "group": "前置", "note": "KubeJS 前置" },
     { "slug": "rhino", "group": "前置", "note": "KubeJS 前置" },
 

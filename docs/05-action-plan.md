@@ -1,18 +1,19 @@
 # 行动清单（Action Plan）
 
 > 本文档把 [01-constitution.md](01-constitution.md) / [02-style-guide.md](02-style-guide.md) / [03-gdd.md](03-gdd.md) / [04-mvp.md](04-mvp.md) 四份设计**翻译成可执行步骤**：每一步都有「做什么 / 怎么做 / 怎么算做完」。
+> 本轮按单人流程验收。暂缓项目及原测试用例见[预备功能文档](06-reserve-plan.md) RP-3、RP-4。
 > 原则：**一次只推进一个阶段，上一阶段的验收没过，不碰下一阶段的东西。**
 
-**怎么用**：按章节从上往下做，勾选 `[ ]`。卡住了先查第 9 节「卡关救援」，再查第 10 节「风险清单」。
+**怎么用**：按章节从上往下做，勾选 `[ ]`。卡住了先查第 9 节「常见问题排查」，再查第 10 节「风险清单」。
 
 ---
 
 ## 0. 开工前 30 分钟（今天就能做完）
 
 - [ ] **装 Java 17**（Temurin/Microsoft OpenJDK 17 均可）。1.20.1 不支持 Java 21+ 开 Forge，先确认 `java -version` 输出 17。
-- [ ] **装启动器**（Prism Launcher 或 HMCL 均可，推荐 Prism：方便复制实例、导出整合包、给两个人发同一份环境）。
+- [ ] **装启动器**（Prism Launcher 或 HMCL 均可，推荐 Prism：方便复制实例、导出整合包）。
 - [ ] **建一个专用实例** `mc-goshmap-dev`，Minecraft **1.20.1 + Forge 47.x**（47.3.x 稳定版即可，写进 `docs/modlist.md` 后不再随便升级）。
-- [ ] **内存分配**：客户端 4G、专用服务端 4~6G（2~3 人足够；别再往上加，GC 反而卡）。
+- [ ] **内存分配**：客户端先分配 4 GB。
 - [ ] **补齐仓库骨架**（现在只有 docs）：
 
 ```
@@ -21,9 +22,9 @@ mc-goshmap/
 ├─ kubejs/               # KubeJS 脚本（server_scripts / startup_scripts / client_scripts / assets）
 ├─ module/gosh_safehouse/   # 数据包：状态机、调试跳关、刷怪、检查点
 ├─ instance/resourcepacks/gosh_assets/ # 皮肤、物品贴图、音效、BGM
-├─ config/               # 双方共用的配置快照（tacz / tacznpcs / playerrevive 等）
+├─ config/               # 双方共用的配置快照（tacz / tacznpcs 等）
 ├─ backups/              # world 定时备份（不进 Git）
-└─ README.md             # 改成"怎么装、怎么联机、怎么开玩"
+└─ README.md             # 改成"怎么装、怎么开玩"
 ```
 
 - [ ] **建 `.gitignore`**（关键：存档二进制永不进 Git）：
@@ -39,9 +40,9 @@ screenshots/
 options.txt
 ```
 
-- [ ] **建 `docs/modlist.md`**：一张表锁定版本，列 `用途 | Mod 名 | jar 文件名 | 版本 | 下载页 | 双端/仅客户端 | 依赖`。**每加一个 Mod 就填一行**，这是全项目最重要的防翻车台账。
+- [ ] **建 `docs/modlist.md`**：一张表锁定版本，列 `用途 | Mod 名 | jar 文件名 | 版本 | 下载页 | 依赖`。**每加一个 Mod 就填一行**，这是全项目最重要的防翻车台账。
 - [ ] **约定分支**：`main` 永远可跑；每个阶段收尾打 tag（`phase1-done`、`phase2-done`…）。两人各自开 `feat/xxx` 分支，避免同时改 `kubejs/` 同一个文件。
-- [ ] **约定存档备份**：每次下线前房主把 `world/` 压成 `backups/world_YYYYMMDD_HHMM.zip`。**`world/` 绝不允许两人各存一份再合并。**
+- [ ] **约定存档备份**：每次退出世界后把 `world/` 压成 `backups/world_YYYYMMDD_HHMM.zip`。**`world/` 绝不允许两人各存一份再合并。**
 
 ---
 
@@ -59,29 +60,25 @@ options.txt
 | 加载器 | Forge 1.20.1 47.x | 锁定版本 |
 | 枪械 | **TaCZ**（1.20.1 Forge `1.x` LTS，当前 1.2.0）+ PlayerAnimator + Cloth Config | 1.x 系列是 1.20.1 长期支持线 |
 | 敌方 NPC | **TACZ: Npcs** 2.x + GeckoLib + SmartBrainLib | 版本必须能对上 TaCZ（见 9.2） |
-| 联机容错 | **PlayerRevive** + CreativeCore | |
 | 脚本 | **KubeJS** 2001.6.x + Architectury | 1.20.1 用 2001.x 分支 |
-| 优化 | Embeddium + ModernFix + FerriteCore | 纯客户端/双端按各自说明 |
+| 优化 | Embeddium + ModernFix + FerriteCore | 按各自说明安装 |
 
 - [ ] 单人能进世界、能开一枪、能 `/give` 一把 TaCZ 枪。
-- [ ] 专用服务端能起、客户端能连、日志无 `Missing or unsupported` 报错。
 - [ ] 把实际 jar 名和版本全部填进 `docs/modlist.md`。
 
-### 1.2 双人联机通路（第 1 天，和 1.1 并行）
+### 1.2 单人启动检查
 
-- [ ] 选方案：**方案 A 局域网**（一人开世界 → 对局域网开放，适合快速试玩）；**方案 B 专用服务端**（推荐，world 固定、好备份、好回档）。
-- [ ] **两份客户端 Mods 目录必须完全一致**（用同一个实例导出 zip 发给对方，别各自去下）。
-- [ ] 验收：两人互相看得见、同时开枪不卡顿、退出重进进度不丢、A 掉线 B 不受影响。
+- [ ] 打开本地测试世界，退出再进入，检查存档和数据包能否正常加载。
 
 ### 1.3 TaCZ 枪械池 + 关闭方块破坏（第 2 天）
 
 - [x] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
   - 定为：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_wraith`，手枪能装的消音器只有 mirage/ptilopsis/wraith 三款）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
-- [x] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；删枪包文件会导致联机校验失败，也会给后续更新添麻烦。
+- [x] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；保留完整枪包方便后续更新。
   - 展示点：`5 1 -3` / `5 1 -1` / `5 1 1` 三个 `tacz:gun_display_case[facing=west]`（柜内 5 把枪），`-5 1 -3` / `-5 1 0` / `-5 1 3` 三块 `tacz:gun_pegboard[facing=east]`（挂板留空当装饰）。
 - [x] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
   - 配件值是完整 ItemStack：`AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}`。
-- [x] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与全服 `adventure` 兜底。
+- [x] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与玩家 `adventure` 模式 兜底。
   - 实测 `instance/config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
 - [x] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
   - 脚本：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
@@ -139,7 +136,7 @@ options.txt
 - [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从门外跑进来。
   - 命令：`/function gosh:chapter1/alarm_on` 手动触发、`/function gosh:chapter1/alarm_reset` 手动复位。
   - ⚠ 注意：警报靠「弹匣差分」检测，`instance/config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo=true`（创造模式也扣弹），
-    所以创造模式也能测警报；但**创造模式玩家不掉血**，测「被打死/团灭重置」必须切生存。
+    所以创造模式也能测警报；但**创造模式玩家不掉血**，测「阵亡回档」必须切生存。
 
 > **2026-12-11 实现说明（1.5）**
 > - 为什么不用计划里写的 KubeJS 事件：`ForgeEvents`（TaCZ 的 `GunFireEvent` 就在这里）只能挂在 startup 脚本，
@@ -147,34 +144,33 @@ options.txt
 >   弹匣差分是纯原版命令，出问题必定在 `latest.log` 里有红字，可调试性好得多。
 > - 已知误判：换枪 / 换弹那一 tick 弹数可能变小 → 理论上有极小概率误报警；靠「48 格内有敌人」+ 20 秒复位兜底。
 
-### 1.6 倒地拉起 + 团灭重置（第 4~5 天）
+### 1.6 单人阵亡与检查点重置（第 4~5 天）
 
-- [x] PlayerRevive 已装（`PlayerRevive_FORGE_v2.0.31`），倒地/拉起是 mod 原生能力，本轮没改。
 - [x] 写 `reset_checkpoint()`（数据包函数，方便 `/function` 直接调）：
-  1. ~~先 `force revive` 所有倒地者~~ → **做不到**：PlayerRevive 2.0.31 没有命令、也没有对外的「强制拉起」入口（已查 jar，只有 `IBleeding` capability）。暂时靠队友拉起或自行放弃；
-  2. `tp` 全员到检查点 `0.5 1.0 0.5`（多人先叠一起，TODO 3 人以上分落点）；
+  1. 恢复血量并清除负面状态。
+  2. 将玩家传送回安全屋锚点。
   3. `kill` 敌对 NPC + 64 格内 `item`；
   4. 警报复位（灯恢复、`alarm=0`）、清空 `fired/silent/ammo_prev` 临时分；
   5. 按 `storage gosh:state {stage:0}` 调 `gosh:chapter1/spawn_stage0` 重刷敌军。
 - [x] **加防重入**：`resetting` 分 + `schedule 2s` 后由 `gosh:system/reset_done` 解锁；期间再调只提示、不刷怪。
-- [ ] 验收：单人死一次 → 回到检查点、怪重新出现；两人同时倒地 → 只重置一次、不刷双份（**需实机**）。
+- [ ] 实机验证阵亡后能回到检查点，敌人恢复，2 秒内重复调用不会生成第二批敌人。
   - 命令：`/function gosh:system/reset_checkpoint`。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
 
-- [ ] 2 人进超平坦空地，**5 分钟内**连续演示：拿枪 → 消音狙杀 1 怪不报警 → 无消音开枪拉警报刷 3 增援 → 1 人倒地被拉起 → 2 人故意全灭后场景完美复原。
+- [ ] 单人在超平坦空地上，**5 分钟内**完成整备、潜行、触发警报和 3 名增援、阵亡回档。确认场景复原且敌人只刷新一次。
 - [ ] 录屏存档（`backups/` 同级放 `videos/`），后面每次回归测试对比。
 - [ ] 打 tag `phase1-done`。**没过就别开始搭场景。**
 
-### 1.8 交付验收（2026-12-11，自动化部分已过）
+### 1.8 交付验收（2026-12-11 历史记录）
 
 - [x] `tools/phase1_audit.py` 全绿：**19 项通过 / 0 失败**（pack_format=15、load/tick 标签、
   28 个 mcfunction 的括号与函数引用、枪/配件/弹药/方块 id、4 张配装战利品表、7 个 NPC 模板→
-  战利品表、势力名、KubeJS 语法、实例 mods 14 个、4 份 config 与实例逐字节一致）。
+  战利品表、势力名、KubeJS 语法、当时实例 mods 14 个、4 份 config 与实例逐字节一致）。
 - [x] 交付前修掉两处：`default` 模板的 `opposed` 引用了不存在的势力 `monster`
   → `tacznpc_factions.json` 新增 `monsters` 势力并改指它；`default` 的 `primary` 多了个 `%`
   （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。
-- [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、PlayerRevive 倒地/拉起、展示柜与枪口火焰渲染、
+- [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、展示柜与枪口火焰渲染、
   KubeJS 控制台日志。
 - 启动前必做：① 世界建好后把数据包挂进去 —— `tools\install_module.ps1 -World "<世界名>"`；
   ② **完全重启客户端**，让 `kubejs/startup_scripts/npc_balance.js` 生效（只 `/reload` 加载不到 startup 脚本）。
@@ -223,21 +219,20 @@ module/gosh_safehouse/
 
 按这个顺序做，从简到繁，每做完一个就单独测一遍：
 
-- [ ] **静态车切关**：右键车身 → 校验前置 → 3 秒倒计时 → 引擎音 + 黑屏 → **全员**传送 + 刷新检查点。
-  - 联机关键：用 `@a` 而不是 `@p`；传送前先确认没有人在倒地状态。
+- [ ] **静态车切关**：右键车身 → 校验前置 → 3 秒倒计时 → 引擎音 + 黑屏 → 传送玩家 + 刷新检查点。
 - [ ] **门禁卡开门**：击杀头目/搜后屋拿到 `keycard_warehouse` → 右键刷卡器 → 开门 + 音效。
 - [ ] **配电箱断电**：右键 → 关部分照明 + 标记 `power_cut=1` → 后续增援数量减半。
-- [ ] **C4 破门**：右键安放 → 5 秒嘀嘀 + 全员提示远离 → 爆破开墙 + 立即拉警报。
+- [ ] **C4 破门**：右键安放 → 5 秒嘀嘀 + 提示玩家远离 → 爆破开墙 + 立即拉警报。
   - 注意：C4 是"必定转火拼"的设计，别让它变成无声开门。
 - [ ] **账本拾取**：右键桌面 → 获得 `intel_briefcase` → 无线电提示撤离 → 后门皮卡可用。
 - [ ] 每个互动都做**重复右键保护**（冷却 1~2 秒 / 状态位判断），防止刷双份道具、重复传送。
-- [ ] 验收：两人各点一次同一个机关，效果只发生一次，两人状态一致。
+- [ ] 验收：连续点击同一个机关，只触发一次效果，进度正确。
 
 ### 2.4 回血 / 急救包 / 补给（第 13~15 天）
 
 - [ ] 脱战 6 秒且血量 <50% → 缓慢回到 50%（用 `last_hurt_tick`，别写成无条件回血）。
-- [ ] 急救包：右键 2 秒读条 → 回满 + 包扎音；安全屋每人发 2 个，检查点补给箱每人限 1 次。
-- [ ] 弹药补给箱：与急救包同机制，用 `per_player_flag` 记录"本检查点已领"。
+- [ ] 急救包：右键 2 秒读条 → 回满 + 包扎音；安全屋发 2 个，每个检查点限补给 1 次。
+- [ ] 弹药补给箱：与急救包同机制，记录本检查点是否已领取。
 - [ ] 验收：打完一波躲掩体 6 秒开始回血、回不满；急救包能回满；补给箱不能刷。
 
 ### 2.5 双路线全流程验收（第 15~19 天）
@@ -285,15 +280,10 @@ module/gosh_safehouse/
 
 ## 4. Phase 4：压测、平衡、打包（第 34~38 天）
 
-### 4.1 三组回归测试（必须全跑）
+### 4.1 两组单人回归测试（必须全跑）
 
 - [ ] **用例 1 单人纯潜行**：全程消音 + 断电通关。查：弹药够不够、急救包够不够、单人阵亡回档是否正确。
 - [ ] **用例 2 单人硬刚**：全程不装消音，吃满所有警报与增援。查：掩体布局能不能活、血量容错是否爽而不虐。
-- [ ] **用例 3 2~3 人乱打**（专治软锁）：
-  - [ ] 一人掉队时另一人点车切关 → 掉队者是否被一起带走；
-  - [ ] 两人同时倒地 → 是否只重置一次；
-  - [ ] 多人同时狂点门禁/C4/武器架 → 是否刷双份道具；
-  - [ ] 一人在倒地状态下被切关 → 是否卡死。
 
 ### 4.2 平衡收尾
 
@@ -306,8 +296,8 @@ module/gosh_safehouse/
 - [ ] 移除开发工具：`WorldEdit`、`Effortless Building`（以及任何只用于建造的 Mod）。
 - [ ] 清 `config/`：删掉本地路径、调试开关、测试用刷怪配置。
 - [ ] 重置存档：清测试掉落物与玩家背包，`chapter_stage = 0`，出生点 = 204 室，默认 `adventure`。
-- [ ] 导出整合包（`.mrpack` 或 zip）+ 预设 `world/` + 玩家《游玩说明》（配置要求、联机方式、按键、卡关提示）。
-- [ ] 装一遍"干净机器"验证：新实例导入整合包 → 双击进服 → 能直接开玩。
+- [ ] 导出整合包（`.mrpack` 或 zip）+ 预设 `world/` + 玩家《游玩说明》（配置要求、存档入口、按键、卡关提示）。
+- [ ] 装一遍"干净机器"验证：新实例导入整合包 → 打开本地存档 → 能直接开玩。
 - [ ] 打 tag `v1.0`，写 README 发布说明。
 
 ---
@@ -320,11 +310,11 @@ module/gosh_safehouse/
 | W2~W3 | 场景 0/1 灰盒 + 状态机 + 前三个互动 | 每次收工 push + 备份 world |
 | W3~W4 | 场景 2 灰盒 + 全部互动 + 双路线验收 | tag `phase2-done` |
 | W4~W5 | 精装 + 素材音频 | 每场景精装后跑一遍全流程 |
-| W6 | 三组回归 + 打包 | tag `v1.0` |
+| W6 | 两组单人回归 + 打包 | tag `v1.0` |
 
 **每日例行（15 分钟）**：
-- 开工：`git pull` → 恢复/启动服务端 → 确认 `stage` 与测试点。
-- 收工：`git add/commit/push` → 房主压缩 `world/` 到 `backups/` → 在 `docs/bugs.md` 记今天发现的问题。
+- 开工：`git pull` → 打开测试世界 → 确认 `stage` 与测试点。
+- 收工：`git add/commit/push` → 退出世界后压缩 `world/` 到 `backups/` → 在 `docs/bugs.md` 记今天发现的问题。
 
 ---
 
@@ -339,7 +329,7 @@ module/gosh_safehouse/
 5. NPC 皮肤 6~8 张 → 4 张（普通兵复用、头目单独一张）。
 6. 场景 1 广告牌 → 改用水塔（更好搭、视野一样好）。
 
-**绝对不砍**：状态机、检查点重置、联机全员同步、数值降维。这四样砍了就不是"能玩的地图"，是"会卡死的 demo"。
+**必须保留**：状态机、检查点重置、数值降维。
 
 ---
 
@@ -347,10 +337,10 @@ module/gosh_safehouse/
 
 | 门禁 | 通过标准 |
 | :--- | :--- |
-| G1 技术 | 5 分钟演示：拿枪→消音杀不报警→无消音拉警报刷 3 援→倒地拉起→团灭完美复原 |
+| G1 技术 | 5 分钟演示：拿枪→消音杀不报警→无消音拉警报刷 3 援→单人阵亡→回到检查点并复原场景 |
 | G2 灰盒 | 不看调试指令，两条路线各连打 2 遍，20~30 分钟，无卡关 |
 | G3 精装 | 不开光影、核显可跑，三场景风格统一，音画反馈齐全 |
-| G4 发布 | 三组回归全过，干净实例导入即玩，Mod ≤25 |
+| G4 发布 | 两组单人回归全过，干净实例导入即玩，Mod ≤25 |
 
 ---
 
@@ -361,16 +351,16 @@ module/gosh_safehouse/
 
 ---
 
-## 9. 卡关救援（大概率会遇到的 8 个坑）
+## 9. 常见问题排查
 
-1. **进服报 Mod 列表不一致** → 两人客户端 `mods/` 必须逐字节一致；用同一份实例 zip 分发。
+1. **本地世界加载报缺少 Mod** → 对照 `mods.json` 中启用的条目和下载台账核对实例。
 2. **NPC 不开枪 / 召唤出来是木头人** → TACZ: Npcs 版本与 TaCZ 版本不匹配；查它的 release notes 里"Update to TACZ x.x.x"，对齐后再测。
 3. **一梭子刷出几十个增援** → 警报逻辑没做幂等；用 `if alarm==0` 包住，或加 1 秒冷却。
-4. **团灭后场景变空 / 刷出双份怪** → `reset_checkpoint()` 每 tick 重入；加 `resetting` 标志 + 冷却。
+4. **回档后场景变空 / 刷出双份怪** → `reset_checkpoint()` 每 tick 重入；加 `resetting` 标志 + 冷却。
 5. **`/reload` 之后计分板报错或效果翻倍** → `load.mcfunction` 不幂等；先 `remove` 再 `add`。
 6. **冒险模式下右键没反应** → 互动要用 `interaction` 实体或带 tag 的方块，别依赖玩家能放方块。
 7. **天空/地面颜色不对、一直下雨** → 超平坦生物群系不是 `desert`；改预设 + `doWeatherCycle false`。
-8. **两人各改一份 world，合并后地形错乱** → 已发生就只能回滚备份；以后严格"只有房主开服，world 不进 Git"。
+8. **两人各改一份 world，合并后地形错乱** → 已发生就只能回滚备份；以后严格"同一时间由一人维护主存档，world 不进 Git"。
 
 ---
 
@@ -378,9 +368,7 @@ module/gosh_safehouse/
 
 | 风险 | 影响 | 应对 |
 | :--- | :--- | :--- |
-| TaCZ 联机弹道/命中不同步 | 狙击关判定玄学 | Phase 1 就用两人实测爆头，别等精装后 |
 | 25 Mod 上限被装饰挤爆 | 打包超限、加载变慢 | 装饰 Mod 按场景需要临时加，发布前评审 |
-| 联机写逻辑 bug（只测单人） | 团灭软锁 | 每个机关做完立刻双人测，不留到最后 |
 | 精装返工 | 最烧时间 | 白盒必须先"玩爽"，样板间先定调 |
 | 音频版权 | 无法公开发布 | 只用 CC0/免版权，台账记来源 URL |
 | 一个人扛两个角色 | 进度崩 | 先做完整流程再补美术；砍装饰不砍系统 |

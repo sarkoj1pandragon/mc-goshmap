@@ -3,7 +3,7 @@
 一个可「拼」进任意世界的模块：在你站的位置拼出一间安全屋（含枪柜、补给箱、工作台）和 3 名守卫，并挂上警报与检查点重置。
 
 - 入口命令：`/function gosh:module/install`
-- 依赖：TaCZ、TACZ: Npcs、PlayerRevive（见 `module.json` 的 `requires`）
+- 依赖：TaCZ、TACZ: Npcs（见 `module.json` 的 `requires`）
 - 占地：以放置点脚下那格地板为原点，局部 `x -6..6`、`y 0..6`、`z -6..6`
 
 ## 装进世界
