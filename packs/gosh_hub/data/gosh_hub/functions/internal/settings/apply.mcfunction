@@ -2,9 +2,9 @@ execute if score #gosh gosh.cfg.time matches 0 run time set day
 execute if score #gosh gosh.cfg.time matches 1 run time set noon
 execute if score #gosh gosh.cfg.time matches 2 run time set 12000
 execute if score #gosh gosh.cfg.time matches 3 run time set 18000
-execute if score #gosh gosh.cfg.wx matches 0 run weather clear 999999
-execute if score #gosh gosh.cfg.wx matches 1 run weather rain 999999
-execute if score #gosh gosh.cfg.wx matches 2 run weather thunder 999999
+execute if score #gosh gosh.cfg.wx matches 0 run weather clear
+execute if score #gosh gosh.cfg.wx matches 1 run weather rain
+execute if score #gosh gosh.cfg.wx matches 2 run weather thunder
 execute if score #gosh gosh.cfg.diff matches 0 run difficulty peaceful
 execute if score #gosh gosh.cfg.diff matches 1 run difficulty easy
 execute if score #gosh gosh.cfg.diff matches 2 run difficulty normal

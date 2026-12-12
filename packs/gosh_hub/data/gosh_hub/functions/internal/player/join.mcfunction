@@ -1,5 +1,5 @@
 scoreboard players set @s gosh.joined 1
-function gosh_hub:internal/player/book
+execute if score #gosh gosh.cfg.wel matches 1 run function gosh_hub:internal/player/book
 execute if score #gosh gosh.cfg.wel matches 1 run title @s times 10 80 20
 execute if score #gosh gosh.cfg.wel matches 1 run title @s title {"text":"GOSH","color":"gold","bold":true}
 execute if score #gosh gosh.cfg.wel matches 1 run title @s subtitle {"text":"荒漠起始小屋 · 右键终端开始","color":"gray"}

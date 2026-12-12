@@ -1,0 +1,2 @@
+execute if block ~ ~4 ~6 minecraft:dark_oak_wall_sign run data merge block ~ ~4 ~6 {front_text:{messages:['{"text":"GOSH","color":"gold","bold":true}','{"text":"起始小屋","color":"white"}','{"text":"START HUB","color":"gray"}','""'],color:"brown",has_glowing_text:1b},is_waxed:1b}
+execute if block ~3 ~1 ~11 minecraft:oak_sign run data merge block ~3 ~1 ~11 {front_text:{messages:['{"text":"GOSH","color":"gold","bold":true}','{"text":"66号公路","color":"gray"}','{"text":"起始小屋","color":"white"}','{"text":"设置 · 传送","color":"dark_gray"}'],color:"brown",has_glowing_text:1b},is_waxed:1b}

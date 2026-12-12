@@ -1,4 +1,4 @@
-fill ~-12 ~ ~-10 ~12 ~ ~12 minecraft:sand
+fill ~-12 ~ ~-10 ~12 ~ ~12 minecraft:sandstone
 setblock ~-11 ~ ~-8 minecraft:cut_sandstone
 setblock ~-11 ~ ~11 minecraft:cut_sandstone
 setblock ~-10 ~ ~-8 minecraft:cut_sandstone
@@ -85,18 +85,18 @@ setblock ~-11 ~ ~10 minecraft:cut_sandstone
 setblock ~11 ~ ~10 minecraft:cut_sandstone
 setblock ~-11 ~ ~11 minecraft:cut_sandstone
 setblock ~11 ~ ~11 minecraft:cut_sandstone
-setblock ~-9 ~ ~-6 minecraft:red_sand
+setblock ~-9 ~ ~-6 minecraft:red_sandstone
 setblock ~-7 ~ ~9 minecraft:coarse_dirt
-setblock ~-4 ~ ~7 minecraft:red_sand
+setblock ~-4 ~ ~7 minecraft:red_sandstone
 setblock ~2 ~ ~-7 minecraft:coarse_dirt
-setblock ~5 ~ ~9 minecraft:red_sand
+setblock ~5 ~ ~9 minecraft:red_sandstone
 setblock ~8 ~ ~-5 minecraft:coarse_dirt
-setblock ~9 ~ ~5 minecraft:red_sand
-setblock ~-10 ~ ~2 minecraft:gravel
+setblock ~9 ~ ~5 minecraft:red_sandstone
+setblock ~-10 ~ ~2 minecraft:andesite
 setblock ~10 ~ ~-2 minecraft:coarse_dirt
-setblock ~-3 ~ ~-7 minecraft:red_sand
-setblock ~4 ~ ~-6 minecraft:gravel
-setblock ~7 ~ ~-7 minecraft:red_sand
+setblock ~-3 ~ ~-7 minecraft:red_sandstone
+setblock ~4 ~ ~-6 minecraft:andesite
+setblock ~7 ~ ~-7 minecraft:red_sandstone
 fill ~-26 ~ ~12 ~26 ~ ~12 minecraft:gray_concrete
 fill ~-26 ~ ~21 ~26 ~ ~21 minecraft:gray_concrete
 fill ~-26 ~ ~13 ~26 ~ ~20 minecraft:black_concrete
@@ -148,18 +148,28 @@ setblock ~-11 ~1 ~3 minecraft:stripped_spruce_log[axis=x]
 setblock ~-9 ~1 ~3 minecraft:stripped_spruce_log[axis=x]
 setblock ~-10 ~1 ~4 minecraft:stripped_spruce_log[axis=z]
 setblock ~9 ~1 ~9 minecraft:hay_block[axis=y]
-setblock ~10 ~1 ~9 minecraft:hay_block[axis=y]
+setblock ~8 ~1 ~9 minecraft:hay_block[axis=y]
 setblock ~9 ~2 ~9 minecraft:hay_block[axis=x]
-setblock ~-9 ~1 ~8 minecraft:cactus
-setblock ~9 ~1 ~-4 minecraft:cactus
-setblock ~-9 ~1 ~-6 minecraft:cactus
-setblock ~8 ~1 ~7 minecraft:cactus
-setblock ~-10 ~1 ~6 minecraft:cactus
-setblock ~-8 ~1 ~10 minecraft:dead_bush
+execute unless block ~-8 ~-1 ~8 minecraft:air run setblock ~-8 ~ ~8 minecraft:sand
+execute if block ~-8 ~ ~8 minecraft:sand run setblock ~-8 ~1 ~8 minecraft:cactus
+execute unless block ~9 ~-1 ~-4 minecraft:air run setblock ~9 ~ ~-4 minecraft:sand
+execute if block ~9 ~ ~-4 minecraft:sand run setblock ~9 ~1 ~-4 minecraft:cactus
+execute unless block ~-9 ~-1 ~-6 minecraft:air run setblock ~-9 ~ ~-6 minecraft:sand
+execute if block ~-9 ~ ~-6 minecraft:sand run setblock ~-9 ~1 ~-6 minecraft:cactus
+execute unless block ~8 ~-1 ~7 minecraft:air run setblock ~8 ~ ~7 minecraft:sand
+execute if block ~8 ~ ~7 minecraft:sand run setblock ~8 ~1 ~7 minecraft:cactus
+execute unless block ~-10 ~-1 ~-2 minecraft:air run setblock ~-10 ~ ~-2 minecraft:sand
+execute if block ~-10 ~ ~-2 minecraft:sand run setblock ~-10 ~1 ~-2 minecraft:cactus
+setblock ~-7 ~ ~9 minecraft:terracotta
+setblock ~-7 ~1 ~9 minecraft:dead_bush
+setblock ~8 ~ ~8 minecraft:terracotta
 setblock ~8 ~1 ~8 minecraft:dead_bush
+setblock ~-10 ~ ~ minecraft:terracotta
 setblock ~-10 ~1 ~ minecraft:dead_bush
+setblock ~10 ~ ~-6 minecraft:terracotta
 setblock ~10 ~1 ~-6 minecraft:dead_bush
-setblock ~-6 ~1 ~11 minecraft:dead_bush
+setblock ~-6 ~ ~9 minecraft:terracotta
+setblock ~-6 ~1 ~9 minecraft:dead_bush
 setblock ~-12 ~1 ~-4 minecraft:sandstone
 setblock ~-11 ~1 ~-4 minecraft:smooth_sandstone
 setblock ~-11 ~1 ~-5 minecraft:sandstone
@@ -168,4 +178,4 @@ setblock ~-11 ~2 ~-4 minecraft:smooth_sandstone
 setblock ~12 ~1 ~-3 minecraft:sandstone
 setblock ~11 ~1 ~-3 minecraft:smooth_sandstone
 setblock ~12 ~1 ~-2 minecraft:terracotta
-setblock ~3 ~1 ~11 minecraft:oak_sign[rotation=0]{front_text:{messages:["{\"text\":\"GOSH\",\"color\":\"gold\",\"bold\":true}","{\"text\":\"起始小屋\",\"color\":\"white\"}","{\"text\":\"66号公路\",\"color\":\"gray\"}","{\"text\":\"→ SAFEHOUSE\",\"color\":\"dark_gray\"}"],color:"brown",has_glowing_text:1b},back_text:{messages:["\"\"","\"\"","\"\"","\"\""],color:"black",has_glowing_text:0b},is_waxed:1b}
+setblock ~3 ~1 ~11 minecraft:oak_sign[rotation=0]

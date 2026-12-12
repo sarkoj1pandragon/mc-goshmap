@@ -627,4 +627,4 @@ setblock ~5 ~3 ~8 minecraft:stripped_spruce_log[axis=y]
 setblock ~5 ~4 ~8 minecraft:stripped_spruce_log[axis=y]
 setblock ~-5 ~4 ~7 minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
 setblock ~5 ~4 ~7 minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-setblock ~ ~4 ~6 minecraft:dark_oak_wall_sign[facing=south]{front_text:{messages:["{\"text\":\"GOSH\",\"color\":\"gold\",\"bold\":true}","{\"text\":\"SAFEHOUSE 204\",\"color\":\"white\"}","{\"text\":\"— 起始小屋 —\",\"color\":\"gray\"}","{\"text\":\"\",\"color\":\"black\"}"],color:"brown",has_glowing_text:1b},back_text:{messages:["\"\"","\"\"","\"\"","\"\""],color:"black",has_glowing_text:0b},is_waxed:1b}
+setblock ~ ~4 ~6 minecraft:dark_oak_wall_sign[facing=south]

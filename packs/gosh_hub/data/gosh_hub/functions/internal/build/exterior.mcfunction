@@ -1,7 +1,6 @@
 setblock ~ ~1 ~6 minecraft:brown_carpet
 setblock ~-4 ~1 ~7 minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
 setblock ~-3 ~1 ~7 minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-setblock ~-4 ~1 ~8 minecraft:spruce_fence
 setblock ~-3 ~1 ~8 minecraft:spruce_fence
 setblock ~4 ~1 ~8 minecraft:potted_dead_bush
 setblock ~-4 ~1 ~8 minecraft:potted_dead_bush

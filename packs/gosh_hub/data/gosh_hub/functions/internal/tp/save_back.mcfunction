@@ -1,6 +1,4 @@
-kill @e[tag=gosh.back]
-execute in minecraft:overworld run kill @e[tag=gosh.back]
-execute in minecraft:the_nether run kill @e[tag=gosh.back]
-execute in minecraft:the_end run kill @e[tag=gosh.back]
-execute at @s run summon minecraft:marker ~ ~ ~ {Tags:["gosh.back","gosh.protected"]}
-data modify storage gosh_hub:waypoints back.dim set from entity @s Dimension
+# 在移动前暂存来源，传送成功后才写回持久记录。
+data modify storage gosh_hub:runtime source set value {}
+data modify storage gosh_hub:runtime source.pos set from entity @s Pos
+data modify storage gosh_hub:runtime source.dim set from entity @s Dimension

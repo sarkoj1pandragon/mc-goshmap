@@ -15,6 +15,5 @@ scoreboard objectives add gosh.joined dummy
 scoreboard objectives add gosh.wp.x dummy
 scoreboard objectives add gosh.wp.y dummy
 scoreboard objectives add gosh.wp.z dummy
-scoreboard objectives add gosh.tp dummy
-execute unless data storage gosh_hub:state {initialized:1b} run function gosh_hub:internal/settings/defaults
+function gosh_hub:internal/settings/defaults
 execute unless data storage gosh_hub:state {initialized:1b} run data merge storage gosh_hub:state {initialized:1b}

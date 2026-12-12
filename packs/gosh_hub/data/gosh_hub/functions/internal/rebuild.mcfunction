@@ -1,3 +1,2 @@
-execute in minecraft:overworld if entity @e[tag=gosh.hub.origin] at @e[tag=gosh.hub.origin,limit=1] run function gosh_hub:internal/install
-execute in minecraft:overworld if entity @e[tag=gosh.hub.origin] run tellraw @s [{"text":"小屋已重建。","color":"green"}]
-execute in minecraft:overworld unless entity @e[tag=gosh.hub.origin] run tellraw @s [{"text":"找不到小屋原点，请用 /function gosh_hub:api/install 重新指定位置。","color":"red"}]
+function gosh_hub:internal/locate
+execute if data storage gosh_hub:runtime site_ready in minecraft:overworld at @e[type=minecraft:marker,tag=gosh.hub.origin,tag=gosh.hub.marker,distance=0..,limit=1] align xyz run function gosh_hub:internal/build/rebuild

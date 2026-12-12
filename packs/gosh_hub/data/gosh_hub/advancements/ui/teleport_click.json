@@ -5,7 +5,7 @@
       "conditions": {
         "entity": {
           "type": "minecraft:interaction",
-          "nbt": "{Tags:[\"gosh.ui.teleport\"]}"
+          "nbt": "{Tags:[\"gosh.hub.entity\",\"gosh.ui.teleport\"]}"
         }
       }
     }

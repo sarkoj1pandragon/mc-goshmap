@@ -20,7 +20,7 @@ setblock ~-5 ~1 ~-4 minecraft:red_bed[facing=north,part=head,occupied=false]
 setblock ~-5 ~1 ~-3 minecraft:red_bed[facing=north,part=foot,occupied=false]
 setblock ~-6 ~1 ~-3 minecraft:barrel[facing=up]
 setblock ~-6 ~2 ~-3 minecraft:lantern
-setblock ~-5 ~3 ~-4 minecraft:white_wall_banner[facing=south]{patterns:[{pattern:"minecraft:stripe_center",color:"red"},{pattern:"minecraft:border",color:"brown"}]}
+setblock ~-5 ~3 ~-4 minecraft:white_wall_banner[facing=south]{Patterns:[{Pattern:"cs",Color:14},{Pattern:"bo",Color:12}]}
 setblock ~-4 ~1 ~-4 minecraft:bookshelf
 setblock ~-3 ~1 ~-4 minecraft:barrel[facing=up]
 setblock ~-3 ~2 ~-4 minecraft:decorated_pot
@@ -33,10 +33,9 @@ setblock ~-6 ~2 ~ minecraft:bookshelf
 setblock ~-6 ~2 ~1 minecraft:bookshelf
 setblock ~-6 ~2 ~3 minecraft:lantern
 fill ~-1 ~1 ~-4 ~1 ~1 ~-4 minecraft:deepslate_tiles
-setblock ~ ~2 ~-4 minecraft:lectern[facing=south,has_book=true,powered=false]{Book:{id:"minecraft:book",Count:1b},Page:0}
+setblock ~ ~2 ~-4 minecraft:lectern[facing=south,has_book=true,powered=false]{Book:{id:"minecraft:written_book",Count:1b,tag:{title:"起始小屋",author:"GOSH",pages:['{"text":"右键控制台调整全局设置，右键传送终端管理六个传送点。"}']}},Page:0}
 setblock ~-1 ~2 ~-4 minecraft:lantern
 setblock ~1 ~2 ~-4 minecraft:lantern
-setblock ~-1 ~2 ~-4 minecraft:lantern[hanging=false]
 setblock ~6 ~1 ~ minecraft:chiseled_deepslate
 setblock ~6 ~2 ~ minecraft:lodestone
 setblock ~6 ~4 ~ minecraft:chain[axis=y]
