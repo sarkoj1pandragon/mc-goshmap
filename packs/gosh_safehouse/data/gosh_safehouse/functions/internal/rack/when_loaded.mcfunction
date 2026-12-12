@@ -1,0 +1,2 @@
+# 区块加载和实体就绪可能不在同一刻。五个框都存在才消费刷新标志。
+execute if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.1,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.2,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.3,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.4,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.5,distance=..10,limit=1] run function gosh_safehouse:internal/rack/update

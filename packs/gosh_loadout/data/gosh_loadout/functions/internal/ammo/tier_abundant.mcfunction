@@ -1,0 +1,10 @@
+execute if data storage gosh_loadout:work target.s1{id:1} run scoreboard players add #q30_06 gosh.lo.tmp 72
+execute if data storage gosh_loadout:work target.s1{id:2} run scoreboard players add #q9mm gosh.lo.tmp 120
+execute if data storage gosh_loadout:work target.s1{id:3} run scoreboard players add #q9mm gosh.lo.tmp 180
+execute if data storage gosh_loadout:work target.s1{id:4} run scoreboard players add #q12g gosh.lo.tmp 72
+execute if data storage gosh_loadout:work target.s1{id:5} run scoreboard players add #q762x39 gosh.lo.tmp 180
+execute if data storage gosh_loadout:work target.s2{id:1} run scoreboard players add #q30_06 gosh.lo.tmp 72
+execute if data storage gosh_loadout:work target.s2{id:2} run scoreboard players add #q9mm gosh.lo.tmp 120
+execute if data storage gosh_loadout:work target.s2{id:3} run scoreboard players add #q9mm gosh.lo.tmp 180
+execute if data storage gosh_loadout:work target.s2{id:4} run scoreboard players add #q12g gosh.lo.tmp 72
+execute if data storage gosh_loadout:work target.s2{id:5} run scoreboard players add #q762x39 gosh.lo.tmp 180

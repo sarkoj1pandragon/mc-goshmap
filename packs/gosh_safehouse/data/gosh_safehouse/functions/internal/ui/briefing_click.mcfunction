@@ -1,2 +1,5 @@
 advancement revoke @s only gosh_safehouse:ui/briefing_desk
-function gosh_safehouse:api/briefing
+# 优先使用交互记录所指的实体，清掉本次记录以免下一次错选。
+execute if data storage gosh_safehouse:runtime {info:{state:"active"}} if data storage gosh_safehouse:state {installed:1b} if entity @e[type=minecraft:interaction,tag=gosh.safehouse.ui.briefing,distance=..8,nbt={interaction:{}},sort=nearest,limit=1] at @e[type=minecraft:interaction,tag=gosh.safehouse.ui.briefing,distance=..8,nbt={interaction:{}},sort=nearest,limit=1] run function gosh_safehouse:internal/ui/briefing
+execute if data storage gosh_safehouse:runtime {info:{state:"active"}} if data storage gosh_safehouse:state {installed:1b} unless entity @e[type=minecraft:interaction,tag=gosh.safehouse.ui.briefing,distance=..8,nbt={interaction:{}},sort=nearest,limit=1] at @e[type=minecraft:interaction,tag=gosh.safehouse.ui.briefing,distance=..8,sort=nearest,limit=1] run function gosh_safehouse:internal/ui/briefing
+execute as @e[type=minecraft:interaction,tag=gosh.safehouse.ui.briefing,distance=..8] run data remove entity @s interaction

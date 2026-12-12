@@ -15,7 +15,6 @@ setblock ~-4 ~0 ~-5 minecraft:quartz_stairs[facing=north,half=bottom]
 # 北侧中心：悬赏简报工作台 +《悬赏档案 #01》讲台 + 台灯 + 旧电视
 setblock ~-1 ~0 ~-5 minecraft:dark_oak_stairs[facing=east,half=top]
 setblock ~0 ~0 ~-5 minecraft:lectern[facing=south,has_book=true]
-data merge block ~0 ~0 ~-5 {Book:{id:"minecraft:written_book",Count:1b,tag:{title:"悬赏档案 #01",author:"线人",resolved:1b,pages:['{"text": "悬赏档案 #01\\n", "color": "dark_red", "bold": true, "extra": [{"text": "━━━━━━━━━━━━━━\\n", "color": "dark_gray", "bold": false}, {"text": "代号：", "color": "gray", "bold": false}, {"text": "白领（接头人）\\n", "color": "black", "bold": true}, {"text": "外貌：", "color": "gray", "bold": false}, {"text": "笔挺西装、鲜明领带\\n", "color": "black", "bold": false}, {"text": "地点：", "color": "gray", "bold": false}, {"text": "66 号荒漠加油站\\n\\n", "color": "black", "bold": false}, {"text": "目标正在后屋交易。\\n干掉他，拿走货仓门禁卡。", "color": "dark_gray", "bold": false}]}','{"text": "战术简报\\n", "color": "gold", "bold": true, "extra": [{"text": "━━━━━━━━━━━━━━\\n", "color": "dark_gray", "bold": false}, {"text": "1. 公路对面有巨型广告牌，适合高点消音狙击。\\n\\n", "color": "black", "bold": false}, {"text": "2. 无消音开火会惊动全区，立刻拉响警报并引来增援。\\n\\n", "color": "black", "bold": false}, {"text": "3. 货仓外围有配电箱，先断电可削弱后续增援。", "color": "black", "bold": false}]}','{"text": "出击步骤\\n", "color": "dark_aqua", "bold": true, "extra": [{"text": "━━━━━━━━━━━━━━\\n", "color": "dark_gray", "bold": false}, {"text": "· 东墙武器架：整备主副武器\\n", "color": "black", "bold": false}, {"text": "· 补给桌：检查弹药与急救包\\n", "color": "black", "bold": false}, {"text": "· 门口黑色肌肉车：右键出发\\n\\n", "color": "black", "bold": false}, {"text": "[无线电 | 线人]\\n别拖太久，天亮前收尾。", "color": "dark_gray", "italic": true, "bold": false}]}']}},Page:0}
 setblock ~1 ~0 ~-5 minecraft:dark_oak_stairs[facing=west,half=top]
 setblock ~-1 ~1 ~-5 minecraft:lantern
 setblock ~1 ~1 ~-5 minecraft:flower_pot
@@ -31,7 +30,7 @@ setblock ~-6 ~0 ~1 minecraft:red_bed[facing=west,part=head]
 setblock ~-5 ~0 ~1 minecraft:red_bed[facing=west,part=foot]
 setblock ~-6 ~0 ~-1 minecraft:barrel[facing=east]
 setblock ~-6 ~1 ~-1 minecraft:lantern
-# 东墙：战术武器选配墙（预留 gosh_loadout / TaCZ 武器架位）
+# 东墙：战术武器选配墙（五个展示位）
 fill ~6 ~0 ~-4 ~6 ~3 ~1 minecraft:polished_deepslate
 fill ~6 ~0 ~-4 ~6 ~0 ~1 minecraft:deepslate_tiles
 setblock ~6 ~3 ~-4 minecraft:sea_lantern
@@ -52,3 +51,4 @@ setblock ~-2 ~0 ~2 minecraft:cauldron
 setblock ~2 ~0 ~2 minecraft:spruce_fence
 setblock ~2 ~1 ~2 minecraft:spruce_fence
 setblock ~2 ~2 ~2 minecraft:skeleton_skull
+function gosh_safehouse:internal/build/furnish

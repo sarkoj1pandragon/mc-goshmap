@@ -1,0 +1,10 @@
+execute if data storage gosh_safehouse:work rack.g1 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.1,distance=..10,limit=1] Item set from storage gosh_safehouse:work rack.g1
+execute unless data storage gosh_safehouse:work rack.g1 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.1,distance=..10,limit=1] Item set value {id:"minecraft:spyglass",Count:1b}
+execute if data storage gosh_safehouse:work rack.g2 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.2,distance=..10,limit=1] Item set from storage gosh_safehouse:work rack.g2
+execute unless data storage gosh_safehouse:work rack.g2 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.2,distance=..10,limit=1] Item set value {id:"minecraft:crossbow",Count:1b}
+execute if data storage gosh_safehouse:work rack.g3 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.3,distance=..10,limit=1] Item set from storage gosh_safehouse:work rack.g3
+execute unless data storage gosh_safehouse:work rack.g3 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.3,distance=..10,limit=1] Item set value {id:"minecraft:bow",Count:1b}
+execute if data storage gosh_safehouse:work rack.g4 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.4,distance=..10,limit=1] Item set from storage gosh_safehouse:work rack.g4
+execute unless data storage gosh_safehouse:work rack.g4 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.4,distance=..10,limit=1] Item set value {id:"minecraft:iron_sword",Count:1b}
+execute if data storage gosh_safehouse:work rack.g5 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.5,distance=..10,limit=1] Item set from storage gosh_safehouse:work rack.g5
+execute unless data storage gosh_safehouse:work rack.g5 run data modify entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.5,distance=..10,limit=1] Item set value {id:"minecraft:iron_axe",Count:1b}

@@ -1,0 +1,12 @@
+data remove storage gosh_loadout:work target
+data remove storage gosh_loadout:work swap
+data remove storage gosh_loadout:work selection
+data remove storage gosh_loadout:work original
+data remove storage gosh_loadout:work inv
+data remove storage gosh_loadout:work main
+data remove storage gosh_loadout:work backup
+data remove storage gosh_loadout:work stacks
+data remove storage gosh_loadout:work clean
+data remove storage gosh_loadout:work gun_nbt
+data remove storage gosh_loadout:work ammo_nbt
+data remove storage gosh_loadout:work new

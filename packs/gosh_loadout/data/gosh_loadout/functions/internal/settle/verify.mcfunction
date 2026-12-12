@@ -1,0 +1,23 @@
+# 补给不要求实物在身上。其他操作检查每个已选槽，且核实新物品 tag 已完整写入。
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s1{id:1} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m700",gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s1{id:2} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m9a4",gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s1{id:3} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:hk_mp5a5",gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s1{id:4} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m870",gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s1{id:5} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:ak47",gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute if score #replace1 gosh.lo.tmp matches 1 if data storage gosh_loadout:work target.s1{id:0} if data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{gosh_loadout_issued:1b,gosh_loadout_slot:1b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute if data storage gosh_loadout:work new.s1 run function gosh_loadout:internal/settle/verify_1
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s2{id:1} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m700",gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s2{id:2} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m9a4",gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s2{id:3} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:hk_mp5a5",gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s2{id:4} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m870",gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 3 if data storage gosh_loadout:work target.s2{id:5} unless data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:ak47",gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute if score #replace2 gosh.lo.tmp matches 1 if data storage gosh_loadout:work target.s2{id:0} if data entity @s Inventory[{id:"tacz:modern_kinetic_gun",tag:{gosh_loadout_issued:1b,gosh_loadout_slot:2b}}] run scoreboard players set #ok gosh.lo.tmp 0
+execute if data storage gosh_loadout:work new.s2 run function gosh_loadout:internal/settle/verify_2
+execute unless score #mode gosh.lo.tmp matches 2 run execute store result score #held gosh.lo.tmp run clear @s tacz:ammo{AmmoId:"tacz:30_06"} 0
+execute unless score #mode gosh.lo.tmp matches 2 unless score #held gosh.lo.tmp = #q30_06 gosh.lo.tmp run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 2 run execute store result score #held gosh.lo.tmp run clear @s tacz:ammo{AmmoId:"tacz:9mm"} 0
+execute unless score #mode gosh.lo.tmp matches 2 unless score #held gosh.lo.tmp = #q9mm gosh.lo.tmp run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 2 run execute store result score #held gosh.lo.tmp run clear @s tacz:ammo{AmmoId:"tacz:12g"} 0
+execute unless score #mode gosh.lo.tmp matches 2 unless score #held gosh.lo.tmp = #q12g gosh.lo.tmp run scoreboard players set #ok gosh.lo.tmp 0
+execute unless score #mode gosh.lo.tmp matches 2 run execute store result score #held gosh.lo.tmp run clear @s tacz:ammo{AmmoId:"tacz:762x39"} 0
+execute unless score #mode gosh.lo.tmp matches 2 unless score #held gosh.lo.tmp = #q762x39 gosh.lo.tmp run scoreboard players set #ok gosh.lo.tmp 0
