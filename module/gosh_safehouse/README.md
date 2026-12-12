@@ -27,11 +27,13 @@
 
 | 命令 | 作用 |
 |---|---|
-| `/function gosh:module/install` | 一条到位：拼房 + 放守卫 + 发枪 + 打印验收步骤 |
+| `/function gosh:module/install` | 一条到位：拼房 + 发枪 + 打印验收步骤（敌人是独立模块，这里不刷） |
 | `/function gosh:module/place` | 只拼房子（柜里有枪、箱里有弹药）并把你送到北门外 |
-| `/function gosh:module/garrison` | 只在锚点周围放 3 名守卫 |
+| `/function gosh:module/garrison` | 只在锚点周围刷 4 名守军（测试 / 演示用） |
 | `/function gosh:module/remove` | 停用：清锚点、守卫、掉落物（方块保留） |
 | `/function gosh:module/status` | 查锚点位置与守卫数量 |
+| `/function gosh:handoff/next` | 房间清场后交接：stage +1 并传送到 `gosh.next` 标记；有敌人会被拒绝 |
+| `/function gosh:system/set_checkpoint` | 把回档点设到当前位置 |
 
 ## 里面有什么
 
@@ -42,7 +44,8 @@
 - **功能件**：改装台（`gun_smith_table`）、弹药库 ×2、双人床、公告牌。
 - **守卫**：放哨兵（手枪，9 血）/ 重装（霰弹+铁甲，20 血）/ 小头目（AK+头盔，26 血）。
 - **警报**：屋内开枪（子弹数减少且不是消音器）→ 灯变红 + 3 名增援，20 秒自动复位。
-- **检查点**：`gosh:system/reset_checkpoint` 把你和状态重置回安全屋。
+- **检查点**：`gosh:system/reset_checkpoint` 把你和状态重置回安全屋；`gosh:system/set_checkpoint` 可把回档点改到当前位置。
+- **工作台**：TaCZ 的 6 张工作台已修复（`chapter1/repair_workbenches`），右键能打开、能修枪。
 
 ## 验收（新世界 5 步）
 

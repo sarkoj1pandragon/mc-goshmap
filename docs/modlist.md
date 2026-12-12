@@ -2,7 +2,7 @@
 
 > 由 `tools/fetch-mods.ps1` 生成，请勿手改；增删 Mod 请改 `mods.json` 后重跑。
 
-> Minecraft 1.20.1 / Forge。下表保留 2026-12-11 14:19 下载记录中仍在使用的 12 项。2026-12-12 移出的两项见[预备功能文档](06-reserve-plan.md) RP-3。当前 [mods.json](../mods.json) 还启用了 IMBlocker，原台账未记录其下载版本。
+> Minecraft 1.20.1 / Forge。下表保留 2026-12-11 14:19 下载记录中仍在使用的 12 项。之后新增 **PlayerRevive / CreativeCore / IMBlocker** 三项（无下载台账，版本取自实例 jar 或待补）；2026-12-12 移出的两项见[预备功能文档](06-reserve-plan.md) RP-3。当前 `mods.json` 共 17 条：启用 15 条、停用 2 条（FramedBlocks / Saros Road Blocks）。
 
 | 分组 | Mod | 版本 | jar 文件 | 状态 | 来源 |
 | :--- | :--- | :--- | :--- | :--- | :--- |

@@ -102,7 +102,7 @@ options.txt
 
 > **2026-12-11 当前状态（1.4 第二轮调参已落地，待验收；第一轮实现更早已入仓）**
 > - 阵营/兵种/生成函数/子弹掉落表已入仓，见 `module/INDEX.md` 第 9 节；
-> - 掉落已调低：枪 0.5%、重装/小头目 0.4%、护甲 0.2%，子弹 2~5 发、火药 0~2；
+> - 掉落**已全部临时关闭**（2026-12-12，`4b092bf`）：生成时把 `HandDropChances`/`ArmorDropChances` 清零；恢复时删掉各 `spawn.mcfunction` 里 `# [TEMP] 掉落物临时关闭` 的下一行；
 > - 弹药 `AmmoId` 必须写 `tacz:` 命名空间（否则紫黑方块，见 `bugs.md` B-006）；
 > - 本轮：放哨兵 20→**9 血**、重装保安 40→**20 血**；新增 `kubejs/startup_scripts/npc_balance.js` 把「NPC 子弹打玩家」的伤害 ×0.4（**改这个文件要重启游戏，KubeJS startup 脚本不热重载**）；
 > - 精度/反应延迟 TACZ: Npcs 2.1.0 没暴露配置，已记入 `docs/06-reserve-plan.md` 待办（要么改 mod，要么接受「靠血量+倍率」的近似手感）；
@@ -116,7 +116,7 @@ options.txt
 >   2. `npc_balance.js` 用箭头函数 + `const` → 首次中弹抛 `redeclaration of var victim`，
 >      **伤害倍率从上线起就没生效过**（B-013）；
 >   3. 兵种掉落表引用不存在的 `tacz:308`（B-015）。
-> - 三处已修：弹药改 30_06×36 / 9mm×60 / 12g×36 / 762x39×60；脚本改具名 `function` + `var` +
+> - 三处已修：箱子弹药改 `30_06×30 / 9mm×60+56 / 12g×40 / 762x39×60+56`（单格 ≤ 堆叠上限；`give_kit` 走 `/give` 不受限）；脚本改具名 `function` + `var` +
 >   三重玩家判定（`isPlayer()` / `type` / 类名）；掉落改 `tacz:30_06`。
 > - `tools/phase1_audit.py` 规则从 6 类扩到 10 类（stack_size、NBT `Count`、整包 JSON、
 >   function tag、loot 里的 id、KubeJS lint），并用「故意写错」做过回归验证。
@@ -153,20 +153,22 @@ options.txt
   4. 警报复位（灯恢复、`alarm=0`）、清空 `fired/silent/ammo_prev` 临时分；
   5. 按 `storage gosh:state {stage:0}` 调 `gosh:chapter1/spawn_stage0` 重刷敌军。
 - [x] **加防重入**：`resetting` 分 + `schedule 2s` 后由 `gosh:system/reset_done` 解锁；期间再调只提示、不刷怪。
+- [x] 检查点可由玩家自定：`/function gosh:system/set_checkpoint` 存 `gosh.checkpoint` 标记，重置时优先回该点，否则回安全屋门口。
 - [ ] 实机验证阵亡后能回到检查点，敌人恢复，2 秒内重复调用不会生成第二批敌人。
   - 命令：`/function gosh:system/reset_checkpoint`。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
 
 - [ ] 单人在超平坦空地上，**5 分钟内**完成整备、潜行、触发警报和 3 名增援、阵亡回档。确认场景复原且敌人只刷新一次。
+  - 三轮查验表见 `docs/acceptance/phase1-rehearsal.md`（第 1 轮 环境+枪械、第 2 轮 潜行+警报、第 3 轮 阵亡回档+场景复原）。
 - [ ] 录屏存档（`backups/` 同级放 `videos/`），后面每次回归测试对比。
 - [ ] 打 tag `phase1-done`。**没过就别开始搭场景。**
 
 ### 1.8 交付验收（2026-12-11 历史记录）
 
-- [x] `tools/phase1_audit.py` 全绿：**19 项通过 / 0 失败**（pack_format=15、load/tick 标签、
+- [x] `tools/phase1_audit.py` 全绿：**42 项通过 / 0 警告 / 0 失败**（2026-12-12 复查；早期版本为 19 项）（pack_format=15、load/tick 标签、
   28 个 mcfunction 的括号与函数引用、枪/配件/弹药/方块 id、4 张配装战利品表、7 个 NPC 模板→
-  战利品表、势力名、KubeJS 语法、当时实例 mods 14 个、4 份 config 与实例逐字节一致）。
+  战利品表、势力名、KubeJS 语法、实例 mods（现清单 17 条 / 启用 15 条）、config 与实例逐字节一致）。
 - [x] 交付前修掉两处：`default` 模板的 `opposed` 引用了不存在的势力 `monster`
   → `tacznpc_factions.json` 新增 `monsters` 势力并改指它；`default` 的 `primary` 多了个 `%`
   （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。

@@ -15,8 +15,9 @@ effect clear @a minecraft:slowness
 kill @e[type=tacznpcs:npc,tag=gosh.hostile]
 kill @e[type=item,distance=..64]
 
-# 4) 回到安全屋锚点
-execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run tp @a ~0.5 ~1.0 ~0.5
+# 4) 回到检查点（优先玩家设的 gosh.checkpoint，否则安全屋门口）
+execute at @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] run tp @a ~ ~ ~
+execute unless entity @e[type=minecraft:marker,tag=gosh.checkpoint,limit=1] at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run tp @a ~0.5 ~1.0 ~0.5
 
 # 5) 清空警报与临时标记，避免上一局的枪声残留
 scoreboard players set @a gosh.fired 0

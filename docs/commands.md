@@ -55,7 +55,10 @@
 | `/function gosh_enemy_heavy:spawn` | 重装保安（霰弹枪，28 格，**20 血**）— `module/gosh_enemy_heavy` |
 | `/function gosh_enemy_lt:spawn` | 小头目（AK，32 格，30 血）— `module/gosh_enemy_lt` |
 | `/function gosh_enemy_boss:spawn` | 西装头目（左轮，24 格，30 血）— `module/gosh_enemy_boss` |
-| `/function gosh:handoff/next` | 关卡交接：stage +1，若地图上有 `gosh.next` 标记就把玩家送过去 |
+| `/function gosh:handoff/next` | 关卡交接：房间里有敌人会被拒绝；清场后 stage +1，若地图上有 `gosh.next` 标记就把玩家送过去 |
+| `/function gosh:system/set_checkpoint` | 把检查点设到当前位置（阵亡回档优先回这里，没设过回安全屋门口） |
+| `/function gosh:chapter1/alarm_on` / `alarm_reset` | 手动拉警报（响 + 3 灯 + 3 名增援）/ 复位警报 |
+| `/function gosh:module/garrison` | 安全屋里刷 4 个守军（测试用，需先 install） |
 
 > 这些函数内部用 `~ ~ ~` 相对坐标，**在哪儿执行就在哪儿生成**。
 

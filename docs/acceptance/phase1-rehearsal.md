@@ -1,66 +1,81 @@
-# 阶段一验收彩排（1.7）执行清单
+# 阶段一验收清单（三轮查）
 
-> 目的：把 `05-action-plan.md` 里 1.4 / 1.5 / 1.6 / 1.7 的验收项变成一张能照着跑的表。
-> 前提：开发世界「新的世界」已挂数据包（`tools/install_module.ps1`），且安全屋已 `build_safehouse` 生成。
-> 全部在**同一个世界**里做；每段做完把结果填到最后的记录表。
+> 目的：用三轮、每轮 10 分钟，把「阶段一完整可交付」核实清楚。
+> 任何一轮不过，先记到 §4 失败处理表，再提交问题。
+>
+> 环境准备见 [08-交接清单 §2](08-交接清单.md)。每轮开始前固定做：
+> `/reload` → `/datapack list`（`gosh_safehouse` 与 5 个敌人包都 enabled）→ 干净世界（新世界，或先 `/function gosh:system/reset_checkpoint`）。
 
-## 0. 进场自检（2 分钟）
+## 记录表
 
-| # | 操作 | 预期 | 记录 |
+| 轮次 | 日期 | 结果 | 备注 |
 |---|---|---|---|
-| 0.1 | `/reload` | 聊天栏 `[gosh] 第一章数据包已加载` 或重载提示无报错 | |
-| 0.2 | 看日志 `logs/latest.log` 搜 `npc_balance.js` | `[gosh] npc_balance.js loaded, NPC bullet -> player damage x0.4` | |
-| 0.3 | `/function gosh:chapter1/give_kit` | 拿到 5 把枪 + 4 类弹药；M700 有镜、M9A4/MP5 有消音 | |
-| 0.4 | 看东墙 3 个枪柜 | 5 把枪摆在柜里（潜行+空手可解锁取出） | |
+| 第 1 轮 环境 / 枪械 / 打墙 |  |  |  |
+| 第 2 轮 潜行 / 警报 / 增援 |  |  |  |
+| 第 3 轮 阵亡回档 / 场景复原 |  |  |  |
 
-## 1. 枪械与展示（1.3 验收）
+---
 
-| # | 操作 | 预期 | 记录 |
-|---|---|---|---|
-| 1.1 | 拿 M700，对墙打 50 发 | 墙面不掉块（玻璃除外） | |
-| 1.2 | 开补给箱 | 5 枪 + 弹药 + 备用配件都在 | |
-| 1.3 | 把枪丢地上再捡起 | 弹匣数与配件不丢 | |
+## 第 1 轮：环境 + 枪械 + 打墙（约 10 分钟）
 
-## 2. 数值（1.4 验收）
+1. 进世界，`/function gosh:module/install` → 安全屋出现在脚下；东墙 3 个展示柜能看到 5 把枪，西墙 3 块挂板。
+2. 潜行 + 空手点展示柜 → 柜子解锁；空手点枪可以取出、放回。
+3. `/function gosh:chapter1/give_kit` → 手上 5 把枪（M700+倍镜 / M9A4+消音 / MP5+消音 / M870 / AK47+ACOG）。
+4. 打空一个弹匣换弹 → 备弹按枪型扣减（30-06 用 `tacz:30_06`，不是 `.308`）。
+5. 对墙连打 50 发 → **墙不掉块**；对玻璃打 → 玻璃碎。
+6. 对 TaCZ 工作台点右键 → 能打开、能修理枪（`chapter1/repair_workbenches` 已修 6 张工作台，含安全屋外那批）。
+7. 检查：箱子 `.30_06×30`、`9mm×64+56`、`12g×40`、`762x39×64+56`（单格不超上限）。
+8. `/function gosh:module/status` → 显示锚点与状态。
 
-| # | 操作 | 预期 | 记录 |
-|---|---|---|---|
-| 2.1 | `/function gosh:chapter1/spawn_raider_sentry`，用 M700 爆头 | 一枪死 | |
-| 2.2 | `/function gosh:chapter1/spawn_raider_heavy`，M700 爆头 | 2~3 发死 | |
-| 2.3 | 站原地不动挨手枪兵打，掐表 | 约 3 秒才死（露头 1 秒不死） | |
-| 2.4 | 连测 5 次取中位数（固定靶场测试法） | 记录在下方表 | |
+**通过标准**：第 1~8 步全部符合；控制台无 `Failed to load function` 红字。
 
-## 3. 战斗流程（1.5 验收）
+---
 
-| # | 操作 | 预期 | 记录 |
-|---|---|---|---|
-| 3.1 | 用消音 M9A4 连杀 3 个哨兵 | 警报**不**响、不刷增援 | |
-| 3.2 | 换 AK47 打一枪（无消音） | 1 秒内 `event.raid.horn` + 天花板 3 灯变红 + 北门外刷 3 名增援 | |
-| 3.3 | 连开 30 枪 | 警报不叠、增援不刷双份（`schedule` 覆盖） | |
-| 3.4 | 等 20 秒 | 警报自动解除、灯变回白、增援不再刷 | |
+## 第 2 轮：潜行 + 警报 + 增援（约 10 分钟）
 
-## 4. 死亡与重置（1.6 验收）
+1. 白天站玩家进环：把玩家 `gosh.enemy_center` 设在 48 格内 → 约每 5 秒按玩家所在圈刷兵（34/36/38/42）。
+2. `/function gosh_enemy_core:debug/here_sentry` → 10 格内立刻朝玩家开枪，不再只追着砍。
+3. 手枪兵打玩家伤害约 **2~4**（0.4 倍率）；一梭子打不死满血玩家。
+4. **潜行**：0~20 格有兵时正常刷；蹲下潜行 20 格内 → 只有 15% 概率刷。
+5. **消音开枪**：MP5/M9A4 带消音器开枪 → 警报**不响**（`gosh.ammo` 变化但检测忽略）。
+6. 卸掉消音/用 AK47 开枪 → 约 1 秒内警报响：喇叭 + 3 灯变红 + 北门外刷 **3 名重装增援（只刷一次）**。
+7. 枪声后 20 秒，警报自动复位（灯灰）。
+8. 手动：`/function gosh:chapter1/alarm_on` → 同 6；`/function gosh:system/reset_checkpoint` 复位。
 
-| # | 操作 | 预期 | 记录 |
-|---|---|---|---|
-| 4.1 | 单人故意被打死 | 回检查点（安全屋门口）、怪重新出现、身上的枪还在 | |
-| 4.2 | 首次重置后 2 秒内再调 `reset_checkpoint` | 只提示"正在重置"，不刷双份怪 | |
+**通过标准**：第 1~8 步全部符合；警报只触发一次增援，不会连刷。
 
-## 5. 单人彩排与收尾（1.7）
+---
 
-- [ ] 在 5 分钟内连续完成整备、潜行、触发警报与增援、阵亡回档，确认场景只复原一次。
-- [ ] 上面所有表都填了，且没有"卡住/异常"项
-- [ ] 录屏存到 `videos/phase1-rehearsal-YYYYMMDD.mp4`
-- [ ] `git tag phase1-done && git push origin phase1-done`
-- [ ] 更新 `05-action-plan.md` 勾选与 `docs/status.md`
+## 第 3 轮：阵亡回档 + 场景复原（约 10 分钟）
 
-## 记录表（复制粘贴填）
+1. `/function gosh:system/set_checkpoint` → 记录当前点。
+2. 远离安全屋，`/kill @s` → 约 3 秒后自动回检查点，场景**已复原**（安全屋干净、灯复原）。
+3. 回档后敌人**只刷新一次**（不叠加）；连回档 3 次，场景仍正常。
+4. `/function gosh:handoff/next` → 有敌人时被拒绝（提示「还有敌人」）；清场后再调 → `stage+1`，传送到 `gosh.next` 标记（如果放了）。
+5. `/function gosh:module/status` → 状态正常；`/function gosh:chapter1/alarm_reset` 可手动复位。
 
-```
-2.4 靶场中位数：
-  放哨兵：____ 秒   （5 次：__ __ __ __ __）
-  重装保安：____ 秒 （5 次：__ __ __ __ __）
+**通过标准**：第 1~5 步全部符合；没有函数报错，没有重复刷怪。
 
-异常清单：
-  - 
+---
+
+## 4. 失败处理
+
+| 现象 | 先查 |
+|---|---|
+| `未知函数` | `/datapack list` 里对应包是否 enabled；`/reload` |
+| 安全屋不出来 | 脚下是否卡在方块里；`/function gosh:debug/build_safehouse` 再试 |
+| 敌人空手/不开枪 | 出世界重进（模板与组队缓存只在加载时读）；确认 `serverconfig/tacz-server.toml` 的 `ServerShootNetworkCheck = false` |
+| 警报不响 | 枪是否带消音；`gosh.ammo` 差分是否在动；`alarm_reset` 后重试 |
+| 回档后场景没复原 | 看控制台是否 `Function gosh:system/_reset_body` 报错 |
+
+## 5. 一键命令
+
+```text
+/function gosh:module/install
+/function gosh:chapter1/give_kit
+/function gosh:chapter1/alarm_on
+/function gosh:system/set_checkpoint
+/function gosh:system/reset_checkpoint
+/function gosh:handoff/next
+/function gosh_enemy_core:debug/here_sentry
 ```
