@@ -8,3 +8,5 @@ execute if entity @e[type=minecraft:marker,tag=gosh.pt1,tag=gosh.team_mixed,limi
 # 给本队成员打上点位标签，用于「本点位是否还有活人」判断
 tag @e[type=tacznpcs:npc,tag=gosh.fresh,distance=..10,limit=4] add gosh.squad_pt1
 tag @e[type=tacznpcs:npc,tag=gosh.fresh] remove gosh.fresh
+# Reserve this squad's four slots for the remaining spawn points in this scan.
+scoreboard players add gosh_count gosh.count 4

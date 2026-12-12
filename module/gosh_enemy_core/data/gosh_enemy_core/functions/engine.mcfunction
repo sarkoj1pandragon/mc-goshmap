@@ -5,8 +5,9 @@
 #   - 只有「该点位当前没有存活小队」且「有玩家进入 半径..半径+4 的环」才刷
 #   - 半径 = 该队伍里索敌最远者的 follow_range + 10（保证刷出来时玩家还看不见它）
 
-# 全局上限：先数一下当前敌对 NPC（含增援），≥17 就这一轮不再刷（每队 4 人 → 最多到 20）
-execute store result score gosh_count gosh.count run execute if entity @e[type=tacznpcs:npc,tag=gosh.hostile]
+# 全局上限：逐个统计当前敌对 NPC（含增援），≥17 就这一轮不再刷（每队 4 人 → 最多到 20）
+scoreboard players set gosh_count gosh.count 0
+execute as @e[type=tacznpcs:npc,tag=gosh.hostile] run scoreboard players add gosh_count gosh.count 1
 
 execute at @e[type=minecraft:marker,tag=gosh.spawnpoint,tag=gosh.pt1,tag=gosh.ring34,limit=1] unless entity @e[type=tacznpcs:npc,tag=gosh.squad_pt1] if entity @a[distance=34..38] if score gosh_count gosh.count matches ..16 run function gosh_enemy_core:spawn_pt1
 execute at @e[type=minecraft:marker,tag=gosh.spawnpoint,tag=gosh.pt1,tag=gosh.ring36,limit=1] unless entity @e[type=tacznpcs:npc,tag=gosh.squad_pt1] if entity @a[distance=36..40] if score gosh_count gosh.count matches ..16 run function gosh_enemy_core:spawn_pt1
