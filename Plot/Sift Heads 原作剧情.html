@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sift Heads · 原作剧情档案</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --red:#cf1f26;
+  --red-hi:#e6262e;
+  --red-soft:#ff6b70;
+  --ink:#14161a;
+  --ink-2:#343942;
+  --dark:#0c0e11;
+  --muted:#636a75;
+  --line:#d8dce2;
+  --line-2:#c4c9d1;
+  --paper:#f3f4f6;
+  --paper-2:#e9ecf0;
+  --card:#ffffff;
+  --mat:#0f1115;
+  --bar:#14171c;
+  --bar-txt:#d8dde6;
+  --shadow:0 8px 24px rgba(10,12,16,.08);
+}
+[data-theme=dark]{
+  --red:#e6262e;
+  --red-hi:#ff3b42;
+  --red-soft:#ff7a7f;
+  --ink:#eceff4;
+  --ink-2:#c5cbd6;
+  --dark:#090a0d;
+  --muted:#8e96a4;
+  --line:#252932;
+  --line-2:#353b47;
+  --paper:#0e1014;
+  --paper-2:#171a21;
+  --card:#14171d;
+  --mat:#08090c;
+  --bar:#161a22;
+  --bar-txt:#cfd5df;
+  --shadow:0 12px 28px rgba(0,0,0,.42);
+}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Microsoft YaHei UI","PingFang SC",sans-serif;overflow-x:clip;transition:background .2s,color .2s}
+button,a,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;text-align:left}
+a{text-underline-offset:4px}
+button:hover,a:hover{color:var(--red)}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}
+.wrap{width:min(1280px,93%);margin:auto}
+
+/* Header & Hero */
+header{background:#0b0c0f;color:#e6e9ef;border-bottom:1px solid #1e222a}
+header .wrap,.nav,.spread,.tag,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .wrap{min-height:50px;font:600 13px/1.6 Consolas,"Microsoft YaHei",sans-serif}
+.brand:before{content:"";display:inline-block;background:var(--red-hi);height:11px;width:19px;transform:skew(-24deg);margin-right:10px}
+.head-tools{display:flex;align-items:center;gap:14px}
+header a,.theme-btn{color:#cfd4dc;text-decoration:none;font:600 12.5px/1.4 Consolas,"Microsoft YaHei",sans-serif}
+.theme-btn{padding:4px 10px;border:1px solid #2e333e;border-radius:2px;background:#14171d;color:#dce0e8;transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--red-hi);color:#fff}
+
+.hero{background:#0b0c0f;color:#f3f5f8;position:relative;isolation:isolate;overflow:hidden;border-bottom:3px solid var(--red)}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#0b0c0f}
+.hero-bg img{position:absolute;right:0;top:0;width:min(72%,920px);height:100%;object-fit:cover;object-position:center 38%;opacity:.92;filter:contrast(1.06)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0c0f 0%,#0b0c0f 30%,rgba(11,12,15,.72) 48%,rgba(11,12,15,.12) 76%,rgba(11,12,15,.28) 100%),linear-gradient(180deg,rgba(11,12,15,.12) 0%,rgba(11,12,15,.42) 100%)}
+.hero .wrap{padding:44px 0 50px;position:relative}
+h1,h2,h3,p,figure{margin:0}
+h1{font:1000 clamp(54px,6.8vw,96px)/.95 Impact,"Arial Black",sans-serif;letter-spacing:-.04em;transform:skew(-7deg);width:max-content;color:#f5f7fa;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+h1 span{color:var(--red-hi)}
+.hero p{font-size:clamp(16px,1.7vw,22px);font-weight:700;margin:12px 0 0 2px;letter-spacing:.14em;color:#d6dbe4}
+.hero small{display:inline-flex;align-items:center;gap:8px;font:700 12px/1.4 Consolas,monospace;color:var(--red-soft);letter-spacing:2.4px;margin:0 0 12px 3px}
+.hero small:before{content:"";display:inline-block;width:16px;height:2px;background:var(--red-hi)}
+
+/* Navigation */
+.nav{border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+nav{display:flex;gap:28px;flex-wrap:wrap}
+nav button{font-weight:700;padding:15px 0 12px;border-bottom:3px solid transparent;letter-spacing:.03em;color:var(--ink-2)}
+nav button:hover{color:var(--ink)}
+nav button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.nav>span{font-size:13px;color:var(--muted)}
+
+/* Reader Layout */
+#reader{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:640px;align-items:start}
+aside{border-right:1px solid var(--line);padding:22px 18px 24px 0;position:sticky;top:0}
+select{width:100%;background:var(--card);color:var(--ink);padding:9px 10px;border:1px solid var(--line-2);border-radius:3px;font-size:14px}
+#list{margin:12px -8px 0 0;max-height:calc(100vh - 110px);min-height:480px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;padding-right:8px}
+#list h3{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:18px 0 6px;padding-left:8px;text-transform:uppercase}
+#list h3:first-child{margin-top:6px}
+#list button{display:grid;grid-template-columns:26px minmax(0,1fr) 54px;gap:8px;align-items:center;width:100%;position:relative;padding:8px 8px 8px 6px;font-size:13.5px;line-height:1.4;border-radius:2px;transition:background .15s}
+#list button:hover{background:var(--paper-2);color:var(--ink)}
+#list button:before{content:"";position:absolute;left:15px;top:0;bottom:0;border-left:1px solid var(--line)}
+#list button:after{content:"";position:absolute;left:12px;width:7px;height:7px;border-radius:50%;background:#8b93a0}
+#list small{display:block;font:11.5px/1.5 Consolas,monospace;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .item-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .mini-thumb{width:54px;height:34px;object-fit:cover;border-radius:2px;background:var(--mat);border:1px solid rgba(0,0,0,.18);filter:grayscale(35%) contrast(1.06);transition:filter .15s,border-color .15s}
+#list button:hover .mini-thumb{filter:none}
+#list button[aria-current=true]{background:#15181e;color:#f4f6f9}
+#list button[aria-current=true] small{color:var(--red-soft)}
+#list button[aria-current=true]:before{border-color:#3a404c}
+#list button[aria-current=true]:after{background:var(--red-hi);box-shadow:0 0 0 3px rgba(230,38,46,.32)}
+#list button[aria-current=true] .mini-thumb{filter:none;border-color:var(--red-hi)}
+
+/* Article Dossier */
+#reader article{padding:30px 0 40px clamp(24px,3.6vw,54px);min-width:0}
+.tag{font:700 14px/1.5 Consolas,"Microsoft YaHei",sans-serif;color:var(--red);flex-wrap:wrap;gap:10px}
+.tag-left{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.tag-place{font:13px/1.5 "Microsoft YaHei",sans-serif;color:var(--muted)}
+.cast-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cast-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font:600 12px/1.4 Consolas,"Microsoft YaHei",sans-serif;color:var(--ink);transition:border-color .15s,background .15s}
+.cast-chip:hover{border-color:var(--red);background:var(--paper-2);color:var(--red)}
+.cast-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 18%;background:var(--mat)}
+
+.track{display:flex;gap:4px;margin:16px 0 22px}
+.track button{height:20px;position:relative;flex:1;min-width:0}
+.track button:before{content:"";position:absolute;inset:6px 0;background:var(--line);transition:background .15s}
+.track .seen:before{background:#666e7b}
+.track button:hover:before,.track .now:before{background:var(--red);inset:3px 0}
+.track .gap{margin-left:7px}
+
+h2{font:900 clamp(26px,2.7vw,38px)/1.35 "Microsoft YaHei UI","PingFang SC",sans-serif;margin:0 0 18px;letter-spacing:-.01em}
+#reader article p,.intro{font-size:17px;line-height:1.98;text-align:justify;max-width:48em;margin:0 0 16px;color:var(--ink-2)}
+
+/* Cinematic Stage inside Chapter */
+.stage{margin:0 0 22px;max-width:760px}
+.stage-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--mat);border:1px solid #252932;box-shadow:var(--shadow);overflow:hidden;border-radius:2px}
+.stage-frame.wide{aspect-ratio:21/9}
+.stage-frame.light{background:#fff;border-color:var(--line)}
+.stage-frame.pale{background:#eceef1;border-color:var(--line)}
+.stage-btn{display:block;width:100%;height:100%;padding:0;position:relative;cursor:zoom-in}
+.stage-btn img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.stage-btn.contain img{object-fit:contain}
+.stage-btn:hover img{transform:scale(1.018)}
+.stage-badge{position:absolute;top:12px;left:12px;background:rgba(12,14,17,.86);color:#f3f5f8;padding:4px 10px;font:700 11.5px/1.4 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:.06em;border-left:3px solid var(--red-hi);pointer-events:none}
+.stage-zoom{position:absolute;right:12px;bottom:12px;background:rgba(12,14,17,.84);color:#e5e8ee;padding:5px 10px;font:600 12px/1.2 Consolas,"Microsoft YaHei",sans-serif;border:1px solid rgba(255,255,255,.16);border-radius:2px;pointer-events:none;transition:background .15s}
+.stage-btn:hover .stage-zoom{background:var(--red);color:#fff;border-color:var(--red)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px;background:var(--bar);color:var(--bar-txt);font-size:13px;line-height:1.5}
+.stage-bar .cap-idx{font:700 12px/1 Consolas,monospace;color:var(--red-soft);white-space:nowrap}
+
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumb-btn{position:relative;width:128px;height:72px;padding:0;background:var(--mat);border:2px solid transparent;border-radius:2px;overflow:hidden;opacity:.72;transition:opacity .15s,border-color .15s,transform .15s}
+.thumb-btn img{width:100%;height:100%;object-fit:cover}
+.thumb-btn.contain img{object-fit:contain}
+.thumb-btn:hover{opacity:1}
+.thumb-btn[aria-pressed=true]{opacity:1;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.thumb-btn span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#f3f5f8;font:11px/1.3 "Microsoft YaHei",sans-serif;padding:10px 6px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.source{font-size:13px;color:var(--muted);margin:20px 0 18px}
+.source a{margin-right:15px;display:inline-block}
+.spread{border-top:1px solid var(--line);padding-top:17px;font-weight:700;font-size:15px}
+.spread span{font:14px Consolas,monospace;color:var(--muted)}
+.spread button:disabled{color:var(--line-2);cursor:default}
+.jump{display:block;border-left:3px solid var(--red);padding:10px 15px;margin-top:14px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;width:100%;max-width:48em;transition:background .15s,border-color .15s}
+.jump:hover{background:var(--paper-2)}
+.jump b{color:var(--red);margin-right:12px}
+[hidden]{display:none!important}
+
+/* Panels */
+.panel{padding:28px 0 54px}
+.section-sub{font:700 13px/1.4 Consolas,"Microsoft YaHei",sans-serif;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin:36px 0 8px}
+
+/* People Tab */
+.people-lead{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center;margin-bottom:30px}
+.plate{background:var(--bar);border:1px solid #252932;box-shadow:var(--shadow);border-radius:2px;overflow:hidden}
+.plate button{display:block;width:100%;padding:0;cursor:zoom-in;position:relative;overflow:hidden}
+.plate img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}
+.plate button:hover img{transform:scale(1.02)}
+.plate .zoom-pill{position:absolute;right:10px;bottom:10px;background:rgba(12,14,17,.84);color:#e5e8ee;padding:4px 9px;font:600 11.5px/1.2 Consolas,"Microsoft YaHei",sans-serif;border:1px solid rgba(255,255,255,.16);border-radius:2px;transition:background .15s}
+.plate button:hover .zoom-pill{background:var(--red);color:#fff;border-color:var(--red)}
+.plate figcaption{padding:10px 14px;color:var(--bar-txt);font-size:13px;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plate figcaption span{color:var(--red-soft);font:700 12px/1 Consolas,monospace;white-space:nowrap}
+
+.trio{display:grid;gap:22px;grid-template-columns:repeat(3,1fr);margin:24px 0 36px}
+.trio-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);display:flex;flex-direction:column;overflow:hidden;border-radius:2px;transition:transform .18s,border-top-color .18s,box-shadow .18s}
+.trio-card:hover{transform:translateY(-3px);border-top-color:var(--red);box-shadow:var(--shadow)}
+.trio-pic{position:relative;width:100%;aspect-ratio:4/3;background:var(--mat);overflow:hidden;cursor:zoom-in}
+.trio-pic img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .35s ease}
+.trio-pic:hover img{transform:scale(1.04)}
+.trio-pic .zoom-pill{position:absolute;right:8px;bottom:8px;background:rgba(12,14,17,.82);color:#e5e8ee;padding:3px 7px;font:600 11px/1.2 Consolas,monospace;border-radius:2px}
+.trio-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.trio-body strong{display:block;font:900 32px/1 Impact,Arial,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.trio-body b{color:var(--red);display:block;margin:8px 0 10px;font-size:15px}
+.trio-body p{font-size:15px;line-height:1.75;margin:0 0 16px;flex:1;color:var(--ink-2)}
+.trio-action{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);padding-top:12px;border-top:1px solid var(--line)}
+.trio-action:hover{color:var(--red)}
+
+.cast-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:16px 0 32px}
+.cast-card{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.cast-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.cast-card-img{width:100%;aspect-ratio:3/3.4;background:var(--mat);overflow:hidden;cursor:zoom-in}
+.cast-card-img img{width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:transform .3s}
+.cast-card-img:hover img{transform:scale(1.05)}
+.cast-card-info{padding:12px;display:flex;flex-direction:column;flex:1}
+.cast-card-info strong{font:900 18px/1.2 Impact,"Microsoft YaHei",sans-serif;letter-spacing:.02em;color:var(--ink)}
+.cast-card-info em{font-style:normal;font-size:12px;color:var(--red);font-weight:700;margin:3px 0 6px}
+.cast-card-info p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 10px;flex:1}
+.cast-card-info button{font-size:12.5px;font-weight:700;color:var(--ink);border-top:1px solid var(--line);padding-top:8px}
+.cast-card-info button:hover{color:var(--red)}
+.note-box{padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);font-size:14.5px;line-height:1.85;color:var(--muted);max-width:60em}
+
+/* Connections / Links Tab */
+.row{display:grid;grid-template-columns:1.15fr .95fr 1.15fr;gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.pair-card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+.pair-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--shadow);color:var(--ink)}
+.pair-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--mat)}
+.pair-card .pair-meta{padding:11px 14px}
+.pair-card small{display:block;font:700 12.5px/1.5 Consolas,monospace;color:var(--red)}
+.pair-card strong{display:block;font-size:16px;line-height:1.45;margin-top:2px;color:var(--ink)}
+.row .pair-mid{text-align:center;font-size:14.5px;line-height:1.7;padding:12px 10px;color:var(--ink-2)}
+.row .pair-mid b{display:block;color:var(--red);font-size:16px;margin-bottom:6px}
+.row .pair-mid b:after{content:" ⟶"}
+
+.epilogue{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;margin-top:42px;padding-top:34px;border-top:2px solid var(--ink)}
+.epilogue .intro{max-width:none;margin-bottom:14px}
+.epilogue-link{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;background:#14171d;color:#f3f5f8;border:1px solid #2b303b;font:700 13.5px/1.4 Consolas,"Microsoft YaHei",sans-serif;border-radius:2px}
+.epilogue-link:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Gallery Tab */
+.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+.gallery-filters{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:7px 14px;background:var(--card);border:1px solid var(--line);border-radius:2px;font-size:13.5px;font-weight:700;color:var(--ink-2);transition:all .15s}
+.pill:hover{border-color:var(--red);color:var(--red)}
+.pill[aria-pressed=true]{background:#14171d;color:#f3f5f8;border-color:#14171d}
+[data-theme=dark] .pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gallery-banners{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:20px}
+.gallery-banners .g-thumb{aspect-ratio:1330/485}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;transition:transform .16s,border-color .16s,box-shadow .16s}
+.g-card:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:var(--shadow)}
+.g-thumb{position:relative;width:100%;aspect-ratio:16/9;background:var(--mat);overflow:hidden;cursor:zoom-in}
+.g-thumb.light{background:#fff}
+.g-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.g-thumb.contain img{object-fit:contain}
+.g-thumb.portrait img{object-fit:cover;object-position:center 16%}
+.g-thumb:hover img{transform:scale(1.03)}
+.g-tag{position:absolute;top:9px;left:9px;background:rgba(12,14,17,.86);color:#e6e9ef;padding:3px 8px;font:700 11px/1.3 Consolas,"Microsoft YaHei",sans-serif;border-left:2px solid var(--red-hi)}
+.g-meta{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
+.g-meta-txt strong{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.g-meta-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.g-jump{font:700 12px/1.2 Consolas,"Microsoft YaHei",sans-serif;color:var(--red);white-space:nowrap;padding:6px 8px;background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.g-jump:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* Lightbox Modal */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(9,10,13,.94);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none!important}
+.lb-box{width:min(1120px,100%);max-height:92vh;display:flex;flex-direction:column;gap:12px}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#f3f5f8}
+.lb-top-meta{font:700 13px/1.4 Consolas,"Microsoft YaHei",sans-serif;color:var(--red-soft)}
+.lb-close{width:38px;height:38px;border-radius:2px;background:#1e222b;color:#f3f5f8;font-size:22px;line-height:1;display:grid;place-items:center}
+.lb-close:hover{background:var(--red);color:#fff}
+.lb-stage{position:relative;background:#07080a;border:1px solid #262b35;display:flex;align-items:center;justify-content:center;min-height:260px;max-height:74vh;overflow:hidden}
+.lb-stage img{max-width:100%;max-height:74vh;width:auto;height:auto;object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:56px;background:rgba(12,14,17,.8);color:#f3f5f8;font-size:24px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15)}
+.lb-nav:hover{background:var(--red);color:#fff}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+.lb-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#d8dde6;font-size:14px;flex-wrap:wrap}
+.lb-foot-btn{padding:7px 14px;background:var(--red);color:#fff;font:700 13px/1.3 Consolas,"Microsoft YaHei",sans-serif;border-radius:2px}
+.lb-foot-btn:hover{background:var(--red-hi);color:#fff}
+
+/* Footer */
+footer{background:#0b0c0f;color:#9aa2b0;padding:22px 0;font-size:13px;border-top:1px solid #1e222a}
+footer p{max-width:75ch}
+footer a{flex-shrink:0;color:#e5e8ee}
+
+@media(max-width:980px){
+  #reader{grid-template-columns:270px minmax(0,1fr)}
+  .people-lead,.epilogue,.gallery-banners{grid-template-columns:1fr;gap:18px}
+  .cast-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .hero .wrap{padding:30px 0 36px}.hero p{font-size:15px}.hero small{font-size:10px}
+  .hero-bg img{width:100%;opacity:.42;object-position:62% 20%}
+  .hero-bg:after{background:linear-gradient(180deg,rgba(11,12,15,.45) 0%,rgba(11,12,15,.85) 100%)}
+  #reader{display:flex;flex-direction:column}
+  aside{position:static;border:0;padding:15px 0 0;width:100%}
+  #list{max-height:190px;min-height:0;border-bottom:1px solid var(--line);margin:8px 0 0}
+  #list h3{margin:8px 0 4px}
+  #list button{padding:6px 4px;grid-template-columns:24px minmax(0,1fr) 46px}
+  #list .mini-thumb{width:46px;height:28px}
+  #reader article{padding:20px 0}.track{margin:10px 0 14px;gap:2px}.track .gap{margin-left:4px}
+  #reader article p,.intro{font-size:16px}
+  .stage-frame.wide{aspect-ratio:16/9}
+  .thumb-btn{width:100px;height:58px}
+  .trio,.row,.gallery-grid,.gallery-banners{grid-template-columns:1fr;gap:14px}
+  .cast-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .row{border-top:2px solid var(--line-2);padding:18px 0}
+  .row .pair-mid{text-align:left;border-left:2px solid var(--red);padding:4px 0 4px 12px}
+  .row .pair-mid b:after{content:" ↓"}
+  nav{gap:18px}nav button{font-size:15px}.nav>span{display:none}
+  header .wrap{font-size:12px}footer .wrap{align-items:start;flex-direction:column}
+  .lb{padding:12px}.lb-nav{width:36px;height:44px;font-size:20px}
+}
+</style></head>
+<body>
+<header><div class="wrap"><span class="brand">原作剧情档案　/　全剧透</span><div class="head-tools"><button class="theme-btn" id="theme-toggle" type="button">深色夜幕</button><a href="Sift Heads 原作剧情.md" download>Markdown ↓</a></div></div></header>
+<div class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="sift-heads-assets/trio-rush.jpg" alt="" referrerpolicy="no-referrer" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://static.wikia.nocookie.net/siftheads/images/3/36/Sift_Heads_Rush_-_Vinnie_Shorty_Kiro.png/revision/latest?cb=20250421114520'}">
+  </div>
+  <div class="wrap"><small>CHICAGO　/　DOCK 28</small><h1>SIFT <span>HEADS</span></h1><p>从芝加哥到 28 号码头</p></div>
+</div>
+<main class="wrap">
+<div class="nav">
+  <nav aria-label="阅读方式">
+    <button data-tab="reader">剧情时间线</button>
+    <button data-tab="people">主角档案</button>
+    <button data-tab="links">前因后果</button>
+    <button data-tab="gallery">原作图录</button>
+  </nav>
+  <span>经典篇 · Renegade · World · Cartels</span>
+</div>
+
+<section id="reader">
+  <aside>
+    <select id="filter" aria-label="筛选剧情">
+      <option value="">全部剧情（22 章）</option>
+      <option value="V">Vinnie 的故事</option>
+      <option value="S">Shorty 的故事</option>
+      <option value="K">Kiro 的故事</option>
+    </select>
+    <div id="list"></div>
+  </aside>
+  <article>
+    <div id="page" aria-live="polite"></div>
+    <div class="spread">
+      <button id="prev">← 上一章</button>
+      <span id="count"></span>
+      <button id="next">下一章 →</button>
+    </div>
+  </article>
+</section>
+
+<section class="panel" id="people" hidden>
+  <div class="people-lead">
+    <div>
+      <h2>三个人，三段旧账</h2>
+      <p class="intro">Vinnie 曾替人救回一个儿子，后来又接单杀了另一个人的兄弟。第一件事让他离开帮派，第二件事却给他带来了一位搭档。等到芝加哥的通缉令登上新闻，曾经来找他复仇的 Kiro，已经成了会回来救他的人。</p>
+    </div>
+    <figure class="plate" id="safehouse-plate"></figure>
+  </div>
+  <div class="trio"></div>
+  <div class="section-sub">KEY RIVALS &amp; ALLIES · 关键对手与盟友</div>
+  <div class="cast-grid" id="cast-grid"></div>
+  <p class="note-box">全剧透。以经典 Flash 版为主，补到《Cartels 4 / Rush》。按剧情衔接编排，前传在相关事件旁插叙。合并重制版的重复故事，略去靶场、挑战和独立支线。World 可选角色的任务按团队经历叙述。</p>
+</section>
+
+<section class="panel" id="links" hidden>
+  <h2>一件事，两个时间点</h2>
+  <div id="pairs"></div>
+  <div class="epilogue">
+    <div>
+      <h2>回看 · 谁愿意把门打开</h2>
+      <p class="intro">初代里，Vinnie 把 Tony 送回父亲身边，刚拒绝入伙，雇主就想要他的命。到《World》终幕，Darwen 自愿把受伤的 Shorty 留在家里，明知麻烦会跟来。两次都是把一个人交到另一人手里，差别在于谁值得信任。也正因为有了第二次，最后湖边的告别才格外沉重。</p>
+      <button class="epilogue-link" data-jump="16">前往《World 7 · The Ultimatum》 ↗</button>
+    </div>
+    <figure class="plate" id="darwen-plate"></figure>
+  </div>
+</section>
+
+<section class="panel" id="gallery" hidden>
+  <div class="gallery-head">
+    <div>
+      <h2>原作视觉图录</h2>
+      <p class="intro" style="margin:0;font-size:15px;color:var(--muted)">收录 Pyrozen 官网宽幅海报、Steam 重制实机截图、经典 Flash 标题画面及《World》人物档案立绘。</p>
+    </div>
+    <div class="gallery-filters" id="gallery-filters"></div>
+  </div>
+  <div class="gallery-banners" id="gallery-banners"></div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图" hidden>
+  <div class="lb-box">
+    <div class="lb-top">
+      <div class="lb-top-meta" id="lb-meta"></div>
+      <button class="lb-close" id="lb-close" aria-label="关闭">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">‹</button>
+      <img id="lb-img" alt="">
+      <button class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-foot">
+      <div id="lb-caption"></div>
+      <button class="lb-foot-btn" id="lb-jump" hidden>阅读对应章节 ↗</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><p>按剧情顺序整理，含插叙与结局。作者发布页、Steam 与社区剧情资料见各章链接。原作配图来自 Pyrozen 官网、Steam 商店与 Sift Heads Wiki，章节中文标题及回看为整理者所写。</p><a href="https://www.siftheads.net/games" target="_blank" rel="noopener">系列官网 ↗</a></div></footer>
+
+<script>
+const ASSET_DIR = 'sift-heads-assets/';
+const remotes = {
+  "ch00-sh0.jpg": "https://static.wikia.nocookie.net/siftheads/images/5/59/Img_01.jpg/revision/latest?cb=20260318193059",
+  "ch01-sh1.jpg": "https://static.wikia.nocookie.net/siftheads/images/8/80/Bandicam_2019-10-15_21-04-04-028.jpg/revision/latest?cb=20200630050533",
+  "ch02-sh2.jpg": "https://static.wikia.nocookie.net/siftheads/images/1/15/PG6N2UC4AZ55L.jpg/revision/latest?cb=20170104194719",
+  "ch03-sh3.jpg": "https://static.wikia.nocookie.net/siftheads/images/1/1d/Sift_Heads_3_-_Wall_3_-_1024.jpg/revision/latest?cb=20111120015647",
+  "ch03-sh3-menu.jpg": "https://static.wikia.nocookie.net/siftheads/images/d/d5/Sift_Heads_3_-_Main_Menu.png/revision/latest?cb=20260308084214",
+  "ch04-sh4.jpg": "https://static.wikia.nocookie.net/siftheads/images/7/7d/Sift-Heads4.jpg/revision/latest?cb=20140301192957",
+  "ch04-sh4-card.jpg": "https://static.wikia.nocookie.net/siftheads/images/e/ec/Sift_Heads_4_-_title_card.png/revision/latest?cb=20260625200625",
+  "ch05-sr3.jpg": "https://static.wikia.nocookie.net/siftheads/images/2/22/SR3_-_Thumbnail.jpg/revision/latest?cb=20250219184616",
+  "ch05-sr3d.jpg": "https://static.wikia.nocookie.net/siftheads/images/e/ef/SR3D_-_Thumbnail.jpg/revision/latest?cb=20250219184634",
+  "ch05-kienji-yuuma.jpg": "https://static.wikia.nocookie.net/siftheads/images/8/8f/Kienji_and_Yuuma.png/revision/latest?cb=20260411031433",
+  "ch06-sr1.jpg": "https://static.wikia.nocookie.net/siftheads/images/6/6b/SR1_-_Thumbnail.jpg/revision/latest?cb=20250218165851",
+  "ch07-sh5.jpg": "https://static.wikia.nocookie.net/siftheads/images/a/a2/Flash_499625_card.webp/revision/latest?cb=20250914063443",
+  "ch08-sr2.jpg": "https://static.wikia.nocookie.net/siftheads/images/1/1b/SR2_-_Thumbnail_02.jpg/revision/latest?cb=20250218171003",
+  "ch08-sr2-wall.jpg": "https://static.wikia.nocookie.net/siftheads/images/4/4a/SR2_-_Wallpaper.jpg/revision/latest?cb=20250218164344",
+  "ch09-w1.jpg": "https://static.wikia.nocookie.net/siftheads/images/b/bf/S.H.W_1.jpg/revision/latest?cb=20200811031850",
+  "ch09-world-intro.jpg": "https://static.wikia.nocookie.net/siftheads/images/3/36/Sift_Heads_World.jpg/revision/latest?cb=20180928102242",
+  "ch10-w2.jpg": "https://static.wikia.nocookie.net/siftheads/images/9/9b/S.H.W_2.jpg/revision/latest?cb=20200811031800",
+  "ch11-w3.jpg": "https://static.wikia.nocookie.net/siftheads/images/d/d3/Screenshot_%28147%29.png/revision/latest?cb=20200811032551",
+  "ch12-w4.jpg": "https://static.wikia.nocookie.net/siftheads/images/0/0e/S.H.W_4.jpg/revision/latest?cb=20200811031333",
+  "ch13-w5.jpg": "https://static.wikia.nocookie.net/siftheads/images/3/34/Screenshot_%28145%29.png/revision/latest?cb=20200811032141",
+  "ch14-w6.jpg": "https://static.wikia.nocookie.net/siftheads/images/7/7a/SHW6.jpg/revision/latest?cb=20180928105923",
+  "ch15-hc.jpg": "https://static.wikia.nocookie.net/siftheads/images/4/4e/SHHC.jpeg/revision/latest?cb=20180928104014",
+  "ch16-w7.jpg": "https://static.wikia.nocookie.net/siftheads/images/6/63/Screenshot_%2821%29.png/revision/latest?cb=20190507012714",
+  "ch16-darwen-stay.jpg": "https://static.wikia.nocookie.net/siftheads/images/c/c5/Darwen.png/revision/latest?cb=20211013063451",
+  "ch17-sw.jpg": "https://static.wikia.nocookie.net/siftheads/images/3/31/SHSW_prologue.jpg/revision/latest?cb=20191004145809",
+  "ch18-c1.jpg": "https://static.wikia.nocookie.net/siftheads/images/1/12/SHC_1.jpg/revision/latest?cb=20190927041421",
+  "ch18-motel.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2910320/ss_dad2d06b71a3ada1e231527b133f5df8167463c3.1920x1080.jpg?t=1714673427",
+  "ch18-rino-shorty.jpg": "https://static.wikia.nocookie.net/siftheads/images/c/c0/Rino_taunting_Shorty.png/revision/latest?cb=20251202013552",
+  "ch19-c2.jpg": "https://static.wikia.nocookie.net/siftheads/images/a/a9/SHC_2.jpg/revision/latest?cb=20190928000651",
+  "ch19-shorty-funeral.jpg": "https://static.wikia.nocookie.net/siftheads/images/f/f2/Shorty%27s_funeral_outfit.png/revision/latest?cb=20251114183519",
+  "ch20-c3.jpg": "https://static.wikia.nocookie.net/siftheads/images/2/25/SHC_3.jpg/revision/latest?cb=20190929065745",
+  "ch20-window-fight.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2910320/ss_47dd02404a51c108956bae04259fd90097b7e134.1920x1080.jpg?t=1714673427",
+  "ch21-rush-banner.jpg": "https://fydkpijnxrrnregvclwg.supabase.co/storage/v1/object/public/assets/businesses/5e059af1-b8cd-49e0-a9d3-d66737ebcd4b/gaming/catalog/sift-heads-rush/sh-rush-slider-0.jpg",
+  "ch21-dock-fight.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1931380/ss_25c1c157f9e38ab9335e5195fbc9f65c9bfe6ac3.1920x1080.jpg?t=1722534699",
+  "ch21-final-stand.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1931380/ss_726ebe58966549e782f79983cd152ea87427c133.1920x1080.jpg?t=1722534699",
+  "char-vinnie.jpg": "https://static.wikia.nocookie.net/siftheads/images/e/e3/Sift_Heads_World_-_Vinnie.png/revision/latest?cb=20251120133402",
+  "char-shorty.jpg": "https://static.wikia.nocookie.net/siftheads/images/6/60/Sift_Heads_World_-_Shorty.png/revision/latest?cb=20251117224127",
+  "char-kiro.jpg": "https://static.wikia.nocookie.net/siftheads/images/5/5a/Sift_Heads_World_-_Kiro.png/revision/latest?cb=20250927231144",
+  "char-alonzo.jpg": "https://static.wikia.nocookie.net/siftheads/images/6/6e/Alonzo.png/revision/latest?cb=20251113181635",
+  "char-yuuma.jpg": "https://static.wikia.nocookie.net/siftheads/images/0/01/Yuuma.png/revision/latest?cb=20260119052242",
+  "char-luzio.jpg": "https://static.wikia.nocookie.net/siftheads/images/e/e1/Luzio.png/revision/latest?cb=20240723162832",
+  "char-kienji.jpg": "https://static.wikia.nocookie.net/siftheads/images/9/93/Kienji.png/revision/latest?cb=20260112060453",
+  "char-darwen.jpg": "https://static.wikia.nocookie.net/siftheads/images/c/c5/Darwen.png/revision/latest?cb=20211013063451",
+  "trio-safehouse.jpg": "https://static.wikia.nocookie.net/siftheads/images/5/50/Sift_Trio.png/revision/latest?cb=20240307121503",
+  "trio-rush.jpg": "https://static.wikia.nocookie.net/siftheads/images/3/36/Sift_Heads_Rush_-_Vinnie_Shorty_Kiro.png/revision/latest?cb=20250421114520",
+  "banner-legendary.jpg": "https://fydkpijnxrrnregvclwg.supabase.co/storage/v1/object/public/assets/businesses/5e059af1-b8cd-49e0-a9d3-d66737ebcd4b/gaming/catalog/sift-heads-legendary/1330x485-1.jpg",
+  "banner-cartels.jpg": "https://fydkpijnxrrnregvclwg.supabase.co/storage/v1/object/public/assets/businesses/5e059af1-b8cd-49e0-a9d3-d66737ebcd4b/gaming/catalog/sift-heads-cartels/sift-heads-cartels.jpg"
+};
+
+const chapters=[
+ [
+  0,
+  "Sift Heads 0 · The Starting Point",
+  "童年插曲",
+  "一只被扯坏的玩具熊",
+  "V",
+  "故事从一只叫 Mobo 的玩具熊讲起。童年的 Vinnie 把玩具损坏当成一桩必须报复的大事。镜头再跳到学校和少年时期，用一连串夸张的短任务，把成年 Vinnie 那种有仇当场就报的脾气倒推回童年。",
+  "社区资料把这部黑色喜剧标作非正史。理解后面的帮派恩怨，可以直接从初代读起。",
+  "0C"
+ ],
+ [
+  0,
+  "Sift Heads 1",
+  "芝加哥",
+  "刚救回的人也想杀他",
+  "V",
+  "红帮的 Morreli 委托 Vinnie 救回被灰帮绑走的儿子 Tony。Vinnie 从灰帮头目 Angelo 那里追到囚禁地点，把 Tony 送回父亲身边。Morreli 想把这个能干的雇员永久留下，Vinnie 拒绝了。",
+  "父子俩随即决定除掉这个潜在威胁，反被 Vinnie 杀死。他又解决了灰帮首领。从这笔委托开始，他在芝加哥靠接单谋生，谁付钱、谁是敌人，随时都可能对调。",
+  "FT"
+ ],
+ [
+  0,
+  "Sift Heads 2",
+  "芝加哥",
+  "最后一笔生意追到了家里",
+  "V",
+  "Vinnie 接下 Ben 介绍的几份工作。Ben 被杀后，他替 Ben 报了仇，又继续在城里接活。直到一份委托让他杀死了一名黑帮人物的儿子，这些看似各自独立的生意才一起找上门。",
+  "帮派袭击了他的住所。第二作收尾时他正遭到围攻，第三作就从这场袭击的余波开始。",
+  "CV"
+ ],
+ [
+  0,
+  "Sift Heads 3",
+  "芝加哥",
+  "谁在给追兵付钱",
+  "V",
+  "家被毁以后，Vinnie 匆忙出门追凶。他一路遭到警方围堵，逐渐发现有人付钱让警察对付他。顺着这层关系查下去，他找到了与黑帮勾连的 Ralph Ducan。",
+  "追逐在楼顶结束。Ducan 企图乘直升机离开，最终丧命。后来三人组再查芝加哥警界时，Vinnie 对这种官匪关系已经很熟悉了。",
+  "3C"
+ ],
+ [
+  1,
+  "Sift Heads 4 · Vinnie’s Paradise",
+  "海滩 → 日本等地",
+  "假期里的一张日本订单",
+  "VS",
+  "第三作之后，Vinnie 在海滩上遇见了同样戴着墨镜的 Shorty。两人相恋，也开始一起行动。芝加哥的生意冷清下来，Vinnie 出门度假，途中又接起了世界各地的委托。",
+  "在日本，他受雇杀死 Kienji。对 Vinnie 来说，这是旅途中做完的一单。对死者的兄弟 Kiro 来说，这一天决定了他接下来要去哪里、找谁。",
+  "aVK"
+ ],
+ [
+  1,
+  "Sift Renegade 3 ＋ Defiance",
+  "日本 · 回溯",
+  "订单另一端的兄弟",
+  "K",
+  "把时间拨回那张订单之前。《Sift Renegade 3》和扩展篇《Defiance》让人跟着 Kiro 与 Kienji 两兄弟行动。他们还在为日本帮派效力，身边却已有内鬼，兄弟俩试图查出背叛来自哪里。",
+  "这段前史让玩家先认识活着的 Kienji，再看到他成为雇凶交易的牺牲者。这里和第四作指向同一次死亡。",
+  "bcK"
+ ],
+ [
+  1,
+  "Sift Renegade",
+  "日本 → 芝加哥",
+  "Kiro 查到了受雇者的名字",
+  "K",
+  "Kienji 遇害后，Kiro 在帮派追杀与相互推诿中寻找真凶。调查一度把他引向三合会，最后他从日本帮派内部追出了雇凶的真相。下单的人出在自己阵营，动手的人叫 Vinnie。",
+  "组织的背叛和 Vinnie 的责任同时成立。Kiro 追到芝加哥，把目光转向了 Vinnie 最在乎的人。",
+  "RK"
+ ],
+ [
+  1,
+  "Sift Heads 5",
+  "芝加哥北区 · 废车场",
+  "废车场里，Vinnie 放了仇人",
+  "VSK",
+  "Vinnie 回到芝加哥北区接活，后来得知 Shorty 被绑架。赶到废车场时，他看见她被绑在椅子上，悬在起重机下。等着他的人正是 Kiro。至此，玩家才从这条故事线正面看见日本那张订单的后果。",
+  "Vinnie 赢下决斗，救回 Shorty，也放过了 Kiro。两人的恩怨还在，但 Kiro 活了下来，才有机会继续追查幕后的人。",
+  "5R"
+ ],
+ [
+  1,
+  "Sift Renegade 2",
+  "芝加哥",
+  "第二次碰面，位置换了",
+  "VK",
+  "Kiro 继续追查卷入兄弟之死的叛徒，自己也落入险境。这一次 Vinnie 出手相助，让他得以脱身。Kiro 处理完追兵，从楼上回到街面，Vinnie 已经在下面等他。",
+  "这场重逢以合作邀约结束。《World》开场时，Vinnie、Shorty 和 Kiro 已经共用一个据点。三人组的来历，要把废车场的放生和这次回援连在一起看。",
+  "VKd"
+ ],
+ [
+  2,
+  "World 1 · Deadly Newcomer",
+  "芝加哥 → 巴勒莫",
+  "一卷留给追兵的录音",
+  "VSK",
+  "Vinnie 正在洗车，Kiro 笑他像个退休的赏金猎人。Shorty 从老港口打来电话，意大利黑帮又在集结。红帮首领 Alonzo 把生意受损归罪于 Vinnie，以为他独自前来。Kiro 从旁救下 Vinnie，Alonzo 失去一只手臂，随后被捕。",
+  "一周后，报纸传来 Alonzo 获释的消息。三人找上线人 Black Fox，一路追到意大利巴勒莫的别墅。屋里只有一段预先录好的死亡威胁，Alonzo 已经先走一步。",
+  "ixA"
+ ],
+ [
+  2,
+  "World 2 · The Treacherous Return",
+  "芝加哥 → 东京",
+  "追兵认得 Kiro 的家",
+  "K",
+  "日本帮派一路尾随 Kiro 到芝加哥的安全屋。三人击退追兵，决定去东京追查是谁在发号施令。回到熟悉的街区，Kiro 以自己的公寓为据点，调查敌方在城里的活动。",
+  "追杀他的首领 Yuuma 亲自闯进公寓。Kiro 让他负伤退走，却没能终结这段旧怨。现在三人要同时提防芝加哥的 Alonzo 和东京的 Yuuma。",
+  "yY"
+ ],
+ [
+  2,
+  "World 3 · Alonzo’s Reinforcement",
+  "芝加哥",
+  "证据到了，市长却死了",
+  "VSK",
+  "回城路上，三人遭到伏击，赶来的警察却逮捕了队伍中的一人。同伴救人之后，调查从街头转进市政厅。三人掌握了警务专员和 Alonzo 串通的证据，打算交给愿意追查此事的市长。",
+  "Alonzo 派人袭击，市长遇害。三人最终抓到 Alonzo，把他关在自家安全屋地下室。市长已死，警务专员仍然在位，关住一个人解决不了这张关系网。",
+  "MA"
+ ],
+ [
+  2,
+  "World 4 · Cold Memories",
+  "圣彼得堡",
+  "一封寄给 Maéva 的信",
+  "S",
+  "酒店里，Shorty 收到一封写给 Maéva 的信。那是她以前的名字。来信的 Claire 和她是亲姐妹，如今落入了一个 Shorty 熟悉的人口贩卖团伙手里。尽管还在被警方搜寻，Shorty 还是决定回俄罗斯。",
+  "Vinnie 的旧友 Nico 帮他们在城里行动，Shorty 的旧识 Cherry 则提供了关押地点的线索。三人追到据点，救出 Claire。那封信里使用的旧名，终于和姐妹重逢的这一幕接上了。",
+  "z"
+ ],
+ [
+  2,
+  "World 5 · An Exotic Job",
+  "亚马孙雨林",
+  "一笔顺利结清的委托",
+  "VSK",
+  "三人接下收藏家的委托，到亚马孙雨林寻找一尊神像。当地雇佣兵也看中了这件宝物。神像辗转上了卡车，又被带上火车，寻宝变成了一场追逐。",
+  "队伍夺回神像，把它交还给收藏家。生意办成了。等他们回到芝加哥，才知道有人正好趁他们远行，闯进了关着 Alonzo 的安全屋。",
+  "eGu"
+ ],
+ [
+  2,
+  "World 6 · Illicit Association",
+  "芝加哥 → 东京 → 夏威夷",
+  "新闻里只剩下最后一幕",
+  "VSK",
+  "安全屋遭到破坏，地下室空了。现场留下的日本制爆炸物和 Black Fox 的消息指向同一件事，Yuuma 的人救走了 Alonzo。三人追到东京，又在夏威夷找到重伤的 Black Fox。他临死前把线索重新指向芝加哥的警务专员。",
+  "专员正在竞选公职。Vinnie 杀死了他，随即发现有人在拍摄。新闻把画面播给了全国观众，三人登上通缉榜。第三幕没能公之于众的腐败证据，此时已经敌不过这段影像。",
+  "uN"
+ ],
+ [
+  2,
+  "World · The Hidden Chapter",
+  "芝加哥 · 28 小时后",
+  "拍摄者的公寓",
+  "V",
+  "这段短篇有时标为 Act 0。故事发生在专员死后 28 小时。记录现场的是 Johnson，Alonzo 在电话里向他保证，Vinnie 找不到他的藏身处。",
+  "Vinnie 很快就出现在公寓里，杀死了 Johnson。影像早已公开，拍摄者的死无法收回通缉令。下一幕开场，整支队伍都在逃亡。",
+  "HA"
+ ],
+ [
+  2,
+  "World 7 · The Ultimatum",
+  "芝加哥 · 吊桥与红帮总部",
+  "两笔旧账在同一晚清算",
+  "VSK",
+  "警车追上三人，Shorty 肩部受伤。Vinnie 驾车越过吊桥，落在后面的 Kiro 被捕。Vinnie 把 Shorty 托付给老朋友 Darwen，守住他的住处，随后赶去救回 Kiro。",
+  "两人找到正在交易的 Alonzo 和 Yuuma。Vinnie 中枪倒下，Kiro 趁机杀死 Yuuma，却又被 Alonzo 击伤。还活着的 Vinnie 反过来救了他，最终杀死 Alonzo。Shorty 在 Darwen 家醒来，另外两人踏上归途。",
+  "vAY"
+ ],
+ [
+  3,
+  "Street Wars · Prologue",
+  "芝加哥 → 巴西",
+  "三个组织盯上同一个人",
+  "VS",
+  "Alonzo 死后，Luzio 和 Rino 接手了红帮的残局。意大利、日本和俄罗斯三方都在找 Vinnie。他追查两名新对手，在巴西找到了红帮的种植园，烧掉了这笔重要财源。",
+  "Vinnie 远在巴西时，Luzio 和 Rino 抓走了 Shorty。等他回到芝加哥，追查黑帮生意的行动已经变成一次私人营救。",
+  "fL"
+ ],
+ [
+  3,
+  "Cartels 1",
+  "芝加哥 · 湖边与汽车旅馆",
+  "一辆正在沉没的汽车",
+  "VSK",
+  "故事从车尾箱里开始。Vinnie 困在正沉入湖中的汽车里。随着时间倒回，他如何追问 Shorty 的下落、如何掉进圈套才逐渐清楚。他脱险后赶到汽车旅馆，在 6 号房见到了 Kiro。",
+  "Kiro 带来囚禁地点。两人赶到宅邸，Vinnie 杀死挟持 Shorty 的 Rino。Shorty 脱身后马上向 Luzio 还击，Luzio 跌出窗外逃走。下一次能确定他会出现的场合，是 Rino 的葬礼。",
+  "pgL"
+ ],
+ [
+  3,
+  "Cartels 2",
+  "芝加哥 · 葬礼与加油站",
+  "该不该让警察带走 Luzio",
+  "VSK",
+  "Shorty 换上黑裙、带着花出席葬礼。Vinnie 已经等到 Luzio 露面，调查专员案的警探 Sam Lawrence 却要求活捉他。Vinnie 明知证据可能不够，还是让警方把人带走了。",
+  "Luzio 很快走出警局。与此同时，Kiro 只是在给车加油，就被俄方头目找上门。他在冲突中杀死对方，死者的兄弟接着卷入追杀。三个人正为各自的旧账互相承担后果。",
+  "qB"
+ ],
+ [
+  3,
+  "Cartels 3",
+  "芝加哥 · 住处与日本帮派总部",
+  "刚逃出总部，就被警方带走",
+  "VK",
+  "Shigeru 从窗户闯入 Vinnie 的住处。两人从窗口跌落，Shigeru 受伤，被同伴接走。Kiro 赶到，追逐一路延伸到日本帮派总部。",
+  "Vinnie 解决了 Shigeru，也活着走出了总部，外面等着他的却是警察。第三幕把他留在警方手中，第四幕才接着讲他和 Shorty 从警局脱身后的反击。",
+  "SD"
+ ],
+ [
+  3,
+  "Cartels 4 · Sift Heads Rush",
+  "芝加哥 · 28 号码头",
+  "Darwen 留下的空位",
+  "VSK",
+  "Luzio 联合俄方头目和日本帮派的新首领，打算一起除掉三人。Vinnie 与 Shorty 先解决了俄方头目。Vinnie 又烧掉 Luzio 的钱。剩下的两人盯上了多次给三人提供庇护的 Darwen，杀死他，留下字条把 Vinnie 引向 28 号码头。出发前，Vinnie 把 Darwen 葬在他生前最喜欢的湖边，Kiro 和 Shorty 在旁边等他。",
+  "Vinnie 负伤，Kiro 赶来解决日本帮派首领。最后与 Vinnie 对峙的 Luzio 临死前仍宣称芝加哥属于自己，质问 Vinnie 是否把自己当成英雄。Vinnie 提起 Alonzo，结束了这场对决。两代红帮首领都已死，那个曾经收留过他们的朋友也回不来了。",
+  "hLBJVr"
+ ]
+]
+
+// 每章对应原作视觉图（支持单图或多图切换，fit: 'cover'|'contain'，mat: ''|'light'|'pale'）
+const chapterMedia = [
+  [{file:"ch00-sh0.jpg", label:"开场画面", cap:"《Sift Heads 0 · The Starting Point》经典 Flash 开场画面", fit:"contain", mat:"light"}],
+  [{file:"ch01-sh1.jpg", label:"初代主菜单", cap:"《Sift Heads》初代主菜单 · 芝加哥悬赏与单干生涯的起点"}],
+  [{file:"ch02-sh2.jpg", label:"Vinnie 的 M3", cap:"《Sift Heads 2》经典主视觉 · 血色芝加哥与 Vinnie 的座驾"}],
+  [
+    {file:"ch03-sh3-menu.jpg", label:"芝加哥主菜单", cap:"《Sift Heads 3》经典主菜单 · 芝加哥街景与 Shelby GT500"},
+    {file:"ch03-sh3.jpg", label:"屋顶追猎壁纸", cap:"《Sift Heads 3》官方壁纸 · 追查官匪勾连的终点", fit:"contain"}
+  ],
+  [
+    {file:"ch04-sh4.jpg", label:"海滩与座驾", cap:"《Sift Heads 4 · Vinnie’s Paradise》宣传图 · 假期中的跨国委托", fit:"contain"},
+    {file:"ch04-sh4-card.jpg", label:"第四作标题卡", cap:"《Sift Heads 4》官方标题卡 · 热带色调下的杀手假期"}
+  ],
+  [
+    {file:"ch05-sr3.jpg", label:"Renegade 3", cap:"《Sift Renegade 3》主视觉 · 日本帮派前史与内鬼疑云"},
+    {file:"ch05-kienji-yuuma.jpg", label:"兄弟效力过场", cap:"原作过场 · 尚在人世的 Kienji 与 Kiro 为日本帮派效力"},
+    {file:"ch05-sr3d.jpg", label:"Defiance 扩展", cap:"《Sift Renegade 3: Defiance》扩展篇主视觉"}
+  ],
+  [{file:"ch06-sr1.jpg", label:"Renegade 主视觉", cap:"《Sift Renegade》标题视觉 · Kiro 追查杀兄真凶之路"}],
+  [{file:"ch07-sh5.jpg", label:"第五作海报", cap:"《Sift Heads 5》宣传图 · 重返芝加哥北区，废车场决斗"}],
+  [
+    {file:"ch08-sr2.jpg", label:"Renegade 2", cap:"《Sift Renegade 2》主视觉 · 芝加哥再会与合作邀约"},
+    {file:"ch08-sr2-wall.jpg", label:"血雨夜空壁纸", cap:"《Sift Renegade 2》官方壁纸 · 血色芝加哥夜空下的 Kiro", fit:"contain"}
+  ],
+  [
+    {file:"ch09-w1.jpg", label:"Act 1 主界面", cap:"《Sift Heads World · Act 1》主界面 · 红帮重回老港口"},
+    {file:"ch09-world-intro.jpg", label:"World 三人集结", cap:"《Sift Heads World》片头画面 · Vinnie、Shorty 与 Kiro 共用据点"}
+  ],
+  [{file:"ch10-w2.jpg", label:"Act 2 主界面", cap:"《Sift Heads World · Act 2》主界面 · 东京公寓与宿敌 Yuuma"}],
+  [{file:"ch11-w3.jpg", label:"Act 3 主界面", cap:"《Sift Heads World · Act 3》主界面 · 芝加哥市政厅与地下室囚徒"}],
+  [{file:"ch12-w4.jpg", label:"Act 4 主界面", cap:"《Sift Heads World · Act 4》主界面 · 圣彼得堡风雪与旧名 Maéva"}],
+  [{file:"ch13-w5.jpg", label:"Act 5 主界面", cap:"《Sift Heads World · Act 5》主界面 · 亚马孙雨林夺宝追逐"}],
+  [{file:"ch14-w6.jpg", label:"Act 6 主界面", cap:"《Sift Heads World · Act 6》主界面 · 跨国追查与全国通缉"}],
+  [{file:"ch15-hc.jpg", label:"隐藏章简报", cap:"《Sift Heads · Hidden Chapter》任务界面 · 专员死后 28 小时的清算"}],
+  [
+    {file:"ch16-w7.jpg", label:"终幕主视觉", cap:"《Sift Heads World · Act 7》终幕画面 · 吊桥追逐与两位宿敌的了结", fit:"contain", mat:"pale", wide:true},
+    {file:"ch16-darwen-stay.jpg", label:"Darwen 开门留宿", cap:"《World Act 7》过场画面 · Darwen 决定收留受伤的同伴（“Okay.... you guys can stay.”）"}
+  ],
+  [{file:"ch17-sw.jpg", label:"Street Wars 序章", cap:"《Sift Heads Street Wars · Prologue》主界面 · 三方黑帮合围芝加哥"}],
+  [
+    {file:"ch18-c1.jpg", label:"Cartels 1 主界面", cap:"《Sift Heads Cartels · Act 1》主界面 · 脱险后赶往汽车旅馆"},
+    {file:"ch18-motel.jpg", label:"汽车旅馆重聚", cap:"Steam 版实机截图 · 汽车旅馆 6 号房重整装备"},
+    {file:"ch18-rino-shorty.jpg", label:"Rino 挟持 Shorty", cap:"原作过场 · Rino 囚禁并挑衅 Shorty 的宅邸对峙", fit:"contain"}
+  ],
+  [
+    {file:"ch19-c2.jpg", label:"Cartels 2 主界面", cap:"《Sift Heads Cartels · Act 2》主界面 · 葬礼风波与加油站冲突"},
+    {file:"ch19-shorty-funeral.jpg", label:"葬礼黑裙 Shorty", cap:"原作过场 · 换上黑裙出席 Rino 葬礼的 Shorty", fit:"contain"}
+  ],
+  [
+    {file:"ch20-c3.jpg", label:"Cartels 3 主界面", cap:"《Sift Heads Cartels · Act 3》主界面 · 追击 Shigeru 至帮派总部"},
+    {file:"ch20-window-fight.jpg", label:"窗口突袭交火", cap:"Steam 版实机截图 · 突袭与激烈室内外枪战"}
+  ],
+  [
+    {file:"ch21-rush-banner.jpg", label:"Cartels 4 海报", cap:"《Cartels 4 / Sift Heads Rush》Pyrozen 官方宽幅主视觉", wide:true},
+    {file:"ch21-dock-fight.jpg", label:"码头仓储激战", cap:"Steam 版实机截图 · 28 号码头决战现场"},
+    {file:"ch21-final-stand.jpg", label:"终局对峙", cap:"Steam 版实机截图 · 与芝加哥黑帮旧账的最终清算"}
+  ]
+];
+
+const sources={
+ "0": ["前传任务","https://siftheads.fandom.com/wiki/Sift_Heads_0"],
+ "3": ["第三作结局","https://siftheads.fandom.com/wiki/Sift_Heads_3"],
+ "5": ["第五作结局","https://siftheads.fandom.com/wiki/Sift_Heads_5"],
+ "C": ["经典篇梗概","https://siftheads.fandom.com/wiki/Classic"],
+ "F": ["初代任务顺序","https://siftheads.fandom.com/wiki/Sift_Heads"],
+ "T": ["Tony 的身份","https://siftheads.fandom.com/wiki/Tony"],
+ "V": ["Vinnie 生平","https://siftheads.fandom.com/wiki/Vinnie"],
+ "R": ["Kiro 生平","https://siftheads.fandom.com/wiki/Kiro"],
+ "K": ["Kienji 之死","https://siftheads.fandom.com/wiki/Kienji"],
+ "A": ["Alonzo 线","https://siftheads.fandom.com/wiki/Alonzo"],
+ "W": ["World 篇目","https://siftheads.fandom.com/wiki/Sift_Heads_World"],
+ "Y": ["Yuuma 线","https://siftheads.fandom.com/wiki/Yuuma"],
+ "H": ["隐藏章","https://siftheads.fandom.com/wiki/Sift_Heads%3A_Hidden_Chapter"],
+ "D": ["Cartels 总览","https://siftheads.fandom.com/wiki/Sift_Heads_Cartels"],
+ "L": ["Luzio 线","https://siftheads.fandom.com/wiki/Luzio"],
+ "S": ["Shigeru 线","https://siftheads.fandom.com/wiki/Shigeru"],
+ "J": ["日本帮派后续","https://siftheads.fandom.com/wiki/Yakuza"],
+ "B": ["俄方首领","https://siftheads.fandom.com/wiki/Russian_Boss_%28Sift_Heads_Rush%29"],
+ "N": ["Black Fox 线","https://siftheads.fandom.com/wiki/The_Black_Fox"],
+ "M": ["市长之死","https://siftheads.fandom.com/wiki/The_Mayor"],
+ "G": ["第五幕任务记录","https://siftheadsworldwalkthrough.weebly.com/act-5--an-exotic-job.html"],
+ "a": ["作者发布页 · 第四作","https://www.newgrounds.com/portal/view/463814"],
+ "b": ["作者发布页 · 兄弟前传","https://www.newgrounds.com/portal/view/608062"],
+ "c": ["作者发布页 · Defiance","https://www.newgrounds.com/portal/view/610265"],
+ "d": ["作者发布页 · 三人组成立","https://www.newgrounds.com/portal/view/531254"],
+ "e": ["作者发布页 · 亚马孙委托","https://www.newgrounds.com/portal/view/546530"],
+ "f": ["作者发布页 · 街头战争","https://www.newgrounds.com/portal/view/590711"],
+ "g": ["Steam · Cartels 1–3","https://store.steampowered.com/app/2910320/"],
+ "h": ["Steam · Cartels 4","https://store.steampowered.com/app/1931380/"],
+ "i": ["Pyrozen · World 片头","https://www.youtube.com/watch?v=hAsCB4HFbDk"],
+ "x": ["第一幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_World%3A_Act_1_-_Deadly_Newcomer"],
+ "y": ["第二幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_World%3A_Act_2_-_The_Treacherous_Return"],
+ "z": ["第四幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_World%3A_Act_4_-_Cold_Memories"],
+ "u": ["第六幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_World%3A_Act_6_-_Illicit_Association"],
+ "v": ["终幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_World%3A_Act_7_-_Ultimatum"],
+ "p": ["第一幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_Cartels%3A_Act_1"],
+ "q": ["第二幕记录","https://siftheads.fandom.com/wiki/Sift_Heads_Cartels%3A_Act_2"],
+ "r": ["Rush 版本名称","https://siftheads.fandom.com/wiki/Sift_Heads_Rush"]
+}
+
+const people=[
+  ["Vinnie","芝加哥的赏金猎人","拒绝加入红帮，接下日本委托，最终自己登上通缉榜。","char-vinnie.jpg","V"],
+  ["Shorty","恋人兼搭档","她最先发现红帮重组，也带着伙伴回到俄罗斯营救 Claire。","char-shorty.jpg","S"],
+  ["Kiro","前日本帮派成员","为 Kienji 追杀 Vinnie，后来在老港口和码头两次救下他。","char-kiro.jpg","K"]
+];
+const peopleByKey = Object.fromEntries(people.map(p => [p[4], p]));
+
+const supportingCast = [
+  {name:"Alonzo", role:"红帮首领 · 宿敌", desc:"把生意受损归罪于 Vinnie，在《World》全篇与三人周旋至终幕。", img:"char-alonzo.jpg", jump:9},
+  {name:"Yuuma", role:"东京帮派首领 · 宿敌", desc:"追杀 Kiro 到芝加哥与东京，又联手救走 Alonzo。", img:"char-yuuma.jpg", jump:10},
+  {name:"Luzio", role:"新红帮头目 · 终局对手", desc:"接手红帮残局，最终在 28 号码头与 Vinnie 了结两代恩怨。", img:"char-luzio.jpg", jump:17},
+  {name:"Darwen", role:"老友 · 庇护者", desc:"在追捕中收留重伤的 Shorty，也因此成为 Cartels 终局的悲剧伏笔。", img:"char-darwen.jpg", jump:16},
+  {name:"Kienji", role:"Kiro 之兄 · 宿命起点", desc:"第四作日本订单的目标，他的死亡直接改写了 Kiro 与 Vinnie 的命运。", img:"char-kienji.jpg", jump:5}
+];
+
+const parts=["芝加哥的独行客","两条复仇线交汇","三人组与两位宿敌","悬赏落到自己头上"];
+const connections=[
+  [4,7,"日本的委托","Kienji 的死把 Kiro 带到芝加哥。"],
+  [7,9,"放走的仇人","废车场被饶过一命的 Kiro，在老港口救了 Vinnie。"],
+  [11,14,"关在家里的俘虏","Alonzo 被关进地下室，Yuuma 的人趁三人离城把他救走。"],
+  [11,15,"两份证据","揭发专员的材料没能扳倒他，拍下 Vinnie 的影像却立刻生效。"],
+  [16,21,"借住的代价","Darwen 在追捕中收留了朋友，后来成了引他们现身的诱饵。"]
+];
+
+const galleryItems = [
+  {cat:"banner", wide:true, file:"banner-legendary.jpg", title:"Sift Heads 系列官方宽幅海报", sub:"Pyrozen 官网典藏视觉 · Vinnie、Shorty 与 Kiro", jump:9},
+  {cat:"banner", file:"trio-safehouse.jpg", title:"芝加哥安全屋 · 三人合影", sub:"《Sift Heads World》三人组据点日常", jump:9},
+  {cat:"classic", file:"ch01-sh1.jpg", title:"Sift Heads 1", sub:"初代主菜单 · 芝加哥接单的起点", jump:1},
+  {cat:"classic", file:"ch02-sh2.jpg", title:"Sift Heads 2", sub:"Vinnie 与白色 BMW M3", jump:2},
+  {cat:"classic", file:"ch03-sh3-menu.jpg", title:"Sift Heads 3", sub:"芝加哥街头主界面与 Shelby 座驾", jump:3},
+  {cat:"classic", file:"ch03-sh3.jpg", title:"Sift Heads 3 · 屋顶壁纸", sub:"经典篇官方 1024px 艺术壁纸", fit:"contain", jump:3},
+  {cat:"classic", file:"ch04-sh4.jpg", title:"Sift Heads 4 · Vinnie’s Paradise", sub:"海滩假期与改变命运的日本委托", fit:"contain", jump:4},
+  {cat:"classic", file:"ch07-sh5.jpg", title:"Sift Heads 5", sub:"重返芝加哥北区，废车场正面交锋", jump:7},
+  {cat:"renegade", file:"ch05-sr3.jpg", title:"Sift Renegade 3", sub:"Kiro 与 Kienji 的日本帮派前史", jump:5},
+  {cat:"renegade", file:"ch05-kienji-yuuma.jpg", title:"Kienji 与 Kiro 过场", sub:"《Renegade 3》兄弟加入日本帮派片段", jump:5},
+  {cat:"renegade", file:"ch06-sr1.jpg", title:"Sift Renegade", sub:"Kienji 遇害后，Kiro 踏上复仇之路", jump:6},
+  {cat:"renegade", file:"ch08-sr2.jpg", title:"Sift Renegade 2", sub:"芝加哥第二次碰面与三人组契机", jump:8},
+  {cat:"renegade", file:"ch08-sr2-wall.jpg", title:"Sift Renegade 2 · 血夜壁纸", sub:"雷雨夜空下的 Kiro 官方壁纸", fit:"contain", jump:8},
+  {cat:"world", file:"ch09-world-intro.jpg", title:"Sift Heads World · 片头", sub:"三人组在安全屋集结出动", jump:9},
+  {cat:"world", file:"ch09-w1.jpg", title:"World Act 1 · Deadly Newcomer", sub:"老港口冲突与红帮卷土重来", jump:9},
+  {cat:"world", file:"ch10-w2.jpg", title:"World Act 2 · The Treacherous Return", sub:"东京公寓追猎与宿敌 Yuuma", jump:10},
+  {cat:"world", file:"ch11-w3.jpg", title:"World Act 3 · Alonzo’s Reinforcement", sub:"芝加哥警界风云与地下室囚徒", jump:11},
+  {cat:"world", file:"ch12-w4.jpg", title:"World Act 4 · Cold Memories", sub:"圣彼得堡风雪，营救亲姐妹 Claire", jump:12},
+  {cat:"world", file:"ch13-w5.jpg", title:"World Act 5 · An Exotic Job", sub:"亚马孙雨林神像委托", jump:13},
+  {cat:"world", file:"ch14-w6.jpg", title:"World Act 6 · Illicit Association", sub:"越狱真相与全国通缉令", jump:14},
+  {cat:"world", file:"ch15-hc.jpg", title:"World · The Hidden Chapter", sub:"专员死后 28 小时，清算拍摄者", jump:15},
+  {cat:"world", file:"ch16-w7.jpg", title:"World Act 7 · The Ultimatum", sub:"两笔旧账在同一晚彻底清算", fit:"contain", jump:16},
+  {cat:"world", file:"ch16-darwen-stay.jpg", title:"Darwen · “Okay.... you guys can stay.”", sub:"谁愿意把门打开——《World》终幕最重的一幕", jump:16},
+  {cat:"cartels", wide:true, file:"ch21-rush-banner.jpg", title:"Cartels 4 / Sift Heads Rush 官方宽幅海报", sub:"Pyrozen 终章主视觉 · 从芝加哥到 28 号码头", jump:21},
+  {cat:"cartels", file:"ch17-sw.jpg", title:"Street Wars · Prologue", sub:"三方黑帮势力合围芝加哥", jump:17},
+  {cat:"cartels", file:"banner-cartels.jpg", title:"Sift Heads Cartels 官方合集封面", sub:"Steam 与官网系列横幅", jump:18},
+  {cat:"cartels", file:"ch18-motel.jpg", title:"Cartels 1 · 汽车旅馆重聚", sub:"Steam 高清实机截图 · 6 号房重整装备", jump:18},
+  {cat:"cartels", file:"ch18-rino-shorty.jpg", title:"Cartels 1 · Rino 与 Shorty", sub:"宅邸囚禁与私人营救", fit:"contain", jump:18},
+  {cat:"cartels", file:"ch19-shorty-funeral.jpg", title:"Cartels 2 · 葬礼黑裙 Shorty", sub:"换上黑裙出席 Rino 葬礼", fit:"contain", jump:19},
+  {cat:"cartels", file:"ch20-window-fight.jpg", title:"Cartels 3 · 破窗交火", sub:"Steam 高清实机截图 · 突袭与反击", jump:20},
+  {cat:"cartels", file:"ch21-dock-fight.jpg", title:"Cartels 4 · 码头激战", sub:"Steam 高清实机截图 · 28 号码头突围", jump:21},
+  {cat:"cartels", file:"ch21-final-stand.jpg", title:"Cartels 4 · 终局对峙", sub:"Steam 高清实机截图 · 最后一战", jump:21},
+  {cat:"banner", file:"trio-rush.jpg", title:"Cartels 4 · 三人组定妆照", sub:"Vinnie、Shorty 与 Kiro 终章并肩", jump:21},
+  {cat:"banner", file:"char-vinnie.jpg", title:"人物立绘 · Vinnie", sub:"《Sift Heads World》官方角色形象", portrait:true, jump:1},
+  {cat:"banner", file:"char-shorty.jpg", title:"人物立绘 · Shorty", sub:"《Sift Heads World》官方角色形象", portrait:true, jump:12},
+  {cat:"banner", file:"char-kiro.jpg", title:"人物立绘 · Kiro", sub:"《Sift Heads World》官方角色形象", portrait:true, jump:6}
+];
+
+const galleryCats = [
+  ["all","全部图录"],
+  ["classic","经典篇 0–5"],
+  ["renegade","Renegade"],
+  ["world","World 全幕"],
+  ["cartels","Cartels & Rush"],
+  ["banner","人物与海报"]
+];
+
+const el = selector => document.querySelector(selector);
+const num = n => String(n).padStart(2,'0');
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function imgTag(file, alt, cls=''){
+  const remote = remotes[file] || '';
+  return `<img src="${ASSET_DIR}${file}" alt="${esc(alt)}"${cls?` class="${cls}"`:''} loading="lazy" referrerpolicy="no-referrer" data-remote="${esc(remote)}" onerror="if(this.dataset.remote&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.remote}">`;
+}
+
+const filter = el('#filter');
+let active = 1;
+let activeMedia = 0;
+let visible = [];
+let galleryCat = 'all';
+
+// Lightbox state
+let lbItems = [];
+let lbIndex = 0;
+function openLightbox(items, startIndex = 0){
+  lbItems = items;
+  lbIndex = Math.max(0, Math.min(startIndex, items.length - 1));
+  renderLightbox();
+  el('#lightbox').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  el('#lightbox').hidden = true;
+  document.body.style.overflow = '';
+}
+function renderLightbox(){
+  const item = lbItems[lbIndex];
+  if(!item) return;
+  const img = el('#lb-img');
+  img.dataset.tried = '';
+  img.dataset.remote = remotes[item.file] || '';
+  img.referrerPolicy = 'no-referrer';
+  img.onerror = function(){ if(this.dataset.remote && !this.dataset.tried){ this.dataset.tried = 1; this.src = this.dataset.remote; } };
+  img.src = ASSET_DIR + item.file;
+  img.alt = item.cap || item.title || '';
+  el('#lb-meta').textContent = (item.meta || '原作档案图') + (lbItems.length > 1 ? ` · ${lbIndex+1} / ${lbItems.length}` : '');
+  el('#lb-caption').textContent = item.cap || item.title || '';
+  el('#lb-prev').hidden = lbItems.length <= 1;
+  el('#lb-next').hidden = lbItems.length <= 1;
+  const jumpBtn = el('#lb-jump');
+  if(item.jump !== undefined){
+    jumpBtn.hidden = false;
+    jumpBtn.dataset.lbjump = item.jump;
+    jumpBtn.textContent = `阅读《${chapters[item.jump][1].split(' · ')[0]}》 ↗`;
+  } else {
+    jumpBtn.hidden = true;
+  }
+}
+
+function showSection(id){
+  for (const tab of document.querySelectorAll('[data-tab]')){
+    const chosen = tab.dataset.tab === id;
+    tab.setAttribute('aria-pressed', chosen);
+    el('#'+tab.dataset.tab).hidden = !chosen;
+  }
+}
+
+function renderStage(){
+  const mediaList = chapterMedia[active];
+  const m = mediaList[activeMedia] || mediaList[0];
+  const frameClass = 'stage-frame' + (m.mat ? ' ' + m.mat : '') + (m.wide ? ' wide' : '');
+  const btnClass = 'stage-btn' + (m.fit === 'contain' ? ' contain' : '');
+  const thumbsHtml = mediaList.length > 1 ? '<div class="thumbs">' + mediaList.map((item, idx) =>
+    `<button class="thumb-btn${item.fit==='contain'?' contain':''}" data-media="${idx}" aria-pressed="${idx===activeMedia}" title="${esc(item.cap)}">${imgTag(item.file, item.label)}<span>${esc(item.label)}</span></button>`
+  ).join('') + '</div>' : '';
+  return `<figure class="stage">
+    <div class="${frameClass}">
+      <button class="${btnClass}" data-zoom-chapter="1" aria-label="点击放大查看：${esc(m.cap)}">
+        ${imgTag(m.file, m.cap)}
+        <span class="stage-badge">${esc(m.label)}</span>
+        <span class="stage-zoom">查看大图 ⤢</span>
+      </button>
+    </div>
+    <figcaption class="stage-bar">
+      <span>${esc(m.cap)}</span>
+      <span class="cap-idx">${num(activeMedia+1)} / ${num(mediaList.length)}</span>
+    </figcaption>
+    ${thumbsHtml}
+  </figure>`;
+}
+
+function read(index, person='', focus=false){
+  if(!chapters[index]) return;
+  showSection('reader');
+  filter.value = person;
+  visible = chapters.map((c,i)=>i).filter(i=>chapters[i][4].includes(person));
+  active = visible.includes(index) ? index : visible[0];
+  activeMedia = 0;
+  const position = visible.indexOf(active);
+  const [part,game,place,title,who,first,last,refs] = chapters[active];
+  let group = -1;
+  const list = el('#list');
+  list.innerHTML = visible.map(i=>{
+    const [p,g,,t] = chapters[i];
+    const heading = group===p ? '' : '<h3>'+parts[p]+'</h3>';
+    group = p;
+    const thumbFile = chapterMedia[i][0].file;
+    return `${heading}<button data-index="${i}" aria-current="${i===active}"><span></span><span><small>${esc(g.split(' · ')[0])}</small><span class="item-title">${esc(t)}</span></span>${imgTag(thumbFile, g, 'mini-thumb')}</button>`;
+  }).join('');
+  const current = list.querySelector('[aria-current=true]');
+  if(current){
+    const relativeTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if(relativeTop < 0 || relativeTop + current.offsetHeight > list.clientHeight){
+      list.scrollTop += relativeTop - (list.clientHeight - current.offsetHeight)/2;
+    }
+  }
+  const marks = visible.map((i,j)=>{
+    const name = chapters[i][1]+' / '+chapters[i][3];
+    const gap = j && chapters[i][0] !== chapters[visible[j-1]][0] ? ' gap' : '';
+    const state = i===active ? 'now' : i<active ? 'seen' : '';
+    return `<button class="${state}${gap}" data-index="${i}" title="${esc(name)}" aria-label="${esc(name)}"></button>`;
+  }).join('');
+  const castHtml = [...who].map(k => {
+    const p = peopleByKey[k];
+    if(!p) return '';
+    return `<button class="cast-chip" data-person="${k}" title="只看 ${p[0]} 相关章节">${imgTag(p[3], p[0])}${p[0]}</button>`;
+  }).join('');
+  const links = [...refs].map(k=>`<a href="${sources[k][1]}" target="_blank" rel="noopener">${esc(sources[k][0])} ↗</a>`).join('');
+  const jumps = connections.filter(([a,b])=>a===active||b===active).map(([a,b,caption])=>{
+    const dest = a===active ? b : a;
+    return `<button class="jump" data-jump="${dest}"><b>${dest>active?'后续':'起因'} · ${esc(caption)}</b>${esc(chapters[dest][3])} ↗</button>`;
+  }).join('');
+  el('#page').innerHTML =
+    `<div class="tag"><div class="tag-left">${esc(game)}<span class="tag-place">${esc(place)}</span></div><div class="cast-chips">${castHtml}</div></div>` +
+    `<div class="track">${marks}</div>` +
+    `<h2>${esc(title)}</h2>` +
+    `<div id="stage-slot">${renderStage()}</div>` +
+    `<p>${esc(first)}</p><p>${esc(last)}</p>` +
+    jumps +
+    `<div class="source">${links}</div>`;
+  el('#count').textContent = num(position+1)+' / '+num(visible.length);
+  el('#prev').disabled = position===0;
+  el('#next').disabled = position===visible.length-1;
+  if(focus && el('article').getBoundingClientRect().top < 0) el('article').scrollIntoView({behavior:'smooth'});
+}
+
+function step(offset){
+  const nextIdx = visible[visible.indexOf(active)+offset];
+  if(nextIdx !== undefined) read(nextIdx, filter.value, true);
+}
+
+// Render People tab
+el('#safehouse-plate').innerHTML =
+  `<button data-zoom-single="trio-safehouse.jpg" data-meta="Sift Heads World · 芝加哥安全屋" data-cap="三人组在芝加哥共用据点的官方全景画：Vinnie、Shorty 与 Kiro。">
+    ${imgTag('trio-safehouse.jpg','Vinnie、Shorty 与 Kiro 在芝加哥安全屋')}
+    <span class="zoom-pill">查看大图 ⤢</span>
+  </button>
+  <figcaption><span>CHICAGO SAFE HOUSE</span>芝加哥据点 · 三人组同框全景</figcaption>`;
+
+el('.trio').innerHTML = people.map(([name,role,summary,img,key]) =>
+  `<div class="trio-card">
+    <button class="trio-pic" data-zoom-single="${img}" data-meta="主角档案 · ${name}" data-cap="${name}（${role}）——《Sift Heads World》官方角色立绘。">
+      ${imgTag(img, name)}
+      <span class="zoom-pill">查看大图 ⤢</span>
+    </button>
+    <div class="trio-body">
+      <strong>${esc(name)}</strong>
+      <b>${esc(role)}</b>
+      <p>${esc(summary)}</p>
+      <button class="trio-action" data-person="${key}">查看 ${esc(name)} 人物线 →</button>
+    </div>
+  </div>`
+).join('');
+
+el('#cast-grid').innerHTML = supportingCast.map(c =>
+  `<div class="cast-card">
+    <button class="cast-card-img" data-zoom-single="${c.img}" data-meta="${c.name} · ${c.role}" data-cap="${c.desc}" data-jump-opt="${c.jump}">
+      ${imgTag(c.img, c.name)}
+    </button>
+    <div class="cast-card-info">
+      <strong>${esc(c.name)}</strong>
+      <em>${esc(c.role)}</em>
+      <p>${esc(c.desc)}</p>
+      <button data-jump="${c.jump}">相关章节 ↗</button>
+    </div>
+  </div>`
+).join('');
+
+// Render Links tab
+function endpointCard(i){
+  const thumb = i === 21 ? 'ch21-dock-fight.jpg' : chapterMedia[i][0].file;
+  return `<button class="pair-card" data-jump="${i}">
+    ${imgTag(thumb, chapters[i][1])}
+    <div class="pair-meta"><small>${esc(chapters[i][1])}</small><strong>${esc(chapters[i][3])}</strong></div>
+  </button>`;
+}
+el('#pairs').innerHTML = connections.map(([a,b,label,desc]) =>
+  `<div class="row">${endpointCard(a)}<p class="pair-mid"><b>${esc(label)}</b>${esc(desc)}</p>${endpointCard(b)}</div>`
+).join('');
+
+el('#darwen-plate').innerHTML =
+  `<button data-zoom-single="ch16-darwen-stay.jpg" data-meta="World Act 7 · The Ultimatum" data-cap="Darwen 明知追兵会跟来，仍答应留下受伤的 Shorty：“Okay.... you guys can stay.”" data-jump-opt="16">
+    ${imgTag('ch16-darwen-stay.jpg','Darwen 决定收留同伴的过场画面')}
+    <span class="zoom-pill">查看大图 ⤢</span>
+  </button>
+  <figcaption><span>WORLD ACT 7</span>过场原句：“Okay.... you guys can stay.”</figcaption>`;
+
+// Render Gallery tab
+let galleryRendered = [];
+function galleryCardHtml(item, idx){
+  const thumbCls = 'g-thumb' + (item.fit==='contain'?' contain':'') + (item.portrait?' portrait':'') + (item.mat==='light'?' light':'');
+  return `<div class="g-card">
+    <button class="${thumbCls}" data-gidx="${idx}" aria-label="查看大图：${esc(item.title)}">
+      ${imgTag(item.file, item.title)}
+      <span class="g-tag">${esc(chapters[item.jump][1].split(' · ')[0])}</span>
+    </button>
+    <div class="g-meta">
+      <div class="g-meta-txt"><strong>${esc(item.title)}</strong><span>${esc(item.sub)}</span></div>
+      <button class="g-jump" data-jump="${item.jump}">看剧情 ↗</button>
+    </div>
+  </div>`;
+}
+function renderGallery(){
+  el('#gallery-filters').innerHTML = galleryCats.map(([k,label]) =>
+    `<button class="pill" data-gcat="${k}" aria-pressed="${k===galleryCat}">${esc(label)}</button>`
+  ).join('');
+  const filtered = galleryCat === 'all' ? galleryItems : galleryItems.filter(x => x.cat === galleryCat);
+  const banners = filtered.filter(x => x.wide);
+  const regular = filtered.filter(x => !x.wide);
+  galleryRendered = [...banners, ...regular];
+  const bannerWrap = el('#gallery-banners');
+  bannerWrap.hidden = banners.length === 0;
+  bannerWrap.innerHTML = banners.map((item, i) => galleryCardHtml(item, i)).join('');
+  el('#gallery-grid').innerHTML = regular.map((item, i) => galleryCardHtml(item, banners.length + i)).join('');
+}
+renderGallery();
+
+// Event delegation
+document.addEventListener('click', event => {
+  const target = event.target.closest('button');
+  if(!target){
+    if(event.target === el('#lightbox')) closeLightbox();
+    return;
+  }
+  const {tab, index, jump, person, media, zoomChapter, zoomSingle, gcat, gidx, lbjump} = target.dataset;
+  if(tab) showSection(tab);
+  if(index !== undefined) read(Number(index), filter.value);
+  if(jump !== undefined) read(Number(jump), '', true);
+  if(person) read(0, person, true);
+  if(media !== undefined){
+    activeMedia = Number(media);
+    const slot = el('#stage-slot');
+    if(slot) slot.innerHTML = renderStage();
+  }
+  if(zoomChapter){
+    const list = chapterMedia[active].map(m => ({
+      file: m.file,
+      meta: chapters[active][1] + ' · ' + m.label,
+      cap: m.cap
+    }));
+    openLightbox(list, activeMedia);
+  }
+  if(zoomSingle){
+    const optJump = target.dataset.jumpOpt !== undefined ? Number(target.dataset.jumpOpt) : undefined;
+    openLightbox([{
+      file: zoomSingle,
+      meta: target.dataset.meta || '原作图录',
+      cap: target.dataset.cap || '',
+      jump: optJump
+    }], 0);
+  }
+  if(gcat){
+    galleryCat = gcat;
+    renderGallery();
+  }
+  if(gidx !== undefined){
+    openLightbox(galleryRendered.map(item => ({
+      file: item.file,
+      meta: item.title,
+      cap: item.sub,
+      jump: item.jump
+    })), Number(gidx));
+  }
+  if(lbjump !== undefined){
+    closeLightbox();
+    read(Number(lbjump), '', true);
+  }
+});
+
+el('#lb-close').onclick = closeLightbox;
+el('#lb-prev').onclick = () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; renderLightbox(); };
+el('#lb-next').onclick = () => { lbIndex = (lbIndex + 1) % lbItems.length; renderLightbox(); };
+filter.onchange = () => read(0, filter.value);
+el('#prev').onclick = () => step(-1);
+el('#next').onclick = () => step(1);
+
+document.addEventListener('keydown', event => {
+  if(!el('#lightbox').hidden){
+    if(event.key === 'Escape') closeLightbox();
+    if(event.key === 'ArrowRight' && lbItems.length > 1){ lbIndex = (lbIndex + 1) % lbItems.length; renderLightbox(); }
+    if(event.key === 'ArrowLeft' && lbItems.length > 1){ lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; renderLightbox(); }
+    return;
+  }
+  if(el('#reader').hidden || event.target === filter || event.altKey || event.ctrlKey || event.metaKey) return;
+  if(event.key === 'ArrowRight') step(1);
+  if(event.key === 'ArrowLeft') step(-1);
+});
+
+read(1);
+(function initTheme(){
+  const btn = el('#theme-toggle');
+  function apply(mode){
+    if(mode === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    btn.textContent = mode === 'dark' ? '浅色冷灰' : '深色夜幕';
+  }
+  let saved = '';
+  try { saved = localStorage.getItem('sh_theme') || ''; } catch(e){}
+  const h = location.hash.slice(1);
+  if(h === 'dark') saved = 'dark';
+  apply(saved === 'dark' ? 'dark' : 'light');
+  btn.onclick = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('sh_theme', next); } catch(e){}
+  };
+})();
+(function initFromHash(){
+  const h = location.hash.slice(1);
+  if(h.startsWith('tab=')){ const t = h.slice(4); if(['reader','people','links','gallery'].includes(t)) showSection(t); }
+  else if(h.startsWith('ch=')){ const n = Number(h.slice(3)); if(!Number.isNaN(n)) read(n); }
+})();
+</script></body></html>
