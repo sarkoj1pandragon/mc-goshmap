@@ -1,4 +1,4 @@
-﻿# 测试与调试命令手册（每轮迭代都翻这一页）
+# 测试与调试命令手册（每轮迭代都翻这一页）
 
 > 世界：`新的世界`（超平坦，地表 y=0）　实例：`E:\Games\.minecraft\versions\1.20.1-Forge_47.4.29`
 > 数据包：`E:\自制地图\mc-goshmap\module\gosh_safehouse` → 软链到 `saves\新的世界\module\gosh_safehouse`
@@ -56,7 +56,8 @@
 | `/function gosh_enemy_lt:spawn` | 小头目（AK，32 格，30 血）— `module/gosh_enemy_lt` |
 | `/function gosh_enemy_boss:spawn` | 西装头目（左轮，24 格，30 血）— `module/gosh_enemy_boss` |
 | `/function gosh:handoff/next` | 关卡交接：房间里有敌人会被拒绝；清场后 stage +1，若地图上有 `gosh.next` 标记就把玩家送过去 |
-| `/function gosh:system/set_checkpoint` | 把检查点设到当前位置（阵亡回档优先回这里，没设过回安全屋门口） |
+| `/function gosh:system/clear_scene` | 清掉场景里所有敌对 NPC（走进安全屋自动触发一次；只清怪物，不动掉落物/展示柜/守军） |
+| `/function gosh:system/set_checkpoint` | 检查点（**预备功能，阶段一不验收**，阵亡回档用） |
 | `/function gosh:chapter1/alarm_on` / `alarm_reset` | 手动拉警报（响 + 3 灯 + 3 名增援）/ 复位警报 |
 | `/function gosh:module/garrison` | 安全屋里刷 4 个守军（测试用，需先 install） |
 
@@ -234,11 +235,12 @@
 - 消音器白名单共 9 款，换了枪包版本要同步改 `alarm_tick.mcfunction` 里的 `if data entity` 行。
 - 触发后 20 秒自动复位；`schedule` 同名会覆盖，连开 30 枪也只会刷 3 个增援。
 
-### 10.2 检查点重置（1.6）
+### 10.2 进门清场（1.6）
 
 | 命令 | 作用 |
 | :--- | :--- |
-| `/function gosh:system/reset_checkpoint` | 玩家回检查点、清怪、清掉落、警报复位、按 stage 重刷敌军 |
+| `/function gosh:system/clear_scene` | 清掉场景里所有 `tag=gosh.hostile` 的敌对 NPC（进门自动触发一次） |
+| `/function gosh:system/reset_checkpoint` | **预备功能（阶段一不验收）**：玩家回检查点、清怪、警报复位、按 stage 重刷敌军 |
 | `/data get storage gosh:state` | 看当前 `stage`（0 = 安全屋） |
 
 - 防重入：`gosh_state` 的 `resetting` 分为 1 时再调用只提示；2 秒后 `reset_done` 解锁。

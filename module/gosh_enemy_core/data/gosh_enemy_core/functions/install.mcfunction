@@ -1,6 +1,7 @@
 # gosh_enemy_core:install —— 初始化小队引擎
 # 用法：/function gosh_enemy_core:install
-scoreboard objectives add gosh.enemy dummy "敌人小队"
+execute unless data storage gosh:meta {obj_enemy:1b} run scoreboard objectives add gosh.enemy dummy "敌人小队"
+data merge storage gosh:meta {obj_enemy:1b}
 scoreboard players set gosh_enemy_engine gosh.enemy 1
 function gosh_enemy_core:load
 tellraw @a [{"text":"[gosh] ","color":"gray"},{"text":"敌人小队引擎已启动：每 1 秒扫一次生成点","color":"green"}]

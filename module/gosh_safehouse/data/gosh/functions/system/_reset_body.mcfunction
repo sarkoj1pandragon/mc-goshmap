@@ -1,3 +1,4 @@
+# [预备功能] 阵亡回档已从阶段一移出（2026-12-12），代码保留在 docs/06-reserve-plan.md，阶段一不验收。
 # gosh:system/_reset_body —— 重置主体（只由 reset_checkpoint 在 resetting=0 时调用）
 scoreboard players set gosh_state resetting 1
 

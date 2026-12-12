@@ -144,23 +144,19 @@ options.txt
 >   弹匣差分是纯原版命令，出问题必定在 `latest.log` 里有红字，可调试性好得多。
 > - 已知误判：换枪 / 换弹那一 tick 弹数可能变小 → 理论上有极小概率误报警；靠「48 格内有敌人」+ 20 秒复位兜底。
 
-### 1.6 单人阵亡与检查点重置（第 4~5 天）
+### 1.6 安全屋接管：进门清场（第 4~5 天）
 
-- [x] 写 `reset_checkpoint()`（数据包函数，方便 `/function` 直接调）：
-  1. 恢复血量并清除负面状态。
-  2. 将玩家传送回安全屋锚点。
-  3. `kill` 敌对 NPC + 64 格内 `item`；
-  4. 警报复位（灯恢复、`alarm=0`）、清空 `fired/silent/ammo_prev` 临时分；
-  5. 按 `storage gosh:state {stage:0}` 调 `gosh:chapter1/spawn_stage0` 重刷敌军。
-- [x] **加防重入**：`resetting` 分 + `schedule 2s` 后由 `gosh:system/reset_done` 解锁；期间再调只提示、不刷怪。
-- [x] 检查点可由玩家自定：`/function gosh:system/set_checkpoint` 存 `gosh.checkpoint` 标记，重置时优先回该点，否则回安全屋门口。
-- [ ] 实机验证阵亡后能回到检查点，敌人恢复，2 秒内重复调用不会生成第二批敌人。
-  - 命令：`/function gosh:system/reset_checkpoint`。
+- [x] 新增 `gosh:system/clear_scene`：`kill @e[type=tacznpcs:npc,tag=gosh.hostile,tag=!gosh.guard]` —— 只清敌对 NPC，掉落物 / 展示框 / 展示柜 / 守军都不动。
+- [x] `gosh:tick` 用 `gosh.in_safe` / `gosh.was_safe` 做「进门边沿」检测：本 tick 在屋内、上 tick 不在屋内 → 只调一次 `clear_scene`，不是每 tick 重复清。
+- [x] 安全区清理豁免 `tag=gosh.guard`：`gosh:module/garrison` 的 4 名守军不再被每 tick 秒杀（B-022）。
+- [ ] 实机验证：从外面走进安全屋 → 提示「场景里残留的敌人已清空」，屋外敌人消失；屋内掉落物 / 柜子 / 守军都在。
+  - 命令：走门即可；手动触发 `/function gosh:system/clear_scene`。
+- 说明：**阵亡回档已移出阶段一**（用户 2026-12-12 定），`set_checkpoint` / `reset_checkpoint` 代码保留、验收不用，见 `docs/06-reserve-plan.md` RP-5。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
 
-- [ ] 单人在超平坦空地上，**5 分钟内**完成整备、潜行、触发警报和 3 名增援、阵亡回档。确认场景复原且敌人只刷新一次。
-  - 三轮查验表见 `docs/acceptance/phase1-rehearsal.md`（第 1 轮 环境+枪械、第 2 轮 潜行+警报、第 3 轮 阵亡回档+场景复原）。
+- [ ] 单人在超平坦空地上，**5 分钟内**完成整备、潜行、触发警报和 3 名增援、走进安全屋清场。确认清场只触发一次且只清怪物。
+  - 三轮查验表见 `docs/acceptance/phase1-rehearsal.md`（第 1 轮 环境+枪械、第 2 轮 潜行+警报、第 3 轮 进门清场+交接）。
 - [ ] 录屏存档（`backups/` 同级放 `videos/`），后面每次回归测试对比。
 - [ ] 打 tag `phase1-done`。**没过就别开始搭场景。**
 
@@ -172,6 +168,7 @@ options.txt
 - [x] 交付前修掉两处：`default` 模板的 `opposed` 引用了不存在的势力 `monster`
   → `tacznpc_factions.json` 新增 `monsters` 势力并改指它；`default` 的 `primary` 多了个 `%`
   （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。
+- [x] 2026-12-12 阶段一语义调整：1.6 由「阵亡回档」改为「进门清场」（`clear_scene`）；生成环补全局上限 20；警报补换枪防抖；守军加 `gosh.guard` 豁免。
 - [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、展示柜与枪口火焰渲染、
   KubeJS 控制台日志。
 - 启动前必做：① 世界建好后把数据包挂进去 —— `tools\install_module.ps1 -World "<世界名>"`；

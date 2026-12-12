@@ -186,3 +186,21 @@
   用 `if score @s gosh.diff matches 1..` 判"这一 tick 少了一发以上"；`init.mcfunction` 新增 `gosh.diff` 计分项。
 - 校验：`tools/phase1_audit.py` 新增规则——`if score ... <|> ...` 直接 FAIL。
 - 教训：写命令前先在 1.20.1 命令树上确认语法版本；这类错误同样是函数级作废。
+
+## B-022 守军被安全区每 tick 秒杀：`garrison` 刷了又没（2026-12-12，已修）
+- 症状：`/function gosh:module/garrison` 提示刷了 4 人，屋里却一个都没有。
+- 根因：`gosh:tick` 的安全区清理规则是「有 `Health` 且不是玩家/掉落物/盔甲架就 kill」，守军刷在 ±2 格正好在区内。
+- 修法：清理规则加 `unless entity @s[tag=gosh.guard]`；`garrison` 刷完给守军打 `gosh.guard` 标签；`clear_scene` 也排除 `tag=gosh.guard`。
+
+## B-023 文档写了「蹲下 15% 概率」「生成环上限 20」，代码里都没有（2026-12-12，已修）
+- 症状：按彩排文档第 2 轮第 4 步蹲着走，敌人照样刷；8 个测试点全触发时一次能刷 32 人。
+- 修法：① 删除 15% 说法（生成环只按距离判定，蹲下无加成）；② `engine.mcfunction` 顶部用 `gosh.count` 统计敌对 NPC，`≥17` 时这轮不再刷（每队 4 人 → 最多到 20）。
+
+## B-024 换枪/换弹那一帧被当成「开了一枪」→ 误拉警报（2026-12-12，已修）
+- 症状：带消音器换枪，48 格内有敌人时偶尔报警。
+- 根因：`alarm_tick` 只比较 `ammo_prev - ammo`，换枪时弹数从 17 变 0 也算「少了一发」。
+- 修法：新增 `gosh.slot`/`gosh.slot_prev`/`gosh.hadprev`/`gosh.switch`，只有「上 tick 也持枪 + 手持槽没换」才做差分；换槽当帧重新同步。
+
+## B-025 `gosh.fresh` 标签残留可能把旧 NPC 误标成小队（2026-12-12，已修）
+- 症状：`spawn_stage0` / `here_*` 刷的 NPC 永久带 `gosh.fresh`；之后 10 格内刷小队时会被 `spawn_ptN` 的 `distance=..10` 选中，误打 `gosh.squad_ptN`，导致该点永不刷新。
+- 修法：`spawn_stage0`、`_alarm_start` 末尾统一 `tag @e[tag=gosh.fresh] remove gosh.fresh`；`here_*` 原本已有。

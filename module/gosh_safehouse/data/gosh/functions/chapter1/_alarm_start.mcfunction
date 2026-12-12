@@ -19,3 +19,5 @@ execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] positioned ~2 ~1 ~-
 
 # 20 秒后自动复位（再次触发要等复位；schedule 同名会覆盖，不会叠加）
 schedule function gosh:chapter1/alarm_reset 20s
+# 清掉遗留的 gosh.fresh 标签，避免被小队引擎误当成刚刷的新兵
+tag @e[tag=gosh.fresh] remove gosh.fresh

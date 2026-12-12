@@ -1,28 +1,31 @@
 # ============================================================
 # gosh:chapter1/alarm_tick —— 每 tick 由 gosh:tick 调用（1.5 警报最小闭环）
 #
-# 判定「无消音开枪」用的不是 Hurt 事件，而是**弹匣数变化**：
-#   TaCZ 每开一枪会把主手枪 NBT 里的 GunCurrentAmmoCount -1，
-#   所以「本 tick 弹数 < 上一 tick 弹数」= 这一 tick 开过枪。
-#   好处：打空枪也算、打没打中人都算；坏处：换枪/换弹瞬间可能误判一帧，
-#   用 gosh.alarm 的 0/1 幂等 + 20 秒自动复位兜住（见 alarm_on）。
+# 判定「无消音开枪」用弹匣差分：TaCZ 每开一枪把 GunCurrentAmmoCount -1，
+# 「本 tick 弹数 < 上一 tick 弹数」= 开过枪。
 #
-# 消音器判定：直接比对 AttachmentMUZZLE 的 AttachmentId 是否属于「消音器」白名单。
-#   枪包里的消音器共 6 款（手枪 3 + 步枪 3），换枪包版本时这里要跟着改。
+# 2026-12-12 防误判（用户确认要修）：换枪/换弹/刚掏枪那一帧弹数会突变，会被当成开枪。
+#   修法：只有在「上一 tick 也拿着枪」且「手持槽没变」时才做差分；换槽/换枪当帧直接重新同步。
 # ============================================================
 
-# --- 1. 读当前弹数 ---
+# --- 0. 手持槽变化检测 + 是否持枪 ---
+scoreboard players set @a gosh.switch 0
+execute as @a run execute store result score @s gosh.slot from entity @s SelectedItemSlot
+execute as @a unless score @s gosh.slot = @s gosh.slot_prev run scoreboard players set @s gosh.switch 1
 scoreboard players set @a gosh.had 0
 execute as @a if data entity @s SelectedItem.tag.GunCurrentAmmoCount run scoreboard players set @s gosh.had 1
+
+# --- 1. 读当前弹数 ---
 execute as @a[scores={gosh.had=1}] run execute store result score @s gosh.ammo from entity @s SelectedItem.tag.GunCurrentAmmoCount
 
-# --- 2. 弹数变小 = 开过枪（用差值，避免 `execute if score ... <` 的比较符写法）---
+# --- 2. 差值：必须「上 tick 也持枪 + 槽没换」才算开过枪 ---
 scoreboard players set @a gosh.fired 0
-execute as @a[scores={gosh.had=1}] run scoreboard players operation @s gosh.diff = @s gosh.ammo_prev
-execute as @a[scores={gosh.had=1}] run scoreboard players operation @s gosh.diff -= @s gosh.ammo
+scoreboard players set @a gosh.diff 0
+execute as @a[scores={gosh.had=1,gosh.hadprev=1,gosh.switch=0}] run scoreboard players operation @s gosh.diff = @s gosh.ammo_prev
+execute as @a[scores={gosh.had=1,gosh.hadprev=1,gosh.switch=0}] run scoreboard players operation @s gosh.diff -= @s gosh.ammo
 execute as @a[scores={gosh.diff=1..}] run scoreboard players set @s gosh.fired 1
 
-# --- 3. 消音器白名单 ---
+# --- 3. 消音器白名单（枪包里 9 款消音器）---
 scoreboard players set @a gosh.silent 0
 execute as @a[scores={gosh.fired=1}] if data entity @s {SelectedItem:{tag:{AttachmentMUZZLE:{tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}}}} run scoreboard players set @s gosh.silent 1
 execute as @a[scores={gosh.fired=1}] if data entity @s {SelectedItem:{tag:{AttachmentMUZZLE:{tag:{AttachmentId:"tacz:muzzle_silencer_phantom_s1"}}}}} run scoreboard players set @s gosh.silent 1
@@ -37,5 +40,7 @@ execute as @a[scores={gosh.fired=1}] if data entity @s {SelectedItem:{tag:{Attac
 # --- 4. 未消音 + 警报未响 + 48 格内有敌对 NPC → 拉警报 ---
 execute as @a[scores={gosh.fired=1,gosh.silent=0}] if score gosh_alarm gosh.alarm matches 0 if entity @e[type=tacznpcs:npc,tag=gosh.hostile,distance=..48,limit=1] run function gosh:chapter1/alarm_on
 
-# --- 5. 记录本 tick 弹数，供下一 tick 比较 ---
+# --- 5. 记录本 tick 状态，供下一 tick 比较 ---
 execute as @a[scores={gosh.had=1}] run scoreboard players operation @s gosh.ammo_prev = @s gosh.ammo
+execute as @a run scoreboard players operation @s gosh.slot_prev = @s gosh.slot
+execute as @a run scoreboard players operation @s gosh.hadprev = @s gosh.had

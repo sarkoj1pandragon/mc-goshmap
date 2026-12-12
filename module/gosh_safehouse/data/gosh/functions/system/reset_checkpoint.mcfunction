@@ -1,3 +1,4 @@
+# [预备功能] 阵亡回档已从阶段一移出（2026-12-12），代码保留在 docs/06-reserve-plan.md，阶段一不验收。
 # ============================================================
 # gosh:system/reset_checkpoint —— 检查点重置（1.6）
 # 调用：/function gosh:system/reset_checkpoint
