@@ -12,11 +12,18 @@
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.0 | 双槽整备、补给难度和背包结算 | 装，依赖 TaCZ |
 | [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
+## 本地安装包与验收记录（`dist/`）
+
+`dist/` 用于存放本地打包和测试生成的文件。[.gitignore](.gitignore) 已忽略该目录，克隆或拉取仓库时不会下载这些文件。没有 `dist/` 也可以直接从 [packs/](packs/) 安装。
+
+- **数据包 ZIP**（如 `gosh_safehouse-2.0.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
+- **验收记录**（如 `gosh-204-checks.txt`）用于查阅测试环境、覆盖范围和检查结果，留在本地即可。
+
 ## 1. 准备测试存档
 
 使用允许命令的单人测试世界或**存档副本**。联合验收环境为 Java 17、Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。整备操作会改变背包，请用测试物品。
 
-退出世界，将表中前四个目录从 `packs/` 分别复制到测试存档的 `datapacks/`。同名包完整替换，每个包只留一份。检查路径形如 `datapacks/gosh_core/pack.mcmeta`，无需打包 ZIP。只更新仓库不会同步已安装的副本。
+退出世界，将表中前四个包分别复制到测试存档的 `datapacks/`。每个包可选用 `packs/` 下的目录或 `dist/` 下对应版本的 ZIP，同一个包只保留一份。使用目录时，检查路径形如 `datapacks/gosh_core/pack.mcmeta`。更新仓库后，需另行替换存档中已安装的副本。
 
 进入世界，在聊天栏逐行执行。等重载完成再查状态。
 
