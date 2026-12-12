@@ -19,6 +19,7 @@ summon minecraft:marker ~ ~-1 ~ {Tags:["gosh.anchor"]}
 
 # 3. 按锚点生成房子本体（safehouse_kit 里全部是 ~ 相对坐标）
 execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run function gosh:chapter1/safehouse_kit
+function gosh:chapter1/repair_workbenches
 
 # 4. 设出生点 + 把放置者送到门外（门在局部 z=-6，门外站在 z=-9，y=地板+1）
 execute at @e[type=minecraft:marker,tag=gosh.anchor,limit=1] run setworldspawn ~ ~1 ~-9

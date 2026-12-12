@@ -1,4 +1,4 @@
-﻿# gosh:init — 只在首次加载 / 版本升级时运行（load.mcfunction 用 storage 版本号判断）
+# gosh:init — 只在首次加载 / 版本升级时运行（load.mcfunction 用 storage 版本号判断）
 # 需要强制重建计分板时：/function gosh:init
 scoreboard objectives add gosh.stage dummy "章节进度"
 scoreboard objectives add gosh.alarm dummy "警报等级"
