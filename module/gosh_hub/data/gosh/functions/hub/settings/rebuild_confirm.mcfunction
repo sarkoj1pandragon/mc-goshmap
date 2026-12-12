@@ -1,0 +1,3 @@
+tellraw @s [{"text":"---------- ","color":"dark_gray"},{"text":"重建小屋","color":"red","bold":true},{"text":" ----------","color":"dark_gray"}]
+tellraw @s [{"text":"这会清空小屋范围并重新生成全部方块和实体。","color":"gray"}]
+tellraw @s [{"text":"[ 确认重建 ]","color":"red","bold":true,"clickEvent":{"action":"run_command","value":"/function gosh:hub/rebuild"},"hoverEvent":{"action":"show_text","contents":"立即重建"}},{"text":"    "},{"text":"[ 取消 ]","color":"gray","clickEvent":{"action":"run_command","value":"/function gosh:hub/settings/menu"},"hoverEvent":{"action":"show_text","contents":"返回设置"}}]
