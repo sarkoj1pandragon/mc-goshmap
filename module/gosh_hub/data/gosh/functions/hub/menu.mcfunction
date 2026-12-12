@@ -1,5 +1,0 @@
-tellraw @s [{"text":"---------- ","color":"dark_gray"},{"text":"GOSH 终端","color":"gold","bold":true},{"text":" ----------","color":"dark_gray"}]
-tellraw @s [{"text":"起始小屋 · 荒漠据点","color":"gray"}]
-tellraw @s [{"text":"[ 全局设置 ]","color":"gold","clickEvent":{"action":"run_command","value":"/function gosh:hub/settings/menu"},"hoverEvent":{"action":"show_text","contents":"时间 / 天气 / 难度 / 规则"}},{"text":"  "},{"text":"[ 传送终端 ]","color":"aqua","clickEvent":{"action":"run_command","value":"/function gosh:hub/tp/menu"},"hoverEvent":{"action":"show_text","contents":"回小屋 / 传送点 / 返回"}}]
-tellraw @s [{"text":"[ 回小屋 ]","color":"green","clickEvent":{"action":"run_command","value":"/function gosh:hub/tp/hub"},"hoverEvent":{"action":"show_text","contents":"传送回小屋"}},{"text":"  "},{"text":"[ 帮助 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function gosh:hub/help"},"hoverEvent":{"action":"show_text","contents":"查看命令帮助"}},{"text":"  "},{"text":"[ 关于 ]","color":"gray","clickEvent":{"action":"run_command","value":"/function gosh:hub/about"},"hoverEvent":{"action":"show_text","contents":"模块信息"}}]
-tellraw @s [{"text":"也可以右键屋内的控制台和传送台。","color":"dark_gray"}]

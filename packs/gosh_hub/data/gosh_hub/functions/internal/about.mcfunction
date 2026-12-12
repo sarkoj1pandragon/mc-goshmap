@@ -1,0 +1,5 @@
+tellraw @s [{"text":"---------- ","color":"dark_gray"},{"text":"关于","color":"gray","bold":true},{"text":" ----------","color":"dark_gray"}]
+tellraw @s [{"text":"GOSH 起始小屋","color":"gold","bold":true},{"text":"  v1.0","color":"gray"}]
+tellraw @s [{"text":"全局设置 + 六槽传送 + 交互终端，原版 1.20.1 功能包。","color":"gray"}]
+tellraw @s [{"text":"命名空间：gosh_hub   必选依赖：gosh_core","color":"dark_gray"}]
+tellraw @s [{"text":"为 mc-goshmap 制作。","color":"dark_gray"}]

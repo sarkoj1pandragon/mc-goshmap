@@ -122,13 +122,14 @@ flowchart LR
 
 ### 2. GOSH 功能包体系与状态机
 
-逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，只通过 `api/` 公开接口协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
+逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**，统一存放在仓库的 `packs/` 目录下（`packs/gosh_core/` 与各 `packs/gosh_<功能>/`）。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，只通过 `api/` 公开接口协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
 
 | 功能包 | 负责内容 | 公开接口示例 | 依赖 |
 | :--- | :--- | :--- | :--- |
 | `gosh_core` | 注册、依赖检查、状态汇总、统一帮助/列表 | `gosh_core:api/status` | 必装 |
 | `gosh_chapter` | 章节状态机 `chapter_stage`、跳关与章节重置 | `gosh_chapter:api/goto_30` | `gosh_core`；跳关所需的其他包按安装情况可选 |
-| `gosh_hub` | 起始小屋/安全屋实例、全局设置、传送 | `gosh_hub:api/install`、`gosh_hub:api/teleport` | `gosh_core` |
+| `gosh_hub` | 起始小屋、全局设置终端、六槽传送终端 | `gosh_hub:api/install`、`gosh_hub:api/tp` | `gosh_core` |
+| `gosh_safehouse` | 汽车旅馆 204 室安全屋实例、悬赏简报与进出/整备入口 | `gosh_safehouse:api/install`、`gosh_safehouse:api/tp` | `gosh_core`；`gosh_enemy`、`gosh_loadout`、`gosh_chapter` 可选 |
 | `gosh_loadout` | 安全屋发枪、携枪上限、备弹 | `gosh_loadout:api/give_kit` | `gosh_core` |
 | `gosh_radio` | 无线电字幕与音效封装 | `gosh_radio:api/say` | `gosh_core` |
 | `gosh_alarm` | 轻潜行判定、警报声光、请求增援 | `gosh_alarm:api/alarm_on` | `gosh_core`；`gosh_enemy` 可选 |

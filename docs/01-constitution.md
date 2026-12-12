@@ -69,7 +69,7 @@
 - **成员 B（整合包 + 脚本逻辑 + 音频）**：负责维护 1.20.1 Forge 整合包清单、`TaCZ` 枪械精选与 `TACZ: Npcs` 数值/皮肤配置、GOSH 功能包体系（`gosh_core` 与各 `gosh_<功能>` 包）与 KubeJS 事件脚本开发、轻量音频/贴图资源包封装。
 
 ### 代码与存档分离铁律
-- **文本资产全量走 Git**：`docs/`、`module/`、`kubejs/`、`instance/config/`、`instance/resourcepacks/` 等全部纳入本仓库进行 Git 版本管理。
+- **文本资产全量走 Git**：`docs/`、`packs/`、`kubejs/`、`instance/config/`、`instance/resourcepacks/` 等全部纳入本仓库进行 Git 版本管理（原 `module/` 已整合进 `packs/`，所有数据包统一存放在 `packs/`）。
 - **存档按顺序交接**：同一时间由一人维护主存档，退出世界后压缩备份。建筑可用结构文件交付，避免合并两份独立修改的存档。
 
 ---

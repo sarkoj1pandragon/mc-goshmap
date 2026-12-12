@@ -1,0 +1,2 @@
+execute if data storage gosh_safehouse:runtime {info:{state:"active"}} unless data storage gosh_safehouse:state {installed:1b} as @a unless score @s gosh.sh.prompt matches 1 run function gosh_safehouse:internal/prompt_install
+execute if data storage gosh_safehouse:runtime {info:{state:"active"}} if data storage gosh_safehouse:state {installed:1b} at @e[tag=gosh.safehouse.anchor,limit=1] run function gosh_safehouse:internal/check_entry
