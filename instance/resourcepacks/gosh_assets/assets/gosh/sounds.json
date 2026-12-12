@@ -1,6 +1,0 @@
-{
-  "radio_beep": {
-    "category": "player",
-    "sounds": [ { "name": "gosh:radio_beep", "stream": false } ]
-  }
-}

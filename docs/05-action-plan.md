@@ -1,7 +1,7 @@
 # 行动清单（Action Plan）
 
 > 本文档把 [01-constitution.md](01-constitution.md) / [02-style-guide.md](02-style-guide.md) / [03-gdd.md](03-gdd.md) / [04-mvp.md](04-mvp.md) 四份设计**翻译成可执行步骤**：每一步都有「做什么 / 怎么做 / 怎么算做完」。
-> 本轮按单人流程验收。暂缓项目及原测试用例见[预备功能文档](06-reserve-plan.md) RP-3、RP-4。
+> 新一轮从第 0 节开始。所有任务、配置和验收结果均待重新核实。按单人流程验收，联机与倒地拉起暂缓。旧文件名、命令和数值只作为设计参考，项目结构待重新拟定。
 > 原则：**一次只推进一个阶段，上一阶段的验收没过，不碰下一阶段的东西。**
 
 **怎么用**：按章节从上往下做，勾选 `[ ]`。卡住了先查第 9 节「常见问题排查」，再查第 10 节「风险清单」。
@@ -14,18 +14,7 @@
 - [ ] **装启动器**（Prism Launcher 或 HMCL 均可，推荐 Prism：方便复制实例、导出整合包）。
 - [ ] **建一个专用实例** `mc-goshmap-dev`，Minecraft **1.20.1 + Forge 47.x**（47.3.x 稳定版即可，写进 `docs/modlist.md` 后不再随便升级）。
 - [ ] **内存分配**：客户端先分配 4 GB。
-- [ ] **补齐仓库骨架**（现在只有 docs）：
-
-```
-mc-goshmap/
-├─ docs/                 # 已有 4 份设计 + 本文档
-├─ kubejs/               # KubeJS 脚本（server_scripts / startup_scripts / client_scripts / assets）
-├─ module/gosh_safehouse/   # 数据包：状态机、调试跳关、刷怪、检查点
-├─ instance/resourcepacks/gosh_assets/ # 皮肤、物品贴图、音效、BGM
-├─ config/               # 双方共用的配置快照（tacz / tacznpcs 等）
-├─ backups/              # world 定时备份（不进 Git）
-└─ README.md             # 改成"怎么装、怎么开玩"
-```
+- [ ] **重新拟定项目结构**，划分文档、运行逻辑、场景数据、资源、配置和测试工具的职责，明确项目源码与本地客户端的边界。
 
 - [ ] **建 `.gitignore`**（关键：存档二进制永不进 Git）：
 
@@ -53,7 +42,7 @@ options.txt
 
 ### 1.1 先把"最小整合包"跑起来（第 1 天）
 
-只装这 8 类核心，装饰 Mod 一个都别加：
+先列出最小运行依赖，逐项核对版本与兼容性，暂不添加装饰模组。
 
 | 用途 | Mod | 备注 |
 | :--- | :--- | :--- |
@@ -72,107 +61,72 @@ options.txt
 
 ### 1.3 TaCZ 枪械池 + 关闭方块破坏（第 2 天）
 
-- [x] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
-  - 定为：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_wraith`，手枪能装的消音器只有 mirage/ptilopsis/wraith 三款）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
-- [x] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；保留完整枪包方便后续更新。
-  - 展示点：`5 1 -3` / `5 1 -1` / `5 1 1` 三个 `tacz:gun_display_case[facing=west]`（柜内 5 把枪），`-5 1 -3` / `-5 1 0` / `-5 1 3` 三块 `tacz:gun_pegboard[facing=east]`（挂板留空当装饰）。
-- [x] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
+- [ ] 精选 **5 把**（不要 6 把以上，选配界面会乱）：栓动狙（带高倍镜）、消音手枪、SMG、霰弹枪、卡宾/步枪。
+  - 候选清单（待复核）：`tacz:m700`（栓动狙 + `scope_mk5hd`）、`tacz:m9a4`（手枪 + `muzzle_silencer_wraith`，手枪能装的消音器只有 mirage/ptilopsis/wraith 三款）、`tacz:hk_mp5a5`（SMG + `muzzle_silencer_ursus`）、`tacz:m870`（霰弹）、`tacz:ak47`（步枪 + `scope_acog_ta31`）。
+- [ ] 做法：**保留原枪包不删文件**，只做 5 个展示点（展示框或互动方块）；保留完整枪包方便后续更新。
+  - 旧布局示例（待重新设计）：`5 1 -3` / `5 1 -1` / `5 1 1` 三个 `tacz:gun_display_case[facing=west]`（柜内 5 把枪），`-5 1 -3` / `-5 1 0` / `-5 1 3` 三块 `tacz:gun_pegboard[facing=east]`（挂板留空当装饰）。
+- [ ] 拿到枪的 NBT：`GunId` / `GunCurrentAmmoCount` / `GunFireMode` / `HasBulletInBarrel` / `Attachment<类型>` 全部按 `tacz-forge-1.20.1-1.2.0-hotfix2.jar` 反编译结果写，等效于「游戏内配好后抄 NBT」，比手抄更可复现。
   - 配件值是完整 ItemStack：`AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:scope_mk5hd"}}`。
-- [x] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与玩家 `adventure` 模式 兜底。
-  - 实测 `instance/config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
-- [x] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
-  - 脚本：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
+- [ ] 关掉子弹破坏方块：TaCZ 的 common 配置里关 `block damage`（只保留玻璃），再加 `/gamerule mobGriefing false` 与玩家 `adventure` 模式 兜底。
+  - 待核对的配置示例 `instance/config/tacz-common.toml`：`ExplosiveAmmoDestroysBlock=false`、`DestroyGlass=true`、`DestroyBlocks=["#forge:glass","#forge:glass_panes"]`、`DestroyBlockHardnessThreshold=1.0`。
+- [ ] 验收：`/give` 脚本一次发对（含配件与备弹）；对着墙打 50 发，墙不掉块。
+  - 旧接口示例：`/function gosh:chapter1/give_kit`（5 枪 + 4 类备弹 + 4 个备用配件）。
 
 ### 1.4 TACZ: Npcs 阵营 / 配装 / 数值降维（第 2~3 天）
 
-- [x] 配 `tacznpc_factions.json`（敌对帮派）与 `tacznpc_loadouts.json`（兵种：放哨兵 / 西装头目 / 重装保安 / 小头目）。
-- [x] **第一轮降维调参**（TaCZ 原版伤害会让人露头半秒暴毙，必须砍）：
+- [ ] 配 `tacznpc_factions.json`（敌对帮派）与 `tacznpc_loadouts.json`（兵种：放哨兵 / 西装头目 / 重装保安 / 小头目）。
+- [ ] **第一轮降维调参**（TaCZ 原版伤害会让人露头半秒暴毙，必须砍）：
 
-| 参数 | 建议起点 | 目标手感 | 本轮实际值 / 手段 |
+| 参数 | 建议起点 | 目标手感 | 新版实测记录 |
 | :--- | :--- | :--- | :--- |
-| 反应/开火延迟 | 0.6~1.2 秒 | 玩家先手能赢 | **mod 内常量，无配置入口**（`FireAtNearestTargetGoal` 硬编码），本轮不改 |
-| 命中精度 | 0.35~0.5 | 会打中，但不是激光 | **同上**，只能靠血量/倍率补偿 |
-| 伤害倍率 | 0.4~0.6 | 露头 1 秒不死，站 3 秒才危险 | **0.4**，`kubejs/startup_scripts/npc_balance.js`（`GOSH_NPC_BULLET_DAMAGE_SCALE`） |
-| 视野/索敌距离 | 24~32 格 | 狙击位不会被隔图锁 | 放哨兵 26 / 重装 28 / 小头目 32 / 西装头目 24（生成函数里 `follow_range`） |
-| 普通兵血量 | 爆头一枪死 | 潜行有意义 | **9 血**（M700 爆头 10.5，M9A4 爆头 9.45 → 一枪死） |
-| 重装保安血量 | 2~3 发爆头 / 一梭子 | 需要集火 | **20 血**（M700 爆头 2 发；M9A4 爆头 3 发；MP5A5 一梭子） |
+| 反应/开火延迟 | 0.6~1.2 秒 | 玩家先手能赢 | 待测 |
+| 命中精度 | 0.35~0.5 | 会打中，但不是激光 | 待测 |
+| 伤害倍率 | 0.4~0.6 | 露头 1 秒不死，站 3 秒才危险 | 待测 |
+| 视野/索敌距离 | 24~32 格 | 狙击位不会被隔图锁 | 待测 |
+| 普通兵血量 | 爆头一枪死 | 潜行有意义 | 待测 |
+| 重装保安血量 | 2~3 发爆头 / 一梭子 | 需要集火 | 待测 |
 
 - [ ] **固定靶场测试法**：站在固定点不还手，掐表记「敌人发现→玩家死亡」秒数；每个兵种测 5 次取中位数，写进表里。（**待验收时做**）
 - [ ] 验收：普通兵爆头一枪死；重装需 2~3 发；玩家站着不动 3 秒才会被打死。（**待验收**）
 
-> **2026-12-11 当前状态（1.4 第二轮调参已落地，待验收；第一轮实现更早已入仓）**
-> - 阵营/兵种/生成函数/子弹掉落表已入仓，见 `module/INDEX.md` 第 9 节；
-> - 掉落**已全部临时关闭**（2026-12-12，`4b092bf`）：生成时把 `HandDropChances`/`ArmorDropChances` 清零；恢复时删掉各 `spawn.mcfunction` 里 `# [TEMP] 掉落物临时关闭` 的下一行；
-> - 弹药 `AmmoId` 必须写 `tacz:` 命名空间（否则紫黑方块，见 `bugs.md` B-006）；
-> - 本轮：放哨兵 20→**9 血**、重装保安 40→**20 血**；新增 `kubejs/startup_scripts/npc_balance.js` 把「NPC 子弹打玩家」的伤害 ×0.4（**改这个文件要重启游戏，KubeJS startup 脚本不热重载**）；
-> - 精度/反应延迟 TACZ: Npcs 2.1.0 没暴露配置，已记入 `docs/06-reserve-plan.md` 待办（要么改 mod，要么接受「靠血量+倍率」的近似手感）；
-> - 「装备等级/稀有度」设计已存入 `docs/06-reserve-plan.md` RP-1（暂不排期）；
-> - 全部可跑命令见 `docs/commands.md`。
-
-> **2026-12-11 16:45 实机日志复查（用户要求「重新检查现有脚本，找隐藏 bug」）**
-> - 用实例目录 `logs/latest.log` 反查，发现 3 个「静默失败」：
->   1. `safehouse_kit` 第 84 行 `item replace ... 9mm 120` 超过弹药 `stack_size`(60) → 整段函数不加载，
->      安全屋只建了外壳（B-014）；
->   2. `npc_balance.js` 用箭头函数 + `const` → 首次中弹抛 `redeclaration of var victim`，
->      **伤害倍率从上线起就没生效过**（B-013）；
->   3. 兵种掉落表引用不存在的 `tacz:308`（B-015）。
-> - 三处已修：箱子弹药改 `30_06×30 / 9mm×60+56 / 12g×40 / 762x39×60+56`（单格 ≤ 堆叠上限；`give_kit` 走 `/give` 不受限）；脚本改具名 `function` + `var` +
->   三重玩家判定（`isPlayer()` / `type` / 类名）；掉落改 `tacz:30_06`。
-> - `tools/phase1_audit.py` 规则从 6 类扩到 10 类（stack_size、NBT `Count`、整包 JSON、
->   function tag、loot 里的 id、KubeJS lint），并用「故意写错」做过回归验证。
-> - 教训：**此前上报的「1.3/1.4 已完成」名不副实**——函数解析失败和事件回调崩溃都不会挡住加载，
->   必须看 `latest.log` 才算验证过。
+> 重新验证时，分别记录各兵种配置、掉落、脚本回调和游戏日志。检查物品堆叠上限、资源 ID、函数加载与事件执行。仅静态检查通过不能作为实机验收结果。
 
 ### 1.5 警报最小闭环（第 3~4 天）
 
-- [x] `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`，计分板持有者 `gosh_alarm`（1/0）。
-- [x] 判定逻辑（**没有用 KubeJS 事件，改成纯数据包「弹匣差分」**，原因见下）：
+- [ ] `alarm_level` 计分板：`/scoreboard objectives add gosh.alarm dummy`，计分板持有者 `gosh_alarm`（1/0）。
+- [ ] 验证警报触发方式。候选方案为数据包比较相邻两次采样的游戏数据，先排除换槽和换弹导致的误判。
   1. 每 tick 读玩家主手枪 NBT 的 `GunCurrentAmmoCount`，与上一 tick 比，**变小 = 这一 tick 开过枪**；
   2. 检查枪械 `AttachmentMUZZLE.tag.AttachmentId` 是否属于消音器白名单（9 款：wraith / phantom_s1 / ursus / mirage / ptilopsis / sg / socom_rc1 / vulture / knight_qd）；
   3. **无消音** 且 48 格内有存活 `tag=gosh.hostile` 的 NPC → `alarm=1`。
-- [x] 警报后果：`playsound event.raid.horn` + 天花板 3 盏灯换成 `redstone_lamp[lit=true]` + 从北门外 (-2/0/2, 1, -8) 刷 **3 名增援**（哨兵/重装/哨兵）。
-- [x] **幂等**：`alarm_on` 只在 `alarm==0` 时进入 `_alarm_start`；`schedule 20s` 后自动 `alarm_reset`，同名 schedule 会覆盖不叠加。
-- [ ] 切战斗 BGM：没做（没有音频素材，见 3.3）。
+- [ ] 警报后果：`playsound event.raid.horn` + 天花板 3 盏灯换成 `redstone_lamp[lit=true]` + 从北门外 (-2/0/2, 1, -8) 刷 **3 名增援**（哨兵/重装/哨兵）。
+- [ ] **幂等**：`alarm_on` 只在 `alarm==0` 时进入 `_alarm_start`；`schedule 20s` 后自动 `alarm_reset`，同名 schedule 会覆盖不叠加。
+- [ ] 切战斗 BGM（素材准备见 3.3）。
 - [ ] 验收：消音爆头 3 个哨兵不报警；换无消音打一枪，1 秒内警报响 + 3 个增援从门外跑进来。
   - 命令：`/function gosh:chapter1/alarm_on` 手动触发、`/function gosh:chapter1/alarm_reset` 手动复位。
-  - ⚠ 注意：警报靠「弹匣差分」检测，`instance/config/tacz-common.toml` 里 `CreativePlayerConsumeAmmo=true`（创造模式也扣弹），
-    所以创造模式也能测警报；但**创造模式玩家不掉血**，测「阵亡回档」必须切生存。
-
-> **2026-12-11 实现说明（1.5）**
-> - 为什么不用计划里写的 KubeJS 事件：`ForgeEvents`（TaCZ 的 `GunFireEvent` 就在这里）只能挂在 startup 脚本，
->   而 startup 作用域拿不到 `server` 跑命令；绕路去反射 `ServerLifecycleHooks` 也能做，但一崩就是静默失败（见 B-013 教训）。
->   弹匣差分是纯原版命令，出问题必定在 `latest.log` 里有红字，可调试性好得多。
-> - 已知误判：换枪 / 换弹那一 tick 弹数可能变小 → 理论上有极小概率误报警；靠「48 格内有敌人」+ 20 秒复位兜底。
+  - 在新实例中分别验证正常使用、切换物品、重新装填和重复触发，记录实际结果。
 
 ### 1.6 安全屋接管：进门清场（第 4~5 天）
 
-- [x] 新增 `gosh:system/clear_scene`：`kill @e[type=tacznpcs:npc,tag=gosh.hostile,tag=!gosh.guard]` —— 只清敌对 NPC，掉落物 / 展示框 / 展示柜 / 守军都不动。
-- [x] `gosh:tick` 用 `gosh.in_safe` / `gosh.was_safe` 做「进门边沿」检测：本 tick 在屋内、上 tick 不在屋内 → 只调一次 `clear_scene`，不是每 tick 重复清。
-- [x] 安全区清理豁免 `tag=gosh.guard`：`gosh:module/garrison` 的 4 名守军不再被每 tick 秒杀（B-022）。
+- [ ] 新增 `gosh:system/clear_scene`：`kill @e[type=tacznpcs:npc,tag=gosh.hostile,tag=!gosh.guard]` —— 只清敌对 NPC，掉落物 / 展示框 / 展示柜 / 守军都不动。
+- [ ] `gosh:tick` 用 `gosh.in_safe` / `gosh.was_safe` 做「进门边沿」检测：本 tick 在屋内、上 tick 不在屋内 → 只调一次 `clear_scene`，不是每 tick 重复清。
+- [ ] 验证安全区清理仅影响本场景的敌对 NPC，保留守军、平民、展示实体与掉落物。
 - [ ] 实机验证：从外面走进安全屋 → 提示「场景里残留的敌人已清空」，屋外敌人消失；屋内掉落物 / 柜子 / 守军都在。
   - 命令：走门即可；手动触发 `/function gosh:system/clear_scene`。
-- 说明：**阵亡回档已移出阶段一**（用户 2026-12-12 定），`set_checkpoint` / `reset_checkpoint` 代码保留、验收不用，见 `docs/06-reserve-plan.md` RP-5。
+- 阶段一仅验收进门清场和交接，暂缓自动阵亡回档。手动重置关卡须单独验证。每轮每个点位只生成一次，全灭、清场、重载或重登均不补兵。
 
 ### 1.7 Phase 1 验收彩排（第 5 天）
 
 - [ ] 单人在超平坦空地上，**5 分钟内**完成整备、潜行、触发警报和 3 名增援、走进安全屋清场。确认清场只触发一次且只清怪物。
-  - 三轮查验表见 `docs/acceptance/phase1-rehearsal.md`（第 1 轮 环境+枪械、第 2 轮 潜行+警报、第 3 轮 进门清场+交接）。
+  - 三轮分别核对环境与整备、潜行与警报、进门清场与交接，保留每轮实测记录。
 - [ ] 录屏存档（`backups/` 同级放 `videos/`），后面每次回归测试对比。
 - [ ] 打 tag `phase1-done`。**没过就别开始搭场景。**
 
-### 1.8 交付验收（2026-12-11 历史记录）
+### 1.8 交付验收（全部待复核）
 
-- [x] `tools/phase1_audit.py` 全绿：**42 项通过 / 0 警告 / 0 失败**（2026-12-12 复查；早期版本为 19 项）（pack_format=15、load/tick 标签、
-  28 个 mcfunction 的括号与函数引用、枪/配件/弹药/方块 id、4 张配装战利品表、7 个 NPC 模板→
-  战利品表、势力名、KubeJS 语法、实例 mods（现清单 17 条 / 启用 15 条）、config 与实例逐字节一致）。
-- [x] 交付前修掉两处：`default` 模板的 `opposed` 引用了不存在的势力 `monster`
-  → `tacznpc_factions.json` 新增 `monsters` 势力并改指它；`default` 的 `primary` 多了个 `%`
-  （`%tacz:glock_17`），影响面为零，记在 bugs B-019 不再动。
-- [x] 2026-12-12 阶段一语义调整：1.6 由「阵亡回档」改为「进门清场」（`clear_scene`）；生成环补全局上限 20；警报补换枪防抖；守军加 `gosh.guard` 豁免。
-- [ ] 需要实机确认（脚本查不了）：1.7 的 5 分钟彩排、展示柜与枪口火焰渲染、
-  KubeJS 控制台日志。
-- 启动前必做：① 世界建好后把数据包挂进去 —— `tools\install_module.ps1 -World "<世界名>"`；
-  ② **完全重启客户端**，让 `kubejs/startup_scripts/npc_balance.js` 生效（只 `/reload` 加载不到 startup 脚本）。
+- [ ] 重新建立审计工具，核对数据包版本、函数语法、入口、资源引用、脚本、依赖与实例配置，记录实际通过、警告、失败数量。
+- [ ] 核对默认 NPC 模板、阵营引用和物品 ID，验证每个模板均能正常加载。
+- [ ] 验证进门清场、敌人数上限、警报防重复和守军豁免，核实手动重置关卡后点位才能再次触发。
+- [ ] 完成 1.7 的实机彩排、展示效果与脚本日志检查。重启客户端、重新进入世界，再检查状态是否正确。
 
 ---
 
@@ -199,17 +153,7 @@ options.txt
 ### 2.2 状态机 + 调试跳关（第 6~8 天）
 
 - [ ] 计分板 `gosh.stage`，取值 `0 / 10 / 20 / 30 / 40 / 50`（与 GDD 一致）。
-- [ ] 数据包结构（注意 1.20.1 是 `functions/`，不是 1.21 的 `function/`；`pack_format` 用 15）：
-
-```
-module/gosh_safehouse/
-├─ pack.mcmeta
-└─ data/gosh/functions/
-   ├─ load.mcfunction        # 幂等：先 remove 再 add 计分板
-   ├─ tick.mcfunction
-   └─ debug/goto_0.mcfunction … goto_50.mcfunction
-```
-
+- [ ] 设计新数据包入口和阶段状态保存方式，区分首次初始化、重载、手动重置和调试跳关。Minecraft 1.20.1 使用 pack_format 15。
 - [ ] `goto_XX` 必须做到"一键到位"：传送 + 发对应道具 + 刷对应敌人 + 设 alarm=0 + 设 stage。
 - [ ] **load 函数幂等**：`/reload` 两次不能报"计分板已存在"、不能重复注册。
 - [ ] 验收：`/function gosh:debug/goto_30` 一秒进入货仓外围，状态全对。
@@ -336,7 +280,7 @@ module/gosh_safehouse/
 
 | 门禁 | 通过标准 |
 | :--- | :--- |
-| G1 技术 | 5 分钟演示：拿枪→消音杀不报警→无消音拉警报刷 3 援→单人阵亡→回到检查点并复原场景 |
+| G1 技术 | 5 分钟内演示整备、潜行、警报与 3 名增援、进门清场及交接，另测手动重置 |
 | G2 灰盒 | 不看调试指令，两条路线各连打 2 遍，20~30 分钟，无卡关 |
 | G3 精装 | 不开光影、核显可跑，三场景风格统一，音画反馈齐全 |
 | G4 发布 | 两组单人回归全过，干净实例导入即玩，Mod ≤25 |
@@ -345,7 +289,7 @@ module/gosh_safehouse/
 
 ## 8. 建议新增的两份小文档
 
-- [ ] `docs/modlist.md`：Mod 版本台账（第 0 节已建）——**防"上周还能跑今天崩了"**。
+- [ ] `docs/modlist.md`：Mod 版本台账（待按第 0 节建立）——**防"上周还能跑今天崩了"**。
 - [ ] `docs/bugs.md`：一行一个 bug，`现象 / 复现步骤 / 严重度 / 状态`——Phase 4 压测时它就是你的待办列表。
 
 ---
