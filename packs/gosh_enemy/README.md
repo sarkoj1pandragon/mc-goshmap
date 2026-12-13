@@ -20,6 +20,8 @@
 
 ## 启停与面板
 
+第一次布置敌人可先看[敌人调试面板使用教程](../../docs/10-敌人调试面板使用教程.md)，按面板顺序查找按钮、点号复用规则和必需名额示例。
+
 ```mcfunction
 /reload
 /function gosh_core:api/status

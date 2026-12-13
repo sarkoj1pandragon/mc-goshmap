@@ -88,16 +88,16 @@ execute if score #click gosh.en.tmp matches 53 run data modify storage gosh_prot
 execute if score #click gosh.en.tmp matches 53 run function gosh_enemy:api/point/clear
 execute if score #click gosh.en.tmp matches 54 run data modify storage gosh_enemy:runtime ui.wave[0] set value {}
 execute if score #click gosh.en.tmp matches 54 run data modify storage gosh_enemy:runtime ui.wave[0].test_role set from storage gosh_enemy:runtime ui.test_role
-data modify storage gosh_enemy:runtime ui.wave[0].actor_id set from storage gosh_enemy:runtime ui.actor_id
-data modify storage gosh_enemy:runtime ui.wave[0].post set from storage gosh_enemy:runtime ui.post
+execute if score #click gosh.en.tmp matches 54 run data modify storage gosh_enemy:runtime ui.wave[0].actor_id set from storage gosh_enemy:runtime ui.actor_id
+execute if score #click gosh.en.tmp matches 54 run data modify storage gosh_enemy:runtime ui.wave[0].post set from storage gosh_enemy:runtime ui.post
 execute if score #click gosh.en.tmp matches 55 run data modify storage gosh_enemy:runtime ui.wave[1] set value {}
 execute if score #click gosh.en.tmp matches 55 run data modify storage gosh_enemy:runtime ui.wave[1].test_role set from storage gosh_enemy:runtime ui.test_role
-data modify storage gosh_enemy:runtime ui.wave[1].actor_id set from storage gosh_enemy:runtime ui.actor_id
-data modify storage gosh_enemy:runtime ui.wave[1].post set from storage gosh_enemy:runtime ui.post
+execute if score #click gosh.en.tmp matches 55 run data modify storage gosh_enemy:runtime ui.wave[1].actor_id set from storage gosh_enemy:runtime ui.actor_id
+execute if score #click gosh.en.tmp matches 55 run data modify storage gosh_enemy:runtime ui.wave[1].post set from storage gosh_enemy:runtime ui.post
 execute if score #click gosh.en.tmp matches 56 run data modify storage gosh_enemy:runtime ui.wave[2] set value {}
 execute if score #click gosh.en.tmp matches 56 run data modify storage gosh_enemy:runtime ui.wave[2].test_role set from storage gosh_enemy:runtime ui.test_role
-data modify storage gosh_enemy:runtime ui.wave[2].actor_id set from storage gosh_enemy:runtime ui.actor_id
-data modify storage gosh_enemy:runtime ui.wave[2].post set from storage gosh_enemy:runtime ui.post
+execute if score #click gosh.en.tmp matches 56 run data modify storage gosh_enemy:runtime ui.wave[2].actor_id set from storage gosh_enemy:runtime ui.actor_id
+execute if score #click gosh.en.tmp matches 56 run data modify storage gosh_enemy:runtime ui.wave[2].post set from storage gosh_enemy:runtime ui.post
 execute if score #click gosh.en.tmp matches 57 run function gosh_enemy:api/point/wave
 execute if score #click gosh.en.tmp matches 58 run function gosh_enemy:api/test/load_stress_preset
 execute if score #click gosh.en.tmp matches 59 run function gosh_enemy:api/test/load_full_preset
