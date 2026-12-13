@@ -1,4 +1,5 @@
 function gosh_safehouse:internal/close_sessions
+execute in minecraft:overworld at @e[tag=gosh.safehouse.anchor,limit=1] align xyz run function gosh_safehouse:internal/rack/clear_blocks
 execute in minecraft:overworld at @e[tag=gosh.safehouse.anchor,limit=1] run fill ~-16 ~0 ~-12 ~16 ~12 ~18 minecraft:air
 execute in minecraft:overworld at @e[tag=gosh.safehouse.anchor,limit=1] run fill ~-16 ~-1 ~-12 ~16 ~-1 ~18 minecraft:sand
 kill @e[tag=gosh.safehouse.entity]

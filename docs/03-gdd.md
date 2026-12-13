@@ -129,7 +129,7 @@ flowchart LR
 flowchart TB
     CORE["已实现 · 必装总管<br/>gosh_core<br/>注册、依赖检查、状态汇总"]
     HUB["已实现 · 起始小屋<br/>gosh_hub · 1.1<br/>世界难度与传送"]
-    SH["已实现 · 安全屋<br/>gosh_safehouse · 2.0<br/>204 室场景与交互"]
+    SH["已实现 · 安全屋<br/>gosh_safehouse · 2.1<br/>204 室场景与交互"]
     LO["已实现 · 整备包<br/>gosh_loadout · 1.0<br/>补给难度与背包结算"]
     SAMPLE["已实现 · 开发模板<br/>gosh_sample · 1.0<br/>双实例测试"]
 
@@ -138,7 +138,8 @@ flowchart TB
     CORE --> LO
     CORE --> SAMPLE
     SH <-->|可选联动| LO
-    LO -->|依赖| TACZ["TaCZ<br/>外部模组"]
+    SH -->|发光挂板| TACZ["TaCZ<br/>外部模组"]
+    LO -->|依赖| TACZ
 
     SH -.->|出车与阶段查询| CH["未实现 · 章节管理<br/>gosh_chapter<br/>已预留接口"]
     LO -.->|阶段查询| CH
@@ -162,7 +163,7 @@ flowchart TB
 
 **图 2 · 安全屋与整备包的调用关系**
 
-安全屋持有房间里的展示框和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板，恢复配装时整备包也会通知安全屋关闭难度选择。
+安全屋持有房间里的发光挂板和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板，恢复配装时整备包也会通知安全屋关闭难度选择。
 
 ```mermaid
 flowchart LR
@@ -171,7 +172,7 @@ flowchart LR
         B["东墙展示架"]
         C["补给桌 · 补充备弹"]
         D["肌肉车 · 出车初检"]
-        E["展示框管理"]
+        E["发光挂板管理"]
         F["离屋检测与难度会话"]
     end
     subgraph LO["已实现 · 整备包 gosh_loadout"]

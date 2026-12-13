@@ -1,2 +1,2 @@
-# 区块加载和实体就绪可能不在同一刻。五个框都存在才消费刷新标志。
-execute if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.1,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.2,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.3,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.4,distance=..10,limit=1] if entity @e[type=minecraft:item_frame,tag=gosh.safehouse.rack.5,distance=..10,limit=1] run function gosh_safehouse:internal/rack/update
+# 确认五个展示挂板所在区块已加载且方块就位后再消费刷新标志。
+execute if loaded ~5 ~1 ~-4 if loaded ~5 ~2 ~0 if block ~5 ~2 ~-3 tacz:glow_gun_pegboard if block ~5 ~1 ~-4 tacz:glow_gun_pegboard if block ~5 ~1 ~0 tacz:glow_gun_pegboard if block ~5 ~1 ~-2 tacz:glow_gun_pegboard if block ~5 ~2 ~-1 tacz:glow_gun_pegboard run function gosh_safehouse:internal/rack/update

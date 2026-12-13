@@ -2,7 +2,7 @@ function gosh_safehouse:internal/close_sessions
 function gosh_safehouse:internal/build
 summon minecraft:marker ~ ~ ~ {Tags:["gosh.safehouse.anchor","gosh.safehouse.marker"]}
 summon minecraft:marker ~ ~ ~-1 {Tags:["gosh.safehouse.spawn","gosh.safehouse.marker"]}
-data merge storage gosh_safehouse:state {installed:1b,schema_version:2}
+data merge storage gosh_safehouse:state {installed:1b,schema_version:3}
 setworldspawn ~ ~ ~-1
 gamerule spawnRadius 0
 function gosh_safehouse:internal/atmosphere

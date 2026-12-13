@@ -12,7 +12,7 @@
 |---|---|---|
 | [gosh_core](packs/gosh_core/) | 总管，负责注册、依赖检查和状态汇总 | 必装 |
 | [gosh_hub](packs/gosh_hub/README.md) · 1.1 | 独立起始小屋、全局设置和六槽传送 | 装 |
-| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.0 | 第一章开场的 204 室、简报桌、展示墙、补给桌和车门 | 装 |
+| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.1 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.0 | 双槽整备、补给难度和背包结算 | 装，依赖 TaCZ |
 | [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
@@ -20,7 +20,7 @@
 
 `dist/` 用于存放本地打包和测试生成的文件。[.gitignore](.gitignore) 已忽略该目录，克隆或拉取仓库时不会下载这些文件。没有 `dist/` 也可以直接从 [packs/](packs/) 安装。
 
-- **数据包 ZIP**（如 `gosh_safehouse-2.0.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
+- **数据包 ZIP**（如 `gosh_safehouse-2.1.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
 - **验收记录**（如 `gosh-204-checks.txt`）用于查阅测试环境、覆盖范围和检查结果，留在本地即可。
 
 ## 1. 准备测试存档
@@ -37,7 +37,7 @@
 /function gosh_core:api/status
 ```
 
-启用列表应包含上述四包。总管清单应各登记一次小屋 1.1、安全屋 2.0、整备 1.0，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+启用列表应包含上述四包。总管清单应各登记一次小屋 1.1、安全屋 2.1、整备 1.0，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
 
 ## 2. 选择一种场景准备方式
 
@@ -57,7 +57,7 @@
 /function gosh_safehouse:api/tp
 ```
 
-预期版本为 `2`，东墙有五个展示位，原建筑与容器内容保留。`refresh_rack` 只请求刷新展示，无法补回已迁移房间里被拆掉的展示框。若找不到锚点，先确认位置和区块加载情况。
+预期版本为 `3`，门牌居中贴于门上方，东墙已替换为 5×2 发光挂板（五个展示位），原建筑与容器内容保留。`refresh_rack` 只请求刷新展示，无法补回已迁移房间里被拆掉的挂板。若找不到锚点，先确认位置和区块加载情况。
 
 ### 全新空白世界
 

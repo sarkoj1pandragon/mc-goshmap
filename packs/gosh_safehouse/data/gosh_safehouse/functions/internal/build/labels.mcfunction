@@ -1,0 +1,11 @@
+# 全部 text_display 显式声明 alignment:"center"，避免 MC 1.20.1 报 Display entityNot a string
+# 204 室门牌灯箱（居中贴于门上方 ~0 ~2 ~3 南外墙面 z=4.0 前 0.05 格）
+summon minecraft:text_display ~0.5 ~2.38 ~4.05 {Tags:["gosh.safehouse.entity","gosh.safehouse.label","gosh.safehouse.label.door"],text:"{\"text\":\"ROOM 204\",\"color\":\"gold\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"fixed",alignment:"center",line_width:140,shadow:1b,Rotation:[0f,0f]}
+# 路边霓虹立牌（正反双面，贴于 z=9 / z=7 玻璃板外侧）
+summon minecraft:text_display ~-10.5 ~7.38 ~9.62 {Tags:["gosh.safehouse.entity","gosh.safehouse.label","gosh.safehouse.label.motel"],text:"{\"text\":\"★ ROUTE 66 MOTEL ★\",\"color\":\"aqua\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"fixed",alignment:"center",line_width:220,shadow:1b,Rotation:[0f,0f]}
+summon minecraft:text_display ~-10.5 ~6.38 ~9.62 {Tags:["gosh.safehouse.entity","gosh.safehouse.label","gosh.safehouse.label.motel"],text:"{\"text\":\"ROOM 204 · VACANCY\",\"color\":\"light_purple\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"fixed",alignment:"center",line_width:220,shadow:1b,Rotation:[0f,0f]}
+summon minecraft:text_display ~-10.5 ~7.38 ~7.38 {Tags:["gosh.safehouse.entity","gosh.safehouse.label","gosh.safehouse.label.motel"],text:"{\"text\":\"★ ROUTE 66 MOTEL ★\",\"color\":\"aqua\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"fixed",alignment:"center",line_width:220,shadow:1b,Rotation:[180f,0f]}
+# 室内与门口肌肉车交互提示标签
+summon minecraft:text_display ~5.25 ~3.05 ~-1.5 {Tags:["gosh.safehouse.entity","gosh.safehouse.label"],text:"{\"text\":\"武器整备墙 · 右键选配\",\"color\":\"gold\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:180,shadow:1b}
+summon minecraft:text_display ~0.5 ~1.85 ~-4.5 {Tags:["gosh.safehouse.entity","gosh.safehouse.label"],text:"{\"text\":\"悬赏档案 #01 · 右键领取\",\"color\":\"yellow\"}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:180,shadow:1b}
+summon minecraft:text_display ~5.5 ~2.95 ~7.5 {Tags:["gosh.safehouse.entity","gosh.safehouse.label"],text:"{\"text\":\"黑色肌肉车 · 右键出击\",\"color\":\"aqua\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:180,shadow:1b}

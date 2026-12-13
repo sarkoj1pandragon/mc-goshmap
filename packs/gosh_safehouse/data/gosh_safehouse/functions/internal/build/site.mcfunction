@@ -1,4 +1,5 @@
 # 清理场地与旧安全屋实体/标记（y=0 为地面站立层，y=-1 为地表方块层）
+function gosh_safehouse:internal/rack/clear_blocks
 kill @e[tag=gosh.safehouse.entity]
 kill @e[tag=gosh.safehouse.marker]
 fill ~-16 ~0 ~-12 ~16 ~12 ~18 minecraft:air

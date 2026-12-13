@@ -30,11 +30,12 @@ setblock ~-6 ~0 ~1 minecraft:red_bed[facing=west,part=head]
 setblock ~-5 ~0 ~1 minecraft:red_bed[facing=west,part=foot]
 setblock ~-6 ~0 ~-1 minecraft:barrel[facing=east]
 setblock ~-6 ~1 ~-1 minecraft:lantern
-# 东墙：战术武器选配墙（五个展示位）
+# 东墙：战术武器选配墙（5x2 TaCZ 发光挂板展示位）
 fill ~6 ~0 ~-4 ~6 ~3 ~1 minecraft:polished_deepslate
 fill ~6 ~0 ~-4 ~6 ~0 ~1 minecraft:deepslate_tiles
 setblock ~6 ~3 ~-4 minecraft:sea_lantern
 setblock ~6 ~3 ~1 minecraft:sea_lantern
+setblock ~5 ~3 ~-4 minecraft:iron_trapdoor[facing=west,half=top,open=false]
 setblock ~5 ~3 ~-3 minecraft:iron_trapdoor[facing=west,half=top,open=false]
 setblock ~5 ~3 ~-2 minecraft:iron_trapdoor[facing=west,half=top,open=false]
 setblock ~5 ~3 ~-1 minecraft:iron_trapdoor[facing=west,half=top,open=false]
