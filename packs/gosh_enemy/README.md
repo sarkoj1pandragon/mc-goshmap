@@ -4,6 +4,8 @@
 
 ## 安装和身份
 
+如果白盒重装兵开一枪后不再上膛，按[计时兼容补丁说明](../../compat/tacznpcs-clock/README.md)替换 TacZ: NPCs 模组并重启。补丁不放进数据包目录，也不增加独立模组。
+
 先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。新增的 SMG 套用哨兵外观。保留本地伤害脚本。
 
 | test_role | 模板 | HP / 移速 | 主手 / 初始计数 | 普通掉落 |

@@ -14,7 +14,7 @@
 | 核心枪械 | Timeless & Classics Guns: Zero（`tacz`） | `tacz-forge-1.20.1-1.2.0-hotfix2.jar` | `1.2.0-hotfix2` | CurseForge / Modrinth | `playeranimator`、`cloth_config`（推荐配套） |
 | 枪械前置 | Player Animator（`playeranimator`） | `player-animation-lib-forge-1.0.2-rc1+1.20.jar` | `1.0.2-rc1+1.20` | CurseForge / Modrinth | 无 |
 | 枪械配置前置 | Cloth Config API（`cloth_config`） | `cloth-config-11.1.136-forge.jar` | `11.1.136` | https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge/ | 无 |
-| 敌方 NPC | TacZ: NPCs（`tacznpcs`） | `tacznpcs-2.1.0-1.20.1.jar` | `2.1.0` | CurseForge / Modrinth | `tacz`、`geckolib`、`smartbrainlib` |
+| 敌方 NPC | TacZ: NPCs（`tacznpcs`），使用[计时兼容替换版](../compat/tacznpcs-clock/README.md) | `tacznpcs-2.1.0-1.20.1.jar` | `2.1.0` | CurseForge / Modrinth | `tacz`、`geckolib`、`smartbrainlib` |
 | NPC 动画前置 | GeckoLib 4（`geckolib`） | `geckolib-forge-1.20.1-4.8.6.jar` | `4.8.6` | http://geckolib.com/ | 无 |
 | NPC AI 前置 | SmartBrainLib（`smartbrainlib`） | `SmartBrainLib-forge-1.20.1-1.15.jar` | `1.15` | CurseForge / Modrinth | 无 |
 | 物品注册与事件转接 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
