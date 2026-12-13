@@ -7,7 +7,6 @@ execute unless data entity @s HandItems[0].tag.GunId run return 0
 data modify storage gosh_enemy:work cmp set from entity @s HandItems[0].tag.GunId
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.gun.GunId
 execute if score #diff gosh.en.tmp matches 1 run return 0
-data modify entity @s Pos set from storage gosh_enemy:work unit.pos
 data modify entity @s Rotation set from storage gosh_enemy:work unit.rot
 execute unless data entity @s Pos run return 0
 data modify storage gosh_enemy:work cmp set from entity @s Pos
