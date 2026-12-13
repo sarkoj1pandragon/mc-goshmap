@@ -115,6 +115,126 @@ flowchart LR
 
 逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**，统一存放在仓库的 `packs/` 目录下（`packs/gosh_core/` 与各 `packs/gosh_<功能>/`）。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，只通过 `api/` 公开接口协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
 
+#### 模块关系图
+
+图中**实线**表示已经接通的关系，**虚线**表示仅声明的可选依赖、预留接口或规划中的调用。总管 `gosh_core` 负责加载和状态汇总，第一章的进度与切关由规划中的 `gosh_chapter` 负责。
+
+**图 1 · 整体架构**
+
+总管通过函数标签调度已安装的功能包。四个功能包都依赖总管，可分别选装。安全屋和整备包同时启用时，204 室会开放整备交互。
+
+```mermaid
+flowchart TB
+    CORE["gosh_core · 必装总管<br/>注册、依赖检查、状态汇总"]
+    HUB["gosh_hub · 1.1<br/>起始小屋、设置与传送"]
+    SH["gosh_safehouse · 2.0<br/>204 室场景与交互"]
+    LO["gosh_loadout · 1.0<br/>双槽整备与背包结算"]
+    SAMPLE["gosh_sample · 1.0<br/>开发模板与实例测试"]
+
+    CORE --> HUB
+    CORE --> SH
+    CORE --> LO
+    CORE --> SAMPLE
+    SH <-->|可选联动| LO
+    LO -->|依赖| TACZ["TaCZ<br/>外部模组"]
+
+    SH -.->|出车与阶段查询| CH["gosh_chapter<br/>章节管理"]
+    LO -.->|阶段查询| CH
+    SH -.->|医疗补给| CP["gosh_checkpoint<br/>检查点与医疗"]
+    SH -.->|仅声明| EN["gosh_enemy<br/>敌人管理"]
+    SAMPLE -.->|依赖示例| RADIO["gosh_radio<br/>无线电"]
+
+    classDef core fill:#2563eb,stroke:#1d4ed8,color:#fff
+    classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
+    classDef external fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef sample fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
+    class CORE core
+    class HUB,SH,LO active
+    class CH,CP,EN,RADIO future
+    class TACZ external
+    class SAMPLE sample
+```
+
+**图 2 · 安全屋与整备包的调用关系**
+
+安全屋持有房间里的展示框和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板，恢复配装时整备包也会通知安全屋关闭难度选择。
+
+```mermaid
+flowchart LR
+    subgraph SH["gosh_safehouse · 安全屋"]
+        A["简报桌"]
+        B["东墙展示架"]
+        C["补给桌"]
+        D["肌肉车"]
+        E["展示框管理"]
+        F["离屋检测与难度会话"]
+    end
+    subgraph LO["gosh_loadout · 整备包"]
+        G["补给难度"]
+        H["整备面板"]
+        I["背包结算"]
+        J["实物校验"]
+        K["展示物品数据"]
+        L["整备会话"]
+    end
+
+    A -->|选择档位| G
+    B -->|打开面板| H
+    C -->|补足差额| I
+    D -->|出车初检| J
+    E <-->|请求数据与刷新展示| K
+    F <-->|关闭对应会话| L
+    H -->|提交选择| I
+    G -->|确定额度| I
+    C -.->|请求急救包| CP["gosh_checkpoint<br/>医疗补给"]
+    D -.->|提交出车请求| CH["gosh_chapter<br/>倒计时与切关"]
+
+    style SH fill:#eff6ff,stroke:#3b82f6,color:#1e40af
+    style LO fill:#f0fdf4,stroke:#16a34a,color:#166534
+    classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
+    class CP,CH future
+```
+
+**图 3 · 第一章玩法模块规划**
+
+箭头从发起请求的模块指向处理请求的模块。章节包收到出车请求后，计划在 3 秒倒计时结束时再次检查配装，成功切关后再锁定补给难度、关闭会话。阵亡重试与手动重置共用章节包的关卡重置流程。
+
+```mermaid
+flowchart TB
+    SH["gosh_safehouse<br/>安全屋"]
+    LO["gosh_loadout<br/>整备系统"]
+    CH["gosh_chapter<br/>章节、切关与轮次"]
+    CP["gosh_checkpoint<br/>检查点与医疗"]
+    IT["gosh_interact<br/>机关与任务物品"]
+    AL["gosh_alarm<br/>警报系统"]
+    EN["gosh_enemy<br/>敌人系统"]
+    RA["gosh_radio<br/>无线电与剧情提示"]
+
+    SH <-->|整备交互| LO
+    SH -.->|请求出车| CH
+    SH -.->|医疗补给| CP
+    CH -.->|复检与锁档| LO
+    CH -.->|更新检查点| CP
+    CP -.->|恢复配装| LO
+    CP -.->|阵亡重试| CH
+    IT -.->|请求推进剧情| CH
+    IT -.->|触发警报| AL
+    CH -.->|管理场景与轮次| EN
+    AL -.->|请求增援| EN
+    CH -.->|剧情提示| RA
+    AL -.->|警报提示| RA
+
+    classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
+    classDef chapter fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
+    class SH,LO active
+    class CH chapter
+    class CP,IT,AL,EN,RA future
+```
+
+#### 功能包清单
+
 **已入库的包**
 
 | 包 | 职责 | 现有入口 |
@@ -135,6 +255,8 @@ flowchart LR
 | `gosh_enemy` | 点位、敌人归属、增援记录和定向清理 | `gosh_enemy:api/spawn_squad`、`gosh_enemy:api/clear_scene` |
 | `gosh_interact` | 关卡车辆、门禁、配电箱、破门与账本等机关状态。204 室车辆交给安全屋包 | 按机关提供交互入口 |
 | `gosh_checkpoint` | 检查点、回血、补给及阵亡恢复请求 | `gosh_checkpoint:api/reset_checkpoint` |
+
+#### 章节状态机
 
 `chapter_stage` 取 `0 / 10 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口查询或请求推进。跳关只切换到目标节点，重复跳转不恢复已消耗点位。调试跳关入口相应改为 `gosh_chapter:api/goto_XX`：
 
