@@ -57,7 +57,7 @@
 
 ### 加测敌人包
 
-先确认 `packs/gosh_enemy/` 内有 `pack.mcmeta` 和 `data/`。本次仅同步敌人包文档，源码仍在本地。取得完整包后，另装 `gosh_enemy` 和 TacZ: NPCs 2.1.0，先按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
+将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，安装 TacZ: NPCs 2.1.0，按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
 
 ## 2. 选择一种场景准备方式
 

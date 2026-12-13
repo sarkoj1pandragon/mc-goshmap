@@ -1,6 +1,6 @@
 # gosh_enemy · 1.0 白盒敌人管理
 
-单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`，只有 README 时无法安装。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。章节、警报、无线电均可缺省。代码待实机验收，场地由测试者搭建。
+单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。章节、警报、无线电均可缺省。代码待实机验收，场地由测试者搭建。
 
 ## 安装和身份
 

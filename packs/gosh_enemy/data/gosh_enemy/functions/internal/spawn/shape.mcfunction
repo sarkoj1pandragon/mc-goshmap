@@ -1,0 +1,7 @@
+execute unless data storage gosh_enemy:work unit.id run data modify storage gosh_enemy:work fail set value "invalid_point"
+execute if data storage gosh_enemy:work unit{id:""} run data modify storage gosh_enemy:work fail set value "invalid_point"
+execute unless data storage gosh_enemy:work unit.pos[2] run data modify storage gosh_enemy:work fail set value "invalid_position"
+execute if data storage gosh_enemy:work unit.pos[3] run data modify storage gosh_enemy:work fail set value "invalid_position"
+execute unless data storage gosh_enemy:work unit.rot[1] run data modify storage gosh_enemy:work fail set value "invalid_rotation"
+execute if data storage gosh_enemy:work unit.rot[2] run data modify storage gosh_enemy:work fail set value "invalid_rotation"
+execute if data storage gosh_enemy:work unit.required unless data storage gosh_enemy:work unit{required:1b} unless data storage gosh_enemy:work unit{required:0b} run data modify storage gosh_enemy:work fail set value "invalid_required"
