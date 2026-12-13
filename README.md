@@ -142,7 +142,7 @@
 
 ## 设计与验收文档
 
-[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [模组台账](docs/modlist.md)
+[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [第一章敌人大全](docs/08-第一章敌人大全.md) · [敌人模块设计](docs/09-敌人模块设计.md) · [模组台账](docs/modlist.md)
 
 ### 场景 1 · 66 号荒漠加油站
 
