@@ -32,6 +32,11 @@
 | [gosh_enemy](packs/gosh_enemy/README.md) · 1.0 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
 | [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
+## 客户端兼容补丁与可选资源
+
+- [TacZ: NPCs 计时兼容补丁](compat/tacznpcs-clock/README.md)：用于 TaCZ 1.2.0-hotfix2 与 TacZ: NPCs 2.1.0 的组合，针对重装兵等泵动武器只开一枪的问题。关闭游戏后，把替换版 JAR 放入实例 `mods/`，不要与上游原版同时安装。安装、回退和 MIT 许可见链接。
+- [「红沙落日」天空盒](docs/02-style-guide.md#可选天空盒红沙落日)：从 [resourcepacks/gosh_sky/](resourcepacks/gosh_sky/) 安装可选资源包；日月随世界时间移动需要配套的 [KubeJS 客户端脚本](kubejs/client_scripts/gosh_sky.js)。
+
 ## 本地安装包与验收记录（`dist/`）
 
 `dist/` 用于存放本地打包和测试生成的文件。[.gitignore](.gitignore) 已忽略该目录，克隆或拉取仓库时不会下载这些文件。没有 `dist/` 也可以直接从 [packs/](packs/) 安装。
@@ -57,7 +62,7 @@
 
 ### 加测敌人包
 
-将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，安装 TacZ: NPCs 2.1.0，按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
+将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，按上文安装 [TacZ: NPCs 2.1.0 计时兼容替换版](compat/tacznpcs-clock/README.md)，再按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。单独试刷重装兵，确认第一枪后能上膛并再次开火。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
 
 ## 2. 选择一种场景准备方式
 
@@ -148,7 +153,7 @@
 
 ## 设计与验收文档
 
-[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [第一章敌人大全](docs/08-第一章敌人大全.md) · [敌人模块设计](docs/09-敌人模块设计.md) · [模组台账](docs/modlist.md)
+[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [第一章敌人大全](docs/08-第一章敌人大全.md) · [敌人模块设计](docs/09-敌人模块设计.md) · [敌人调试面板教程](docs/10-敌人调试面板使用教程.md) · [模组台账](docs/modlist.md)
 
 ### 场景 1 · 66 号荒漠加油站
 
