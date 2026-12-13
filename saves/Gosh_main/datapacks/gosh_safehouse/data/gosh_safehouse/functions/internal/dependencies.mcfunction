@@ -1,0 +1,5 @@
+data modify storage gosh_safehouse:runtime info.optional_inactive set value []
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_enemy"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_enemy",state:"active"}] run data modify storage gosh_safehouse:runtime info.optional_inactive append value "gosh_enemy"
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_loadout"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}] run data modify storage gosh_safehouse:runtime info.optional_inactive append value "gosh_loadout"
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_chapter"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_chapter",state:"active"}] run data modify storage gosh_safehouse:runtime info.optional_inactive append value "gosh_chapter"
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_checkpoint"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_checkpoint",state:"active"}] run data modify storage gosh_safehouse:runtime info.optional_inactive append value "gosh_checkpoint"

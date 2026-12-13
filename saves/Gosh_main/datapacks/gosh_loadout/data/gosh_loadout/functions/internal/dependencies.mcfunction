@@ -1,0 +1,3 @@
+data modify storage gosh_loadout:runtime info.optional_inactive set value []
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_chapter"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_chapter",state:"active"}] run data modify storage gosh_loadout:runtime info.optional_inactive append value "gosh_chapter"
+execute if data storage gosh_protocol:catalog current.ready[{id:"gosh_safehouse"}] unless data storage gosh_protocol:catalog current.status[{id:"gosh_safehouse",state:"active"}] run data modify storage gosh_loadout:runtime info.optional_inactive append value "gosh_safehouse"

@@ -1,0 +1,5 @@
+# 此时总管尚未 report，仅检查 ready。
+execute unless data storage gosh_protocol:catalog current.ready[{id:"gosh_chapter"}] run data modify storage gosh_loadout:runtime info.optional_missing append value "gosh_chapter"
+execute unless data storage gosh_protocol:catalog current.ready[{id:"gosh_safehouse"}] run data modify storage gosh_loadout:runtime info.optional_missing append value "gosh_safehouse"
+execute if data storage gosh_loadout:runtime {info:{state:"standby"}} unless data storage gosh_loadout:state enabled run data modify storage gosh_loadout:state enabled set value 1b
+execute if data storage gosh_loadout:runtime {info:{state:"standby"}} if data storage gosh_loadout:state {enabled:1b} run function gosh_loadout:internal/start

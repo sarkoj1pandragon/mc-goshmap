@@ -1,0 +1,6 @@
+summon minecraft:text_display ~0.5 ~3.72 ~-3.75 {Tags:["gosh.hub.entity","gosh.ui.label","gosh.ui.settings"],text:"{\"text\":\"难度与说明\",\"color\":\"gold\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:140,shadow:1b}
+summon minecraft:text_display ~0.5 ~3.34 ~-3.75 {Tags:["gosh.hub.entity","gosh.ui.label","gosh.ui.settings"],text:"{\"text\":\"右键打开\",\"color\":\"gray\"}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:120,shadow:1b}
+summon minecraft:text_display ~4.55 ~3.72 ~0.5 {Tags:["gosh.hub.entity","gosh.ui.label","gosh.ui.teleport"],text:"{\"text\":\"开始第一章\",\"color\":\"aqua\",\"bold\":true}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:140,shadow:1b}
+summon minecraft:text_display ~4.55 ~3.34 ~0.5 {Tags:["gosh.hub.entity","gosh.ui.label","gosh.ui.teleport"],text:"{\"text\":\"右键出发\",\"color\":\"gray\"}",background:1073741824,see_through:0b,billboard:"center",alignment:"center",line_width:120,shadow:1b}
+summon minecraft:interaction ~0.5 ~2 ~-3.3 {Tags:["gosh.hub.entity","gosh.ui","gosh.ui.settings"],width:2.8f,height:2.2f,response:0b}
+summon minecraft:interaction ~5 ~2 ~0.5 {Tags:["gosh.hub.entity","gosh.ui","gosh.ui.teleport"],width:1.6f,height:2.2f,response:0b}

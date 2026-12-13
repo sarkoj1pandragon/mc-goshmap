@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "interact": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:interaction",
+          "nbt": "{Tags:[\"gosh.safehouse.ui.car\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "gosh_safehouse:internal/ui/car_click"
+  }
+}

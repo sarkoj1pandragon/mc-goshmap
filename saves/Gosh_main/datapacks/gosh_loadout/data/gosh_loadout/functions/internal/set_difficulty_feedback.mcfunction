@@ -1,0 +1,6 @@
+execute if data storage gosh_protocol:call result{ok:1b,tier:1} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"补给难度已设为「简单 · 充裕备弹」。","color":"green"}]
+execute if data storage gosh_protocol:call result{ok:1b,tier:2} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"补给难度已设为「普通 · 标准备弹」。","color":"yellow"}]
+execute if data storage gosh_protocol:call result{ok:1b,tier:3} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"补给难度已设为「困难 · 紧凑备弹」。","color":"red"}]
+execute if data storage gosh_protocol:call result{ok:0b,reason:"locked"} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"补给难度已锁定，当前不可修改。","color":"red"}]
+execute if data storage gosh_protocol:call result{ok:0b,reason:"stage"} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"当前章节阶段不允许修改补给难度。","color":"red"}]
+execute if data storage gosh_protocol:call result{ok:0b,reason:"invalid_difficulty"} run tellraw @s [{"text":"[GOSH 整备] ","color":"gold"},{"text":"无效的补给难度参数。","color":"red"}]
