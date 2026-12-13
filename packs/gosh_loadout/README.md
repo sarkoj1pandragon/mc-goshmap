@@ -4,22 +4,24 @@
 
 ## 玩家流程
 
-1. 右键北侧简报桌，选择补给难度。普通为默认值。档位只影响之后的备弹结算，原版世界难度仍由小屋管理。
+1. 补给难度由起始小屋的难度控制功能通过 `gosh_loadout:api/set_difficulty` 接口统一调整（普通为默认值），安全屋不再单独改档。档位只影响之后的备弹结算。
 2. 右键东墙任一展示位，在聊天面板点选槽 1 和槽 2。两个槽位可自由组合，不能重复。选择另一个槽位已有的型号时，两槽和各自的配件一起交换。
 3. 可选潜行暗杀、室内清房、全能突击三个预设。面板只展示对应物品支持的选项。换配件保留原物品的弹量、模式与额外标签，不补备弹。目标物品丢失时按新发处理。
 4. 面板的补给按钮与东南角补给桌都只补差额。补给桌还会单独请求医疗功能。2 个战地急救包由后续的检查点包发放。
 
 冒险模式的聊天按钮通过 `/trigger gosh_lo` 执行，无需 OP。会话绑定打开时的交互体。非创造模式要求同维度且距离不超过 8 格。章节包激活时还要得到阶段 0 的肯定答复。离屋或会话失效后，回到东墙重新打开。
 
-## 游戏内备弹额度
+## 游戏内备弹额度（默认表，支持在线调试）
 
-| 展示位 | 游戏物品 | 简单 · 充裕 | 普通 · 标准 | 困难 · 紧凑 |
+| 展示位 | 游戏物品 | 简单 · 充裕 (`t1`) | 普通 · 标准 (`t2`) | 困难 · 紧凑 (`t3`) |
 |---|---|---:|---:|---:|
 | 1 | M700 | 72 | 36 | 20 |
 | 2 | M9A4 | 120 | 60 | 36 |
 | 3 | MP5A5 | 180 | 120 | 60 |
 | 4 | M870 | 72 | 36 | 20 |
 | 5 | AK47 | 180 | 120 | 60 |
+
+额度保存在持久化存储 `gosh_loadout:state quotas.{t1,t2,t3}.{m700,m9a4,mp5a5,m870,ak47}` 中，重载与重登保留。测试时可用 `/function gosh_loadout:api/debug_ammo` 打开调试面板按档位微调并立即重算背包备弹。
 
 第 2、3 个展示位的物品共用同一类备弹，两者一起选时按两行相加。普通档合计 180。换枪、选预设和检查点恢复会将四类备弹调整到目标值，包含清除废弃口径和扣减超额部分。**这四类弹药均按物品类型和 AmmoId 统计，不区分来源**，便于与关卡掉落堆叠。只补给时保留已超额的部分。
 
@@ -35,12 +37,18 @@
 | `restore_loadout` | 关闭会话，按保存的配装与难度重建实物和备弹，保留锁定状态 |
 | `clear` | 清空正式配装、正式配发物品和四类备弹。章节重置还需调用 `reset_difficulty` |
 | `give_kit` | 管理员调试套装，预留 15 格。包含五件未锁定的调试物品、四类标准备弹和四个备用配件。调试物品没有正式发放标记，不通过出车校验 |
-| `set_ammo_tier` | 传入 `{query:1b}` 查询，或传入 `{tier:1}`、`{tier:2}`、`{tier:3}` 选择简单、普通、困难。返回 `ok`、`tier`、`locked`。锁定后不能改档 |
+| `set_difficulty`（兼 `set_ammo_tier`） | 补给难度控制接口（同时注册到 `#gosh_hub:loadout_set_difficulty` 供起始屋解耦调用）。传入 `{query:1b}` 查询；或传 `{difficulty:"peaceful"\|"easy"\|"normal"\|"hard"}`、`{difficulty:0\|1\|2\|3}`、`{tier:1\|2\|3}`（`peaceful`/`0` 映射至 `1` 充裕），可选 `{force:1b}` 忽略锁定与阶段守卫。返回 `{ok,tier,difficulty,locked}`（失败附 `reason`）。另提供快捷命令 `set_difficulty/easy`、`normal`、`hard`、`query` |
+| `debug_ammo` | 管理员各档备弹调试面板（可切换 `t1`/`t2`/`t3` 档位、增减或精确改值、强制切档测试及重置默认）。子命令：`debug_ammo/t1`、`t2`、`t3`、`apply`（不换枪，按新额度立即重算背包备弹）、`reset`（全部恢复默认） |
 | `lock_difficulty`、`unlock_difficulty`、`reset_difficulty` | 切关成功锁档、调试返回解锁、重置为普通并解锁，均关闭会话 |
 | `check_ready` | 查询实际背包。至少一件正式配发物品与已选型号匹配才返回 `ready:1b` |
 | `provide_rack` | 返回 `{ok:1b,rack:{g1:…,g2:…,g3:…,g4:…,g5:…}}`，每项为展示用物品栈，实体由安全屋管理 |
 
-正式配装、配件、补给档位与锁定状态保存在 `gosh_loadout:state`。重载、重新进入世界、停用再启用会保留这些值并撤销旧会话。注册回调为 `register`、`resolve`、`publish`、`report`，由总管调度。
+正式配装、配件、补给档位、各档调试备弹表与锁定状态保存在 `gosh_loadout:state`。重载、重新进入世界、停用再启用会保留这些值并撤销旧会话。注册回调为 `register`、`resolve`、`publish`、`report`，由总管调度。
+
+### 起始屋难度对接约定
+
+- 起始屋 `gosh_hub` 后续接入难度联动时，声明空函数标签 `data/gosh_hub/tags/functions/loadout_set_difficulty.json`（`{"values":[]}`），并在确认 `gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}]` 后写入 `packet` 并调用 `#gosh_hub:loadout_set_difficulty`（本包已自动挂载 `gosh_loadout:api/set_difficulty`）。
+- 可直接传入 `{from:"gosh_hub",difficulty:"easy"|"normal"|"hard"|"peaceful"}`，或直接把 `#gosh gosh.cfg.diff` 的数值 `0..3` 写入 `packet.difficulty`。未锁定且处于阶段 0 时立即生效，锁定后返回 `{ok:0b,reason:"locked",...}`。
 
 ### 章节与检查点约定
 

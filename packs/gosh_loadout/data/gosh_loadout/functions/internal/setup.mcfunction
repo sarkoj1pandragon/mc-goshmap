@@ -6,6 +6,7 @@ scoreboard players reset * gosh.lo.tmp
 execute unless data storage gosh_loadout:state slots run data modify storage gosh_loadout:state slots set value {s1:{id:0,muzzle:0,scope:0},s2:{id:0,muzzle:0,scope:0}}
 execute unless data storage gosh_loadout:state tier run data modify storage gosh_loadout:state tier set value 2
 execute unless data storage gosh_loadout:state locked run data modify storage gosh_loadout:state locked set value 0b
+function gosh_loadout:internal/ammo/ensure_quotas
 scoreboard players set #minus gosh.lo.tmp -1
 scoreboard players set #cap36 gosh.lo.tmp 36
 scoreboard players set #cap60 gosh.lo.tmp 60

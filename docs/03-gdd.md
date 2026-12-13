@@ -130,8 +130,8 @@ flowchart LR
 flowchart TB
     CORE["已实现 · 必装总管<br/>gosh_core<br/>注册、依赖检查、状态汇总"]
     HUB["已实现 · 起始小屋<br/>gosh_hub · 1.1<br/>世界难度与传送"]
-    SH["已实现 · 安全屋<br/>gosh_safehouse · 2.1<br/>204 室场景与交互"]
-    LO["已实现 · 整备包<br/>gosh_loadout · 1.0<br/>补给难度与背包结算"]
+    SH["已实现 · 安全屋<br/>gosh_safehouse · 2.2<br/>204 室场景与交互"]
+    LO["已实现 · 整备包<br/>gosh_loadout · 1.1<br/>补给难度接口、备弹调试与背包结算"]
     SAMPLE["已实现 · 开发模板<br/>gosh_sample · 1.0<br/>双实例测试"]
 
     CORE --> HUB
@@ -139,6 +139,7 @@ flowchart TB
     CORE --> LO
     CORE --> SAMPLE
     SH <-->|可选联动| LO
+    HUB -.->|同步补给难度（已预留接口）| LO
     SH -->|发光挂板| TACZ["TaCZ<br/>外部模组"]
     LO -->|依赖| TACZ
 
@@ -164,20 +165,20 @@ flowchart TB
 
 **图 2 · 安全屋与整备包的调用关系**
 
-安全屋持有房间里的发光挂板和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板，恢复配装时整备包也会通知安全屋关闭难度选择。
+安全屋持有房间里的发光挂板和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板。补给难度调整由整备包暴露统一接口，后续由起始小屋的难度控制功能调用。
 
 ```mermaid
 flowchart LR
     subgraph SH["已实现 · 安全屋 gosh_safehouse"]
-        A["简报桌"]
+        A["简报桌 · 领取档案"]
         B["东墙展示架"]
         C["补给桌 · 补充备弹"]
         D["肌肉车 · 出车初检"]
         E["发光挂板管理"]
-        F["离屋检测与难度会话"]
+        F["离屋检测"]
     end
     subgraph LO["已实现 · 整备包 gosh_loadout"]
-        G["补给难度"]
+        G["补给难度接口与备弹调试"]
         H["整备面板"]
         I["背包结算"]
         J["实物校验"]
@@ -185,12 +186,12 @@ flowchart LR
         L["整备会话"]
     end
 
-    A -->|选择档位| G
+    HUB["已实现 · 起始小屋 gosh_hub<br/>难度控制（后续接入）"] -.->|调整补给难度| G
     B -->|打开面板| H
     C -->|补足差额| I
     D -->|出车初检| J
     E <-->|请求数据与刷新展示| K
-    F <-->|关闭对应会话| L
+    F -->|关闭整备会话| L
     H -->|提交选择| I
     G -->|确定额度| I
     C -.->|请求急救包| CP["未实现 · 急救包发放<br/>gosh_checkpoint<br/>已预留接口"]
@@ -199,6 +200,8 @@ flowchart LR
     style SH fill:#eff6ff,stroke:#3b82f6,color:#1e40af
     style LO fill:#f0fdf4,stroke:#16a34a,color:#166534
     classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
+    classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class HUB active
     class CP,CH reserved
 ```
 
@@ -248,7 +251,7 @@ flowchart TB
 | `gosh_core` | 注册、依赖检查与状态汇总 | `gosh_core:api/status` |
 | `gosh_hub` | 可选起始小屋、全局设置和六槽传送终端 | `gosh_hub:api/install`、`gosh_hub:api/tp` |
 | `gosh_safehouse` | 旅馆 204 室、悬赏简报和整备位置。现有登记中列出的可选依赖不赋予它管理敌人的职责 | `gosh_safehouse:api/install_origin`、`gosh_safehouse:api/briefing` |
-| `gosh_loadout` | 双槽整备、补给难度、库存结算和出车检查 | `gosh_loadout:api/open`、`gosh_loadout:api/check_ready` |
+| `gosh_loadout` | 双槽整备、补给难度接口、各档备弹调试、库存结算和出车检查 | `gosh_loadout:api/open`、`gosh_loadout:api/set_difficulty`、`gosh_loadout:api/debug_ammo` |
 | `gosh_sample` | 手动启用和双实例隔离示例 | `gosh_sample:api/enable`、`gosh_sample:api/instances` |
 
 **规划中的玩法包**。下表与跳关表是接口约定，尚不能直接在当前五个包上执行。
