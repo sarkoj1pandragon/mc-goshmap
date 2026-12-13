@@ -1,5 +1,6 @@
 function gosh_enemy:internal/zone
 data modify storage gosh_enemy:work queue set from storage gosh_enemy:work z.points
+data remove storage gosh_enemy:work queue[{pause:2b}]
 execute if data storage gosh_enemy:work queue[0] run function gosh_enemy:internal/validate/point
 data modify storage gosh_enemy:work unit set value {}
 data remove storage gosh_enemy:work spec

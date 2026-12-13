@@ -9,6 +9,10 @@ execute if data storage gosh_enemy:runtime ui{scene:"test_a"} run data modify st
 execute if data storage gosh_enemy:runtime ui{scene:"test_b"} run execute store result score #uiRound gosh.en.tmp run data get storage gosh_enemy:state scenes.test_b.active_round
 execute if data storage gosh_enemy:runtime ui{scene:"test_b"} run data modify storage gosh_protocol:call packet.clear_epoch set from storage gosh_enemy:state scenes.test_b.clear_epoch
 execute store result storage gosh_protocol:call packet.round int 1 run scoreboard players get #uiRound gosh.en.tmp
+execute unless score #click gosh.en.tmp matches 76 run data remove storage gosh_enemy:runtime reset_request
+execute if score #click gosh.en.tmp matches 75 run data modify storage gosh_enemy:runtime reset_request set from storage gosh_protocol:call packet
+execute if score #click gosh.en.tmp matches 76 run function gosh_enemy:internal/ui/reset_round
+execute if score #click gosh.en.tmp matches 76 run data remove storage gosh_enemy:runtime reset_request
 execute if score #click gosh.en.tmp matches 1 run data modify storage gosh_enemy:runtime ui merge value {scene:"test_a",zone:"main"}
 execute if score #click gosh.en.tmp matches 2 run data modify storage gosh_enemy:runtime ui merge value {scene:"test_b",zone:"main"}
 execute if score #click gosh.en.tmp matches 3 run data modify storage gosh_enemy:runtime ui merge value {zone:"main"}
@@ -128,6 +132,10 @@ execute if score #click gosh.en.tmp matches 71 run function gosh_enemy:api/tune/
 execute if score #click gosh.en.tmp matches 72 run data modify storage gosh_protocol:call packet.cap_normal set value 12
 execute if score #click gosh.en.tmp matches 72 run data modify storage gosh_protocol:call packet.cap_alarm set value 15
 execute if score #click gosh.en.tmp matches 72 run function gosh_enemy:api/tune/caps
+execute if score #click gosh.en.tmp matches 9..20 run data modify storage gosh_protocol:call packet.id set from storage gosh_enemy:runtime ui.id
+execute if score #click gosh.en.tmp matches 9..20 run function gosh_enemy:internal/ui/point_status
+execute if score #click gosh.en.tmp matches 73..74 run function gosh_enemy:internal/ui/point_status
 data remove storage gosh_protocol:call packet
 function gosh_enemy:internal/ui/show
-execute if data storage gosh_protocol:call result run tellraw @s [{"text":"回包 ","color":"yellow"},{"nbt":"result","storage":"gosh_protocol:call"}]
+execute if data storage gosh_protocol:call result run function gosh_enemy:internal/ui/feedback
+execute if score #click gosh.en.tmp matches 75 run tellraw @s [{"text":"场景 ","color":"yellow"},{"nbt":"display.scene","storage":"gosh_enemy:runtime"},{"text":" 将清除本场所有敌人，保留点位并回到第 1 轮。"},{"text":"[确认重置]","color":"red","clickEvent":{"action":"run_command","value":"/trigger gosh_en set 76"}},{"text":"  点其他按钮取消。","color":"gray"}]

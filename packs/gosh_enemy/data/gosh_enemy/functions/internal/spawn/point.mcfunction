@@ -1,4 +1,6 @@
 scoreboard players add #found gosh.en.tmp 1
+execute if data storage gosh_enemy:work unit{pause:2b} if data storage gosh_enemy:work single run data modify storage gosh_enemy:work out.reason set value "paused"
+execute if data storage gosh_enemy:work unit{pause:2b} run return 0
 scoreboard players set #used gosh.en.tmp 0
 execute if data storage gosh_enemy:work unit.spawned_round run execute store result score #used gosh.en.tmp run data get storage gosh_enemy:work unit.spawned_round
 execute if score #used gosh.en.tmp = #round gosh.en.tmp run return 0
