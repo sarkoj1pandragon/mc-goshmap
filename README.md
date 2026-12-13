@@ -29,6 +29,7 @@
 | [gosh_hub](packs/gosh_hub/README.md) · 1.1 | 独立起始小屋、全局设置和六槽传送 | 装 |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.2 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.1 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.0 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
 | [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
 ## 本地安装包与验收记录（`dist/`）
@@ -53,6 +54,10 @@
 ```
 
 启用列表应包含上述四包。总管清单应各登记一次小屋 1.1、安全屋 2.2、整备 1.1，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+
+### 加测敌人包
+
+先确认 `packs/gosh_enemy/` 内有 `pack.mcmeta` 和 `data/`。本次仅同步敌人包文档，源码仍在本地。取得完整包后，另装 `gosh_enemy` 和 TacZ: NPCs 2.1.0，先按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
 
 ## 2. 选择一种场景准备方式
 

@@ -119,13 +119,13 @@ flowchart LR
 
 #### 模块关系图
 
-当前仓库有 **5 个已实现的功能包，另有 6 个尚未实现**。节点上的文字说明功能包是否已实现，连线说明两个模块能否协作。**实线**表示已接通，**虚线**表示尚未接通。TaCZ 是外部模组，单独标注。
+**6 个功能包已实现，另有 5 个尚未实现**。其中 `gosh_enemy` 1.0 已在本地实现，本次仅提交说明文档。节点上的文字说明功能包是否已实现，连线说明两个模块能否协作。**实线**表示已接通，**虚线**表示尚未接通。TaCZ 是外部模组，单独标注。
 
 其中，安全屋和整备包已为章节、检查点预留接口。玩家可以在 204 室整备和补充备弹，车门能做出车初检。倒计时切关、急救包发放和阵亡回档仍未实现。
 
 **图 1 · 整体架构与直接依赖**
 
-总管通过函数标签调度已安装的功能包。四个功能包都依赖总管，可分别选装。安全屋和整备包同时启用时，204 室会开放整备交互。
+总管通过函数标签调度已安装的功能包。五个功能包都依赖总管，可分别选装。安全屋和整备包同时启用时，204 室会开放整备交互。
 
 ```mermaid
 flowchart TB
@@ -139,6 +139,7 @@ flowchart TB
     CORE --> SH
     CORE --> LO
     CORE --> SAMPLE
+    CORE --> EN["已实现 · 1.0 · 敌人管理<br/>gosh_enemy"]
     SH <-->|可选联动| LO
     HUB -.->|同步补给难度（已预留接口）| LO
     SH -->|发光挂板| TACZ["TaCZ<br/>外部模组"]
@@ -147,7 +148,7 @@ flowchart TB
     SH -.->|出车与阶段查询| CH["未实现 · 章节管理<br/>gosh_chapter<br/>已预留接口"]
     LO -.->|阶段查询| CH
     SH -.->|医疗补给| CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
-    SH -.->|仅声明| EN["未实现 · 敌人管理<br/>gosh_enemy"]
+    SH -.->|仅声明| EN
     SAMPLE -.->|依赖示例| RADIO["未实现 · 无线电<br/>gosh_radio"]
 
     classDef core fill:#2563eb,stroke:#1d4ed8,color:#fff
@@ -157,9 +158,9 @@ flowchart TB
     classDef external fill:#fef3c7,stroke:#d97706,color:#92400e
     classDef sample fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
     class CORE core
-    class HUB,SH,LO active
+    class HUB,SH,LO,EN active
     class CH,CP reserved
-    class EN,RADIO future
+    class RADIO future
     class TACZ external
     class SAMPLE sample
 ```
@@ -217,8 +218,8 @@ flowchart TB
     CH["未实现 · 章节与切关<br/>gosh_chapter<br/>已预留接口"]
     CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
     IT["未实现 · 机关与任务物品<br/>gosh_interact"]
-    AL["未实现 · 警报系统<br/>gosh_alarm"]
-    EN["未实现 · 敌人系统<br/>gosh_enemy"]
+    AL["未实现 · 警报系统<br/>gosh_alarm<br/>已预留接口"]
+    EN["已实现 · 1.0 · 敌人系统<br/>gosh_enemy"]
     RA["未实现 · 无线电与剧情提示<br/>gosh_radio"]
 
     SH <-->|整备交互| LO
@@ -231,16 +232,19 @@ flowchart TB
     IT -.->|请求推进剧情| CH
     IT -.->|触发警报| AL
     CH -.->|管理场景与轮次| EN
-    AL -.->|请求增援| EN
+    AL -.->|查询片区、请求增援| EN
+    EN -.->|角色事实，已预留接口| AL
+    EN -.->|角色事实，已预留接口| CH
     CH -.->|剧情提示| RA
     AL -.->|警报提示| RA
 
     classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
     classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
-    class SH,LO active
+    class SH,LO,EN active
     class CH,CP reserved
-    class IT,AL,EN,RA future
+    class IT,RA future
+    class AL reserved
 ```
 
 #### 功能包清单
@@ -253,16 +257,16 @@ flowchart TB
 | `gosh_hub` | 可选起始小屋、全局设置和六槽传送终端 | `gosh_hub:api/install`、`gosh_hub:api/tp` |
 | `gosh_safehouse` | 旅馆 204 室、悬赏简报和整备位置。现有登记中列出的可选依赖不赋予它管理敌人的职责 | `gosh_safehouse:api/install_origin`、`gosh_safehouse:api/briefing` |
 | `gosh_loadout` | 双槽整备、补给难度接口、各档备弹调试、库存结算和出车检查 | `gosh_loadout:api/open`、`gosh_loadout:api/set_difficulty`、`gosh_loadout:api/debug_ammo` |
+| `gosh_enemy` | 点位录入、三档站位、敌人归属、增援记录、动态上限与清场（实机待验） | `gosh_enemy:api/begin_round`、`gosh_enemy:api/spawn_zone`、`gosh_enemy:api/clear_scene`、`gosh_enemy:api/debug` |
 | `gosh_sample` | 手动启用和双实例隔离示例 | `gosh_sample:api/enable`、`gosh_sample:api/instances` |
 
-**规划中的玩法包**。下表与跳关表是接口约定，尚不能直接在当前五个包上执行。
+**规划中的玩法包**。下表与跳关表是接口约定，尚不能直接在当前六个包上执行。
 
 | 包 | 独立管理的内容 | 计划入口示例 |
 |---|---|---|
 | `gosh_chapter` | 章节阶段、场景切换、关卡轮次与重置流程 | `gosh_chapter:api/reset_level`、`gosh_chapter:api/goto_30` |
 | `gosh_radio` | 无线电字幕和音效 | `gosh_radio:api/say` |
 | `gosh_alarm` | 按实例判定警报、控制声光、请求增援。缺少敌人包时只保留独立声光功能 | `gosh_alarm:api/alarm_on`、`gosh_alarm:api/alarm_reset` |
-| `gosh_enemy` | 点位录入、三档站位、敌人归属、增援记录、动态上限与无声清理 | `gosh_enemy:api/begin_round`、`gosh_enemy:api/spawn_zone`、`gosh_enemy:api/clear_scene`、`gosh_enemy:api/debug` |
 | `gosh_interact` | 关卡车辆、门禁、配电箱、破门与账本等机关状态。204 室车辆交给安全屋包 | 按机关提供交互入口 |
 | `gosh_checkpoint` | 检查点、回血、补给及阵亡恢复请求 | `gosh_checkpoint:api/reset_checkpoint` |
 
