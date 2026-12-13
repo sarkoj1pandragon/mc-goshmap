@@ -26,7 +26,7 @@
 | 目录 | 用途 | 联合验收 |
 |---|---|---|
 | [gosh_core](packs/gosh_core/) | 总管，负责注册、依赖检查和状态汇总 | 必装 |
-| [gosh_hub](packs/gosh_hub/README.md) · 1.1 | 独立起始小屋、全局设置和六槽传送 | 装 |
+| [gosh_hub](packs/gosh_hub/README.md) · 1.2 | 极简开局大厅（难度联动、简要说明、进入 204 室）与管理员调试终端 | 装 |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.2 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.1 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
 | [gosh_enemy](packs/gosh_enemy/README.md) · 1.0 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
@@ -53,7 +53,7 @@
 /function gosh_core:api/status
 ```
 
-启用列表应包含上述四包。总管清单应各登记一次小屋 1.1、安全屋 2.2、整备 1.1，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+启用列表应包含上述四包。总管清单应各登记一次小屋 1.2、安全屋 2.2、整备 1.1，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
 
 ### 加测敌人包
 
@@ -63,10 +63,11 @@
 
 ### 已有小屋和 204 室
 
-**跳过建造和重建。** 先靠近小屋，执行以下命令更新门牌和路牌。原位置材质不符的牌子会跳过。
+**跳过建造和重建。** 先靠近小屋，执行以下命令更新门牌、路牌和开局大厅终端浮空字。原位置材质不符的牌子会跳过。
 
 ```mcfunction
 /function gosh_hub:api/repair_signs
+/function gosh_hub:api/settings/repair
 ```
 
 再靠近 204 室，等待房间区块和锚点加载。旧版房间会自动迁移。执行刷新后稍等片刻再查版本。
@@ -131,7 +132,7 @@
 /function gosh_hub:api/tp/back
 ```
 
-确认门牌为“起始小屋 / START HUB”，分别右键控制台和传送台，检查设置和六槽菜单。执行最后一行前不要再传送，预期回到刚才的 204 室位置。
+确认门牌为“起始小屋 / START HUB”，分别右键北侧“难度与说明”和东侧“开始第一章”终端，测试 `/trigger gosh_hub` 切难度（同步备弹档位）与进入 204 室；管理员可用 `menu`/`tp/back` 回到刚才位置。
 
 ## 5. 验收可选依赖和重载
 
