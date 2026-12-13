@@ -117,19 +117,21 @@ flowchart LR
 
 #### 模块关系图
 
-图中**实线**表示已经接通的关系，**虚线**表示仅声明的可选依赖、预留接口或规划中的调用。总管 `gosh_core` 负责加载和状态汇总，第一章的进度与切关由规划中的 `gosh_chapter` 负责。
+当前仓库有 **5 个已实现的功能包，另有 6 个尚未实现**。节点上的文字说明功能包是否已实现，连线说明两个模块能否协作。**实线**表示已接通，**虚线**表示尚未接通。TaCZ 是外部模组，单独标注。
 
-**图 1 · 整体架构**
+其中，安全屋和整备包已为章节、检查点预留接口。玩家可以在 204 室整备和补充备弹，车门能做出车初检。倒计时切关、急救包发放和阵亡回档仍未实现。
+
+**图 1 · 整体架构与直接依赖**
 
 总管通过函数标签调度已安装的功能包。四个功能包都依赖总管，可分别选装。安全屋和整备包同时启用时，204 室会开放整备交互。
 
 ```mermaid
 flowchart TB
-    CORE["gosh_core · 必装总管<br/>注册、依赖检查、状态汇总"]
-    HUB["gosh_hub · 1.1<br/>起始小屋、设置与传送"]
-    SH["gosh_safehouse · 2.0<br/>204 室场景与交互"]
-    LO["gosh_loadout · 1.0<br/>双槽整备与背包结算"]
-    SAMPLE["gosh_sample · 1.0<br/>开发模板与实例测试"]
+    CORE["已实现 · 必装总管<br/>gosh_core<br/>注册、依赖检查、状态汇总"]
+    HUB["已实现 · 起始小屋<br/>gosh_hub · 1.1<br/>世界难度与传送"]
+    SH["已实现 · 安全屋<br/>gosh_safehouse · 2.0<br/>204 室场景与交互"]
+    LO["已实现 · 整备包<br/>gosh_loadout · 1.0<br/>补给难度与背包结算"]
+    SAMPLE["已实现 · 开发模板<br/>gosh_sample · 1.0<br/>双实例测试"]
 
     CORE --> HUB
     CORE --> SH
@@ -138,20 +140,22 @@ flowchart TB
     SH <-->|可选联动| LO
     LO -->|依赖| TACZ["TaCZ<br/>外部模组"]
 
-    SH -.->|出车与阶段查询| CH["gosh_chapter<br/>章节管理"]
+    SH -.->|出车与阶段查询| CH["未实现 · 章节管理<br/>gosh_chapter<br/>已预留接口"]
     LO -.->|阶段查询| CH
-    SH -.->|医疗补给| CP["gosh_checkpoint<br/>检查点与医疗"]
-    SH -.->|仅声明| EN["gosh_enemy<br/>敌人管理"]
-    SAMPLE -.->|依赖示例| RADIO["gosh_radio<br/>无线电"]
+    SH -.->|医疗补给| CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
+    SH -.->|仅声明| EN["未实现 · 敌人管理<br/>gosh_enemy"]
+    SAMPLE -.->|依赖示例| RADIO["未实现 · 无线电<br/>gosh_radio"]
 
     classDef core fill:#2563eb,stroke:#1d4ed8,color:#fff
     classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
     classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
     classDef external fill:#fef3c7,stroke:#d97706,color:#92400e
     classDef sample fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
     class CORE core
     class HUB,SH,LO active
-    class CH,CP,EN,RADIO future
+    class CH,CP reserved
+    class EN,RADIO future
     class TACZ external
     class SAMPLE sample
 ```
@@ -162,15 +166,15 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    subgraph SH["gosh_safehouse · 安全屋"]
+    subgraph SH["已实现 · 安全屋 gosh_safehouse"]
         A["简报桌"]
         B["东墙展示架"]
-        C["补给桌"]
-        D["肌肉车"]
+        C["补给桌 · 补充备弹"]
+        D["肌肉车 · 出车初检"]
         E["展示框管理"]
         F["离屋检测与难度会话"]
     end
-    subgraph LO["gosh_loadout · 整备包"]
+    subgraph LO["已实现 · 整备包 gosh_loadout"]
         G["补给难度"]
         H["整备面板"]
         I["背包结算"]
@@ -187,13 +191,13 @@ flowchart LR
     F <-->|关闭对应会话| L
     H -->|提交选择| I
     G -->|确定额度| I
-    C -.->|请求急救包| CP["gosh_checkpoint<br/>医疗补给"]
-    D -.->|提交出车请求| CH["gosh_chapter<br/>倒计时与切关"]
+    C -.->|请求急救包| CP["未实现 · 急救包发放<br/>gosh_checkpoint<br/>已预留接口"]
+    D -.->|提交出车请求| CH["未实现 · 倒计时与切关<br/>gosh_chapter<br/>已预留接口"]
 
     style SH fill:#eff6ff,stroke:#3b82f6,color:#1e40af
     style LO fill:#f0fdf4,stroke:#16a34a,color:#166534
-    classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
-    class CP,CH future
+    classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
+    class CP,CH reserved
 ```
 
 **图 3 · 第一章玩法模块规划**
@@ -202,14 +206,14 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    SH["gosh_safehouse<br/>安全屋"]
-    LO["gosh_loadout<br/>整备系统"]
-    CH["gosh_chapter<br/>章节、切关与轮次"]
-    CP["gosh_checkpoint<br/>检查点与医疗"]
-    IT["gosh_interact<br/>机关与任务物品"]
-    AL["gosh_alarm<br/>警报系统"]
-    EN["gosh_enemy<br/>敌人系统"]
-    RA["gosh_radio<br/>无线电与剧情提示"]
+    SH["已实现 · 安全屋<br/>gosh_safehouse"]
+    LO["已实现 · 整备系统<br/>gosh_loadout"]
+    CH["未实现 · 章节与切关<br/>gosh_chapter<br/>已预留接口"]
+    CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
+    IT["未实现 · 机关与任务物品<br/>gosh_interact"]
+    AL["未实现 · 警报系统<br/>gosh_alarm"]
+    EN["未实现 · 敌人系统<br/>gosh_enemy"]
+    RA["未实现 · 无线电与剧情提示<br/>gosh_radio"]
 
     SH <-->|整备交互| LO
     SH -.->|请求出车| CH
@@ -227,10 +231,10 @@ flowchart TB
 
     classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
-    classDef chapter fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
+    classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
     class SH,LO active
-    class CH chapter
-    class CP,IT,AL,EN,RA future
+    class CH,CP reserved
+    class IT,AL,EN,RA future
 ```
 
 #### 功能包清单
