@@ -22,6 +22,12 @@
 
 ## 启停与面板
 
+### RS-01 烟哨
+
+正式角色入口为 `/function gosh_enemy:api/rs01function`。它选择 `actor_id:"RS-01"`，使用哨兵模板的 9 HP、`tacz:m9a4` 15 发和 `guard` 站位，并把增援示例也设为 RS-01。执行后按面板提示录点，再用「单点」生成。
+
+皮肤资源位于 `resourcepacks/gosh_assets/assets/gosh/entity/enemy/rattler_grunt.png`，皮肤 ID 为 `gosh:entity/enemy/rattler_grunt`。启用 `gosh_assets` 后，需要在客户端的 `tacznpc_loadouts.json` 将哨兵模板的 skin 设为该 ID，重启客户端再验收外观。
+
 第一次布置敌人可先看[敌人调试面板使用教程](../../docs/10-敌人调试面板使用教程.md)，按面板顺序查找按钮、点号复用规则和必需名额示例。
 
 ```mcfunction
@@ -68,6 +74,7 @@
 | point/clear / point/wave | scene、zone。清点 kind 可取 points、entrances、all（默认）。编组如 `wave:[{test_role:"smg",post:"roam"},{test_role:"smg",post:"roam"},{test_role:"heavy",post:"guard"}]`，1 至 3 槽，优先于场景默认编组 |
 | tune/caps / tune/follow / tune/role | 分别传 `{cap_normal:12,cap_alarm:15}`、`{follow_normal:28d,follow_reinforce:64d}`、`{test_role:"lt",hp:14d,speed:0.26d}` 或 `{actor_id:"RS-07",hp:15d}` |
 | test/load_full_preset / test/load_stress_preset | 无参，替换 A 配置，保留轮次与锁。已有占用或本轮已用点时拒绝，先到区外开下一轮。B 不变 |
+| test/enable_all_points | 无参，启用 A 场景 `p1~p12` 的完整测试点位，实际复用满编预设。会覆盖 A 的现有测试点位，已有占用或本轮已用点时拒绝 |
 | test/heavy | 无参，打开已选择重装兵的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/lt | 无参，打开已选择副官的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/boss | 无参，打开已选择首领的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
