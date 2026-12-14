@@ -8,7 +8,7 @@ data modify storage gosh_enemy:work cmp set from entity @s HandItems[0].tag.GunI
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.gun.GunId
 # 冲锋兵白盒复用已验证的哨兵模板。模板初始枪械是 Glock，随后会在本函数中改写为 MP5，
 # 因此不能在改写前要求模板枪械已经等于白盒目标枪械。
-execute if score #diff gosh.en.tmp matches 1 unless data storage gosh_enemy:work unit{test_role:"smg"} run return 0
+execute if score #diff gosh.en.tmp matches 1 unless data storage gosh_enemy:work unit{test_role:"smg"} unless data storage gosh_enemy:work unit{test_role:"heavy"} unless data storage gosh_enemy:work unit{test_role:"lt"} run return 0
 data modify entity @s Rotation set from storage gosh_enemy:work unit.rot
 execute unless data entity @s Pos run return 0
 data modify storage gosh_enemy:work cmp set from entity @s Pos

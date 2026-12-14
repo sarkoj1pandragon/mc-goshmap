@@ -18,6 +18,8 @@ data modify storage gosh_enemy:runtime tests.sentry set value {template:"gosh_ra
 # 白盒冲锋兵沿用已验证的哨兵 NPC 模板，只替换枪械、移速和名称。
 # 这样基础包不要求客户端额外安装 gosh_raider_smg 模板，仍可测试冲锋兵战斗参数。
 data modify storage gosh_enemy:runtime tests.smg set value {template:"gosh_raider_sentry",name:"冲锋手",custom:'{"text":"冲锋手"}',hp:9d,speed:0.27d,gun:{GunId:"tacz:hk_mp5a5",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"AUTO"},loot:"gosh_enemy:ammo/9mm"}
-data modify storage gosh_enemy:runtime tests.heavy set value {template:"gosh_raider_heavy",name:"重装",custom:'{"text":"重装"}',hp:20d,speed:0.21d,gun:{GunId:"tacz:m870",GunCurrentAmmoCount:5,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/12g"}
-data modify storage gosh_enemy:runtime tests.lt set value {template:"gosh_raider_lt",name:"小头目",custom:'{"text":"小头目"}',hp:14d,speed:0.26d,gun:{GunId:"tacz:ak47",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"AUTO"},loot:"gosh_enemy:ammo/762x39"}
+# 白盒重装兵沿用已验证的哨兵 NPC 模板，只替换枪械、移速、生命值和名称。
+data modify storage gosh_enemy:runtime tests.heavy set value {template:"gosh_raider_sentry",name:"重装",custom:'{"text":"重装"}',hp:20d,speed:0.21d,gun:{GunId:"tacz:m870",GunCurrentAmmoCount:5,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/12g"}
+# 白盒副官沿用已验证的哨兵 NPC 模板，只替换枪械、移速、生命值和名称。
+data modify storage gosh_enemy:runtime tests.lt set value {template:"gosh_raider_sentry",name:"副官",custom:'{"text":"副官"}',hp:14d,speed:0.26d,gun:{GunId:"tacz:ak47",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"AUTO"},loot:"gosh_enemy:ammo/762x39"}
 data modify storage gosh_enemy:runtime tests.boss set value {template:"gosh_raider_suit_boss",name:"接头人",custom:'{"text":"接头人"}',hp:40d,speed:0.25d,gun:{GunId:"tacz:rhino357",GunCurrentAmmoCount:6,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"minecraft:empty"}
