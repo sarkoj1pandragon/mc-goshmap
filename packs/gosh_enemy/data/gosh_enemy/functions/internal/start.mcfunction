@@ -15,7 +15,6 @@ scoreboard players set #scale gosh.en.tmp 32
 execute unless data storage gosh_enemy:state dimension run data modify storage gosh_enemy:state dimension set value "minecraft:overworld"
 execute unless data storage gosh_enemy:state last_id run data modify storage gosh_enemy:state last_id set value 0
 execute unless data storage gosh_enemy:state installed_templates run data modify storage gosh_enemy:state installed_templates set value ["gosh_raider_sentry","gosh_raider_smg","gosh_raider_heavy","gosh_raider_lt","gosh_raider_suit_boss"]
-execute unless data storage gosh_enemy:state installed_templates[5] run data modify storage gosh_enemy:state installed_templates append value "gosh_rs_smoke"
 execute unless data storage gosh_enemy:state tuning.cap_normal run data modify storage gosh_enemy:state tuning.cap_normal set value 12
 execute unless data storage gosh_enemy:state tuning.cap_alarm run data modify storage gosh_enemy:state tuning.cap_alarm set value 15
 execute unless data storage gosh_enemy:state tuning.follow_normal run data modify storage gosh_enemy:state tuning.follow_normal set value 28d

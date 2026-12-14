@@ -1,5 +1,5 @@
 # 正式数值只读 08 基线与按编号覆盖表。
-data modify storage gosh_enemy:runtime actors.RS-01 set value {template:"gosh_rs_smoke",name:"RS-01 烟哨",custom:'{"text":"RS-01 烟哨"}',hp:9d,speed:0.25d,gun:{GunId:"tacz:m9a4",GunCurrentAmmoCount:15,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/9mm"}
+data modify storage gosh_enemy:runtime actors.RS-01 set value {template:"rs_01_smoke",name:"RS-01 烟哨",custom:'{"text":"RS-01 烟哨"}',hp:9d,speed:0.25d,gun:{GunId:"tacz:m9a4",GunCurrentAmmoCount:15,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/9mm"}
 data modify storage gosh_enemy:runtime actors.RS-02 set value {template:"rs_02_rye",name:"RS-02 酒鬼",custom:'{"text":"RS-02 酒鬼"}',hp:9d,speed:0.21d,gun:{GunId:"tacz:m870",GunCurrentAmmoCount:6,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/12g"}
 data modify storage gosh_enemy:runtime actors.RS-03 set value {template:"rs_03_coyote",name:"RS-03 巡逻仔",custom:'{"text":"RS-03 巡逻仔"}',hp:9d,speed:0.27d,gun:{GunId:"tacz:hk_mp5a5",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"AUTO"},loot:"gosh_enemy:ammo/9mm"}
 data modify storage gosh_enemy:runtime actors.RS-04 set value {template:"rs_04_double",name:"RS-04 双管",custom:'{"text":"RS-04 双管"}',hp:14d,speed:0.25d,gun:{GunId:"tacz:m870",GunCurrentAmmoCount:6,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/12g"}

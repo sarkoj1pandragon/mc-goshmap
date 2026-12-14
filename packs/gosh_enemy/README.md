@@ -18,15 +18,33 @@
 
 普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色 [RS-01 至 RS-15](../../docs/08-第一章敌人大全.md) 按编号读取包内注册表 `gosh_enemy:internal/identity/catalog`，只读 `tuning.actor_overrides` 覆盖数值。08 指定的 m9a4 / m870 计数为 15 / 6，与本地默认内容表 17 / 5 有差异，正式接入时需复核。白盒按本地内容表。
 
-`gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。缺模板返回 `missing_template`，错误编号返回 `invalid_actor`。未来装齐 15 套正式模板和皮肤并重启后，才可运行 `/function gosh_enemy:api/test/register_actors`，再校验全关。**不要用登记命令模拟安装**，模组读取不存在的模板可能异常。
+`gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。缺模板返回 `missing_template`，错误编号返回 `invalid_actor`。当前五套正式模板（`rs_01_smoke`～`rs_05_static`）装齐并重启后，执行 `/function gosh_enemy:api/test/register_rs01_05` 一次性登记；只确认 RS-01 时仍可用 `/function gosh_enemy:api/test/register_rs01`。装齐 15 套正式模板和皮肤并重启后，才可运行 `/function gosh_enemy:api/test/register_actors`，再校验全关。**不要用登记命令模拟安装**，模组读取不存在的模板可能异常。旧存档中的旧测试模板、旧名单条目和旧 NPC 不保证兼容，当前正式测试使用 RS-01～RS-05 五套模板。
 
 ## 启停与面板
 
-### RS-01 烟哨
+### RS-01～RS-05 正式角色入口
 
-正式角色入口为 `/function gosh_enemy:api/rs01function`。它选择 `actor_id:"RS-01"`，使用哨兵模板的 9 HP、`tacz:m9a4` 15 发和 `guard` 站位，并把增援示例也设为 RS-01。执行后按面板提示录点，再用「单点」生成。
+本地客户端当前已配置并在面板中开放以下五套正式模板；直接执行对应函数可一次选中角色并写入默认测试面板：
 
-皮肤资源位于 `resourcepacks/gosh_assets/assets/gosh/entity/enemy/rattler_grunt.png`，皮肤 ID 为 `gosh:entity/enemy/rattler_grunt`。启用 `gosh_assets` 后，需要在客户端的 `tacznpc_loadouts.json` 将哨兵模板的 skin 设为该 ID，重启客户端再验收外观。
+| 入口 | 角色 | 模板 | 默认站位 | 数值 / 主手 |
+| :--- | :--- | :--- | :--- | :--- |
+| `/function gosh_enemy:api/rs01function` | RS-01 烟哨 | `rs_01_smoke` | `guard` | 9 HP / `tacz:m9a4` 15 发 |
+| `/function gosh_enemy:api/rs02function` | RS-02 酒鬼 | `rs_02_rye` | `guard` | 9 HP / `tacz:m870` 6 发 |
+| `/function gosh_enemy:api/rs03function` | RS-03 巡逻仔 | `rs_03_coyote` | `roam` | 9 HP / `tacz:hk_mp5a5` 30 发 |
+| `/function gosh_enemy:api/rs04function` | RS-04 双管 | `rs_04_double` | `hold` | 14 HP / `tacz:m870` 6 发 |
+| `/function gosh_enemy:api/rs05function` | RS-05 无线电手 | `rs_05_static` | `hold` | 10 HP / `tacz:m9a4` 15 发 |
+
+五个入口默认都使用 `test_a/main/p1`，增援三格均为当前角色并采用表内默认站位；站位可在面板中改选。本次只完成选择、登记和生成链路，RS-02～RS-05 的特殊机制尚未实现，详见[敌人模块设计](../../docs/09-敌人模块设计.md)的角色接入表。
+
+皮肤资源位于 `resourcepacks/gosh_assets/assets/gosh/entity/enemy/`，文件与模板同名：`rs_01_smoke.png`、`rs_02_rye.png`、`rs_03_coyote.png`、`rs_04_double.png`、`rs_05_static.png`，皮肤 ID 为 `gosh:entity/enemy/<模板名>.png`。`gosh_assets` 是唯一敌人皮肤资源包；在客户端启用 `file/gosh_assets`，并确认实例 `config/tacznpc_loadouts.json` 的五套模板 `skin[0].id` 指向对应 ID、`slim:false`；修改配置后重启客户端再验收外观。后续 RS 皮肤按 `rs_XX_代号.png` 继续加入同一个包，不保留旧皮肤文件或别名。
+
+#### RS-01～RS-05 验收步骤
+
+1. 关闭游戏，把仓库的 `resourcepacks/gosh_assets/` 同步到实例同名目录（当前含 `pack.mcmeta` 和五张皮肤：`rs_01_smoke.png`～`rs_05_static.png`）；启动后确认 `gosh_assets` 已启用。核对实例 `config/tacznpc_loadouts.json` 中五套模板的 `skin` 分别指向对应 `gosh:entity/enemy/<模板名>.png`、`slim:false`，改过配置则重启客户端。
+2. 将更新后的 `gosh_enemy` 数据包同步到实际测试存档，进入后执行 `/reload`；确认无加载错误，`/function gosh_enemy:api/status` 返回 active。
+3. 执行 `/function gosh_enemy:api/test/register_rs01_05`，确认 `installed_templates` 中 `rs_01_smoke`～`rs_05_static` 五套各出现一次且未加入 RS-06～RS-15；再执行一次确认不重复。可用 `/data get storage gosh_enemy:state installed_templates` 查看名单。
+4. 依次执行 `/function gosh_enemy:api/rs01function`～`rs05function`，确认所选角色、增援三格和提示符合上表；录点后点「单点」生成新 NPC。新 NPC 的皮肤、名称、HP、枪械和默认站位应符合对应角色；面板中 RS-01～RS-05 按钮也可直接选中并生成。已生成的旧 NPC 不会随数据包重载重新创建。
+5. 回归：`/function gosh_enemy:api/debug` 的哨兵与任一白盒兵种仍可选中生成；连续 `/reload` 两次后 `installed_templates` 不变；未登记的其他 RS 角色仍返回 `missing_template` 而非报错崩溃。
 
 第一次布置敌人可先看[敌人调试面板使用教程](../../docs/10-敌人调试面板使用教程.md)，按面板顺序查找按钮、点号复用规则和必需名额示例。
 

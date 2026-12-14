@@ -36,6 +36,7 @@
 
 - [TacZ: NPCs 计时兼容补丁](compat/tacznpcs-clock/README.md)：用于 TaCZ 1.2.0-hotfix2 与 TacZ: NPCs 2.1.0 的组合，针对重装兵等泵动武器只开一枪的问题。关闭游戏后，把替换版 JAR 放入实例 `mods/`，不要与上游原版同时安装。安装、回退和 MIT 许可见链接。
 - [「红沙落日」天空盒](docs/02-style-guide.md#可选天空盒红沙落日)：从 [resourcepacks/gosh_sky/](resourcepacks/gosh_sky/) 安装可选资源包；日月随世界时间移动需要配套的 [KubeJS 客户端脚本](kubejs/client_scripts/gosh_sky.js)。
+- **第一章敌人皮肤**：唯一敌人皮肤资源包为 [resourcepacks/gosh_assets/](resourcepacks/gosh_assets/)，当前包含 RS-01～RS-05 五张皮肤（`rs_01_smoke.png`～`rs_05_static.png`）。启用客户端 `file/gosh_assets`，并让实例 `config/tacznpc_loadouts.json` 的 `rs_01_smoke`～`rs_05_static` 五套模板分别指向同名 `gosh:entity/enemy/rs_XX_代号.png`、`slim:false`；后续皮肤按 [敌人皮肤规范](docs/08-第一章敌人大全.md) §六的 `rs_XX_代号.png` 规则继续放进同一包。
 
 ## 本地安装包与验收记录（`dist/`）
 
