@@ -11,7 +11,7 @@
 | test_role | 模板 | HP / 移速 | 主手 / 初始计数 | 普通掉落 |
 |---|---|---|---|---|
 | sentry | gosh_raider_sentry | 9 / 0.25 | glock_17 / 17 | 9mm |
-| smg | gosh_raider_smg | 9 / 0.27 | hk_mp5a5 / 30 | 9mm |
+| smg | gosh_raider_sentry（复用已验证模板） | 9 / 0.27 | hk_mp5a5 / 30 | 9mm |
 | heavy | gosh_raider_heavy | 20 / 0.21 | m870 / 5 | 12g |
 | lt | gosh_raider_lt | 14 / 0.26 | ak47 / 30 | 762x39 |
 | boss | gosh_raider_suit_boss | 40 / 0.25 | rhino357 / 6 | 空表，357mag 不在三种整备掉落内 |
