@@ -22,4 +22,5 @@ data modify storage gosh_enemy:runtime tests.smg set value {template:"gosh_raide
 data modify storage gosh_enemy:runtime tests.heavy set value {template:"gosh_raider_sentry",name:"重装",custom:'{"text":"重装"}',hp:20d,speed:0.21d,gun:{GunId:"tacz:m870",GunCurrentAmmoCount:5,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"gosh_enemy:ammo/12g"}
 # 白盒副官沿用已验证的哨兵 NPC 模板，只替换枪械、移速、生命值和名称。
 data modify storage gosh_enemy:runtime tests.lt set value {template:"gosh_raider_sentry",name:"副官",custom:'{"text":"副官"}',hp:14d,speed:0.26d,gun:{GunId:"tacz:ak47",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"AUTO"},loot:"gosh_enemy:ammo/762x39"}
-data modify storage gosh_enemy:runtime tests.boss set value {template:"gosh_raider_suit_boss",name:"接头人",custom:'{"text":"接头人"}',hp:40d,speed:0.25d,gun:{GunId:"tacz:rhino357",GunCurrentAmmoCount:6,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"minecraft:empty"}
+# 白盒首领沿用已验证的哨兵 NPC 模板，只替换枪械、生命值和名称。
+data modify storage gosh_enemy:runtime tests.boss set value {template:"gosh_raider_sentry",name:"首领",custom:'{"text":"首领"}',hp:40d,speed:0.25d,gun:{GunId:"tacz:rhino357",GunCurrentAmmoCount:6,HasBulletInBarrel:1b,GunFireMode:"SEMI"},loot:"minecraft:empty"}
