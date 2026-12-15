@@ -1,13 +1,14 @@
 # GOSH 地图工程
 
-《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。当前可以验收起始小屋、汽车旅馆 204 室和整备面板。章节切换与检查点医疗还未接入。
+《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。仓库已有六个数据包：总管、示例、起始小屋、204 安全屋、整备和白盒敌人。章节、检查点、机关、警报和无线电没有独立功能包；章节切换、医疗和正式关卡未接入。以下安装和实测步骤针对现有功能，不代表已完成验收。
 
 ## 文档写作与维护规范
 
 以下规则仅适用于 `mc-goshmap`。
 
-- **新建前先征得用户同意。** 所有项目文档均适用，包括测试报告、临时记录，以及复杂任务中的 `PLAN.md`、`PROGRESS.md` 和 `HANDOFF.md`。用户已明确要求新建的文档无需重复确认。
+- **新建、修改或删除任何项目文档前，必须先征得用户明确同意。** 这条规则也适用于测试报告、临时记录、`PLAN.md`、`PROGRESS.md` 和 `HANDOFF.md`。用户已明确要求的操作无需重复确认。涉及授权范围外的文档时，即使只是修复链接、调整编号或按同步规则更新，也必须先列出涉及的文件和拟做的改动，取得同意后再操作。
 - **以独立阅读为准。** 可适当重复读者需要的信息。例如，迁移指南可列出抽查坐标，完整清单链接到[场景 1 点位表](docs/scene1-points.md)。
+- **遵循唯一事实源与同步规范。** 所有 AI 协作强制规则与交付前自检清单见 [AGENTS.md](AGENTS.md)。已实现包的接口与参数只以 `packs/<pack>/README.md` 为准；场景坐标只以点位表为准；正式敌人基线只以[第一章敌人大全](docs/08-第一章敌人大全.md)为准；其余文档只写职责并链接回主源。
 - **按实际影响更新。** 只修改因本次变更而过时的内容。新增或移除模块，或模块职责、依赖、调用关系、实现状态变化时，同步更新 [GDD 中的模块关系图](docs/03-gdd.md#模块关系图)和功能包清单中受影响的部分。
 
 各关系图中的模块节点须标明「已实现」或「未实现」。仅预留接口的模块标为「未实现」，注明「已预留接口」，接通后再将对应连线从虚线改为实线。
@@ -25,18 +26,18 @@
 
 | 目录 | 用途 | 联合验收 |
 |---|---|---|
-| [gosh_core](packs/gosh_core/) | 总管，负责注册、依赖检查和状态汇总 | 必装 |
+| [gosh_core](packs/gosh_core/) · 1.0 | 总管，负责注册、依赖检查和状态汇总 | 必装 |
 | [gosh_hub](packs/gosh_hub/README.md) · 1.2 | 极简开局大厅（难度联动、简要说明、进入 204 室）与管理员调试终端 | 装 |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.2 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.1 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
 | [gosh_enemy](packs/gosh_enemy/README.md) · 1.0 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
-| [gosh_sample](packs/gosh_sample/README.md) | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
+| [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
 ## 客户端兼容补丁与可选资源
 
 - [TacZ: NPCs 计时兼容补丁](compat/tacznpcs-clock/README.md)：用于 TaCZ 1.2.0-hotfix2 与 TacZ: NPCs 2.1.0 的组合，针对重装兵等泵动武器只开一枪的问题。关闭游戏后，把替换版 JAR 放入实例 `mods/`，不要与上游原版同时安装。安装、回退和 MIT 许可见链接。
 - [「红沙落日」天空盒](docs/02-style-guide.md#可选天空盒红沙落日)：从 [resourcepacks/gosh_sky/](resourcepacks/gosh_sky/) 安装可选资源包；日月随世界时间移动需要配套的 [KubeJS 客户端脚本](kubejs/client_scripts/gosh_sky.js)。
-- **第一章敌人皮肤**：唯一敌人皮肤资源包为 [resourcepacks/gosh_assets/](resourcepacks/gosh_assets/)，当前包含 RS-01～RS-05 五张皮肤（`rs_01_smoke.png`～`rs_05_static.png`）。启用客户端 `file/gosh_assets`，并让实例 `config/tacznpc_loadouts.json` 的 `rs_01_smoke`～`rs_05_static` 五套模板分别指向同名 `gosh:entity/enemy/rs_XX_代号.png`、`slim:false`；后续皮肤按 [敌人皮肤规范](docs/08-第一章敌人大全.md) §六的 `rs_XX_代号.png` 规则继续放进同一包。
+- **第一章敌人皮肤**：唯一敌人皮肤资源包为 [resourcepacks/gosh_assets/](resourcepacks/gosh_assets/)，当前包含 RS-01～RS-05 五张皮肤（`rs_01_smoke.png`～`rs_05_static.png`）。启用客户端 `file/gosh_assets`，并让实例 `config/tacznpc_loadouts.json` 的 `rs_01_smoke`～`rs_05_static` 五套模板分别指向同名 `gosh:entity/enemy/rs_XX_代号.png`、`slim:false`；后续皮肤按[敌人皮肤规范](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)的 `rs_XX_代号.png` 规则继续放进同一包。
 
 ## 本地安装包与验收记录（`dist/`）
 
@@ -88,7 +89,7 @@
 
 ### 全新空白世界
 
-**以下命令会覆盖地形、修改世界规则和出生点。** 仅在主世界空白超平坦测试区执行。小屋的 Y 是地板层，204 室的 Y 是站立层。两处相隔 64 格，最后建造的 204 室会设置世界出生点。
+**以下命令会覆盖地形、修改世界规则和出生点。** 仅在主世界空白超平坦测试区执行（主存档 `saves/Gosh_main` 出生点位于起始小屋 `(-80, 0, 0)`）。小屋的 Y 是地板层，204 室的 Y 是站立层。两处相隔 64 格，在空白世界按下面顺序建造时，最后建造的 204 室会覆盖世界出生点。
 
 ```mcfunction
 /gamemode spectator @s
@@ -111,9 +112,9 @@
 | 检查点 | 操作 | 通过条件 |
 |---|---|---|
 | 简报 | 右键北侧简报桌 | 收到三页《悬赏档案 #01》，安全屋不再弹出补给难度按钮 |
-| 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，供后续起始屋调用 |
+| 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，并已与起始小屋 1.2 联动 |
 | 展示墙 | 右键东墙展示位，选择两个不同选项，再选另一槽已有的选项 | 能打开面板，两槽互换且背包无重复发放 |
-| 补给 | 连续右键两次东南角补给桌 | 只补差额。缺少检查点包时可提示医疗不可用 |
+| 补给 | 连续右键两次东南角补给桌 | 整备包只补备弹差额；现有版本提示医疗模块未激活，不发急救包 |
 | 车门 | 完成整备后右键门口车辆 | 未装章节包时提示暂不出车，不切关 |
 | 会话 | 打开面板，执行重载，再点击旧按钮 | 旧按钮失效，重新右键可打开，已保存选择保留 |
 
@@ -130,7 +131,7 @@
 
 ## 4. 验收起始小屋与传送
 
-在 204 室内执行。小屋菜单和手册使用 `/function`，需要命令权限。
+在 204 室内执行。小屋管理员调试菜单使用 `/function`，需要命令权限（1.2 版已取消自动发放手册）。
 
 ```mcfunction
 /function gosh_hub:api/tp_hub
@@ -154,7 +155,7 @@
 
 ## 设计与验收文档
 
-[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [第一章敌人大全](docs/08-第一章敌人大全.md) · [敌人模块设计](docs/09-敌人模块设计.md) · [敌人调试面板教程](docs/10-敌人调试面板使用教程.md) · [模组台账](docs/modlist.md)
+[项目宪法](docs/01-constitution.md) · [风格](docs/02-style-guide.md) · [GDD](docs/03-gdd.md) · [MVP](docs/04-mvp.md) · [行动清单](docs/05-action-plan.md) · [功能包架构与模板验收](docs/06-功能包架构.md) · [第一章剧情](docs/07-第一章剧情.md) · [第一章敌人大全](docs/08-第一章敌人大全.md) · [敌人模块设计](docs/09-敌人模块设计.md) · [敌人调试面板教程](docs/10-敌人调试面板使用教程.md) · [章节模块设计与实施方案](docs/11-章节模块设计与实施方案.md) · [模组台账](docs/modlist.md)
 
 ### 场景 1 · 66 号荒漠加油站
 

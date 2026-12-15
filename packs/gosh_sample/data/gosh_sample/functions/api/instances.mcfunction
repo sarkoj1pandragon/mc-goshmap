@@ -1,1 +1,1 @@
-tellraw @s [{"text":"[sample] 实例 "},{"nbt":"instances","storage":"gosh_sample:state"}]
+tellraw @s [{"text":"[gosh_sample] 实例 "},{"nbt":"instances","storage":"gosh_sample:state"}]

@@ -22,7 +22,7 @@ fill ~1 ~-1 ~5 ~9 ~-1 ~9 minecraft:gray_concrete
 fill ~2 ~-1 ~5 ~2 ~-1 ~9 minecraft:white_concrete
 fill ~8 ~-1 ~5 ~8 ~-1 ~9 minecraft:white_concrete
 fill ~-9 ~-1 ~5 ~-9 ~-1 ~9 minecraft:polished_andesite
-# 德州 66 号公路：砂砾路肩 + 深灰柏油路面 + 黄色双实线 + 白色边线
+# 德州 66 号公路：砂砾路肩 + 深灰柏油路面 + 黄色实线 + 白色边线
 fill ~-16 ~-1 ~11 ~16 ~-1 ~11 minecraft:gravel
 fill ~-16 ~-1 ~17 ~16 ~-1 ~17 minecraft:gravel
 fill ~-16 ~-1 ~12 ~16 ~-1 ~16 minecraft:gray_concrete
