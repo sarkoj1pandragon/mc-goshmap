@@ -33,7 +33,7 @@ setblock ~-6 ~2 ~ minecraft:bookshelf
 setblock ~-6 ~2 ~1 minecraft:bookshelf
 setblock ~-6 ~2 ~3 minecraft:lantern
 fill ~-1 ~1 ~-4 ~1 ~1 ~-4 minecraft:deepslate_tiles
-setblock ~ ~2 ~-4 minecraft:lectern[facing=south,has_book=true,powered=false]{Book:{id:"minecraft:written_book",Count:1b,tag:{title:"起始小屋",author:"GOSH",pages:['{"text":"右键北侧终端选择难度与查看说明，右键东侧终端开始第一章并进入 204 室。"}']}},Page:0}
+setblock ~ ~2 ~-4 minecraft:lectern[facing=south,has_book=true,powered=false]{Book:{id:"minecraft:written_book",Count:1b,tag:{title:"起始小屋",author:"GOSH",pages:['{"text":"右键控制台调整全局设置，右键传送终端管理六个传送点。"}']}},Page:0}
 setblock ~-1 ~2 ~-4 minecraft:lantern
 setblock ~1 ~2 ~-4 minecraft:lantern
 setblock ~6 ~1 ~ minecraft:chiseled_deepslate

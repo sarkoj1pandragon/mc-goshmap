@@ -25,10 +25,10 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
 
 ## 玩家开局大厅（零权限 `/trigger`）
 
-玩家首次进入已安装小屋的世界时，只收到一条不占背包的简短聊天提示，不再自动发放手册。屋内两个交互终端均通过 `/trigger gosh_hub` 驱动，冒险模式普通玩家无需 OP 即可点击（非创造玩家须距离小屋中心不超过 20 格）：
+玩家首次进入已安装小屋的世界时，只收到一条不占背包的简短聊天提示，不再自动发放手册。屋内两个交互终端均通过 `/trigger gosh_hub` 驱动，冒险模式普通玩家无需 OP 即可点击：
 
 - **北侧终端「难度与说明」**（原控制台位置）：打开 `api/lobby`，提供三档难度（简单 · 充裕 / 普通 · 标准 / 困难 · 紧凑）与「简要说明」「开始第一章」入口。切换难度会同时修改原版战斗难度，并通过 `#gosh_hub:loadout_set_difficulty` 同步 `gosh_loadout` 的备弹档位（章节锁档后拒绝修改）。
-- **东侧终端「开始第一章」**（原传送台位置）：打开 `api/start_panel`，确认当前难度后点击出发（当原版难度为和平 `0` 时，执行「开始第一章」会自动升为简单 · 充裕 `1`）。触发时自动锁定第一章基准规则（黄昏 `12500`、晴天、关闭时间/天气流动、自然回血与火焰蔓延、禁用生物自然生成与破坏、保留物品栏、生存切冒险），优先调用 `#gosh_hub:chapter_start`，章节未激活或没有回 `{ok:1b}` 时，只要安全屋已激活，仍会走 `#gosh_hub:safehouse_tp` 并显示标题。这是当前的独立传送路径，不是章节进度已经建立。
+- **东侧终端「开始第一章」**（原传送台位置）：打开 `api/start_panel`，确认当前难度后点击出发。触发时自动锁定第一章基准规则（黄昏 `12500`、晴天、关闭时间/天气流动与自然回血、禁用生物自然生成与破坏、保留物品栏、生存切冒险），优先调用 `#gosh_hub:chapter_start`，未装章节包时直接调用 `#gosh_hub:safehouse_tp` 送入 204 室并展示章节标题。
 
 ## 管理员调试命令
 
@@ -43,13 +43,10 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
 | `/function gosh_hub:api/tp_hub`、`/function gosh_hub:api/tp/back` | 返回起始小屋或上一次传送前的位置 |
 | `/function gosh_hub:api/lobby`、`/function gosh_hub:api/start_panel`、`/function gosh_hub:api/start_chapter` | 手动打开大厅面板、确认面板或直接开始第一章 |
 | `/function gosh_hub:api/enable`、`/function gosh_hub:api/disable`、`/function gosh_hub:api/status` | 启用、暂停或查询状态 |
-| `/function gosh_hub:api/about`、`/function gosh_hub:api/help` | 查看包简介与命令帮助 |
-
-> `api/settings/*`（除 `settings/repair` 外的 20 个规则与环境子入口）与 `api/tp/{set,warp,clear}/{1..6}` 为聊天面板按钮的内部回调；`api/register`、`resolve`、`publish`、`report` 由总管按生命周期调用。
 
 ## 跨包接口与存储
 
-沿用 `gosh_sample` 模板的总管协议，`api/publish` 会记录缺失的可选依赖到 `info.optional_missing`。对外声明三条解耦函数标签（其中前两条已接通，第三条为预留接口）：
+沿用 [gosh_sample](../gosh_sample/README.md) 的总管协议。对外预留三条解耦函数标签：
 
 - `#gosh_hub:loadout_set_difficulty`：由 `gosh_loadout` 挂载，接收 `gosh_protocol:call packet {from:"gosh_hub",difficulty:"easy"|"normal"|"hard"|"peaceful"}`。
 - `#gosh_hub:safehouse_tp`：由 `gosh_safehouse` 挂载 `gosh_safehouse:api/tp`，用于直接送入 204 室。
@@ -60,4 +57,4 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
 | `gosh_hub:runtime` | 运行状态、建造检查结果和本次传送的临时数据 |
 | `gosh_hub:state` | 启用偏好、初始化标记、安装标记和回屋坐标 |
 | `gosh_hub:waypoints` | 管理员六槽调试传送点与 `back` 位置 |
-| `gosh.cfg.*`、`gosh.joined`、`gosh.wp.*`、`gosh.hub.tmp`、`gosh_hub` | 基准设置、入服记录、传送坐标显示、临时运算与玩家大厅触发器 |
+| `gosh.cfg.*`、`gosh.joined`、`gosh.wp.*`、`gosh_hub` | 基准设置、入服记录、传送坐标显示与玩家大厅触发器 |

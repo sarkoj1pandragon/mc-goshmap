@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "gosh_core:api/ping",
+      "required": false
+    }
+  ]
+}
