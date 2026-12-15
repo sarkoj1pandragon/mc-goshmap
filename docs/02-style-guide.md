@@ -50,7 +50,7 @@
 
 项目拆分为两个职责独立的轻量资源包，保持总资产量小而精：
 - **[resourcepacks/gosh_sky/](../resourcepacks/gosh_sky/)（已入库，可选）**：纯视觉天空盒资源包「红沙落日」，不放皮肤、物品或音频。
-- **[resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)（已建目录，Phase 3 持续补齐）**：主资源包，统一存放敌人皮肤（当前已实装 RS-01～RS-05 五张，其余预留）、4 张自定义物品贴图、音效与 BGM。
+- **[resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)（已建目录，Phase 3 持续补齐）**：主资源包，统一存放敌人皮肤（RS-01～RS-15 已全部入包）、4 张自定义物品贴图、音效与 BGM。
 
 ### 可选天空盒「红沙落日」
 
@@ -61,7 +61,7 @@
 整合包使用已有的 KubeJS。将 [gosh_sky.js](../kubejs/client_scripts/gosh_sky.js) 放进实例的 `kubejs/client_scripts/`，重载后日月随世界时间移动，锁时则停在对应位置。晴天向西看 `12500` 和 `12700` 的落日，向东看 `14000` 的月升，午夜 `18000` 的月亮在北方高空。脚本不修改时间或天气。仅安装资源包时按天空亮度估计位置，清晨复用暮色，深夜月亮固定。
 
 ### 1. NPC 像素皮肤清单（64×64 标准皮肤）
-- 敌人皮肤统一按[第一章敌人大全 · 皮肤规范](08-第一章敌人大全.md#六皮肤规范与统一资源包)的 `rs_XX_代号.png` 命名，全部放进唯一敌人皮肤资源包 `resourcepacks/gosh_assets/` 的 `assets/gosh/entity/enemy/`；当前已实装 RS-01～RS-05 五张（`rs_01_smoke.png`～`rs_05_static.png`），其余为预留。
+- 敌人皮肤统一按[第一章敌人大全 · 皮肤规范](08-第一章敌人大全.md#六皮肤规范与统一资源包)的 `rs_XX_代号.png` 命名，全部放进唯一敌人皮肤资源包 `resourcepacks/gosh_assets/` 的 `assets/gosh/entity/enemy/`；RS-01～RS-15 共 15 张已全部入包。实例模板绑定和游戏内外观另行验收。
 - [ ] **主角参考外观（1 张）**：黑西装 + 墨镜 / 暗色风衣风格（致敬 *Sift Heads* 的 Vinnie 辨识度，供玩家自定义外观时参考）。
 - [ ] **线人 / 汽车旅馆老板（0~2 张）**：可选的非战斗背景人物，主线通过简报与无线电推进。
 

@@ -1,6 +1,6 @@
 # gosh_enemy · 1.0 白盒敌人管理
 
-单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。章节、警报、无线电均可缺省。代码待实机验收，场地由测试者搭建。
+单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm` 和 `gosh_radio`。代码待实机验收，场地由测试者搭建。
 
 ## 安装和身份
 
@@ -18,13 +18,13 @@
 
 普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色 [RS-01 至 RS-15](../../docs/08-第一章敌人大全.md) 按编号读取包内注册表 `gosh_enemy:internal/identity/catalog`，只读 `tuning.actor_overrides` 覆盖数值。08 指定的 m9a4 / m870 计数为 15 / 6，与本地默认内容表 17 / 5 有差异，正式接入时需复核。白盒按本地内容表。
 
-`gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。缺模板返回 `missing_template`，错误编号返回 `invalid_actor`。当前五套正式模板（`rs_01_smoke`～`rs_05_static`）装齐并重启后，执行 `/function gosh_enemy:api/test/register_rs01_05` 一次性登记；只确认 RS-01 时仍可用 `/function gosh_enemy:api/test/register_rs01`。装齐 15 套正式模板和皮肤并重启后，才可运行 `/function gosh_enemy:api/test/register_actors`，再校验全关。**不要用登记命令模拟安装**，模组读取不存在的模板可能异常。旧存档中的旧测试模板、旧名单条目和旧 NPC 不保证兼容，当前正式测试使用 RS-01～RS-05 五套模板。
+`gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。未登记的模板返回 `missing_template`，编号错误返回 `invalid_actor`。确认实例已安装相应的正式模板并重启后再登记：仅 RS-01 用 `/function gosh_enemy:api/test/register_rs01`，RS-01～RS-05 用 `/function gosh_enemy:api/test/register_rs01_05`，RS-06～RS-15 用 `/function gosh_enemy:api/test/register_rs06_15`，全部 15 套已装齐时可用 `/function gosh_enemy:api/test/register_actors`。登记不能代替安装；模组实际缺模板时，刷怪可能返回 `init_failed`。
 
 ## 启停与面板
 
-### RS-01～RS-05 正式角色入口
+### RS-01～RS-15 正式角色入口
 
-本地客户端当前已配置并在面板中开放以下五套正式模板；直接执行对应函数可一次选中角色并写入默认测试面板：
+面板可选 RS-01～RS-15。也可通过 `api/rs01function`～`api/rs15function` 打开指定角色的测试面板。以下举前五个入口为例，完整角色配置见[第一章敌人大全](../../docs/08-第一章敌人大全.md)。
 
 | 入口 | 角色 | 模板 | 默认站位 | 数值 / 主手 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -34,17 +34,17 @@
 | `/function gosh_enemy:api/rs04function` | RS-04 双管 | `rs_04_double` | `hold` | 14 HP / `tacz:m870` 6 发 |
 | `/function gosh_enemy:api/rs05function` | RS-05 无线电手 | `rs_05_static` | `hold` | 10 HP / `tacz:m9a4` 15 发 |
 
-五个入口默认都使用 `test_a/main/p1`，增援三格均为当前角色并采用表内默认站位；站位可在面板中改选。本次只完成选择、登记和生成链路，RS-02～RS-05 的特殊机制尚未实现，详见[敌人模块设计](../../docs/09-敌人模块设计.md)的角色接入表。
+这些入口默认使用 `test_a/main/p1`，待应用的增援三槽均为当前角色，可在面板中改选站位。角色选择、生成和剧情行为分别验收，特殊行为的接入见[敌人模块设计](../../docs/09-敌人模块设计.md)。
 
-皮肤资源位于 `resourcepacks/gosh_assets/assets/gosh/entity/enemy/`，文件与模板同名：`rs_01_smoke.png`、`rs_02_rye.png`、`rs_03_coyote.png`、`rs_04_double.png`、`rs_05_static.png`，皮肤 ID 为 `gosh:entity/enemy/<模板名>.png`。`gosh_assets` 是唯一敌人皮肤资源包；在客户端启用 `file/gosh_assets`，并确认实例 `config/tacznpc_loadouts.json` 的五套模板 `skin[0].id` 指向对应 ID、`slim:false`；修改配置后重启客户端再验收外观。后续 RS 皮肤按 `rs_XX_代号.png` 继续加入同一个包，不保留旧皮肤文件或别名。
+RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets/gosh/entity/enemy/`，文件与正式模板同名，皮肤 ID 为 `gosh:entity/enemy/<模板名>.png`。在客户端启用 `file/gosh_assets`；实例 `config/tacznpc_loadouts.json` 的对应模板须将 `skin[0].id` 指向该 ID，设置 `slim:false`，修改配置后重启客户端。
 
-#### RS-01～RS-05 验收步骤
+#### 正式角色验收步骤
 
-1. 关闭游戏，把仓库的 `resourcepacks/gosh_assets/` 同步到实例同名目录（当前含 `pack.mcmeta` 和五张皮肤：`rs_01_smoke.png`～`rs_05_static.png`）；启动后确认 `gosh_assets` 已启用。核对实例 `config/tacznpc_loadouts.json` 中五套模板的 `skin` 分别指向对应 `gosh:entity/enemy/<模板名>.png`、`slim:false`，改过配置则重启客户端。
+1. 关闭游戏，将包含 15 张皮肤的 `resourcepacks/gosh_assets/` 同步到实例，核对待测模板与同名皮肤的绑定。重启后确认 `gosh_assets` 已启用。
 2. 将更新后的 `gosh_enemy` 数据包同步到实际测试存档，进入后执行 `/reload`；确认无加载错误，`/function gosh_enemy:api/status` 返回 active。
-3. 执行 `/function gosh_enemy:api/test/register_rs01_05`，确认 `installed_templates` 中 `rs_01_smoke`～`rs_05_static` 五套各出现一次且未加入 RS-06～RS-15；再执行一次确认不重复。可用 `/data get storage gosh_enemy:state installed_templates` 查看名单。
-4. 依次执行 `/function gosh_enemy:api/rs01function`～`rs05function`，确认所选角色、增援三格和提示符合上表；录点后点「单点」生成新 NPC。新 NPC 的皮肤、名称、HP、枪械和默认站位应符合对应角色；面板中 RS-01～RS-05 按钮也可直接选中并生成。已生成的旧 NPC 不会随数据包重载重新创建。
-5. 回归：`/function gosh_enemy:api/debug` 的哨兵与任一白盒兵种仍可选中生成；连续 `/reload` 两次后 `installed_templates` 不变；未登记的其他 RS 角色仍返回 `missing_template` 而非报错崩溃。
+3. 用本节对应的登记函数登记已安装的模板。用 `/data get storage gosh_enemy:state installed_templates` 核对名单，重复登记不得产生重复条目。
+4. 用面板的 RS 按钮或 `api/rs01function`～`api/rs15function` 选角色，录点后点「单点」。检查新 NPC 的皮肤、名称、HP、枪械和录点时选择的站位。已生成的旧 NPC 不会随数据包重载重新创建。
+5. 回归：`/function gosh_enemy:api/debug` 的哨兵与任一白盒兵种仍可选中生成；连续 `/reload` 两次后 `installed_templates` 不变；配置中未安装的模板不要预登记；直接试刷未登记模板应返回 `missing_template`。
 
 第一次布置敌人可先看[敌人调试面板使用教程](../../docs/10-敌人调试面板使用教程.md)，按面板顺序查找按钮、点号复用规则和必需名额示例。
 
@@ -96,9 +96,10 @@
 | test/heavy | 无参，打开已选择重装兵的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/lt | 无参，打开已选择副官的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/boss | 无参，打开已选择首领的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
-| `rs01function`～`rs05function` | 无参，分别一键选中 `RS-01`～`RS-05` 并写入默认测试面板（`test_a/main/p1`，三格同角色默认站位） |
+| `rs01function`～`rs15function` | 无参，选中对应正式角色并打开调试面板（`test_a/main/p1`，待应用增援三槽为该角色） |
 | `test/register_rs01` / `test/register_rs01_05` | 无参，在确认客户端已配置重启后，分别登记 `rs_01_smoke` 或 `rs_01_smoke`～`rs_05_static` 五套模板到 `installed_templates` |
-| `test/register_actors` | 无参，将 15 套正式模板名登记到 `installed_templates`，仅在客户端装齐全部正式模板与皮肤并重启后使用 |
+| `test/register_rs06_15` | 无参，确认实例已安装 RS-06～RS-15 的模板并重启后，分批登记这十套模板 |
+| `test/register_actors` | 无参，确认实例已装齐全部 15 套正式模板并重启后，登记至 `installed_templates` |
 
 上下文为 `{scene:"test_a",round:1,clear_epoch:0}`，仅单区可省略 zone。代号缺省为 0，延时请求必须保留原值。清场保留普通点消耗和整关派兵记录。普通占用加预留不得超过 12，全部占用加预留不得超过 15。超额调参或录点返回 `cap_conflict`。暂缓点仅在重新进入或显式重试时处理。增援零余量消耗配额，部分成功不补发，缺入口、缺模板或初始化全失败不扣配额。
 
@@ -110,4 +111,8 @@
 
 `scenes.test_a.members` 等保存 UUID、member_id、归属、身份和来源。卸载只减少 alive。每 tick 由随行 marker 经载体确认零血，再按成员号和 UUID 销账。旧代号先撤销归属、禁掉落再送虚空。不要手删随行 marker 或直接改账本。此外，当 `guard` 站位敌人受击或响应警报解锁移动时，本包会为其添加公有标签 `gosh.hostile`（仅限解锁后的 `guard`，`roam`/`hold`/增援不带此标签，清场虚空化时同步移除）。
 
-正式普通点的 death 和 half_hp 通过 `#gosh_enemy:on_actor_event`（预留接口）同步通知，订阅者只读 `storage gosh_enemy:event packet` 中的 scene、zone、round、clear_epoch、actor_id、point_id、event。标签默认空，返回即清槽。清场、换轮、卸载和增援不触发剧情，延时和供电归后续章节与警报包。
+## 角色事件广播
+
+正式普通点通过 `#gosh_enemy:on_actor_event` 同步广播 `death` 和 `half_hp`。敌人包已发出通知，标签默认为空，章节与警报订阅仍为预留接口。清场、换轮、卸载和增援不触发剧情。
+
+订阅方只可在标签执行期间读取 `storage gosh_enemy:event packet`。载荷包含 `scene`、`zone`、`round`、`clear_epoch`、`actor_id`、`point_id` 和 `event`。订阅方可复制所需字段到本包，禁止改写或清空载荷。敌人包在广播返回后清理。延时和供电归后续章节与警报包。

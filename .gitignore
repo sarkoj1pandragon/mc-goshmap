@@ -1,3 +1,5 @@
 dist/
 __pycache__/
 *.pyc
+saves/**/session.lock
+saves/**/*.dat_old

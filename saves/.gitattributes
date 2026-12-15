@@ -1,1 +1,5 @@
 Gosh_main/** -text
+Gosh_main/datapacks/**/*.mcfunction text=auto
+Gosh_main/datapacks/**/*.json text=auto
+Gosh_main/datapacks/**/*.mcmeta text=auto
+Gosh_main/datapacks/**/*.md text=auto

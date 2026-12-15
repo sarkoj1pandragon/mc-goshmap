@@ -24,4 +24,4 @@
 
 场景 1 的本地 Z 减 400，场景 2 的本地 X 加 400。点位表中的主地图坐标已经换算，可直接使用。
 
-存档自带 `gosh_core`、`gosh_hub`、`gosh_loadout`、`gosh_safehouse`。起始小屋、204 室和公路已建成，无需再次安装或重建。存档内的数据包是保存时的副本，更新根目录的 `packs/` 后需另行同步。
+存档自带 `gosh_core`、`gosh_hub`、`gosh_loadout`、`gosh_safehouse` 和 `gosh_enemy`。起始小屋、204 室和公路已建成，无需再次安装或重建。五个包以 [packs/](../packs/) 下的同名源码为准，源码更新后需另行同步存档副本。实机测试请使用独立存档副本。

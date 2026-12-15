@@ -1,6 +1,6 @@
-# gosh_loadout · 204 室整备
+# gosh_loadout · 204 室整备（v1.1）
 
-适用于 Minecraft Java 1.20.1 单人地图，数据包格式 15。运行环境为 Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。把本目录与必装的 [gosh_core](../gosh_core/) 一起复制到世界的 `datapacks/`。安装 [gosh_safehouse](../gosh_safehouse/README.md) 可使用 204 室的实际交互点。进入世界后执行 `/reload`。
+适用于 Minecraft Java 1.20.1 单人地图，数据包格式 `pack_format: 15`，启用模式 `mode: "auto"`。运行环境为 Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。必选依赖为 [gosh_core](../gosh_core/)（`required: ["gosh_core"]`），可选依赖为 `["gosh_chapter", "gosh_safehouse"]`；将总管与本包复制到世界的 `datapacks/`，安装 [gosh_safehouse](../gosh_safehouse/README.md) 可使用 204 室的实际交互点。进入世界后执行 `/reload`。
 
 ## 玩家流程
 
@@ -31,31 +31,40 @@
 
 | 入口 | 行为 |
 |---|---|
-| `status`、`enable`、`disable` | 查询、启用、停用。启停通知安全屋刷新展示 |
+| `status`、`enable`、`disable` | 查询、启用、停用。启停通过 `#gosh_loadout:on_state_change` 通知安全屋刷新展示 |
 | `open`、`close_session` | 在执行位置开面板或撤销整备会话 |
 | `resupply` | 按现有选择只补差额。安全屋传入 `{from:"motel_204"}`，其他场景由调用方管理领取条件 |
-| `restore_loadout` | 关闭会话，按保存的配装与难度重建实物和备弹，保留锁定状态 |
-| `clear` | 清空正式配装、正式配发物品和四类备弹。章节重置还需调用 `reset_difficulty` |
+| `restore_loadout` | 关闭会话，按保存的配装与难度重建实物和备弹，保留锁定状态。当前结算会清除玩家 8 格内带本包发行标记的掉落枪，不等同于保留掉落物的检查点回档 |
+| `clear` | 清空正式配装、正式配发物品和四类备弹；难度由独立接口调整，不能将 `clear` 当成章节重置 |
 | `give_kit` | 管理员调试套装，预留 15 格。包含五件未锁定的调试物品、四类标准备弹和四个备用配件。调试物品没有正式发放标记，不通过出车校验 |
-| `set_difficulty`（兼 `set_ammo_tier`） | 补给难度控制接口（同时注册到 `#gosh_hub:loadout_set_difficulty` 供起始屋解耦调用）。传入 `{query:1b}` 查询；或传 `{difficulty:"peaceful"\|"easy"\|"normal"\|"hard"}`、`{difficulty:0\|1\|2\|3}`、`{tier:1\|2\|3}`（`peaceful`/`0` 映射至 `1` 充裕），可选 `{force:1b}` 忽略锁定与阶段守卫。返回 `{ok,tier,difficulty,locked}`（失败附 `reason`）。另提供快捷命令 `set_difficulty/easy`、`normal`、`hard`、`query` |
-| `debug_ammo` | 管理员各档备弹调试面板（可切换 `t1`/`t2`/`t3` 档位、增减或精确改值、强制切档测试及重置默认）。子命令：`debug_ammo/t1`、`t2`、`t3`、`apply`（不换枪，按新额度立即重算背包备弹）、`reset`（全部恢复默认） |
-| `lock_difficulty`、`unlock_difficulty`、`reset_difficulty` | 切关成功锁档、调试返回解锁、重置为普通并解锁，均关闭会话 |
+| `set_difficulty`（兼 `set_ammo_tier`） | 补给难度控制接口（同时注册到 `#gosh_hub:loadout_set_difficulty` 供起始小屋解耦调用）。传入 `{query:1b}` 查询；或传 `{difficulty:"peaceful"\|"easy"\|"normal"\|"hard"}`、`{difficulty:0\|1\|2\|3}`、`{tier:1\|2\|3}`（`peaceful`/`0` 映射至 `1` 充裕），可选 `{force:1b}` 忽略锁定与阶段守卫。返回 `{ok,tier,difficulty,locked}`（失败附 `reason`）。另提供快捷命令 `set_difficulty/easy`、`normal`、`hard`、`query`（展示聊天提示后自动清理 `result`） |
+| `debug_ammo` | 管理员各档备弹调试面板（可切换 `t1`/`t2`/`t3` 档位、增减或精确改值、强制切档测试及重置默认）。子命令：`debug_ammo/t1`、`t2`、`t3`、`apply`（需以玩家为执行者，不换枪，按新额度立即重算背包备弹）、`reset`（全部恢复默认） |
+| `lock_difficulty`、`unlock_difficulty`、`reset_difficulty` | 分别锁档、解锁、重置为普通并解锁，均关闭会话；当前没有接入章节自动调用 |
 | `check_ready` | 查询实际背包。至少一件正式配发物品与已选型号匹配才返回 `ready:1b` |
 | `provide_rack` | 返回 `{ok:1b,rack:{g1:…,g2:…,g3:…,g4:…,g5:…}}`，每项为展示用物品栈，实体由安全屋管理 |
 
 正式配装、配件、补给档位、各档调试备弹表与锁定状态保存在 `gosh_loadout:state`。重载、重新进入世界、停用再启用会保留这些值并撤销旧会话。注册回调为 `register`、`resolve`、`publish`、`report`，由总管调度。
 
-### 起始屋难度对接约定
+| 数据位置 / 标记 | 说明 |
+|---|---|
+| `gosh_loadout:runtime` | 运行状态、可选依赖缺失/未启用清单及聊天面板临时参数 |
+| `gosh_loadout:state` | 启用偏好、已选双槽配装、配件、`quotas` 各档备弹表、难度档位与 `locked` 状态 |
+| `gosh_loadout:work` | 背包快照、容量验算与跨包调用临时工作区 |
+| `gosh.lo.tmp`、`gosh.lo.session`、`gosh_lo` | 临时计算、玩家会话编号与 `/trigger gosh_lo` 面板按钮触发器 |
+| 正式枪械 NBT 标记 | `gosh_loadout_issued:1b`、`gosh_loadout_slot:1b\|2b`、`AttachmentLock:1b`（出车校验与清理掉落枪均识别此发行标记） |
 
-- 起始屋 `gosh_hub` 后续接入难度联动时，声明空函数标签 `data/gosh_hub/tags/functions/loadout_set_difficulty.json`（`{"values":[]}`），并在确认 `gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}]` 后写入 `packet` 并调用 `#gosh_hub:loadout_set_difficulty`（本包已自动挂载 `gosh_loadout:api/set_difficulty`）。
+### 起始小屋难度对接约定
+
+- 起始小屋 `gosh_hub` 1.2 已声明空函数标签 `data/gosh_hub/tags/functions/loadout_set_difficulty.json`（`{"values":[]}`），并在确认 `gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}]` 后写入 `packet` 并调用 `#gosh_hub:loadout_set_difficulty`（本包已自动挂载 `gosh_loadout:api/set_difficulty`）。
 - 可直接传入 `{from:"gosh_hub",difficulty:"easy"|"normal"|"hard"|"peaceful"}`，或直接把 `#gosh gosh.cfg.diff` 的数值 `0..3` 写入 `packet.difficulty`。未锁定且处于阶段 0 时立即生效，锁定后返回 `{ok:0b,reason:"locked",...}`。
 
 ### 章节与检查点约定
 
 - 同步参数和结果使用 `gosh_protocol:call` 的 `packet` 与 `result`。调用前清旧结果，接收方复制参数后清槽，读取结果后由调用方清理两个字段。不要让倒计时占用通道。
-- 章节包订阅 `#gosh_loadout:query_stage` 和 `#gosh_safehouse:chapter_query_stage`，返回 `{ok:1b,stage:0}` 等整数阶段。已激活却不返回阶段时禁止整备。
+- 本包在安全屋侧挂载了 5 条已生效函数标签：`#gosh_safehouse:loadout_open`（`api/open`）、`#gosh_safehouse:loadout_resupply`（`api/resupply`）、`#gosh_safehouse:loadout_check_ready`（`api/check_ready`）、`#gosh_safehouse:loadout_provide_rack`（`api/provide_rack`）与 `#gosh_safehouse:loadout_close_session`（`api/close_session`）；自身提供 `#gosh_loadout:on_state_change`（供安全屋刷新展示）。
+- 章节包订阅 `#gosh_loadout:query_stage`（预留接口）和 `#gosh_safehouse:chapter_query_stage`（预留接口），返回 `{ok:1b,stage:0}` 等整数阶段。已激活却不返回阶段时禁止整备。
 - 出车初检和倒计时结束时的复检使用相同规则。整备包缺失或停用时跳过。激活时只有 `{ok:1b,status:"active",ready:1b,reason:"ok"}` 表示通过。未选或实物缺失分别返回 `ready:0b` 和 `reason:"no_loadout"` 或 `"missing_in_inventory"`。无有效返回时取消出车。章节包成功切关后再锁档并调用 `gosh_safehouse:api/close_sessions`。
-- 检查点负责医疗和限领。调用补给或恢复后应检查 `result.ok`。空间不足、物品仍在合成栏或光标、回写校验失败等情况返回 `ok:0b`，不应消耗领取机会。
+- 检查点医疗、限领和关内换装仍未接入。调用补给或恢复后应检查 `result.ok`。空间不足、物品仍在合成栏或光标、回写校验失败等情况返回 `ok:0b`，不应消耗领取机会。
 
 ### 背包结算
 
