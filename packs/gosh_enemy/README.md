@@ -6,15 +6,15 @@
 
 如果白盒重装兵开一枪后不再上膛，按[计时兼容补丁说明](../../compat/tacznpcs-clock/README.md)替换 TacZ: NPCs 模组并重启。补丁不放进数据包目录，也不增加独立模组。
 
-先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。新增的 SMG 套用哨兵外观。保留本地伤害脚本。
+先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。白盒的 `smg / heavy / lt / boss` 均复用已验证的 `gosh_raider_sentry` 模板（本地模板穿戴皮革头盔与胸甲，实测 TTK 时需留意护甲减伤）并在生成后改写装备与属性。保留本地伤害脚本。
 
 | test_role | 模板 | HP / 移速 | 主手 / 初始计数 | 普通掉落 |
 |---|---|---|---|---|
 | sentry | gosh_raider_sentry | 9 / 0.25 | glock_17 / 17 | 9mm |
 | smg | gosh_raider_sentry（复用已验证模板） | 9 / 0.27 | hk_mp5a5 / 30 | 9mm |
-| heavy | gosh_raider_heavy | 20 / 0.21 | m870 / 5 | 12g |
-| lt | gosh_raider_lt | 14 / 0.26 | ak47 / 30 | 762x39 |
-| boss | gosh_raider_suit_boss | 40 / 0.25 | rhino357 / 6 | 空表，357mag 不在三种整备掉落内 |
+| heavy | gosh_raider_sentry（复用已验证模板） | 20 / 0.21 | m870 / 5 | 12g |
+| lt | gosh_raider_sentry（复用已验证模板） | 14 / 0.26 | ak47 / 30 | 762x39 |
+| boss | gosh_raider_sentry（复用已验证模板） | 40 / 0.25 | rhino357 / 6 | 空表，357mag 不在三种整备掉落内 |
 
 普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色 [RS-01 至 RS-15](../../docs/08-第一章敌人大全.md) 按编号读取包内注册表 `gosh_enemy:internal/identity/catalog`，只读 `tuning.actor_overrides` 覆盖数值。08 指定的 m9a4 / m870 计数为 15 / 6，与本地默认内容表 17 / 5 有差异，正式接入时需复核。白盒按本地内容表。
 
@@ -59,13 +59,13 @@
 
 更新存档中的数据包后执行 `/reload`，等重载完成再执行 `/function gosh_enemy:api/debug`。确认新面板首行有「落点直生」，再按[单点试刷步骤](../../docs/09-敌人模块设计.md#2-聊天栏调试面板function-gosh_enemyapidebug)检查敌人首次出现的位置。
 
-面板用 `/trigger gosh_en`。选 A 或 B 和片区。站在两角依次点「角一」「角二」，按整格取小端包含、大端排除，冲突仍保存并返回 `conflicts`。站在触发位置点「中心」。选点号、身份、必需性、岗位后点「录点」，另在可站立处录 west、east。为各槽选好身份和岗位，依次写槽，再点「应用编组」。清普通只删本轮未用点，清入口不动实体。调参影响后续生成。
+面板用 `/trigger gosh_en`。选 A 或 B 和片区。站在两角依次点「角一」「角二」，按整格取小端包含、大端排除，冲突仍保存并返回 `conflicts`。站在触发位置点「中心」。选点号、身份、必需性、岗位后点「录点」，另在可站立处录 west、east。为各槽选好身份和岗位，依次写槽，再点「应用编组」。清普通只删本轮未用点，清入口不动实体。调参影响后续生成。点「下轮停用 / 恢复刷怪」可单独停用或恢复所选普通点（`pause:1b` 预约下轮停用，`pause:2b` 生效停用）：生效后名额预留与 `validate_scene` 均跳过该点（必需岗被停用则报 `missing_required`），`spawn_point` 返回 `reason:"paused"`，重录该点会保留停用状态。
 
 - `guard` 默认站定，受伤或本区响应后恢复移速。`hold` 始终锁速，仍可能被推开。`roam` 正常移动，超过栓绳距离拉回触发中心。增援初始朝向附近玩家，游走援兵另获一步水平引导，寻路交给模组。
 - 归属每次按脚下坐标和维度重算。每 5 tick 检查一次进球边沿，距离按 1/32 格计算。跨区重叠返回 `ambiguous_zone`。选区与显式生成不会改变玩家归属。
 - 默认 `test_a/main`、`test_b/main` 中心为 (180,0,0)、(280,0,0)，各有 p1、p2 和双入口。**Y 是脚底高度**。请先手搭平台或按实际高度重录，生成前加载目标区块。
 
-在测试场景可用「重置轮次 → 确认重置」让所选场景清场并回到第 1 轮，录好的配置不变。重置后调用 `begin_round` 要带上查询返回的当前 `clear_epoch`。
+在测试场景可用「重置轮次 → 确认重置」让所选场景清场并回到第 1 轮，录好的配置不变。面板归回第 1 轮后，调用 `begin_round` 须带查询返回的负 `clear_epoch`；当前它不会比较非负清场代号，不能把普通清场后的旧请求过滤交给它。
 
 ## 公开接口
 
@@ -81,7 +81,7 @@
 
 | 接口 | 参数与结果 |
 |---|---|
-| query_current / query_scene | 无参 / `{scene:"test_a"}`。前者只数本区加载存活者，后者返回整关 alive、occupied、normal_occupied、reserved。均含当前轮、代号、锁和派兵状态 |
+| query_current / query_scene | 无参 / `{scene:"test_a"}`。前者只数本区加载存活者，后者返回整关 `alive`；两者均返回整关 `occupied`、`normal_occupied`、`reserved`，以及当前轮、代号、锁和派兵状态 |
 | begin_round | `{scene:"test_a",round:2,spawn_now:1b,zone:"upper"}`。正整数只进一轮，当前轮幂等，过期或跳轮拒绝。推进返回 advanced，生成另看 spawn_result |
 | spawn_zone / spawn_point | 上下文加片区，单点加 point_id。检查 spawned、deferred、errors。已用 ID 不重刷，重录也保留消耗 |
 | request_reinforce | 上下文加片区，可加 alert_only:1b 或 power_cut:1b。先响应本区，整关一波，断电取前两槽。检查 zone_alerted、reinforcement_sent、spawned、reason |
@@ -96,6 +96,9 @@
 | test/heavy | 无参，打开已选择重装兵的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/lt | 无参，打开已选择副官的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
 | test/boss | 无参，打开已选择首领的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |
+| `rs01function`～`rs05function` | 无参，分别一键选中 `RS-01`～`RS-05` 并写入默认测试面板（`test_a/main/p1`，三格同角色默认站位） |
+| `test/register_rs01` / `test/register_rs01_05` | 无参，在确认客户端已配置重启后，分别登记 `rs_01_smoke` 或 `rs_01_smoke`～`rs_05_static` 五套模板到 `installed_templates` |
+| `test/register_actors` | 无参，将 15 套正式模板名登记到 `installed_templates`，仅在客户端装齐全部正式模板与皮肤并重启后使用 |
 
 上下文为 `{scene:"test_a",round:1,clear_epoch:0}`，仅单区可省略 zone。代号缺省为 0，延时请求必须保留原值。清场保留普通点消耗和整关派兵记录。普通占用加预留不得超过 12，全部占用加预留不得超过 15。超额调参或录点返回 `cap_conflict`。暂缓点仅在重新进入或显式重试时处理。增援零余量消耗配额，部分成功不补发，缺入口、缺模板或初始化全失败不扣配额。
 
@@ -103,8 +106,8 @@
 
 1. 在区外重载两次，查总管仅一条登记。录 A、B 两场，进入 A 后核对站位、受击解锁、同口径备弹、零装备和零经验。对照物留在地上。
 2. A 单区满编预设应为 12 + 3，重复报警为 already_reinforced。下一轮首次报警时点「断电报警」。按钮仅为本次增援请求传入 `power_cut:1b`，默认编组从 3 人减到 2 人，已派出的增援不撤回。白盒没有接入电闸、照明或自动恢复供电。清 B 后检查 A，重载及重登核对消耗。
-3. 双层预设以 A 的 X、Z 为中心，upper 的 Y 范围为 [4,16)，脚底 8，lower 为 [-4,4)，脚底 0。两层都要手搭可站立平台。先刷上层 10 人再报警，下层 p1、p2 必需，p3 至 p5 暂缓。其余边界见 [09 第八节](../../docs/09-敌人模块设计.md)。
+3. 双层预设以 A 的 X、Z 为中心，upper 的 Y 范围为 [4,16)，脚底 8，lower 为 [-4,4)，脚底 0。两层都要手搭可站立平台。先刷上层 10 人再报警，下层 p1、p2 必需，p3 至 p5 暂缓。其余边界见[敌人模块设计 · 边界验收](../../docs/09-敌人模块设计.md#4-边界验收独立于-5-分钟演示均待实测)。
 
-`scenes.test_a.members` 等保存 UUID、member_id、归属、身份和来源。卸载只减少 alive。每 tick 由随行 marker 经载体确认零血，再按成员号和 UUID 销账。旧代号先撤销归属、禁掉落再送虚空。不要手删随行 marker 或直接改账本。
+`scenes.test_a.members` 等保存 UUID、member_id、归属、身份和来源。卸载只减少 alive。每 tick 由随行 marker 经载体确认零血，再按成员号和 UUID 销账。旧代号先撤销归属、禁掉落再送虚空。不要手删随行 marker 或直接改账本。此外，当 `guard` 站位敌人受击或响应警报解锁移动时，本包会为其添加公有标签 `gosh.hostile`（仅限解锁后的 `guard`，`roam`/`hold`/增援不带此标签，清场虚空化时同步移除）。
 
-正式普通点的 death 和 half_hp 通过 `#gosh_enemy:on_actor_event` 同步通知，订阅者只读 `storage gosh_enemy:event packet` 中的 scene、zone、round、clear_epoch、actor_id、point_id、event。标签默认空，返回即清槽。清场、换轮、卸载和增援不触发剧情，延时和供电归后续章节与警报包。
+正式普通点的 death 和 half_hp 通过 `#gosh_enemy:on_actor_event`（预留接口）同步通知，订阅者只读 `storage gosh_enemy:event packet` 中的 scene、zone、round、clear_epoch、actor_id、point_id、event。标签默认空，返回即清槽。清场、换轮、卸载和增援不触发剧情，延时和供电归后续章节与警报包。

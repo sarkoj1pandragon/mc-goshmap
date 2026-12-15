@@ -1,6 +1,6 @@
-# gosh_sample — GOSH 功能包最小示例
+# gosh_sample — GOSH 功能包最小示例（v1.0）
 
-接入 `gosh_core` 功能包架构的最小示例数据包（Minecraft Java **1.20.1** 原版数据包，`pack_format: 15`，不依赖任何 Mod）。
+接入 `gosh_core` 功能包架构的最小示例数据包（Minecraft Java **1.20.1** 原版数据包，`pack_format: 15`，版本 `v1.0`，不依赖任何 Mod）。
 用于验证总管注册、依赖检查、手动启用与双实例隔离，同时可作为后续复制新建 `gosh_<功能>` 包的参考模板。
 
 ## 依赖与启用
@@ -37,8 +37,10 @@
 - `gosh_sample:api/publish` — 记录可选依赖缺失状态，并按持久化 `enabled` 决定是否启动
 - `gosh_sample:api/report` — 向总管汇总上报本包最终状态
 
+另挂载两项探测与加载入口：`#minecraft:load -> gosh_sample:internal/probe`、`#gosh_sample:probe -> gosh_core:api/ping`（`required: false`），用于检查总管包是否在线。
+
 ## 存储与新建参考
 
 - **运行态**：`storage gosh_sample:runtime`（每次 `/reload` 重建）
 - **持久态**：`storage gosh_sample:state`（保存 `enabled` 与 `instances`，重载保留）
-- **作为模板新建功能包**：复制整个 `packs/gosh_sample/` 目录，将命名空间与文件路径中的 `gosh_sample` 替换为新的 `gosh_<名称>`，并按需修改 `api/register.mcfunction` 中的依赖与 `mode`（`auto` 或 `manual`）即可。
+- **作为模板新建功能包**：复制整个 `packs/gosh_sample/` 目录，将命名空间与文件路径中的 `gosh_sample` 替换为新的 `gosh_<名称>`，并同步修改 `register`、`resolve` 的必选依赖校验与 `publish` 的可选依赖和启用默认值。示例包只提供 `enable`，不提供公开 `disable`；新包需要停用时应另实现入口。
