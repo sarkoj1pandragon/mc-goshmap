@@ -1,0 +1,1 @@
+data modify storage gosh_chapter:work target set value {dimension:"minecraft:overworld",pos:[-19.5d,0.0d,-373.5d],yaw:180.0f,pitch:0.0f}

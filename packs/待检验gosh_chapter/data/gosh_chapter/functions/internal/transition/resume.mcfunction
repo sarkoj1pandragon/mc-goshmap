@@ -1,0 +1,18 @@
+execute unless entity @s[type=minecraft:player] run return 0
+execute unless data storage gosh_chapter:state run{started:1b} run return 0
+function gosh_chapter:internal/check_owner
+execute unless score #owner_match gosh.ch.tmp matches 1 run return 0
+scoreboard players set #owner_online gosh.ch.tmp 1
+execute unless data storage gosh_chapter:state pending run return 0
+execute unless data storage gosh_chapter:state pending{kind:"depart"} run return 0
+scoreboard players add @s gosh.ch.death 0
+execute store result score #death gosh.ch.tmp run scoreboard players get @s gosh.ch.death
+execute store result score #death_base gosh.ch.tmp run data get storage gosh_chapter:state pending.death
+execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"出车已取消。","color":"gray"}]
+execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run data remove storage gosh_chapter:state pending
+execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run return 0
+execute if data storage gosh_chapter:state pending{step:"countdown"} run function gosh_chapter:internal/transition/countdown
+execute if data storage gosh_chapter:state pending{step:"teleport_sent"} run function gosh_chapter:internal/transition/arrive
+execute unless data storage gosh_chapter:state pending run return 0
+execute unless data storage gosh_chapter:state pending{step:"arrived"} unless data storage gosh_chapter:state pending{step:"begin_round"} unless data storage gosh_chapter:state pending{step:"locked"} unless data storage gosh_chapter:state pending{step:"closed"} run return 0
+function gosh_chapter:internal/transition/apply
