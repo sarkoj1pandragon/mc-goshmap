@@ -59,5 +59,11 @@ execute if data storage gosh_enemy:state scenes.test_b.zones.upper.bounds[0] unl
 execute if data storage gosh_enemy:state scenes.test_b.zones.lower.bounds[0] unless data storage gosh_enemy:work req{scene:"test_b",zone:"lower"} run data modify storage gosh_enemy:work other set value {scene:"test_b",zone:"lower"}
 execute if data storage gosh_enemy:state scenes.test_b.zones.lower.bounds[0] unless data storage gosh_enemy:work req{scene:"test_b",zone:"lower"} run data modify storage gosh_enemy:work boxes set from storage gosh_enemy:state scenes.test_b.zones.lower.bounds
 execute if data storage gosh_enemy:state scenes.test_b.zones.lower.bounds[0] unless data storage gosh_enemy:work req{scene:"test_b",zone:"lower"} run function gosh_enemy:internal/point/overlap
+execute if data storage gosh_enemy:state scenes.s1.zones."1a".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1a"} run data modify storage gosh_enemy:work other set value {scene:"s1",zone:"1a"}
+execute if data storage gosh_enemy:state scenes.s1.zones."1a".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1a"} run data modify storage gosh_enemy:work boxes set from storage gosh_enemy:state scenes.s1.zones."1a".bounds
+execute if data storage gosh_enemy:state scenes.s1.zones."1a".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1a"} run function gosh_enemy:internal/point/overlap
+execute if data storage gosh_enemy:state scenes.s1.zones."1b".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1b"} run data modify storage gosh_enemy:work other set value {scene:"s1",zone:"1b"}
+execute if data storage gosh_enemy:state scenes.s1.zones."1b".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1b"} run data modify storage gosh_enemy:work boxes set from storage gosh_enemy:state scenes.s1.zones."1b".bounds
+execute if data storage gosh_enemy:state scenes.s1.zones."1b".bounds[0] unless data storage gosh_enemy:work req{scene:"s1",zone:"1b"} run function gosh_enemy:internal/point/overlap
 execute if data storage gosh_enemy:work out.conflicts[0] run data modify storage gosh_enemy:work out.warning set value "ambiguous_zone"
 function gosh_enemy:internal/point/save

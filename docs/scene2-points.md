@@ -95,7 +95,7 @@
 ### 1. 静态分发与前置条件（Minecraft 1.20.1）
 
 - 章节场景标识推荐为 `scene: "s2"`（建议数字代号 `code: 4`，紧接 `test_a:1`、`test_b:2`、`s1:3`），内含两个无重叠片区 `zones: "2a"` 与 `"2b"`，共用整关增援账本 `reinforce_scope: "scene"`，共享名额 `cap_normal: 12`、`cap_alarm: 15`。
-- **静态分支要求**：`1.20.1`（`pack_format: 15`）无函数宏。现行 [gosh_enemy 1.0](../packs/gosh_enemy/README.md) 仅内置 `test_a`／`test_b` 与 `main`／`upper`／`lower` 分支；Agent 自动部署场景 2 前，须先在 `packs/gosh_enemy/data/gosh_enemy/functions/internal/` 下的 `scene.mcfunction`、`zone.mcfunction`、`commit.mcfunction`、`put_zone.mcfunction` 及 `spatial/` 中补齐 `s2`、`2a`、`2b` 的静态路由。
+- **静态分支要求**：`1.20.1`（`pack_format: 15`）无函数宏。现行 [gosh_enemy 1.1](../packs/gosh_enemy/README.md) 内置 `test_a`／`test_b`、`s1` 与 `main`／`upper`／`lower`／`1a`／`1b` 分支，但尚无 `s2`／`2a`／`2b` 路由；Agent 自动部署场景 2 前，须先在 `packs/gosh_enemy/data/gosh_enemy/functions/internal/` 下的 `scene.mcfunction`、`zone.mcfunction`、`commit.mcfunction`、`put_zone.mcfunction` 及 `spatial/` 中补齐 `s2`、`2a`、`2b` 的静态路由。
 - **接入前置检查**：以上为待实现的正式场景。还要检查 `internal/start` 的初始数据及旧存档迁移、`entity/context` 与 `entity/lookup` 的归属、`point/bounds` 的交叠检查、`counts` 与 `tune/caps` 的跨区计数、`validate_scene` 与 `validate/must` 的必需点校验，以及 `spatial/locate` 和 `spatial/leash` 的定位与拉回分支。仅在需要面板编辑正式场景时扩展 `ui/click`。导入后用公开接口验收归属、生成、死亡销账、跨区预留和重登，禁止把测试场景当作正式数据覆盖。
 - **正式角色模板**：`RS-09 ~ RS-15` 的数值与枪械注册已写入 `packs/gosh_enemy/data/gosh_enemy/functions/internal/identity/catalog.mcfunction`。若整合包尚未配齐 `config/tacznpc_loadouts.json` 中的全部 `rs_*` 模板并通过 `/function gosh_enemy:api/test/register_actors` 登记，白盒试跑可先回退到下表对应的 `test_role`。
 

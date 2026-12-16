@@ -1,6 +1,6 @@
-# gosh_enemy · 1.0 白盒敌人管理
+# gosh_enemy · 1.1 白盒敌人管理
 
-单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm` 和 `gosh_radio`。代码待实机验收，场地由测试者搭建。
+单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm` 和 `gosh_radio`。代码待实机验收，场地由测试者搭建。首次加载会同时写入正式场景 `s1` 的 `1a`／`1b` 默认配置，供章节流程查询和校验。
 
 ## 安装和身份
 
@@ -57,13 +57,14 @@ RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets
 
 默认 `active`，缺总管为 `missing_core`。管理员可用 `api/disable`、`api/enable` 保存启停偏好。停用阻止新业务，保留已有 NPC 和账本，仍检查死亡与过期。若要撤走敌人，先清场。
 
-更新存档中的数据包后执行 `/reload`，等重载完成再执行 `/function gosh_enemy:api/debug`。确认新面板首行有「落点直生」，再按[单点试刷步骤](../../docs/09-敌人模块设计.md#2-聊天栏调试面板function-gosh_enemyapidebug)检查敌人首次出现的位置。
+更新存档中的数据包后执行 `/reload`，等重载完成再执行 `/function gosh_enemy:api/debug`。确认新面板首行有「敌人 1.1 · 落点直生」，再按[单点试刷步骤](../../docs/09-敌人模块设计.md#2-聊天栏调试面板function-gosh_enemyapidebug)检查敌人首次出现的位置。
 
 面板用 `/trigger gosh_en`。选 A 或 B 和片区。站在两角依次点「角一」「角二」，按整格取小端包含、大端排除，冲突仍保存并返回 `conflicts`。站在触发位置点「中心」。选点号、身份、必需性、岗位后点「录点」，另在可站立处录 west、east。为各槽选好身份和岗位，依次写槽，再点「应用编组」。清普通只删本轮未用点，清入口不动实体。调参影响后续生成。点「下轮停用 / 恢复刷怪」可单独停用或恢复所选普通点（`pause:1b` 预约下轮停用，`pause:2b` 生效停用）：生效后名额预留与 `validate_scene` 均跳过该点（必需岗被停用则报 `missing_required`），`spawn_point` 返回 `reason:"paused"`，重录该点会保留停用状态。
 
 - `guard` 默认站定，受伤或本区响应后恢复移速。`hold` 始终锁速，仍可能被推开。`roam` 正常移动，超过栓绳距离拉回触发中心。增援初始朝向附近玩家，游走援兵另获一步水平引导，寻路交给模组。
 - 归属每次按脚下坐标和维度重算。每 5 tick 检查一次进球边沿，距离按 1/32 格计算。跨区重叠返回 `ambiguous_zone`。选区与显式生成不会改变玩家归属。
 - 默认 `test_a/main`、`test_b/main` 中心为 (180,0,0)、(280,0,0)，各有 p1、p2 和双入口。**Y 是脚底高度**。请先手搭平台或按实际高度重录，生成前加载目标区块。
+- 默认还初始化正式场景 `s1`（代号 3）：`1a` 有 9 个普通点、`1b` 有 5 个普通点，`trade_white` 与 `trade_cuff` 在 `1b` 设为必需。坐标、边界、触发中心和入口取自[场景 1 点位表](../../docs/scene1-points.md)；点位默认以白盒 `test_role` 占位，登记正式角色模板后可改用 `actor_id`。`1a`、`1b` 默认未停刷。1B 楼梯底首次触发、分片区暂停与清退以及面板编辑 `s1` 仍未实现；调试面板仍只编辑 A/B。
 
 在测试场景可用「重置轮次 → 确认重置」让所选场景清场并回到第 1 轮，录好的配置不变。面板归回第 1 轮后，调用 `begin_round` 须带查询返回的负 `clear_epoch`；当前它不会比较非负清场代号，不能把普通清场后的旧请求过滤交给它。
 

@@ -70,7 +70,7 @@
 
 受理成功返回 `{ok:1b,accepted:1b,stage:0,seconds:3}`，并提示“出车已受理，3 秒后出发。”。倒计时取消、抵达提醒与步骤重试提示以代码中的 `tellraw` 为准。
 
-当前 `gosh_enemy` 只有 `test_a`、`test_b` 白盒场景，没有正式 `s1`。因此即使安全屋与整备就绪，实际出车也会在初检返回 `missing_service`（`result.missing` 含 `enemy_s1`）并停在 204 室，不会锁定补给难度或提交阶段 10。待正式 `s1` 服务接入后，现有流程即可完成 0→10 转场。
+`gosh_enemy` 已提供正式 `s1` 场景（`1a`/`1b`）。安全屋与整备就绪且 `s1` 查询、校验均成功时，出车可完成 0→10 转场；若敌人包未激活、`s1` 缺失或校验失败，初检仍返回 `missing_service`（`result.missing` 含 `enemy_s1`）并停在 204 室。
 
 ## 依赖与状态
 
@@ -86,7 +86,6 @@
 
 ## 已知边界
 
-- 正式场景 `s1` 尚未接入 `gosh_enemy`，正常流程目前只能验证到“初检停在 204 并报告缺项”。
 - 主线阶段推进尚未实装：`api/on_event`、`api/reset_level` 始终返回 `{ok:0b,reason:"not_implemented"}`，且不修改 `run.*` 与 `next_op`；`internal/event/stage_*` 七个文件只保留安全骨架，各自返回 `not_implemented`。
 - `api/goto_*`（含 `api/debug/goto_*`）、`api/debug/event`、`api/debug/fail_next` 在非调试态返回 `{ok:0b,reason:"not_in_debug"}`，在调试态返回 `{ok:0b,reason:"not_implemented"}`，不再改写 `sandbox.stage` 或记录调试失败注入；`api/debug/back`、`api/debug/inspect` 在非调试态返回 `not_in_debug`，调试态保持既有的占位回执。
 - `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint`、`api/restart` 等正式转场接口仍按缺项返回 `missing_service`。
@@ -108,4 +107,4 @@
 /function gosh_safehouse:api/tp
 ```
 
-`/reload` 后应能查到 `id` 为 `gosh_chapter` 的条目，首次安装为 `state:"active"`；执行 `api/disable` 后再 `/reload`，目录中仍为 `standby`，`api/query_stage` 返回 `{ok:0b,reason:"inactive"}`，再次 `api/enable` 恢复 `active`。第一章未开始（`run.started:0b`）时 `api/query_stage` 返回 `{ok:0b,reason:"not_started"}`。站在 204 室车门旁右键车辆，当前应收到缺少正式服务的提示并保持阶段 0。若日志出现 `Failed to load function gosh_chapter:*`，说明函数解析失败或文件未完整同步，章节不会进入目录，也不会响应出车请求。缺失服务时返回 `missing_service` 或 `no_reply`，不会伪造进度。
+`/reload` 后应能查到 `id` 为 `gosh_chapter` 的条目，首次安装为 `state:"active"`；执行 `api/disable` 后再 `/reload`，目录中仍为 `standby`，`api/query_stage` 返回 `{ok:0b,reason:"inactive"}`，再次 `api/enable` 恢复 `active`。第一章未开始（`run.started:0b`）时 `api/query_stage` 返回 `{ok:0b,reason:"not_started"}`。站在 204 室车门旁右键车辆时，应进入 `api/depart_request` 初检：条件满足则提示“出车已受理，3 秒后出发。”，缺项或未就绪时按上表提示并保持原阶段。若日志出现 `Failed to load function gosh_chapter:*`，说明函数解析失败或文件未完整同步；本包 `minecraft:load`/`minecraft:tick` 标签使用必选引用，标签失效时会同时阻断其他功能包的 tick/load 函数，需先修正函数或移除本包。缺失服务时返回 `missing_service` 或 `no_reply`，不会伪造进度。

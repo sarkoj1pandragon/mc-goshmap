@@ -78,8 +78,8 @@
 ### 1. 静态分发、旧标牌映射与名额验算
 
 - **场景与片区**：推荐 `scene: "s1"`（建议代号 `code: 3`，紧接 `test_a:1`、`test_b:2`），内含两个无交叠片区 `zones: "1a"` 与 `"1b"`，共用整关增援账本 `reinforce_scope: "scene"`，共享名额 `cap_normal: 12`、`cap_alarm: 15`。
-- **1.20.1 静态分发要求**：现行 [gosh_enemy 1.0](../packs/gosh_enemy/README.md) 仅内置 `test_a`／`test_b` 与 `main`／`upper`／`lower` 路由。自动部署场景 1 前，须在 `packs/gosh_enemy/data/gosh_enemy/functions/internal/` 下的 `scene.mcfunction`、`zone.mcfunction`、`commit.mcfunction`、`put_zone.mcfunction` 与 `spatial/` 中补齐 `s1`、`1a`、`1b` 的静态分支；正式模板就绪前白盒可回退至下表 `test_role`。
-- **接入前置检查**：以上为待实现的正式场景。还要检查 `internal/start` 的初始数据及旧存档迁移、`entity/context` 与 `entity/lookup` 的归属、`point/bounds` 的交叠检查、`counts` 与 `tune/caps` 的跨区计数、`validate_scene` 与 `validate/must` 的必需点校验，以及 `spatial/locate` 和 `spatial/leash` 的定位与拉回分支。仅在需要面板编辑正式场景时扩展 `ui/click`。导入后用公开接口验收归属、生成、死亡销账、跨区预留和重登，禁止把测试场景当作正式数据覆盖。
+- **静态分发与已内置范围**：[gosh_enemy 1.1](../packs/gosh_enemy/README.md) 已内置 `s1`（代号 3）及 `1a`／`1b` 静态路由，首次加载按本表写入边界、入口、必需求和默认点位。默认点位使用 `test_role` 白盒占位；登记正式模板后，可在各点改用 `actor_id` 并登记 `RS-07`／`RS-08` 等正式模板。1B 楼梯底首次触发、分区暂停／清退与面板编辑 `s1` 仍未实现，接口扩展见[敌人模块设计](09-敌人模块设计.md#1-公开接口清单gosh_enemyapi)。
+- **接入验收与剩余扩展**：1.1 已覆盖 `internal/start` 的 `s1` 初始化（旧存档缺少该场景时补齐）、`scene`／`zone` 路由、`commit`／`put_zone`、`entity/context`／`entity/lookup`、`point/bounds`、`counts`／`tune/caps`、`validate_scene`／`validate/must` 及 `spatial/locate`／`spatial/leash` 的 `s1` 分支。1B 楼梯底触发、分区暂停／清退、面板编辑 `s1` 与 `api/set_paused` 等接口仍未实现。导入后用公开接口验收归属、生成、死亡销账、跨区预留和重登，禁止把测试场景当作正式数据覆盖。
 - **旧标牌编号映射（严禁截取数字猜测）**：
   - `RS-02 Coyote` → **`RS-03`**（巡逻仔 Coyote）
   - `RS-03 Rye` → **`RS-02`**（酒鬼 Rye）
@@ -194,7 +194,7 @@
 | `air` | `(3,4,-429) (5,-12,-457)`，保留旁边的摄像头和灯体 |
 | 云杉桌 | `(0,-12,-445)`，按上方第 3 条恢复连接状态 |
 
-> 以下 1~5 条涉及的 `gosh_enemy:api/{set_paused,set_zone_state,query_point}`、`zone_epoch`、`active/passed/stopped` 片区状态及楼梯底触发盒均为 `gosh_enemy` 1.0 之后待扩展的规划接口（口径见[敌人模块设计 · 公开接口清单](09-敌人模块设计.md#1-公开接口清单gosh_enemyapi)）。
+> 以下 1~5 条涉及的 `gosh_enemy:api/{set_paused,set_zone_state,query_point}`、`zone_epoch`、`active/passed/stopped` 片区状态及楼梯底触发盒均为 `gosh_enemy` 1.1 仍未实现的规划接口（口径见[敌人模块设计 · 公开接口清单](09-敌人模块设计.md#1-公开接口清单gosh_enemyapi)）。
 
 1. **首次接入**。处理两处警报供电，让两灯初始熄灭。核对真实补给箱和桌面后按场景与机关 ID 部署交互实体，重复执行只更新本机关。新建正式场景时，`1a`、`1b` 均为 `stopped`。登记点位与入口并通过校验后，仍须等待章节授权、完成初始化并解除暂停，才允许活动片区自动触发。重载保留原轮次、消耗和区态，先核对授权与暂停锁。`sort_north` 脚底应在 `(5,-11,-482)`，原 X=3 是楼梯结构。广告牌替补入口留在梯身南侧，禁止占用爬梯。
 2. **推进与补给**。`stage 10` 的 `1a/1b` 为 `active/stopped`。首次进入车库原地保存 `stage 15`，不换轮。暂停触发，先将 `1a` 设为 `passed`，清退残敌、取消该区延时响应，再将 `1b` 设为 `active`。解除暂停后按楼梯底条件触发。首次抵达节点 10、15 时，生命和规定补给分别取当前值与预设的较大值。车库实箱另行限领，离区后可折返领取本轮未领的补给。

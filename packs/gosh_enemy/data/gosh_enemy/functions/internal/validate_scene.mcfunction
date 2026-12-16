@@ -10,6 +10,10 @@ execute if data storage gosh_enemy:work s.zones.upper run data modify storage go
 execute if data storage gosh_enemy:work s.zones.upper run function gosh_enemy:internal/validate/zone
 execute if data storage gosh_enemy:work s.zones.lower run data modify storage gosh_enemy:work req.zone set value "lower"
 execute if data storage gosh_enemy:work s.zones.lower run function gosh_enemy:internal/validate/zone
+execute if data storage gosh_enemy:work s.zones."1a" run data modify storage gosh_enemy:work req.zone set value "1a"
+execute if data storage gosh_enemy:work s.zones."1a" run function gosh_enemy:internal/validate/zone
+execute if data storage gosh_enemy:work s.zones."1b" run data modify storage gosh_enemy:work req.zone set value "1b"
+execute if data storage gosh_enemy:work s.zones."1b" run function gosh_enemy:internal/validate/zone
 data remove storage gosh_enemy:work out.zone
 data modify storage gosh_enemy:work list set value []
 data modify storage gosh_enemy:work list set from storage gosh_enemy:work s.required_points

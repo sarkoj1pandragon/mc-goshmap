@@ -1,0 +1,9 @@
+data modify storage gosh_enemy:work boxes set from storage gosh_enemy:state scenes.s1.zones."1b".bounds
+scoreboard players set #hit gosh.en.tmp 0
+function gosh_enemy:internal/spatial/box
+execute if score #hit gosh.en.tmp matches 0 run return 0
+scoreboard players add #hits gosh.en.tmp 1
+scoreboard players set #edge gosh.en.tmp 8
+data modify storage gosh_enemy:work req set value {scene:"s1",zone:"1b"}
+data modify storage gosh_enemy:work center set from storage gosh_enemy:state scenes.s1.zones."1b".trigger_center
+execute store result score #radius gosh.en.tmp run data get storage gosh_enemy:state scenes.s1.zones."1b".trigger_radius

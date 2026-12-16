@@ -1,6 +1,6 @@
 # gosh_hub — GOSH 起始小屋
 
-Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
+Minecraft Java 1.20.1 · `pack_format: 15` · v1.3
 
 起始小屋是玩家的**极简开局大厅**，同时也为作者保留管理员调试终端。普通玩家进服后在小屋内通过零权限 `/trigger gosh_hub` 交互选定难度、阅读简要说明并点击进入 204 室开始第一章。进出小屋与使用调试传送不推进章节。
 
@@ -28,7 +28,7 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
 玩家首次进入已安装小屋的世界时，只收到一条不占背包的简短聊天提示，不再自动发放手册。屋内两个交互终端均通过 `/trigger gosh_hub` 驱动，冒险模式普通玩家无需 OP 即可点击（非创造玩家须距离小屋中心不超过 20 格）：
 
 - **北侧终端「难度与说明」**（原控制台位置）：打开 `api/lobby`，提供三档难度（简单 · 充裕 / 普通 · 标准 / 困难 · 紧凑）与「简要说明」「开始第一章」入口。切换难度会同时修改原版战斗难度，并通过 `#gosh_hub:loadout_set_difficulty` 同步 `gosh_loadout` 的备弹档位（章节锁档后拒绝修改）。
-- **东侧终端「开始第一章」**（原传送台位置）：打开 `api/start_panel`，确认当前难度后点击出发（当原版难度为和平 `0` 时，执行「开始第一章」会自动升为简单 · 充裕 `1`）。触发时自动锁定第一章基准规则（黄昏 `12500`、晴天、关闭时间/天气流动、自然回血与火焰蔓延、禁用生物自然生成与破坏、保留物品栏、生存切冒险），优先调用 `#gosh_hub:chapter_start`，章节未激活或没有回 `{ok:1b}` 时，只要安全屋已激活，仍会走 `#gosh_hub:safehouse_tp` 并显示标题。这是当前的独立传送路径，不是章节进度已经建立。
+- **东侧终端「开始第一章」**（原传送台位置）：打开 `api/start_panel`，确认当前难度后点击出发（当原版难度为和平 `0` 时，执行「开始第一章」会自动升为简单 · 充裕 `1`）。触发时自动锁定第一章基准规则（黄昏 `12500`、晴天、关闭时间/天气流动、自然回血与火焰蔓延、禁用生物自然生成与破坏、保留物品栏、生存切冒险），优先调用 `#gosh_hub:chapter_start`。章节未激活或缺少该服务时，只要安全屋已激活，仍会走 `#gosh_hub:safehouse_tp` 并显示标题，这是独立传送路径，不代表章节进度已经建立；章节已激活但返回 `{ok:0b,reason:"already_started"}`、其他失败或无回执时，只显示对应提示并留在小屋，不再回退传送。
 
 ## 管理员调试命令
 
@@ -49,11 +49,11 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v1.2
 
 ## 跨包接口与存储
 
-沿用 `gosh_sample` 模板的总管协议，`api/publish` 会记录缺失的可选依赖到 `info.optional_missing`。对外声明三条解耦函数标签（其中前两条已接通，第三条为预留接口）：
+沿用 `gosh_sample` 模板的总管协议，`api/publish` 会记录缺失的可选依赖到 `info.optional_missing`。对外声明三条解耦函数标签（前两条已接通，第三条由未检验的章节草稿挂载）：
 
 - `#gosh_hub:loadout_set_difficulty`：由 `gosh_loadout` 挂载，接收 `gosh_protocol:call packet {from:"gosh_hub",difficulty:"easy"|"normal"|"hard"|"peaceful"}`。
 - `#gosh_hub:safehouse_tp`：由 `gosh_safehouse` 挂载 `gosh_safehouse:api/tp`，用于直接送入 204 室。
-- `#gosh_hub:chapter_start`：预留给后续 `gosh_chapter` 接管开场演出与入室，接收 `packet {from:"gosh_hub",chapter:1}`，返回 `{ok:1b}`。
+- `#gosh_hub:chapter_start`：由 `gosh_chapter` 接管开场演出与入室，接收 `packet {from:"gosh_hub",chapter:1}`，返回 `{ok:1b}`；章节未安装时该标签为空。
 
 | 数据位置 | 内容 |
 |---|---|

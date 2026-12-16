@@ -1,6 +1,6 @@
 # gosh_safehouse — 汽车旅馆 204 室安全屋功能包
 
-Minecraft Java 1.20.1 · `pack_format: 15` · v2.2
+Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
 
 严格遵循 `docs/02-style-guide.md` 美术风格与 `docs/06-功能包架构.md` 规范制作（MC 1.20.1 原版 16×16 像素风建筑 + TaCZ 发光挂板武器展示墙）。
 
@@ -53,8 +53,8 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v2.2
 
 - 建造结束后在锚点调用 `#gosh_safehouse:on_build`（预留接口，当前为空标签）。本包订阅 `#gosh_loadout:on_state_change`，立即切换真实展示物与原版占位物；同时订阅 `#gosh_hub:safehouse_tp`（挂载 `gosh_safehouse:api/tp`）接收起始小屋入室传送。
 - `#gosh_safehouse:loadout_open`、`loadout_resupply`、`loadout_check_ready`、`loadout_provide_rack`、`loadout_close_session` 由整备包实现。返回结构见[整备接口](../gosh_loadout/README.md)。
-- 章节包订阅的 `#gosh_safehouse:chapter_query_stage`（预留接口，当前仅由补给桌调用）、`#gosh_safehouse:chapter_depart_request`（预留接口）以及 `#gosh_loadout:query_stage`（预留接口，东墙武器架通过整备包调用）尚未接入实现。当前仅在章节包 `active` 时查询，整备只接受 `{ok:1b,stage:0}`；启用但无有效回执时不开整备，未启用章节时保留独立整备。
-- 通过初检后，`#gosh_safehouse:chapter_depart_request`（预留接口）接收 `{from:"motel_204"}`。章节包负责去重、3 秒倒计时、切关前复检及成功后调用 `gosh_loadout:api/lock_difficulty` 和 `gosh_safehouse:api/close_sessions`。本包不会自行切关或锁档。
+- 章节包订阅的 `#gosh_safehouse:chapter_query_stage`（由补给桌调用）、`#gosh_safehouse:chapter_depart_request`，以及整备包转发的 `#gosh_loadout:query_stage`（由东墙武器架调用），由仓库内未检验的章节草稿挂载实现。章节包 `active` 时查询阶段：`{ok:0b,reason:"not_started"}` 与 `{ok:1b,stage:0}` 均按阶段 0 放行；其他阶段或无有效回执时不开整备和补给；章节未启用时保留独立整备。
+- 通过初检后，`#gosh_safehouse:chapter_depart_request` 接收 `{from:"motel_204"}`。章节包负责去重、3 秒倒计时、切关前复检及成功后调用 `gosh_loadout:api/lock_difficulty` 和 `gosh_safehouse:api/close_sessions`。本包不会自行切关或锁档。
 - `#gosh_safehouse:checkpoint_safehouse_medkit`（预留接口）接收相同的来源参数，检查点包尚未接入，现有补给桌独立结算备弹和医疗提示。`tp` 不返回抵达回执；`close_sessions` 的 `{ok:1b}` 不验证整备包的下游回执。车门当前冷却 40 tick，章节未激活时只提示，激活后发请求但不消费受理回执。
 
 | 数据位置 | 内容 |

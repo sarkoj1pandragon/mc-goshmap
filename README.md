@@ -27,10 +27,10 @@
 | 目录 | 用途 | 联合验收 |
 |---|---|---|
 | [gosh_core](packs/gosh_core/) · 1.0 | 总管，负责注册、依赖检查和状态汇总 | 必装 |
-| [gosh_hub](packs/gosh_hub/README.md) · 1.2 | 极简开局大厅（难度联动、简要说明、进入 204 室）与管理员调试终端 | 装 |
-| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.2 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
-| [gosh_loadout](packs/gosh_loadout/README.md) · 1.1 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
-| [gosh_enemy](packs/gosh_enemy/README.md) · 1.0 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
+| [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 极简开局大厅（难度联动、简要说明、进入 204 室）与管理员调试终端 | 装 |
+| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
+| [gosh_loadout](packs/gosh_loadout/README.md) · 1.2 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.1 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
 | [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
 
 ## 客户端兼容补丁与可选资源
@@ -43,7 +43,7 @@
 
 `dist/` 用于存放本地打包和测试生成的文件。[.gitignore](.gitignore) 已忽略该目录，克隆或拉取仓库时不会下载这些文件。没有 `dist/` 也可以直接从 [packs/](packs/) 安装。
 
-- **数据包 ZIP**（如 `gosh_safehouse-2.2.zip`、`gosh_loadout-1.1.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
+- **数据包 ZIP**（如 `gosh_safehouse-2.3.zip`、`gosh_loadout-1.2.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
 - **验收记录**（如 `gosh-204-checks.txt`）用于查阅测试环境、覆盖范围和检查结果，留在本地即可。
 
 ## 1. 准备测试存档
@@ -60,11 +60,11 @@
 /function gosh_core:api/status
 ```
 
-启用列表应包含上述四包。总管清单应各登记一次小屋 1.2、安全屋 2.2、整备 1.1，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+启用列表应包含上述四包。总管清单应各登记一次小屋 1.3、安全屋 2.3、整备 1.2，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
 
 ### 加测敌人包
 
-将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，按上文安装 [TacZ: NPCs 2.1.0 计时兼容替换版](compat/tacznpcs-clock/README.md)，再按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.0。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。单独试刷重装兵，确认第一枪后能上膛并再次开火。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
+将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，按上文安装 [TacZ: NPCs 2.1.0 计时兼容替换版](compat/tacznpcs-clock/README.md)，再按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.1。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。单独试刷重装兵，确认第一枪后能上膛并再次开火。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
 
 ## 2. 选择一种场景准备方式
 
@@ -112,7 +112,7 @@
 | 检查点 | 操作 | 通过条件 |
 |---|---|---|
 | 简报 | 右键北侧简报桌 | 收到三页《悬赏档案 #01》，安全屋不再弹出补给难度按钮 |
-| 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，并已与起始小屋 1.2 联动 |
+| 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，并已与起始小屋 1.3 联动 |
 | 展示墙 | 右键东墙展示位，选择两个不同选项，再选另一槽已有的选项 | 能打开面板，两槽互换且背包无重复发放 |
 | 补给 | 连续右键两次东南角补给桌 | 整备包只补备弹差额；现有版本提示医疗模块未激活，不发急救包 |
 | 车门 | 完成整备后右键门口车辆 | 未装章节包时提示暂不出车，不切关 |

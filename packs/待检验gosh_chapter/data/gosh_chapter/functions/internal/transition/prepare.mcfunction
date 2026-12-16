@@ -31,6 +31,6 @@ execute if data storage gosh_chapter:work {query_ok:1b} if data storage gosh_cha
 execute if data storage gosh_chapter:work {query_ok:1b} unless data storage gosh_chapter:work res{ok:1b} run data modify storage gosh_chapter:work missing_enemy_s1 set value 1b
 scoreboard players set #enemy_base_round gosh.ch.tmp 0
 execute if data storage gosh_chapter:work {validate_ok:1b} store result score #enemy_base_round gosh.ch.tmp run data get storage gosh_chapter:work enemy_round
-execute if data storage gosh_chapter:work {validate_ok:1b} scoreboard players add #enemy_base_round gosh.ch.tmp 1
+execute if data storage gosh_chapter:work {validate_ok:1b} run scoreboard players add #enemy_base_round gosh.ch.tmp 1
 execute if data storage gosh_chapter:work {validate_ok:1b} store result storage gosh_chapter:work target_round int 1 run scoreboard players get #enemy_base_round gosh.ch.tmp
 execute unless data storage gosh_chapter:work {missing_safehouse:1b} unless data storage gosh_chapter:work {missing_loadout:1b} unless data storage gosh_chapter:work {missing_enemy_s1:1b} unless data storage gosh_chapter:work {loadout_not_ready:1b} run data modify storage gosh_chapter:work ok set value 1b
