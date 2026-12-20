@@ -1,8 +1,8 @@
 # gosh_chapter
 
-> **未检验**｜改过了一轮还没做任何测试就去睡了
+> **未检验**。正式流程仍需在独立 Forge 副本验收。
 
-《红沙账本》第一章章节状态机包，版本 `0.1`，运行基准 Minecraft Java 1.20.1、Forge 47.4.29、`pack_format: 15`。
+《红沙账本》第一章章节状态机包，版本 `0.2`，运行基准 Minecraft Java 1.20.1、Forge 47.4.29、`pack_format: 15`。
 
 ## 当前能力
 
@@ -38,13 +38,13 @@
 - 玩家位于 204 室车门范围：主世界 `x[-0.5,11.5]`、`y[-3,6]`、`z[1.5,13.5]`
 - `gosh_safehouse` 已激活
 - `gosh_loadout` 已激活时，`api/check_ready` 必须返回 `{ok:1b,status:"active",ready:1b,reason:"ok"}`
-- `gosh_enemy` 已激活，且以场景 `s1` 调用 `api/query_scene` 与 `api/validate_scene` 均成功，并记录当前轮次 `round` 和清场代号 `clear_epoch`；未激活或调用失败都归为缺少 `enemy_s1` 服务
+- `gosh_enemy` 和 `gosh_spawn` 都已激活，Spawn 的 `api/prepare_scene` 已通过两区预检。记录当前轮和清场代号。缺模板时显示首个失败项，修复后再出车。
 
 倒计时期间每 tick 检查阶段与车门，倒计时结束时再次执行同样的初检。离开车门、阶段变化、死亡、退出、重载或结束时复检失败，都会取消尚未出发的倒计时。传送前记录目标位置与操作号，随后传送到主世界 `(-19.5, 0.0, -373.5)`、朝向 180°/0°；抵达以落点盒 `x[-25.5,-13.5]`、`y[-6,6]`、`z[-379.5,-367.5]` 核验。
 
 确认抵达后按以下顺序完成转场，每一步的成功结果都会写入 `pending.receipts`：
 
-1. 调用 `gosh_enemy:api/begin_round`，以 `round + 1` 和记录的 `clear_epoch` 开始新一轮（初检已要求 `gosh_enemy` 处于激活状态）
+1. 用 `round + 1` 请求 Spawn 选择 1A。核对完整上下文后记入 `pending.spawn_context`，同一请求重试沿用原轮。未加载点由 Spawn 单独重试。
 2. 若出车时整备已激活（`pending.loadout_used:1b`），调用 `api/lock_difficulty` 并核对 `{ok:1b,locked:1b}`
 3. 调用安全屋 `api/close_sessions`
 4. 若整备参与，调用 `api/close_session`
@@ -65,20 +65,32 @@
 | 不是章节 owner | `not_owner` | `只有本章节的玩家可以出车。` |
 | 已有在途 `pending` | `busy` | `出车准备中，请稍候。` |
 | 不在 204 室车门范围 | `not_at_door` | `请先回到 204 室车门旁。` |
-| 缺少正式服务 | `missing_service` | `暂不出车，缺少正式服务：`，随后逐行列出缺项；`result.missing` 保存 `enemy_s1`、`safehouse`、`loadout` |
+| 缺少正式服务 | `missing_service` | `暂不出车，缺少正式服务：`，随后逐行列出缺项；`result.missing` 保存 `gosh_enemy`、`gosh_spawn`、`safehouse`、`loadout` |
 | 整备未通过 | `not_ready` | 未选整备、配发装备不完整或整备未就绪；`result.detail` 保留整备原因。安全屋已先行做过一次整备初检，本条主要在倒计时复检或直调时触发 |
 
 受理成功返回 `{ok:1b,accepted:1b,stage:0,seconds:3}`，并提示“出车已受理，3 秒后出发。”。倒计时取消、抵达提醒与步骤重试提示以代码中的 `tellraw` 为准。
 
-`gosh_enemy` 已提供正式 `s1` 场景（`1a`/`1b`）。安全屋与整备就绪且 `s1` 查询、校验均成功时，出车可完成 0→10 转场；若敌人包未激活、`s1` 缺失或校验失败，初检仍返回 `missing_service`（`result.missing` 含 `enemy_s1`）并停在 204 室。
+## 片区调度
+
+正式出车和车库切区由 Chapter 发起。每 5 tick 只为本局在线玩家继续请求当前片区。调试、停用、玩家离线和未开章时停止调度。Spawn 通过 `api/authorize_spawn` 同步核对本次指令，过期请求无效。关卡点位、楼梯底检测、调参和失败重试见 [Spawn](../gosh_spawn/README.md)。
+
+| 已提交阶段 | Chapter 指令 |
+|---|---|
+| 10 | 1A。进入车库地面内侧后请求 1B，收齐回执才原地保存 15 |
+| 15、20 | 1B，正常持卡离场期间保持地下进度 |
+| 30 | 2A |
+| 40 | 2B |
+| 50 或结案 | `off`，关闭并清退 |
+
+后半段只消费已确认的阶段与访问轮次。现有剧情入口到 15 为止，取卡、切关、门禁和结案事件尚未接通。仅走到货仓坐标无法触发 2A 或 2B。
 
 ## 依赖与状态
 
-硬依赖为 `gosh_core`；`gosh_hub`、`gosh_safehouse`、`gosh_loadout`、`gosh_enemy`、`gosh_alarm`、`gosh_checkpoint`、`gosh_interact`、`gosh_radio` 在注册信息中列为可选依赖，发布时按 `gosh_protocol:catalog` 的 `current.ready` 把缺失项写入 `runtime.info.optional_missing`。出车初检实际要求安全屋与敌人包处于 `active`（整备激活时强制校验），缺少对应服务会返回 `missing_service`。跨包只通过公开 `api/*`、`#gosh_*` 函数标签和 `storage gosh_protocol:call`（只读 `gosh_protocol:catalog` 公开清单）通信：
+硬依赖为 `gosh_core`；`gosh_hub`、`gosh_safehouse`、`gosh_loadout`、`gosh_enemy`、`gosh_spawn`、`gosh_alarm`、`gosh_checkpoint`、`gosh_interact`、`gosh_radio` 在注册信息中列为可选依赖，发布时按 `gosh_protocol:catalog` 的 `current.ready` 把缺失项写入 `runtime.info.optional_missing`。出车初检实际要求安全屋、Spawn 与敌人包处于 `active`（整备激活时强制校验），缺少对应服务会返回 `missing_service`。跨包只通过公开 `api/*`、`#gosh_*` 函数标签和 `storage gosh_protocol:call`（只读 `gosh_protocol:catalog` 公开清单）通信：
 
 - `gosh_safehouse`：`api/tp`、`api/close_sessions`；`tp` 没有抵达回执，章节自行核验落点
 - `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/close_session`
-- `gosh_enemy`：`api/query_scene`、`api/validate_scene`、`api/begin_round`
+- `gosh_spawn` 提供 `api/prepare_scene` 与 `api/set_zone_state`。Enemy 的正式关卡接口由 Spawn 调用。
 
 章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`owner`（玩家 UUID 整数数组）、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、owner 在线时累加，阶段 0 与已结案状态不计时。
 
@@ -86,7 +98,7 @@
 
 ## 已知边界
 
-- 主线阶段推进尚未实装：`api/on_event`、`api/reset_level` 始终返回 `{ok:0b,reason:"not_implemented"}`，且不修改 `run.*` 与 `next_op`；`internal/event/stage_*` 七个文件只保留安全骨架，各自返回 `not_implemented`。
+- 车库之后的主线推进尚未实装：`api/on_event`、`api/reset_level` 始终返回 `{ok:0b,reason:"not_implemented"}`，且不修改 `run.*` 与 `next_op`；`internal/event/stage_*` 七个文件只保留安全骨架，各自返回 `not_implemented`。
 - `api/goto_*`（含 `api/debug/goto_*`）、`api/debug/event`、`api/debug/fail_next` 在非调试态返回 `{ok:0b,reason:"not_in_debug"}`，在调试态返回 `{ok:0b,reason:"not_implemented"}`，不再改写 `sandbox.stage` 或记录调试失败注入；`api/debug/back`、`api/debug/inspect` 在非调试态返回 `not_in_debug`，调试态保持既有的占位回执。
 - `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint`、`api/restart` 等正式转场接口仍按缺项返回 `missing_service`。
 - 单章事件、检查点、警报、机关与无线电的正式接入尚未完成。

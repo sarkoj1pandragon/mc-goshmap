@@ -15,6 +15,7 @@ execute unless data storage gosh_enemy:work unit{required:1b} if score #slots go
 data modify storage gosh_enemy:work member set value {source:"point",required:0b}
 data modify storage gosh_enemy:work member.point_id set from storage gosh_enemy:work unit.id
 data modify storage gosh_enemy:work member.required set from storage gosh_enemy:work unit.required
+execute if data storage gosh_enemy:work s{code:3} run data modify storage gosh_enemy:work member.slot set from storage gosh_enemy:work req.slot
 function gosh_enemy:internal/spawn/attempt
 execute if data storage gosh_enemy:work fail run function gosh_enemy:internal/error
 execute if data storage gosh_enemy:work fail run return 0

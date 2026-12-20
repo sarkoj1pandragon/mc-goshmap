@@ -1,12 +1,7 @@
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} run data modify storage gosh_protocol:call packet set value {scene:"s1"}
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} run data modify storage gosh_protocol:call packet.round set from storage gosh_chapter:state pending.target_round
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} run data modify storage gosh_protocol:call packet.clear_epoch set from storage gosh_chapter:state pending.clear_epoch
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} run function gosh_chapter:internal/call/enemy/begin_round
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:work res{ok:1b} run data modify storage gosh_chapter:state pending.step set value "begin_round"
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:work res{ok:1b} run data modify storage gosh_chapter:state pending.warned set value 0b
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:work res{ok:1b} run data modify storage gosh_chapter:state pending.receipts.begin_round set value 1b
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} unless data storage gosh_chapter:work res{ok:1b} run function gosh_chapter:internal/transition/warn_apply
-execute unless data storage gosh_chapter:state pending{receipts:{begin_round:1b}} unless data storage gosh_chapter:work res{ok:1b} run return 0
+# 抵达后才允许 Spawn 开轮。旧版未完成的出车不能用旧 Enemy 回执绕过授权。
+execute unless data storage gosh_chapter:state pending.spawn_context run function gosh_chapter:internal/spawn/depart
+execute unless data storage gosh_chapter:state pending.spawn_context run function gosh_chapter:internal/transition/warn_apply
+execute unless data storage gosh_chapter:state pending.spawn_context run return 0
 execute if data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:state pending{loadout_used:1b} unless data storage gosh_chapter:state pending{receipts:{lock_difficulty:1b}} run data modify storage gosh_protocol:call packet set value {}
 execute if data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:state pending{loadout_used:1b} unless data storage gosh_chapter:state pending{receipts:{lock_difficulty:1b}} run function gosh_chapter:internal/call/loadout/lock_difficulty
 execute if data storage gosh_chapter:state pending{receipts:{begin_round:1b}} if data storage gosh_chapter:state pending{loadout_used:1b} unless data storage gosh_chapter:state pending{receipts:{lock_difficulty:1b}} if data storage gosh_chapter:work res{ok:1b,locked:1b} run data modify storage gosh_chapter:state pending.step set value "locked"
