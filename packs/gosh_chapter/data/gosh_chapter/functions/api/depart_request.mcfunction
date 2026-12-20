@@ -14,11 +14,6 @@ execute unless data storage gosh_chapter:state run{started:1b} run return 0
 execute unless data storage gosh_chapter:state run{started:1b,chapter_stage:0} run tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"当前章节阶段无法出车。","color":"gray"}]
 execute unless data storage gosh_chapter:state run{started:1b,chapter_stage:0} run data modify storage gosh_protocol:call result set value {ok:0b,reason:"wrong_stage"}
 execute unless data storage gosh_chapter:state run{started:1b,chapter_stage:0} run return 0
-execute unless data storage gosh_chapter:state owner run data modify storage gosh_chapter:state owner set from entity @s UUID
-function gosh_chapter:internal/check_owner
-execute unless score #owner_match gosh.ch.tmp matches 1 run tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"只有本章节的玩家可以出车。","color":"gray"}]
-execute unless score #owner_match gosh.ch.tmp matches 1 run data modify storage gosh_protocol:call result set value {ok:0b,reason:"not_owner"}
-execute unless score #owner_match gosh.ch.tmp matches 1 run return 0
 execute if data storage gosh_chapter:state pending run tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"出车准备中，请稍候。","color":"gray"}]
 execute if data storage gosh_chapter:state pending run data modify storage gosh_protocol:call result set value {ok:0b,reason:"busy"}
 execute if data storage gosh_chapter:state pending run return 0

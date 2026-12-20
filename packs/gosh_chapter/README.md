@@ -7,7 +7,7 @@
 ## 当前能力
 
 - Core 生命周期登记、解析、启用、停用和状态查询；登记为 `mode:"auto"`，首次安装默认 `enabled:1b`
-- 持久章节状态（owner、阶段、访问记录、在途操作与回执）和阶段查询
+- 持久章节状态（阶段、访问记录、在途操作与回执）和阶段查询
 - 大厅开章 `api/start`：来源校验、204 室传送落点核验、局号递增和开章标题演出
 - 204 室车门 0→10 出车：初检、60 tick 倒计时、结束时复检、传送到场景 1、抵达核验、开轮、锁档、关闭会话与提交阶段 10
 - 停用与重载：`api/disable` 后 `/reload` 保持 `standby`，不会重新激活，也不会让出车倒计时卡在 `busy`
@@ -26,7 +26,7 @@
 
 校验通过后调用 `#gosh_chapter:call/safehouse/tp`，并以 `execute at @s run function gosh_chapter:internal/scene/s0/arrive` 核验落点：必须位于主世界且处于 `x[-6,6]`、`y[-2,5]`、`z[-6,4]` 的 204 室到达区，204 室原点传送落点为 `(0.5, 0.0, -0.5)`。未通过时返回 `{ok:0b,reason:"arrival_unverified"}`，不提交任何开章状态。
 
-确认抵达后才提交：移除 `pending`，读取 `state.next_run` 写入 `run.id`（缺失时兜底为 `1`），并用计分板 `gosh.ch.tmp` 把 `state.next_run` 递增 1；写入新的 `run`（阶段 0、检查点 0、场景 `safehouse`、`settled:0b`、`elapsed:0`、空 `facts` 与两关 `visits`）以及玩家 `owner`。随后补发大厅交接后跳过的开章演出：点击音效、`title times 10 50 15`、标题“第一章 · 红沙账本”和副标题“汽车旅馆 204 室”。成功返回 `{ok:1b,stage:0,arrival:"verified"}` 并附带 `run_id`。
+确认抵达后才提交：移除 `pending`，读取 `state.next_run` 写入 `run.id`（缺失时兜底为 `1`），并用计分板 `gosh.ch.tmp` 把 `state.next_run` 递增 1；写入新的 `run`（阶段 0、检查点 0、场景 `safehouse`、`settled:0b`、`elapsed:0`、空 `facts` 与两关 `visits`）。章节进度跟随存档，换玩家继续时忽略旧存档的 `owner` 字段。随后补发大厅交接后跳过的开章演出：点击音效、`title times 10 50 15`、标题“第一章 · 红沙账本”和副标题“汽车旅馆 204 室”。成功返回 `{ok:1b,stage:0,arrival:"verified"}` 并附带 `run_id`。
 
 ## 0→10 出车
 
@@ -34,7 +34,7 @@
 
 初检条件：
 
-- 章节运行态为 `active`，第一章已开始且处于阶段 0，没有其他在途 `pending`；执行者为章节 `owner`（首次请求时若缺少 `owner` 会写入请求玩家）
+- 章节运行态为 `active`，第一章已开始且处于阶段 0，没有其他在途 `pending`，执行者必须是玩家
 - 玩家位于 204 室车门范围：主世界 `x[-0.5,11.5]`、`y[-3,6]`、`z[1.5,13.5]`
 - `gosh_safehouse` 已激活
 - `gosh_loadout` 已激活时，`api/check_ready` 必须返回 `{ok:1b,status:"active",ready:1b,reason:"ok"}`
@@ -62,7 +62,6 @@
 | 章节运行态不是 `active` 或 `enabled` 不是 `1b` | `inactive` | `章节模块未激活，暂不出车。` |
 | 第一章尚未开始 | `not_started` | `第一章尚未开始，请先在大厅开始。` |
 | 已开始但不在阶段 0 | `wrong_stage` | `当前章节阶段无法出车。` |
-| 不是章节 owner | `not_owner` | `只有本章节的玩家可以出车。` |
 | 已有在途 `pending` | `busy` | `出车准备中，请稍候。` |
 | 不在 204 室车门范围 | `not_at_door` | `请先回到 204 室车门旁。` |
 | 缺少正式服务 | `missing_service` | `暂不出车，缺少正式服务：`，随后逐行列出缺项；`result.missing` 保存 `gosh_enemy`、`gosh_spawn`、`safehouse`、`loadout` |
@@ -72,7 +71,7 @@
 
 ## 片区调度
 
-正式出车和车库切区由 Chapter 发起。每 5 tick 只为本局在线玩家继续请求当前片区。调试、停用、玩家离线和未开章时停止调度。Spawn 通过 `api/authorize_spawn` 同步核对本次指令，过期请求无效。关卡点位、楼梯底检测、调参和失败重试见 [Spawn](../gosh_spawn/README.md)。
+正式出车和车库切区由 Chapter 发起。每个游戏刻只选一名在线玩家推进共享流程，每 5 tick 请求一次当前片区。此处仍按单人流程处理，未实现多人同步。调试、停用、玩家离线和未开章时停止调度。Spawn 通过 `api/authorize_spawn` 同步核对本次指令，过期请求无效。关卡点位、楼梯底检测、调参和失败重试见 [Spawn](../gosh_spawn/README.md)。
 
 | 已提交阶段 | Chapter 指令 |
 |---|---|
@@ -94,9 +93,9 @@
 | 车门出发，核验抵达加油站 | 第一章加油站入口 `-20 0 -374`，对应传送落点 `-19.5 0 -373.5` |
 | 确认重开并抵达小屋 | 相对小屋原点 `~ ~1 ~7` 的南门外木板，当前为 `-80 0 7`，面朝北 |
 
-仅设置本局玩家的个人重生点，世界出生点不变。旧存档在本局玩家上线后按已提交的阶段补设。死亡不重开，也不重置敌人轮次。
+仅设置执行玩家的个人重生点，世界出生点不变。旧存档缺少重生点标记时，玩家上线后按已提交的阶段补设。死亡不重开，也不重置敌人轮次。
 
-手册经 Spawn 的两个公开入口发起请求。Spawn 通过 `#gosh_spawn:call/chapter/restart` 回调 `gosh_chapter:api/restart`，请求为 `{from:"gosh_spawn",confirm:0b}`，确认时改为 `confirm:1b`。仅接受本局玩家。调试、出车转场、死亡或旁观时拒绝。确认绑定局号和阶段，超时、重载、阶段变化或使用后失效。
+手册经 Spawn 的两个公开入口发起请求。Spawn 通过 `#gosh_spawn:call/chapter/restart` 回调 `gosh_chapter:api/restart`，请求为 `{from:"gosh_spawn",confirm:0b}`，确认时改为 `confirm:1b`。请求和确认均不校验开章玩家的 UUID。调试、出车转场、死亡或旁观时拒绝。确认绑定局号和阶段，超时、重载、阶段变化或使用后失效。
 
 1. 检查小屋、安全屋、整备、Spawn、Enemy 服务与小屋门前落点。沿用当前局号与轮次发送 `zone:"off"`。停刷后记录 `pending{kind:"restart",step:"stopped"}`，暂停旧局扫描和计时。阶段 0 尚未出车，跳过停刷。
 2. 传送至起始小屋门前，核验抵达并设置个人重生点。关闭会话后记录 `step:"closed"`。调用 `api/unlock_difficulty` 解除难度锁，保留难度值与配装。
@@ -112,7 +111,7 @@
 - `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/unlock_difficulty`、`api/close_session`
 - `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Enemy 的正式关卡接口由 Spawn 调用。
 
-章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`owner`（玩家 UUID 整数数组）、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、owner 在线时累加，阶段 0 与已结案状态不计时。
+章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
 
 `api/query_stage` 的结果：运行态未激活、或 `enabled` 不为 `1b` 返回 `inactive`，未开始返回 `not_started`，存在在途操作返回 `busy`，否则返回 `{ok:1b,stage:<chapter_stage>}`。未在大厅正式开章（`run.started:0b`）时保持 `not_started`；204 室整备只在正式阶段 0 开放，单独测试 204 室时可先用 `api/disable` 临时停用章节包。
 
