@@ -3,6 +3,9 @@ execute unless data storage gosh_chapter:state run{started:1b} run return 0
 function gosh_chapter:internal/check_owner
 execute unless score #owner_match gosh.ch.tmp matches 1 run return 0
 scoreboard players set #owner_online gosh.ch.tmp 1
+# 老存档第一次加载时补齐手册和当前阶段重生点。转场中的落点由抵达逻辑负责。
+execute unless data storage gosh_chapter:state {debug:1b} run function gosh_chapter:internal/book/owner
+execute unless data storage gosh_chapter:state run{started:1b} run return 0
 execute unless data storage gosh_chapter:state pending unless data storage gosh_chapter:state {debug:1b} unless data storage gosh_chapter:state run{chapter_stage:0} run function gosh_chapter:internal/spawn/tick
 execute unless data storage gosh_chapter:state pending run return 0
 execute unless data storage gosh_chapter:state pending{kind:"depart"} run return 0

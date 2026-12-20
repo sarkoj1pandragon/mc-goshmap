@@ -1,4 +1,5 @@
 function gosh_chapter:internal/scene/s1/arrive
+execute if score #s1_arrive_ok gosh.ch.tmp matches 1 run function gosh_chapter:internal/scene/s1/respawn
 execute if score #s1_arrive_ok gosh.ch.tmp matches 1 run data modify storage gosh_chapter:state pending.step set value "arrived"
 execute if score #s1_arrive_ok gosh.ch.tmp matches 1 run data modify storage gosh_chapter:state pending.warned set value 0b
 execute if score #s1_arrive_ok gosh.ch.tmp matches 1 run return 0

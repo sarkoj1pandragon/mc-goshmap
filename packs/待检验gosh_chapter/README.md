@@ -84,13 +84,33 @@
 
 后半段只消费已确认的阶段与访问轮次。现有剧情入口到 15 为止，取卡、切关、门禁和结案事件尚未接通。仅走到货仓坐标无法触发 2A 或 2B。
 
+## 重开与个人重生点
+
+[行动手册](../gosh_spawn/README.md#用行动手册重新开始) 使用 `gosh_restart` 触发器。值 1 请求重开，2 确认，3 补领。开章、重载和死亡重生时检查背包，用 `goshRestart:1b` 识别本包的成书。已有手册时不重复发放。背包满时允许腾出位置后点击补领，也可直接从聊天栏重开。
+
+| 时机 | 个人重生点 |
+|---|---|
+| 从小屋终端开章，核验抵达 204 室 | 安全屋出生标记所在方块，当前为 `0 0 -1` |
+| 车门出发，核验抵达加油站 | 第一章加油站入口 `-20 0 -374`，对应传送落点 `-19.5 0 -373.5` |
+| 确认重开并抵达小屋 | 相对小屋原点 `~ ~1 ~7` 的南门外木板，当前为 `-80 0 7`，面朝北 |
+
+仅设置本局玩家的个人重生点，世界出生点不变。旧存档在本局玩家上线后按已提交的阶段补设。死亡不重开，也不重置敌人轮次。
+
+手册经 Spawn 的两个公开入口发起请求。Spawn 通过 `#gosh_spawn:call/chapter/restart` 回调 `gosh_chapter:api/restart`，请求为 `{from:"gosh_spawn",confirm:0b}`，确认时改为 `confirm:1b`。仅接受本局玩家。调试、出车转场、死亡或旁观时拒绝。确认绑定局号和阶段，超时、重载、阶段变化或使用后失效。
+
+1. 检查小屋、安全屋、整备、Spawn、Enemy 服务与小屋门前落点。沿用当前局号与轮次发送 `zone:"off"`。停刷后记录 `pending{kind:"restart",step:"stopped"}`，暂停旧局扫描和计时。阶段 0 尚未出车，跳过停刷。
+2. 传送至起始小屋门前，核验抵达并设置个人重生点。关闭会话后记录 `step:"closed"`。调用 `api/unlock_difficulty` 解除难度锁，保留难度值与配装。
+3. 清空本局进度和历史，收回行动手册，返回 `{ok:1b,started:0b,arrival:"hub"}`。阶段查询恢复 `not_started`。下一次在小屋开章才分配新局号，下一次出车才开启新轮次。
+
+预检失败不会清退敌人。若停刷未获确认，返回 `stop_failed`。停刷后遇到 `hub_unavailable`、`arrival_unverified`、`close_failed` 或 `unlock_failed`，旧局进度暂存，已清退的敌人不会自动恢复。修复对应服务后重新请求并确认，跳过已确认的停刷与关会话步骤，再次核验落点。重载本身不会发起重开。
+
 ## 依赖与状态
 
 硬依赖为 `gosh_core`；`gosh_hub`、`gosh_safehouse`、`gosh_loadout`、`gosh_enemy`、`gosh_spawn`、`gosh_alarm`、`gosh_checkpoint`、`gosh_interact`、`gosh_radio` 在注册信息中列为可选依赖，发布时按 `gosh_protocol:catalog` 的 `current.ready` 把缺失项写入 `runtime.info.optional_missing`。出车初检实际要求安全屋、Spawn 与敌人包处于 `active`（整备激活时强制校验），缺少对应服务会返回 `missing_service`。跨包只通过公开 `api/*`、`#gosh_*` 函数标签和 `storage gosh_protocol:call`（只读 `gosh_protocol:catalog` 公开清单）通信：
 
 - `gosh_safehouse`：`api/tp`、`api/close_sessions`；`tp` 没有抵达回执，章节自行核验落点
-- `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/close_session`
-- `gosh_spawn` 提供 `api/prepare_scene` 与 `api/set_zone_state`。Enemy 的正式关卡接口由 Spawn 调用。
+- `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/unlock_difficulty`、`api/close_session`
+- `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Enemy 的正式关卡接口由 Spawn 调用。
 
 章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`owner`（玩家 UUID 整数数组）、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、owner 在线时累加，阶段 0 与已结案状态不计时。
 
@@ -100,7 +120,7 @@
 
 - 车库之后的主线推进尚未实装：`api/on_event`、`api/reset_level` 始终返回 `{ok:0b,reason:"not_implemented"}`，且不修改 `run.*` 与 `next_op`；`internal/event/stage_*` 七个文件只保留安全骨架，各自返回 `not_implemented`。
 - `api/goto_*`（含 `api/debug/goto_*`）、`api/debug/event`、`api/debug/fail_next` 在非调试态返回 `{ok:0b,reason:"not_in_debug"}`，在调试态返回 `{ok:0b,reason:"not_implemented"}`，不再改写 `sandbox.stage` 或记录调试失败注入；`api/debug/back`、`api/debug/inspect` 在非调试态返回 `not_in_debug`，调试态保持既有的占位回执。
-- `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint`、`api/restart` 等正式转场接口仍按缺项返回 `missing_service`。
+- `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint` 仍按缺项返回 `missing_service`。
 - 单章事件、检查点、警报、机关与无线电的正式接入尚未完成。
 
 ## 验证
