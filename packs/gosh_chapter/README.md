@@ -99,7 +99,10 @@
 
 1. 检查小屋、安全屋、整备、Spawn、Enemy 服务与小屋门前落点。沿用当前局号与轮次发送 `zone:"off"`。停刷后记录 `pending{kind:"restart",step:"stopped"}`，暂停旧局扫描和计时。阶段 0 尚未出车，跳过停刷。
 2. 传送至起始小屋门前，核验抵达并设置个人重生点。关闭会话后记录 `step:"closed"`。调用 `api/unlock_difficulty` 解除难度锁，保留难度值与配装。
-3. 清空本局进度和历史，收回行动手册，返回 `{ok:1b,started:0b,arrival:"hub"}`。阶段查询恢复 `not_started`。下一次在小屋开章才分配新局号，下一次出车才开启新轮次。
+3. 解锁成功后，[重开收尾函数](data/gosh_chapter/functions/internal/restart/finish.mcfunction) 先调用 [玻璃恢复函数](data/gosh_chapter/functions/internal/restart/restore_glass.mcfunction) 执行 `goshrestore restore`，再执行 `kill @e[type=minecraft:item]`。清理范围包括所有已加载维度的掉落物，不区分来源，玩家扔在地上的物品也会消失。背包、容器和经验球不在该选择器范围内。未加载区块里的掉落物不会被清理。
+4. 清空本局进度和历史，收回行动手册，返回 `{ok:1b,started:0b,arrival:"hub"}`。阶段查询恢复 `not_started`。下一次在小屋开章才分配新局号，下一次出车才开启新轮次。
+
+玻璃恢复需要 [KubeJS 玻璃脚本](../../kubejs/README.md#玻璃记录与恢复)。命令独立放在子函数中，未注册时该子函数可能加载失败，重开主流程仍继续清理掉落物并结束本局。未加载区块的玻璃记录会保留，加载后可手动重试。重开成功只确认章节状态已重置，不保证每处玻璃都恢复。普通死亡和取消确认不会执行这两项清理。
 
 预检失败不会清退敌人。若停刷未获确认，返回 `stop_failed`。停刷后遇到 `hub_unavailable`、`arrival_unverified`、`close_failed` 或 `unlock_failed`，旧局进度暂存，已清退的敌人不会自动恢复。修复对应服务后重新请求并确认，跳过已确认的停刷与关会话步骤，再次核验落点。重载本身不会发起重开。
 

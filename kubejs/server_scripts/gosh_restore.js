@@ -1,13 +1,8 @@
 // TaCZ posts ammoHitBlock from the event constructor, before Forge destroys the block.
-// Keep the trial isolated from the other worlds in this Minecraft instance.
-var goshGlassWorld = 'Gosh_RS06'
+// Persistent data belongs to the current save. Dimension and position identify a hit.
 var goshGlassKey = 'gosh_glass_v1'
 var goshGlassPending = {}
 var goshGlassDirty = false
-
-function goshGlassEnabled(server) {
-  return String(server.getWorldData().getLevelName()) === goshGlassWorld
-}
 
 function goshGlassData(server) {
   return server.persistentData.getCompound(goshGlassKey)
@@ -25,7 +20,6 @@ TimelessGunEvents.ammoHitBlock(function(event) {
   var block = level.getBlock(pos)
   var id = String(block.getId())
   if (!block.hasTag('forge:glass') && !block.hasTag('forge:glass_panes')) return
-  if (!goshGlassEnabled(level.getServer())) return
   var key = String(block.getDimension())+' '+block.getX()+' '+block.getY()+' '+block.getZ()
   if (goshGlassPending[key]) return
   var props = []
@@ -77,10 +71,6 @@ function goshGlassCommand(ctx,action) {
   var server = source.getServer()
   function reply(msg) {
     source.sendSystemMessage(Text.of('[玻璃] '+msg))
-  }
-  if (!goshGlassEnabled(server)) {
-    reply('仅在 '+goshGlassWorld+' 测试存档启用。')
-    return 0
   }
   goshGlassFlush(server)
   var data = goshGlassData(server)
