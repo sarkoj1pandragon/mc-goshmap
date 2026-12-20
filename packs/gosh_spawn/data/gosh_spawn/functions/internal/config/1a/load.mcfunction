@@ -7,7 +7,9 @@ function gosh_spawn:internal/config/1a/s1a_smoke_e
 function gosh_spawn:internal/config/1a/s1a_coyote
 function gosh_spawn:internal/config/1a/s1a_rye
 function gosh_spawn:internal/config/1a/s1a_double
-function gosh_spawn:internal/config/1a/s1a_static
+function gosh_spawn:internal/config/1a/s1a_static_w
+function gosh_spawn:internal/config/1a/s1a_static_e
+function gosh_spawn:internal/config/1a/s1a_spider
 function gosh_spawn:internal/config/1a/s1a_yard2_w
 function gosh_spawn:internal/config/1a/s1a_yard2_high
 function gosh_spawn:internal/config/1a/s1a_yard2_gate

@@ -32,6 +32,8 @@ data modify storage gosh_protocol:call packet.context set from storage gosh_spaw
 data modify storage gosh_protocol:call packet.expected set from storage gosh_spawn:work external.context
 execute store result storage gosh_protocol:call packet.must int 1 run scoreboard players get #must gosh.sp.tmp
 execute if data storage gosh_spawn:work z.anchor run data modify storage gosh_protocol:call packet.anchor set from storage gosh_spawn:work z.anchor
+# 1A 无必需点，进入 1B 前地上成员已清退。1B 继续完整预留两名交易角色。
+execute if data storage gosh_spawn:work req{scene:"s1",zone:"1a"} run data modify storage gosh_protocol:call packet.must set value 0
 function gosh_spawn:internal/call/enemy/select
 data modify storage gosh_spawn:work out set from storage gosh_spawn:work res
 execute unless data storage gosh_spawn:work res{ok:1b} run return 0

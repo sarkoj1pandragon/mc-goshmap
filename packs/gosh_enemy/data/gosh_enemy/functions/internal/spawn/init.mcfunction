@@ -4,6 +4,8 @@ data modify storage gosh_enemy:work cmp set from entity @s template
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.template
 execute if score #diff gosh.en.tmp matches 1 run return 0
 execute unless data entity @s HandItems[0].tag.GunId run return 0
+# 兼容实例旧模板，仅将 RS-06 的原配 MP5 换为目录中的狙击枪，再走常规校验。
+execute if data storage gosh_enemy:work spec{template:"rs_06_spider"} if data entity @s HandItems[0].tag{GunId:"tacz:hk_mp5a5"} run data modify entity @s HandItems[0].tag set from storage gosh_enemy:work spec.gun
 data modify storage gosh_enemy:work cmp set from entity @s HandItems[0].tag.GunId
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.gun.GunId
 # 冲锋兵白盒复用已验证的哨兵模板。模板初始枪械是 Glock，随后会在本函数中改写为 MP5，
@@ -28,6 +30,8 @@ attribute @s minecraft:generic.max_health base set 20
 attribute @s minecraft:generic.follow_range base set 28
 attribute @s minecraft:generic.movement_speed base set 0
 data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_normal
+execute if data storage gosh_enemy:work unit.patrol if data storage gosh_enemy:work unit{actor_id:"RS-05"} run data modify storage gosh_enemy:work follow set value 32d
+execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit{actor_id:"RS-06"} if data storage gosh_enemy:work unit.watch_z run data modify storage gosh_enemy:work follow set value 64d
 execute if data storage gosh_enemy:work member{source:"wave"} run data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_reinforce
 data modify entity @s Attributes[{Name:"minecraft:generic.max_health"}].Base set from storage gosh_enemy:work spec.hp
 data modify entity @s Attributes[{Name:"minecraft:generic.follow_range"}].Base set from storage gosh_enemy:work follow

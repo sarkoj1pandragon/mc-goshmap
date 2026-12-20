@@ -21,6 +21,11 @@ data modify storage gosh_protocol:call packet set value {}
 function gosh_chapter:internal/call/loadout/unlock_difficulty
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"unlock_failed"}
 execute unless data storage gosh_chapter:work res{ok:1b,locked:0b} run return 0
+
+# 所有可能中断重开的检查都已通过。只清理掉落物，不动背包和容器。
+function gosh_chapter:internal/restart/restore_glass
+kill @e[type=minecraft:item]
+
 data modify storage gosh_chapter:state history set value []
 data remove storage gosh_chapter:state sandbox
 # 交还开章权给小屋终端。下次正式开章才分配新局号，保留 next_run / next_op。
