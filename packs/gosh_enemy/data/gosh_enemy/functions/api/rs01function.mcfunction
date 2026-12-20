@@ -7,4 +7,4 @@ data modify storage gosh_enemy:runtime ui set value {scene:"test_a",zone:"main",
 data modify storage gosh_enemy:runtime owner set from entity @s UUID
 data remove storage gosh_enemy:runtime reset_request
 function gosh_enemy:internal/ui/show
-tellraw @s [{"text":"RS-01 烟哨已选中。","color":"gold"},{"text":" 请选择点号后点击「录点」，再点击「单点」生成。","color":"gray"}]
+tellraw @s [{"text":"RS-01 烟哨已选中。","color":"gold"},{"text":" 选择站岗或定点，点击「录点」后再点「单点」测试换弹后开火。单点不启用正式关卡的视野限制。","color":"gray"}]

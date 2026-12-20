@@ -76,6 +76,8 @@ tag @s add gosh.en.owned
 tag @s add gosh.enemy
 execute if data storage gosh_enemy:work member{source:"wave"} run tag @s add gosh.en.wave
 execute if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit.actor_id run tag @s add gosh.en.actor
+# 单点测试与正式普通点共用烟哨身份，供换弹躲避补丁识别。视野门槛仍只在正式点分配。
+execute if entity @s[tag=gosh.en.actor] if data storage gosh_enemy:work unit{actor_id:"RS-01"} run tag @s add gosh.en.smoke
 execute if data storage gosh_enemy:work unit{actor_id:"RS-07"} run tag @s add gosh.elite
 execute if data storage gosh_enemy:work unit{actor_id:"RS-09"} run tag @s add gosh.elite
 execute if data storage gosh_enemy:work unit{actor_id:"RS-14"} run tag @s add gosh.elite

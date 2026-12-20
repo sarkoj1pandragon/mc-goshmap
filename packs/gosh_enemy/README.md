@@ -4,6 +4,10 @@
 
 ## 安装和身份
 
+**RS-01 换弹后不开火（待实测）**。关闭游戏，把原 TacZ: NPCs 备份到 `mods/` 之外，再用 [RS-01 候选补丁](../../compat/tacznpcs-rs01/tacznpcs-2.1.0-1.20.1.jar) 替换同名文件并重启。该版本已包含计时修复，只安装一份。补丁让带 `gosh.en.smoke` 且处于 `guard` 或 `hold` 的烟哨跳过换弹时的躲避动作。解除站岗后恢复原行为。
+
+在独立测试副本更新本包并执行 `/reload`。用 `/function gosh_enemy:api/rs01function` 录点后单点新刷，观察首次换弹后能否开火、打空后能否续射。单点只验证枪械行为。验证主动发现时，请在未警戒的正式片区用生存模式进入无遮挡的视野范围，再退到范围外。两种普通点共用烟哨标签，只有正式点额外启用 [哨兵视野](#哨兵视野)。增援不参与本次调整。
+
 如果白盒重装兵开一枪后不再上膛，按[计时兼容补丁说明](../../compat/tacznpcs-clock/README.md)替换 TacZ: NPCs 模组并重启。补丁不放进数据包目录，也不增加独立模组。
 
 先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。白盒的 `smg / heavy / lt / boss` 均复用已验证的 `gosh_raider_sentry` 模板（本地模板穿戴皮革头盔与胸甲，实测 TTK 时需留意护甲减伤）并在生成后改写装备与属性。保留本地伤害脚本。
