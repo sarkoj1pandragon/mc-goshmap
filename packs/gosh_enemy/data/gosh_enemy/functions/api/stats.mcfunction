@@ -3,12 +3,15 @@ execute if data storage gosh_enemy:config issue run tellraw @s [{"text":""},{"te
 execute unless data storage gosh_enemy:runtime info{state:"active"} run tellraw @s [{"text":""},{"text":"敌人包未启用。当前状态为 ","color":"yellow"},{"nbt":"info.state","storage":"gosh_enemy:runtime","color":"white"}]
 execute unless data storage gosh_enemy:runtime info{state:"active"} run return 0
 execute if data storage gosh_enemy:config issue run tellraw @s [{"text":""},{"text":"以下显示上一次有效配置及当前临时调整。","color":"yellow"}]
-tellraw @s [{"text":""},{"text":"敌人数值 · 下次生成","color":"gold"},{"text":"  生命 ×","color":"gray"},{"nbt":"tuning.hp_multiplier","storage":"gosh_enemy:state","color":"white"},{"text":"  移速 ×","color":"gray"},{"nbt":"tuning.speed_multiplier","storage":"gosh_enemy:state","color":"white"}]
+tellraw @s [{"text":""},{"text":"敌人数值 · 基础属性与枪械","color":"gold"},{"text":"  生命 ×","color":"gray"},{"nbt":"tuning.hp_multiplier","storage":"gosh_enemy:state","color":"white"},{"text":"  移速 ×","color":"gray"},{"nbt":"tuning.speed_multiplier","storage":"gosh_enemy:state","color":"white"}]
 tellraw @s [{"text":""},{"text":"人数上限  普通 ","color":"gray"},{"nbt":"tuning.cap_normal","storage":"gosh_enemy:state","color":"white"},{"text":"  含增援 ","color":"gray"},{"nbt":"tuning.cap_alarm","storage":"gosh_enemy:state","color":"white"}]
 tellraw @s [{"text":""},{"text":"追踪距离  普通 ","color":"gray"},{"nbt":"tuning.follow_normal","storage":"gosh_enemy:state","color":"white"},{"text":"  增援 ","color":"gray"},{"nbt":"tuning.follow_reinforce","storage":"gosh_enemy:state","color":"white"}]
 tellraw @s [{"text":""},{"text":"主动发现  固定哨默认 ","color":"gray"},{"nbt":"tuning.sight","storage":"gosh_enemy:state","color":"white"},{"text":"  普通巡逻 ","color":"gray"},{"nbt":"tuning.patrol_sight","storage":"gosh_enemy:state","color":"white"}]
 
 tellraw @s [{"text":"特殊点追踪  RS-05 巡逻 ","color":"gray"},{"nbt":"active.actors.RS-05.route_follow","storage":"gosh_enemy:config","color":"white"},{"text":"  RS-06 广告牌 "},{"nbt":"active.actors.RS-06.route_follow","storage":"gosh_enemy:config","color":"white"}]
+execute if data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"枪械全局  伤害 ×","color":"gray"},{"nbt":"tuning.damage_multiplier","storage":"gosh_enemy:state","color":"aqua"},{"text":"  间隔 ×","color":"gray"},{"nbt":"tuning.interval_multiplier","storage":"gosh_enemy:state","color":"aqua"},{"text":"  精准加成 ","color":"gray"},{"nbt":"tuning.accuracy_bonus","storage":"gosh_enemy:state","color":"aqua"},{"text":"  换弹速度 ×","color":"gray"},{"nbt":"tuning.reload_multiplier","storage":"gosh_enemy:state","color":"aqua"}]
+execute unless data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"当前沿用旧版数值，枪械使用模组默认设置。","color":"yellow"}]
+execute if data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"下列为数据包计算值，需安装枪械参数补丁。单发与组间单位为 tick，0 沿用原节奏，精准 -1 沿用原值。","color":"dark_gray"}]
 data modify storage gosh_enemy:config view set value {rows:[]}
 data modify storage gosh_enemy:config view.actors set from storage gosh_enemy:runtime actors
 data modify storage gosh_enemy:config view.tests set from storage gosh_enemy:runtime tests

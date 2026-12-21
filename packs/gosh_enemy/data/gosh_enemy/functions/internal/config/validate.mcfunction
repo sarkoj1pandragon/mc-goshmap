@@ -60,6 +60,9 @@ scoreboard players add #speedMul gosh.en.tmp 5
 scoreboard players operation #speedMul gosh.en.tmp /= #ten gosh.en.tmp
 execute store result storage gosh_enemy:config draft.global.speed_multiplier double 0.01 run scoreboard players get #speedMul gosh.en.tmp
 
+function gosh_enemy:internal/config/combat_global
+execute if data storage gosh_enemy:config issue.field run return 0
+
 # 复用调试接口的占用检查，不把候选值写进正在生效的 tuning。
 data modify storage gosh_enemy:config issue.field set value "cap_normal / cap_alarm"
 data modify storage gosh_enemy:work out set value {ok:1b}

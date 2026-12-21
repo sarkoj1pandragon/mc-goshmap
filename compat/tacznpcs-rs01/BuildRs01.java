@@ -1,5 +1,5 @@
 // JDK 17 + ASM 9.9.1. From the repository root:
-// java -cp <asm-9.9.1.jar> compat/tacznpcs-rs01/BuildRs01.java
+// java -cp <asm-9.9.1.jar> compat/tacznpcs-rs01/BuildRs01.java <.minecraft> <tacz.jar>
 import java.io.*;
 import java.nio.file.*;
 import java.security.MessageDigest;
@@ -16,6 +16,10 @@ class BuildRs01 {
     private static final String RESULT = "com/tacz/guns/api/entity/ShootResult";
     private static final String GUN = "com/tacz/guns/api/item/IGun";
     private static final String STACK = "Lnet/minecraft/world/item/ItemStack;";
+    private static final String COMBAT = "mod/cdv/tnpc/entity/GoshCombat";
+    private static final String RELOAD = "com/tacz/guns/entity/shooter/LivingEntityReload";
+    private static final String TIMING = "gosh$timing";
+    private static final Path DIR = Path.of("compat/tacznpcs-rs01");
     private static final String BASE = "32ef9854e976ea93ed58282e08aaf84a6e6ac3268534e11717322e7d51d843e9";
 
     // Goals are constructed before spawn/init equips and tags the NPC. At tick
@@ -65,21 +69,112 @@ class BuildRs01 {
         mv.visitFrame(F_SAME, 0, null, 0, null);
     }
 
+    private static void timing(MethodVisitor mv) {
+        mv.visitFieldInsn(GETFIELD, NPC, TIMING, "L" + COMBAT + ";");
+    }
+
     private static byte[] patch(byte[] original) {
         var reader = new ClassReader(original);
         var writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
         var visitor = new ClassVisitor(ASM9, writer) {
             int changes;
+            int hooks;
+
+            @Override
+            public void visitEnd() {
+                if (reader.getClassName().equals(NPC)) {
+                    super.visitField(ACC_PUBLIC | ACC_FINAL | ACC_SYNTHETIC, TIMING,
+                                     "L" + COMBAT + ";", null, null).visitEnd();
+                }
+                super.visitEnd();
+            }
 
             @Override
             public MethodVisitor visitMethod(int access, String name, String desc,
                                              String signature, String[] exceptions) {
                 var method = super.visitMethod(access, name, desc, signature, exceptions);
+                if (reader.getClassName().equals(NPC)) {
+                    if (!name.equals("<init>") && !name.equals("reload") && !name.equals("onTickServerSide")) return method;
+                    changes++;
+                    return new MethodVisitor(ASM9, method) {
+                        @Override
+                        public void visitInsn(int opcode) {
+                            if (name.equals("<init>") && opcode == RETURN) {
+                                mv.visitVarInsn(ALOAD, 0);
+                                mv.visitTypeInsn(NEW, COMBAT);
+                                mv.visitInsn(DUP);
+                                mv.visitMethodInsn(INVOKESPECIAL, COMBAT, "<init>", "()V", false);
+                                mv.visitFieldInsn(PUTFIELD, NPC, TIMING, "L" + COMBAT + ";");
+                                hooks++;
+                            }
+                            super.visitInsn(opcode);
+                        }
+
+                        @Override
+                        public void visitMethodInsn(int op, String owner, String call, String type, boolean itf) {
+                            if (owner.equals(RELOAD) && (call.equals("reload") || call.equals("tickReloadState"))) {
+                                mv.visitVarInsn(ALOAD, 0);
+                                mv.visitVarInsn(ALOAD, 0);
+                                timing(mv);
+                                hooks++;
+                                if (call.equals("reload")) {
+                                    mv.visitMethodInsn(INVOKESTATIC, COMBAT, "reload",
+                                            "(L" + RELOAD + ";L" + NPC + ";L" + COMBAT + ";)V", false);
+                                    return;
+                                }
+                                mv.visitMethodInsn(INVOKESTATIC, COMBAT, "beforeReloadTick",
+                                        "(L" + NPC + ";L" + COMBAT + ";)V", false);
+                            }
+                            super.visitMethodInsn(op, owner, call, type, itf);
+                        }
+                    };
+                }
                 // Forge 1.20.1 SRG: Goal.tick()
                 if (reader.getClassName().equals(FIRE)) {
                     if (!name.equals("m_8037_") || !desc.equals("()V")) return method;
                     changes++;
                     return new MethodVisitor(ASM9, method) {
+                        int delays;
+
+                        private void mob() {
+                            mv.visitVarInsn(ALOAD, 0);
+                            mv.visitFieldInsn(GETFIELD, FIRE, "mob", "L" + NPC + ";");
+                        }
+
+                        @Override
+                        public void visitMethodInsn(int op, String owner, String call, String type, boolean itf) {
+                            if (owner.equals(NPC) && call.equals("getStateBurst")) {
+                                mv.visitMethodInsn(INVOKESTATIC, COMBAT, "burst", "(L" + NPC + ";)I", false);
+                                hooks++;
+                                return;
+                            }
+                            if (owner.equals(NPC) && call.equals("shoot")) {
+                                mob();
+                                timing(mv);
+                                mv.visitMethodInsn(INVOKESTATIC, COMBAT, "shoot", "(L" + NPC
+                                        + ";Ljava/util/function/Supplier;Ljava/util/function/Supplier;L"
+                                        + COMBAT + ";)L" + RESULT + ";", false);
+                                hooks++;
+                                return;
+                            }
+                            if (owner.equals(FIRE) && call.equals("attackDelay")) delays++;
+                            super.visitMethodInsn(op, owner, call, type, itf);
+                        }
+
+                        @Override
+                        public void visitFieldInsn(int op, String owner, String field, String type) {
+                            super.visitFieldInsn(op, owner, field, type);
+                            // The second delay call follows the final SUCCESS. Wait until
+                            // the original goal has written LOADED before adjusting it.
+                            if (op == PUTFIELD && field.equals("gunState") && delays == 2) {
+                                mv.visitVarInsn(ALOAD, 0);
+                                mob();
+                                mv.visitMethodInsn(INVOKESTATIC, COMBAT, "afterBurst",
+                                        "(L" + FIRE + ";L" + NPC + ";)V", false);
+                                hooks++;
+                            }
+                        }
+
                         @Override
                         public void visitCode() {
                             super.visitCode();
@@ -122,18 +217,54 @@ class BuildRs01 {
             }
         };
         reader.accept(visitor, 0);
-        if (visitor.changes != 1) throw new IllegalStateException("Unexpected method count in " + reader.getClassName());
+        if (visitor.changes != (reader.getClassName().equals(NPC) ? 3 : 1)
+                || visitor.hooks != (reader.getClassName().equals(GOAL) ? 0 : 3)) {
+            throw new IllegalStateException("Unexpected hook count in " + reader.getClassName());
+        }
         return writer.toByteArray();
     }
 
+    private static byte[] compile(Path libraries, Path tacz, Path base) throws IOException {
+        String forge = "1.20.1-47.4.29";
+        String prefix = "net/minecraftforge/forge/" + forge + "/forge-" + forge;
+        var paths = new java.util.ArrayList<String>();
+        paths.add(base.toString());
+        paths.add(tacz.toString());
+        for (String library : java.util.List.of(prefix + "-client.jar", prefix + "-universal.jar",
+                "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar",
+                "net/minecraftforge/eventbus/6.2.33/eventbus-6.2.33.jar",
+                "net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar",
+                "com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar")) {
+            paths.add(libraries.resolve(library).toString());
+        }
+        for (String name : java.util.List.of("fmlcore", "fmlloader", "javafmllanguage")) {
+            paths.add(libraries.resolve("net/minecraftforge/" + name + "/" + forge + "/" + name + "-" + forge + ".jar").toString());
+        }
+        Path out = Files.createTempDirectory("gosh-combat-");
+        try {
+            int code = javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null,
+                    "--release", "17", "-proc:none", "-encoding", "UTF-8", "-cp",
+                    String.join(File.pathSeparator, paths), "-d", out.toString(), DIR.resolve("GoshCombat.java").toString());
+            if (code != 0) throw new IOException("GoshCombat compilation failed");
+            return Files.readAllBytes(out.resolve(COMBAT + ".class"));
+        } finally {
+            try (var files = Files.walk(out)) {
+                for (var path : files.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(path);
+            }
+        }
+    }
+
     public static void main(String[] args) throws Exception {
+        if (args.length != 2) throw new IllegalArgumentException("Expected .minecraft directory and TaCZ jar");
         String jar = "tacznpcs-2.1.0-1.20.1.jar";
-        byte[] base = Files.readAllBytes(Path.of("compat/tacznpcs-clock", jar));
+        Path input = Path.of("compat/tacznpcs-clock", jar);
+        byte[] base = Files.readAllBytes(input);
         if (!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(base)).equals(BASE)) {
             throw new IOException("Expected the repository's 2.1.0 clock patch");
         }
+        byte[] helper = compile(Path.of(args[0], "libraries"), Path.of(args[1]), input);
         var buffer = new ByteArrayOutputStream();
-        var targets = new java.util.HashSet<>(java.util.Set.of(GOAL + ".class", FIRE + ".class"));
+        var targets = new java.util.HashSet<>(java.util.Set.of(GOAL + ".class", FIRE + ".class", NPC + ".class"));
         try (var in = new ZipInputStream(new ByteArrayInputStream(base));
              var out = new ZipOutputStream(buffer)) {
             for (ZipEntry entry; (entry = in.getNextEntry()) != null;) {
@@ -147,8 +278,13 @@ class BuildRs01 {
                 }
                 out.closeEntry();
             }
+            var entry = new ZipEntry(COMBAT + ".class");
+            entry.setTimeLocal(java.time.LocalDateTime.of(2023, 6, 12, 0, 0));
+            out.putNextEntry(entry);
+            out.write(helper);
+            out.closeEntry();
         }
         if (!targets.isEmpty()) throw new IOException("Missing " + targets);
-        Files.write(Path.of("compat/tacznpcs-rs01", jar), buffer.toByteArray());
+        Files.write(DIR.resolve(jar), buffer.toByteArray());
     }
 }

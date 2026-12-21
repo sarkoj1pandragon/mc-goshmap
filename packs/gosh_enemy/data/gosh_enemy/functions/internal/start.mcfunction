@@ -1,4 +1,13 @@
 scoreboard objectives add gosh.en.tmp dummy
+scoreboard objectives add gosh.en.rev dummy
+scoreboard objectives add gosh.en.kind dummy
+scoreboard objectives add gosh.en.dmg dummy
+scoreboard objectives add gosh.en.shot dummy
+scoreboard objectives add gosh.en.burst dummy
+scoreboard objectives add gosh.en.delay dummy
+scoreboard objectives add gosh.en.aim dummy
+scoreboard objectives add gosh.en.reload dummy
+scoreboard objectives add gosh.en.pace dummy
 scoreboard objectives add gosh.en.scene dummy
 scoreboard objectives add gosh.en.zone dummy
 scoreboard objectives add gosh.en.round dummy
@@ -74,3 +83,6 @@ function gosh_enemy:internal/config/load
 execute unless data storage gosh_enemy:config active run return 0
 function gosh_enemy:internal/identity/catalog
 data modify storage gosh_enemy:runtime info.state set value "active"
+# 一次发布只更新已装载角色的枪械参数。未装载成员首次回到现场时补发。
+scoreboard players add #combat gosh.en.rev 1
+execute as @e[type=tacznpcs:npc,tag=gosh.en.owned] run function gosh_enemy:internal/combat/refresh

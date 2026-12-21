@@ -40,6 +40,9 @@ execute store result storage gosh_enemy:config cmp int 1 run scoreboard players 
 execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config row.follow
 execute if score #different gosh.en.tmp matches 1 run return 0
 
+function gosh_enemy:internal/config/combat_role
+execute if data storage gosh_enemy:config issue.field run return 0
+
 # 只有已有主动发现机制的角色需要独立视野。固定哨允许 0 继承，特殊路线必须指定。
 scoreboard players set #sightMin gosh.en.tmp -1
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-01"} run scoreboard players set #sightMin gosh.en.tmp 0

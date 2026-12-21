@@ -79,6 +79,9 @@ scoreboard players set #mounted gosh.en.tmp 0
 execute at @s summon minecraft:marker run function gosh_enemy:internal/entity/mount
 execute unless score #mounted gosh.en.tmp matches 1 run return 0
 tag @s add gosh.en.owned
+data modify storage gosh_enemy:config identity set from storage gosh_enemy:work unit
+function gosh_enemy:internal/combat/bind
+function gosh_enemy:internal/combat/refresh
 tag @s add gosh.enemy
 execute if data storage gosh_enemy:work member{source:"wave"} run tag @s add gosh.en.wave
 execute if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit.actor_id run tag @s add gosh.en.actor
