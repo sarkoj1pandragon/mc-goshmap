@@ -2,6 +2,28 @@
 
 单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm` 和 `gosh_radio`。代码待实机验收，场地由测试者搭建。只初始化白盒 A/B。正式关卡由 [Spawn](../gosh_spawn/README.md) 调用本包的通用接口。
 
+## 统一调整敌人数值
+
+只改 [enemy_stats.mcfunction](data/gosh_enemy/functions/config/enemy_stats.mcfunction) 中各行末尾的数值。文件按全局、RS-01～RS-15、五种白盒兵种分区，注释列出单位和有效范围。正式点、增援、调试面板共用这份配置。
+
+1. 首次部署时把完整的 `gosh_enemy` 放入独立测试存档。场景一的 [gosh_patrol.js](../../kubejs/server_scripts/gosh_patrol.js) 和 [gosh_rs06.js](../../kubejs/server_scripts/gosh_rs06.js) 也要一并更新到实例的 `kubejs/server_scripts/`，旧脚本仍按固定距离索敌。
+2. 修改存档实际加载的配置文件并保存。如果编辑的是仓库源码，先把文件同步到测试副本的相同位置。保留原有的 `d`、`b` 后缀和命令路径。
+3. 执行 `/reload`，完成后用 `/function gosh_enemy:api/stats` 查看当前生效的全局设置、各角色最终数值和加载错误。该命令不刷怪，也不需要准备协议参数。
+
+例如，将烟哨的 `hp` 行末尾改成 `12d`，将全局 `hp_multiplier` 改成 `1.5d`，新生成的烟哨就有 18 点生命。只想调整烟哨时，保持全局倍率为 `1.0d`。
+
+| 配置项 | 生效规则 |
+|---|---|
+| `hp`、`speed` | 分别乘以 `hp_multiplier`、`speed_multiplier`，生命保留三位小数，移速保留五位。倍率和全局追踪距离保留两位。锁速岗位仍遵守岗位规则 |
+| `ammo`、`chamber` | 分别设置弹匣计数和膛内子弹。空枪需同时设置为 `0`、`0b`。数据包不读取枪械内容包容量，请按实际枪型填写 |
+| `follow`、`route_follow` | 非零 `follow` 对该身份的所有来源优先。为零时，RS-05 巡逻点与带 `watch_z` 的 RS-06 正式点优先取各自的 `route_follow`。其余普通点和增援分别继承 `follow_normal`、`follow_reinforce` |
+| `sight`、`patrol_sight` | 仅改变已有的[哨兵视野](#哨兵视野)机制，不给其他兵种新增侦测逻辑。已生成的哨兵在下一次视野判定时使用新值 |
+| `cap_normal`、`cap_alarm` | 分别限制普通人数和含增援总人数，均计入预留。下次刷新判定生效，不移除已有成员 |
+
+**重载不会给在场敌人回血、补弹或改写其移速与追踪属性。** 调试面板和 `api/tune/*` 临时调整最终值，不重复乘倍率。重载或重新启用时清除临时值，旧存档中的调参也会被文件设置替换。需要保留的旧调整请先写入文件。
+
+加载时整份配置一起生效。缺项、类型或数值错误、倍率换算后越界、人数上限与已有占用或预留冲突时，沿用上一次有效配置。首次加载失败且没有可用记录时保持待机。查看 `api/stats` 或 `api/status` 中的错误，修正后重新执行 `/reload`。若整个配置函数无法解析，请在游戏日志中查看具体行。包内私有存储 `gosh_enemy:config` 的 `active` 保存最近有效值，`issue` 保存当前错误。
+
 ## 安装和身份
 
 场景一巡逻需要在实例中安装 [KubeJS 服务端脚本](../../kubejs/README.md)。仅复制数据包可以分配点位和警戒标签，但不会沿脚本路线移动。
@@ -16,15 +38,15 @@
 
 先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。白盒的 `smg / heavy / lt / boss` 均复用已验证的 `gosh_raider_sentry` 模板（本地模板穿戴皮革头盔与胸甲，实测 TTK 时需留意护甲减伤）并在生成后改写装备与属性。保留本地伤害脚本。
 
-| test_role | 模板 | HP / 移速 | 主手 / 初始计数 | 普通掉落 |
-|---|---|---|---|---|
-| sentry | gosh_raider_sentry | 9 / 0.25 | glock_17 / 17 | 9mm |
-| smg | gosh_raider_sentry（复用已验证模板） | 9 / 0.27 | hk_mp5a5 / 30 | 9mm |
-| heavy | gosh_raider_sentry（复用已验证模板） | 20 / 0.21 | m870 / 5 | 12g |
-| lt | gosh_raider_sentry（复用已验证模板） | 14 / 0.26 | ak47 / 30 | 762x39 |
-| boss | gosh_raider_sentry（复用已验证模板） | 40 / 0.25 | rhino357 / 6 | 空表，357mag 不在三种整备掉落内 |
+| test_role | 主手 | 普通掉落 |
+|---|---|---|
+| sentry | glock_17 | 9mm |
+| smg | hk_mp5a5 | 9mm |
+| heavy | m870 | 12g |
+| lt | ak47 | 762x39 |
+| boss | rhino357 | 空表，357mag 不在三种整备掉落内 |
 
-普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色 [RS-01 至 RS-15](../../docs/08-第一章敌人大全.md) 按编号读取包内注册表 `gosh_enemy:internal/identity/catalog`，只读 `tuning.actor_overrides` 覆盖数值。08 指定的 m9a4 / m870 计数为 15 / 6，与本地默认内容表 17 / 5 有差异，正式接入时需复核。白盒按本地内容表。
+普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色基线见[第一章敌人大全](../../docs/08-第一章敌人大全.md)。包内注册表 `gosh_enemy:internal/identity/catalog` 保留身份、枪型、配件和掉落，数值由[统一配置](#统一调整敌人数值)提供。M9A4 和 M870 的正式初始计数与本地默认内容表有差异，正式接入时需复核。
 
 `gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。未登记的模板返回 `missing_template`，编号错误返回 `invalid_actor`。确认实例已安装相应的正式模板并重启后再登记：仅 RS-01 用 `/function gosh_enemy:api/test/register_rs01`，RS-01～RS-05 用 `/function gosh_enemy:api/test/register_rs01_05`，RS-06～RS-15 用 `/function gosh_enemy:api/test/register_rs06_15`，全部 15 套已装齐时可用 `/function gosh_enemy:api/test/register_actors`。登记不能代替安装；模组实际缺模板时，刷怪可能返回 `init_failed`。
 
@@ -34,13 +56,13 @@
 
 面板可选 RS-01～RS-15。也可通过 `api/rs01function`～`api/rs15function` 打开指定角色的测试面板。以下举前五个入口为例，完整角色配置见[第一章敌人大全](../../docs/08-第一章敌人大全.md)。
 
-| 入口 | 角色 | 模板 | 默认站位 | 数值 / 主手 |
+| 入口 | 角色 | 模板 | 默认站位 | 主手 |
 | :--- | :--- | :--- | :--- | :--- |
-| `/function gosh_enemy:api/rs01function` | RS-01 烟哨 | `rs_01_smoke` | `guard` | 9 HP / `tacz:m9a4` 15 发 |
-| `/function gosh_enemy:api/rs02function` | RS-02 酒鬼 | `rs_02_rye` | `guard` | 9 HP / `tacz:m870` 6 发 |
-| `/function gosh_enemy:api/rs03function` | RS-03 巡逻仔 | `rs_03_coyote` | `roam` | 9 HP / `tacz:hk_mp5a5` 30 发 |
-| `/function gosh_enemy:api/rs04function` | RS-04 双管 | `rs_04_double` | `hold` | 14 HP / `tacz:m870` 6 发 |
-| `/function gosh_enemy:api/rs05function` | RS-05 无线电手 | `rs_05_static` | `hold` | 10 HP / `tacz:m9a4` 15 发 |
+| `/function gosh_enemy:api/rs01function` | RS-01 烟哨 | `rs_01_smoke` | `guard` | `tacz:m9a4` |
+| `/function gosh_enemy:api/rs02function` | RS-02 酒鬼 | `rs_02_rye` | `guard` | `tacz:m870` |
+| `/function gosh_enemy:api/rs03function` | RS-03 巡逻仔 | `rs_03_coyote` | `roam` | `tacz:hk_mp5a5` |
+| `/function gosh_enemy:api/rs04function` | RS-04 双管 | `rs_04_double` | `hold` | `tacz:m870` |
+| `/function gosh_enemy:api/rs05function` | RS-05 无线电手 | `rs_05_static` | `hold` | `tacz:m9a4` |
 
 这些入口默认使用 `test_a/main/p1`，待应用的增援三槽均为当前角色，可在面板中改选站位。角色选择、生成和剧情行为分别验收，特殊行为的接入见[敌人模块设计](../../docs/09-敌人模块设计.md)。
 
@@ -72,7 +94,7 @@ RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets
 - `guard` 默认站定，受伤或本区响应后恢复移速。`hold` 始终锁速，仍可能被推开。`roam` 正常移动，超过栓绳距离拉回触发中心。增援初始朝向附近玩家，游走援兵另获一步水平引导，寻路交给模组。
 - 归属每次按脚下坐标和维度重算。每 5 tick 检查一次进球边沿，距离按 1/32 格计算。跨区重叠返回 `ambiguous_zone`。选区与显式生成不会改变玩家归属。
 - 默认 `test_a/main`、`test_b/main` 中心为 (180,0,0)、(280,0,0)，各有 p1、p2 和双入口。**Y 是脚底高度**。请先手搭平台或按实际高度重录，生成前加载目标区块。
-- 白盒的进球触发、录点、调参、单点和整区生成只作用于 A/B。正式关卡不走这条路径。
+- 白盒的进球触发、录点、单点和整区生成只作用于 A/B。临时调参按身份或全局生效，正式关卡共用这些数值。
 
 在测试场景可用「重置轮次 → 确认重置」让所选场景清场并回到第 1 轮，录好的配置不变。面板归回第 1 轮后，调用 `begin_round` 须带查询返回的负 `clear_epoch`；当前它不会比较非负清场代号，不能把普通清场后的旧请求过滤交给它。
 
@@ -82,11 +104,11 @@ RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets
 
 [Spawn 点位配置](../gosh_spawn/README.md#配置点位)传入 `patrol` 时，Enemy 为成员添加 `gosh.en.patrol` 和路线标签。下表是主动发现半径，不控制生成距离或枪械射程。
 
-| 成员 | 半径 | 特殊规则 |
-|---|---:|---|
-| 普通巡逻点 | 8 格 | 包括带路线的 RS-01 |
-| RS-05 无线电手 | 32 格 | 屋顶东西两人各走一条路线 |
-| RS-06 广告牌哨兵 | 64 格 | 玩家首次越过 `watch_z` 才允许主动发现，退回公路不会重置该哨兵的过线记录 |
+| 成员 | 半径配置 | 特殊规则 |
+|---|---|---|
+| 普通巡逻点 | `global.patrol_sight` | 包括带路线的 RS-01 |
+| RS-05 无线电手 | `actors.RS-05.sight` | 屋顶东西两人各走一条路线 |
+| RS-06 广告牌哨兵 | `actors.RS-06.sight` | 玩家首次越过 `watch_z` 才允许主动发现，退回公路不会重置该哨兵的过线记录 |
 
 RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替换。掉落表使用 [30-06 弹药](data/gosh_enemy/loot_tables/ammo/30_06.json)。过线限制只管主动发现，受击反击和片区警戒可提前放行。发现玩家本身还不会触发全区警报。
 
@@ -96,12 +118,13 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 
 带路线的点位在读取调参值后会用上表半径覆盖，`api/tune/sight` 不能改动这些路线。以下参数用于没有巡逻路线的正式烟哨和门岗。
 
-`api/tune/sight` 只管正式普通点中已明确的烟哨 RS-01 和门岗 RS-10。默认 8 格，允许整数 1～128。省略 `actor_id` 调两类哨兵的共同默认值。单独指定角色则优先应用该角色的覆盖值。省略 `distance` 查询，传 `reset:1b` 复位。设置保存在 `tuning.sight` 和 `tuning.actor_overrides`，对现存哨兵下一 tick 生效。
+`api/tune/sight` 只管正式普通点中没有巡逻路线的烟哨 RS-01 和门岗 RS-10。允许整数 1～128。省略 `actor_id` 调两类哨兵的共同默认值。单独指定角色则优先应用该角色的覆盖值。省略 `distance` 查询，传 `reset:1b` 恢复对应文件值。角色的文件值为 0 时继承当前共同默认值。临时设置保存在 `tuning.sight` 和 `tuning.actor_overrides`，对现存哨兵下一 tick 生效。
 
 ```mcfunction
 /data modify storage gosh_protocol:call packet set value {actor_id:"RS-01",distance:10}
 /function gosh_enemy:api/tune/sight
 /data get storage gosh_protocol:call result
+/data remove storage gosh_protocol:call result
 ```
 
 视线从眼睛向目标每 1/4 格检查一次，[可穿过的方块](data/gosh_enemy/tags/blocks/sight_clear.json)按整格判定。遮挡或离开范围时关闭该哨兵的自主 AI，近期受击反击和片区响应分别放行。受击者判定沿用原版 `on attacker`，攻击执行仍由模组处理，未改追踪或武器射程。未分配哨兵或巡逻逻辑的其他兵种和 Boss 沿用模组行为。正式枪声识别待警报包接入。
@@ -143,6 +166,8 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 | point/corner → point/bounds / point/center | scene、zone，配合 `/execute positioned X Y Z run function …`。第二角默认替换，可 append:1b。中心可带 trigger_radius、leash_radius（默认 28、24） |
 | point/record / point/entrance | scene、zone、id。普通点另填身份，可带 post、required:1b、special_drop（已存在的战利品表 ID，覆盖默认表） |
 | point/clear / point/wave | scene、zone。清点 kind 可取 points、entrances、all（默认）。编组如 `wave:[{test_role:"smg",post:"roam"},{test_role:"smg",post:"roam"},{test_role:"heavy",post:"guard"}]`，1 至 3 槽，优先于场景默认编组 |
+| stats | 玩家无参执行，直接在聊天栏显示[当前数值](#统一调整敌人数值)，不读写协议槽 |
+| route_sight | 供巡逻脚本无参同步查询。只在公共 `packet` 和 `result` 均空闲时调用。启用时返回 `result.patrol`、`result.radio`、`result.billboard`，读完立即清理 `result`。通道繁忙时脚本沿用缓存，初次读取前使用原版路线距离 |
 | tune/caps / tune/follow / tune/role | 分别传 `{cap_normal:12,cap_alarm:15}`、`{follow_normal:28d,follow_reinforce:64d}`、`{test_role:"lt",hp:14d,speed:0.26d}` 或 `{actor_id:"RS-07",hp:15d}` |
 | test/load_full_preset / test/load_stress_preset | 无参，替换 A 配置，保留轮次与锁。已有占用或本轮已用点时拒绝，先到区外开下一轮。B 不变 |
 | test/enable_all_points | 无参，启用 A 场景 `p1~p12` 的完整测试点位，实际复用满编预设。会覆盖 A 的现有测试点位，已有占用或本轮已用点时拒绝 |
@@ -154,7 +179,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 | `test/register_rs06_15` | 无参，确认实例已安装 RS-06～RS-15 的模板并重启后，分批登记这十套模板 |
 | `test/register_actors` | 无参，确认实例已装齐全部 15 套正式模板并重启后，登记至 `installed_templates` |
 
-上下文为 `{scene:"test_a",round:1,clear_epoch:0}`，仅单区可省略 zone。代号缺省为 0，延时请求必须保留原值。清场保留普通点消耗和整关派兵记录。普通占用加预留不得超过 12，全部占用加预留不得超过 15。超额调参或录点返回 `cap_conflict`。暂缓点仅在重新进入或显式重试时处理。增援零余量消耗配额，部分成功不补发，缺入口、缺模板或初始化全失败不扣配额。
+上下文为 `{scene:"test_a",round:1,clear_epoch:0}`，仅单区可省略 zone。代号缺省为 0，延时请求必须保留原值。清场保留普通点消耗和整关派兵记录。普通占用加预留不得超过 `cap_normal`，全部占用加预留不得超过 `cap_alarm`。超额调参或录点返回 `cap_conflict`。暂缓点仅在重新进入或显式重试时处理。增援零余量消耗配额，部分成功不补发，缺入口、缺模板或初始化全失败不扣配额。
 
 ## 验收与订阅
 

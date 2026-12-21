@@ -4,6 +4,8 @@ const rs06Area = '@e[type=tacznpcs:npc,x=0,y=-4,z=-385,dx=22,dy=29,dz=22,limit=1
 const rs06Real = rs06Area + 'gosh.en.spider,tag=gosh.en.owned]'
 let rs06Track = null
 let rs06Sleep = 0
+// Keep the previous radius while the shared call channel is in use.
+let rs06Radius = 64
 
 // TacZ uses NearestAttackableTargetGoal<LivingEntity>, whose vertical search
 // expands the mob box only by 4. Keep the actual aiming/firing in TacZ.
@@ -15,9 +17,17 @@ function rs06Acquire(server, who, clearOnly) {
   })
   if (!guard) return 'missing'
   var best = null
-  var limit = 64 * 64
   var reason = 'out-of-range'
   if (!clearOnly) {
+    if (server.runCommandSilent('execute unless data storage gosh_protocol:call packet unless data storage gosh_protocol:call result run function gosh_enemy:api/route_sight') > 0) {
+      try {
+        var radius = server.runCommandSilent('data get storage gosh_protocol:call result.billboard')
+        if (radius > 0) rs06Radius = radius
+      } finally {
+        server.runCommandSilent('data remove storage gosh_protocol:call result')
+      }
+    }
+    var limit = rs06Radius * rs06Radius
     level.getPlayers().forEach(function(player) {
       if (!player.isAlive() || player.isCreative() || player.isSpectator()) return
       var d = guard.distanceToSqr(player)

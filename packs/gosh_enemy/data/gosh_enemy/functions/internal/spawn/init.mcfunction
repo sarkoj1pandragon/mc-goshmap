@@ -30,9 +30,11 @@ attribute @s minecraft:generic.max_health base set 20
 attribute @s minecraft:generic.follow_range base set 28
 attribute @s minecraft:generic.movement_speed base set 0
 data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_normal
-execute if data storage gosh_enemy:work unit.patrol if data storage gosh_enemy:work unit{actor_id:"RS-05"} run data modify storage gosh_enemy:work follow set value 32d
-execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit{actor_id:"RS-06"} if data storage gosh_enemy:work unit.watch_z run data modify storage gosh_enemy:work follow set value 64d
+execute if data storage gosh_enemy:work unit.patrol if data storage gosh_enemy:work unit{actor_id:"RS-05"} unless data storage gosh_enemy:work spec{route_follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.route_follow
+execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit{actor_id:"RS-06"} if data storage gosh_enemy:work unit.watch_z unless data storage gosh_enemy:work spec{route_follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.route_follow
 execute if data storage gosh_enemy:work member{source:"wave"} run data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_reinforce
+# 角色追踪距离为 0 时沿用对应来源的全局设置。
+execute unless data storage gosh_enemy:work spec{follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.follow
 data modify entity @s Attributes[{Name:"minecraft:generic.max_health"}].Base set from storage gosh_enemy:work spec.hp
 data modify entity @s Attributes[{Name:"minecraft:generic.follow_range"}].Base set from storage gosh_enemy:work follow
 execute store result entity @s Health float 0.001 run scoreboard players get #hp gosh.en.tmp

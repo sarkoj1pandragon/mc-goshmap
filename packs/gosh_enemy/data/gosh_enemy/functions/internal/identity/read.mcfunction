@@ -49,6 +49,8 @@ execute if data storage gosh_enemy:work unit{actor_id:"RS-15"} run data modify s
 execute unless data storage gosh_enemy:work spec run data modify storage gosh_enemy:work fail set value "invalid_role"
 execute unless data storage gosh_enemy:work spec if data storage gosh_enemy:work unit.actor_id run data modify storage gosh_enemy:work fail set value "invalid_actor"
 execute if data storage gosh_enemy:work fail run return 0
+data modify storage gosh_enemy:work spec.gun.GunCurrentAmmoCount set from storage gosh_enemy:work spec.ammo
+data modify storage gosh_enemy:work spec.gun.HasBulletInBarrel set from storage gosh_enemy:work spec.chamber
 data modify storage gosh_enemy:work spec.hp set from storage gosh_enemy:work override.hp
 data modify storage gosh_enemy:work spec.speed set from storage gosh_enemy:work override.speed
 execute store result score #hp gosh.en.tmp run data get storage gosh_enemy:work spec.hp 1000

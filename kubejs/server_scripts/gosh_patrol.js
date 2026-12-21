@@ -1,31 +1,50 @@
 // Scene 1 fixed routes. Spider remains in gosh_rs06.js (road gate and preview).
-// id, spawn feet, signed horizontal displacement, sight radius. One actor per slot.
+// id, spawn feet, signed horizontal displacement. One actor per slot.
 var goshRoutes = [
-  ["s1a_smoke_w",-27.5,0,-404.5,9,0,8],
-  ["s1a_smoke_e",26.5,0,-405.5,-7,0,8],
-  ["s1a_coyote",0.5,0,-417.5,0,-7,8],
-  ["s1a_rye",-22.5,0,-435.5,0,-9,8],
-  ["s1a_double",18.5,1,-433.5,0,-3,8],
-  ["s1a_static_w",-17.5,7,-428.5,12,0,32],
-  ["s1a_static_e",18.5,7,-428.5,-12,0,32],
-  ["s1a_yard2_w",-35.5,0,-471.5,0,-10,8],
-  ["s1a_yard2_high",32.5,6,-471.5,0,-4,8],
-  ["s1a_yard2_gate",0.5,0,-498.5,-8,0,8],
-  ["s1b_cellar",7.5,-8,-502.5,-4,0,8],
-  ["s1b_sort_floor",10.5,-11,-467.5,-9,0,8],
-  ["s1b_sort_catwalk",-12.5,-8,-474.5,0,8,8],
-  ["trade_white",12.5,-12,-443.5,-4,0,8],
-  ["trade_cuff",-11.5,-12,-443.5,4,0,8]
+  ["s1a_smoke_w",-27.5,0,-404.5,9,0],
+  ["s1a_smoke_e",26.5,0,-405.5,-7,0],
+  ["s1a_coyote",0.5,0,-417.5,0,-7],
+  ["s1a_rye",-22.5,0,-435.5,0,-9],
+  ["s1a_double",18.5,1,-433.5,0,-3],
+  ["s1a_static_w",-17.5,7,-428.5,12,0],
+  ["s1a_static_e",18.5,7,-428.5,-12,0],
+  ["s1a_yard2_w",-35.5,0,-471.5,0,-10],
+  ["s1a_yard2_high",32.5,6,-471.5,0,-4],
+  ["s1a_yard2_gate",0.5,0,-498.5,-8,0],
+  ["s1b_cellar",7.5,-8,-502.5,-4,0],
+  ["s1b_sort_floor",10.5,-11,-467.5,-9,0],
+  ["s1b_sort_catwalk",-12.5,-8,-474.5,0,8],
+  ["trade_white",12.5,-12,-443.5,-4,0],
+  ["trade_cuff",-11.5,-12,-443.5,4,0]
 ]
 var goshRouteState = {}
 var goshRouteClock = 0
 var goshRouteErrors = {}
+// Compatibility defaults for worlds with the older Enemy pack. Share a single
+// synchronous query across routes and leave other callers' packets untouched.
+var goshRouteSight = {patrol:8, radio:32, next:0}
+function goshRefreshRouteSight(server) {
+  if (goshRouteClock < goshRouteSight.next) return
+  goshRouteSight.next = goshRouteClock + 4
+  if (!(server.runCommandSilent('execute unless data storage gosh_protocol:call packet unless data storage gosh_protocol:call result run function gosh_enemy:api/route_sight') > 0)) return
+  try {
+    var patrol = server.runCommandSilent('data get storage gosh_protocol:call result.patrol')
+    var radio = server.runCommandSilent('data get storage gosh_protocol:call result.radio')
+    if (patrol > 0 && radio > 0) {
+      goshRouteSight.patrol = patrol
+      goshRouteSight.radio = radio
+    }
+  } finally {
+    server.runCommandSilent('data remove storage gosh_protocol:call result')
+  }
+}
+
 // Loop around both shelf aisles. Keep the original spawn as the last corner.
 var goshShopLoop = [[18.5,-433.5],[18.5,-436.5],[-17.5,-436.5],[-17.5,-429.5],[19.5,-429.5],[19.5,-433.5]]
 
 function goshShopSegment(i) {
   var a = goshShopLoop[i], b = goshShopLoop[(i+1)%goshShopLoop.length]
-  return ['s1a_double',a[0],1,a[1],b[0]-a[0],b[1]-a[1],8]
+  return ['s1a_double',a[0],1,a[1],b[0]-a[0],b[1]-a[1]]
 }
 
 function goshShopResume(server,who) {
@@ -76,7 +95,9 @@ function goshRouteStep(server, r, index, npc) {
   if (!st.checked || fighting !== st.fighting || (goshRouteClock+index) % 4 === 0) {
     // Enemy opens the AI gate for sight, retaliation or alert. Handle height gaps here.
     var best = null
-    var limit = r[6]*r[6]
+    goshRefreshRouteSight(server)
+    var radius = tags.contains('gosh.en.static') ? goshRouteSight.radio : goshRouteSight.patrol
+    var limit = radius * radius
     server.overworld().getPlayers().forEach(function(player) {
       if (!player.isAlive() || player.isCreative() || player.isSpectator()) return
       var dist = npc.distanceToSqr(player)

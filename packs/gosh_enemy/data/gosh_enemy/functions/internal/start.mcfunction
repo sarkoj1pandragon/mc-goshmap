@@ -15,21 +15,6 @@ scoreboard players set #scale gosh.en.tmp 32
 execute unless data storage gosh_enemy:state dimension run data modify storage gosh_enemy:state dimension set value "minecraft:overworld"
 execute unless data storage gosh_enemy:state last_id run data modify storage gosh_enemy:state last_id set value 0
 execute unless data storage gosh_enemy:state installed_templates run data modify storage gosh_enemy:state installed_templates set value ["gosh_raider_sentry","gosh_raider_smg","gosh_raider_heavy","gosh_raider_lt","gosh_raider_suit_boss"]
-execute unless data storage gosh_enemy:state tuning.cap_normal run data modify storage gosh_enemy:state tuning.cap_normal set value 12
-execute unless data storage gosh_enemy:state tuning.cap_alarm run data modify storage gosh_enemy:state tuning.cap_alarm set value 15
-execute unless data storage gosh_enemy:state tuning.follow_normal run data modify storage gosh_enemy:state tuning.follow_normal set value 28d
-execute unless data storage gosh_enemy:state tuning.follow_reinforce run data modify storage gosh_enemy:state tuning.follow_reinforce set value 64d
-execute unless data storage gosh_enemy:state tuning.actor_overrides run data modify storage gosh_enemy:state tuning.actor_overrides set value {}
-execute unless data storage gosh_enemy:state tuning.test_roles.sentry.hp run data modify storage gosh_enemy:state tuning.test_roles.sentry.hp set value 9d
-execute unless data storage gosh_enemy:state tuning.test_roles.sentry.speed run data modify storage gosh_enemy:state tuning.test_roles.sentry.speed set value 0.25d
-execute unless data storage gosh_enemy:state tuning.test_roles.smg.hp run data modify storage gosh_enemy:state tuning.test_roles.smg.hp set value 9d
-execute unless data storage gosh_enemy:state tuning.test_roles.smg.speed run data modify storage gosh_enemy:state tuning.test_roles.smg.speed set value 0.27d
-execute unless data storage gosh_enemy:state tuning.test_roles.heavy.hp run data modify storage gosh_enemy:state tuning.test_roles.heavy.hp set value 20d
-execute unless data storage gosh_enemy:state tuning.test_roles.heavy.speed run data modify storage gosh_enemy:state tuning.test_roles.heavy.speed set value 0.21d
-execute unless data storage gosh_enemy:state tuning.test_roles.lt.hp run data modify storage gosh_enemy:state tuning.test_roles.lt.hp set value 14d
-execute unless data storage gosh_enemy:state tuning.test_roles.lt.speed run data modify storage gosh_enemy:state tuning.test_roles.lt.speed set value 0.26d
-execute unless data storage gosh_enemy:state tuning.test_roles.boss.hp run data modify storage gosh_enemy:state tuning.test_roles.boss.hp set value 40d
-execute unless data storage gosh_enemy:state tuning.test_roles.boss.speed run data modify storage gosh_enemy:state tuning.test_roles.boss.speed set value 0.25d
 execute unless data storage gosh_enemy:state scenes.test_a.code run data modify storage gosh_enemy:state scenes.test_a.code set value 1
 execute unless data storage gosh_enemy:state scenes.test_a.active_round run data modify storage gosh_enemy:state scenes.test_a.active_round set value 1
 execute unless data storage gosh_enemy:state scenes.test_a.clear_epoch run data modify storage gosh_enemy:state scenes.test_a.clear_epoch set value 0
@@ -85,7 +70,7 @@ execute if data storage gosh_enemy:state scenes.test_b.zones.lower unless data s
 # 代号 3 是唯一由外部调度的现场。旧存档只迁移进度，不再启动旧触发器。
 execute unless data storage gosh_enemy:state field if data storage gosh_enemy:state scenes.s1.active_round run function gosh_enemy:internal/field/migrate
 execute unless data storage gosh_enemy:state field run data modify storage gosh_enemy:state field set value {code:3,active_round:0,clear_epoch:0,stopped:1b,context:{zone_epoch:5},members:[],consumed:[],must:0,reinforced_round:-1}
+function gosh_enemy:internal/config/load
+execute unless data storage gosh_enemy:config active run return 0
 function gosh_enemy:internal/identity/catalog
-data modify storage gosh_enemy:runtime defaults.sight set value 8
-execute unless data storage gosh_enemy:state tuning.sight run data modify storage gosh_enemy:state tuning.sight set from storage gosh_enemy:runtime defaults.sight
 data modify storage gosh_enemy:runtime info.state set value "active"
