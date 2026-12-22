@@ -1,5 +1,6 @@
 execute unless data storage gosh_chapter:runtime {info:{state:"active"}} run return 0
 execute unless data storage gosh_chapter:state {enabled:1b} run return 0
+execute if score #cleanup_wait gosh.ch.tmp matches 1.. run function gosh_chapter:internal/jump/post_cleanup
 scoreboard players add #scan gosh.ch.tmp 1
 execute if score #scan gosh.ch.tmp matches 5.. run scoreboard players set #scan gosh.ch.tmp 0
 execute as @a[limit=1] at @s run function gosh_chapter:internal/transition/resume
