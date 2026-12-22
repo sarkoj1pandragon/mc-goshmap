@@ -227,14 +227,14 @@ flowchart LR
 
 **图 3 · 第一章关卡调用与规划**
 
-[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。手动重开已有代码，阵亡回档仍待接入。
+[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)与手动重开已有代码，阵亡回档仍待接入。
 
 ```mermaid
 flowchart TB
     HUB["已实现 · 起始小屋<br/>gosh_hub · 1.3"]
     SH["已实现 · 安全屋<br/>gosh_safehouse · 2.3"]
     LO["已实现 · 整备系统<br/>gosh_loadout · 1.2"]
-    CH["未检验 · 章节与切关<br/>gosh_chapter · 0.2"]
+    CH["未检验 · 章节、切关与真实跳关<br/>gosh_chapter · 0.2"]
     SP["未检验 · 片区和点位<br/>gosh_spawn · 0.1"]
     CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
     IT["未实现 · 机关与任务物品<br/>gosh_interact"]
@@ -294,7 +294,7 @@ flowchart TB
 
 #### 章节状态机
 
-`chapter_stage` 取 `0 / 10 / 15 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口查询或请求推进。按[章节调试设计](11-章节模块设计与实施方案.md#调试面板历史与回退)，跳关只改变模拟阶段和必要任务事实，不自动传送、发放实物或重置正式点位。现场传送另设按钮，须先核验落点。下表列出设计目标。`gosh_chapter:api/goto_XX` 目前为预留接口，不能用于实际跳关。
+`chapter_stage` 取 `0 / 10 / 15 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口查询或请求推进。按[章节调试设计](11-章节模块设计与实施方案.md#调试面板历史与回退)，模拟跳关只改变模拟阶段和必要任务事实，不自动传送、发放实物或重置正式点位。现场传送另设按钮，须先核验落点。实地测试请使用[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)。下表列出模拟设计目标。`gosh_chapter:api/goto_XX` 目前为预留接口，不能用于实际跳关。
 
 | `chapter_stage` | 对应节点 | 调试指令约定 |
 | :--- | :--- | :--- |

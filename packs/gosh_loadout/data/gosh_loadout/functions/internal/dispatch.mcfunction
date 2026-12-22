@@ -10,6 +10,6 @@ execute if score #option gosh.lo.tmp matches 7 run function gosh_loadout:interna
 execute if score #action gosh.lo.tmp matches 31 run function gosh_loadout:internal/preset/stealth
 execute if score #action gosh.lo.tmp matches 32 run function gosh_loadout:internal/preset/cqb
 execute if score #action gosh.lo.tmp matches 33 run function gosh_loadout:internal/preset/assault
-execute if score #action gosh.lo.tmp matches 40 run function gosh_loadout:internal/ammo/resupply_only
+execute if score #action gosh.lo.tmp matches 40 unless data storage gosh_loadout:runtime field_equip run function gosh_loadout:internal/ammo/resupply_only
 function gosh_loadout:internal/settle/cleanup
 function gosh_loadout:internal/panel

@@ -60,6 +60,8 @@
 
 ### 章节与检查点约定
 
+[章节真实跳关](../gosh_chapter/README.md#真实跳关与调试面板)进入货仓整备区时，只有阶段查询同时返回 `stage:30` 和 `can_equip:1b` 才放行打开面板和换装操作。每次点击重新检查权限。此时难度仍锁定，隐藏并拒绝手动补足备弹。换枪与预设沿用现有背包结算规则。
+
 - 同步参数和结果使用 `gosh_protocol:call` 的 `packet` 与 `result`。调用前清旧结果，接收方复制参数后清槽，读取结果后由调用方清理两个字段。不要让倒计时占用通道。
 - 本包在安全屋侧挂载了 5 条已生效函数标签：`#gosh_safehouse:loadout_open`（`api/open`）、`#gosh_safehouse:loadout_resupply`（`api/resupply`）、`#gosh_safehouse:loadout_check_ready`（`api/check_ready`）、`#gosh_safehouse:loadout_provide_rack`（`api/provide_rack`）与 `#gosh_safehouse:loadout_close_session`（`api/close_session`）；自身提供 `#gosh_loadout:on_state_change`（供安全屋刷新展示）。
 - 章节包（仓库内未检验草稿）挂载 `#gosh_loadout:query_stage` 与 `#gosh_safehouse:chapter_query_stage`。返回 `{ok:0b,reason:"not_started"}` 时按阶段 0 放行，返回 `{ok:1b,stage:0}` 时也放行；章节激活但无有效阶段回执时禁止整备。

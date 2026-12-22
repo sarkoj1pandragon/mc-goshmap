@@ -1,0 +1,2 @@
+execute if data storage gosh_protocol:call result{ok:1b} run tellraw @s [{"text":"[章节] 已跳转至 CP-","color":"green"},{"nbt":"result.stage","storage":"gosh_protocol:call"},{"text":"  [面板]","color":"aqua","clickEvent":{"action":"run_command","value":"/function gosh_chapter:api/panel"}}]
+execute unless data storage gosh_protocol:call result{ok:1b} run tellraw @s [{"text":"[章节] 跳转失败 ","color":"red"},{"nbt":"result","storage":"gosh_protocol:call"}]

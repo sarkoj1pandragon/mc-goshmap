@@ -1,6 +1,6 @@
 # GOSH 地图工程
 
-《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。[功能包源码](packs/)包含六个正式包，另有 Chapter 和 Spawn 两个**未检验**的联调包。起始小屋、204 室、加油站和货仓已迁入地图。章节出车和片区刷敌已有代码，完整流程仍待验收。检查点、机关、警报和无线电尚未实现。
+《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。[功能包源码](packs/)包含六个正式包，另有 Chapter 和 Spawn 两个**未检验**的联调包。起始小屋、204 室、加油站和货仓已迁入地图。章节出车、[真实跳关面板](packs/gosh_chapter/README.md#真实跳关与调试面板)和片区刷敌已有代码，完整流程仍待验收。检查点、机关、警报和无线电尚未实现。
 
 ## 文档写作与维护规范
 
@@ -34,7 +34,7 @@
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.2 | 双槽整备、备弹调试和背包结算 | Core | Chapter、Safehouse |
 | [gosh_enemy](packs/gosh_enemy/README.md) · 1.2 | 白盒录点、NPC 生成、视野与战斗参数、增援和角色事件 | Core | Chapter、Alarm、Radio |
 | [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 手动启用与双实例隔离测试 | Core | Radio |
-| [gosh_chapter](packs/gosh_chapter/README.md) · 0.2 **未检验** | 开章、出车、阶段管理、片区授权和任务重开 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
+| [gosh_chapter](packs/gosh_chapter/README.md) · 0.2 **未检验** | 开章、出车、阶段管理、真实跳关、片区授权和任务重开 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
 | [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 管理片区、点位和触发条件，调用 Enemy 生成敌人 | Core、Enemy | Chapter |
 
 依赖列对应数据包登记信息。Spawn 可单独配合 Core 和 Enemy 做预检，正式出兵还需要 Chapter 授权。未实现模块列在可选依赖中时仅表示预留接口。
