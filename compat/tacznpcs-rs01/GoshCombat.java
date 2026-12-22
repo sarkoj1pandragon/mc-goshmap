@@ -1,5 +1,6 @@
 package mod.cdv.tnpc.entity;
 
+import com.tacz.guns.api.entity.ReloadState;
 import com.tacz.guns.api.entity.ShootResult;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
 import com.tacz.guns.entity.EntityKineticBullet;
@@ -39,8 +40,31 @@ public final class GoshCombat {
         return count > 0 ? count : npc.getStateBurst();
     }
 
-    // Only the successful end-of-burst transition is adjusted. Reload recovery and
-    // melee delays use the original method. LOADED itself costs a preparation tick.
+    public static void afterReload(FireAtNearestTargetGoal<?> goal, AutoGunOperator npc) {
+        int delay = managed(npc) ? score(npc, "gosh.en.post", -1) : -1;
+        if (delay < 0) {
+            goal.attackDelay();
+            return;
+        }
+        // The native goal enters LOADED during TaCZ's finishing animation.
+        // Start counting only once the server has completed the reload.
+        if (npc.tacz$data.reloadStateType != ReloadState.StateType.NOT_RELOADING) {
+            goal.gunState = FireAtNearestTargetGoal.GunState.RELOADING;
+            return;
+        }
+        if (delay <= 1) {
+            goal.attackDelay = 0;
+            goal.attackBurst = burst(npc);
+            goal.gunState = FireAtNearestTargetGoal.GunState.READY_TO_ATTACK;
+            var target = npc.m_5448_();
+            if (target != null) npc.aim(npc.m_20280_(target) > 10.0);
+        } else {
+            // LOADED prepares aim and burst one tick before the next shot attempt.
+            goal.attackDelay = delay - 1;
+        }
+    }
+
+    // The successful end-of-burst transition has its own delay.
     public static void afterBurst(FireAtNearestTargetGoal<?> goal, AutoGunOperator npc) {
         if (!managed(npc)) return;
         int delay = score(npc, "gosh.en.delay", 0);

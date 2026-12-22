@@ -7,6 +7,7 @@ scoreboard objectives add gosh.en.dmg dummy
 scoreboard objectives add gosh.en.shot dummy
 scoreboard objectives add gosh.en.burst dummy
 scoreboard objectives add gosh.en.delay dummy
+scoreboard objectives add gosh.en.post dummy
 scoreboard objectives add gosh.en.aim dummy
 scoreboard objectives add gosh.en.reload dummy
 scoreboard objectives add gosh.en.pace dummy

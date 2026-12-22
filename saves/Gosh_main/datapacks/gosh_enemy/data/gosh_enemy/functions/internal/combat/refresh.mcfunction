@@ -25,6 +25,9 @@ execute if score @s gosh.en.kind matches 20 run data modify storage gosh_enemy:c
 scoreboard players reset @s gosh.en.wait
 scoreboard players set @s gosh.en.react 0
 execute if data storage gosh_enemy:config weapon.reaction_ticks store result score @s gosh.en.react run data get storage gosh_enemy:config weapon.reaction_ticks
+# 旧快照未提供换弹后等待时沿用原版随机延迟，避免残留旧分数。
+scoreboard players set @s gosh.en.post -1
+execute if data storage gosh_enemy:config weapon.post_reload_delay store result score @s gosh.en.post run data get storage gosh_enemy:config weapon.post_reload_delay 1
 # 第一阶段留下的有效快照尚无枪械字段，保留模组默认值。
 execute unless data storage gosh_enemy:config weapon.combat run return 0
 execute store result score @s gosh.en.dmg run data get storage gosh_enemy:config weapon.combat.damage

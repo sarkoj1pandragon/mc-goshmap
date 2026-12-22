@@ -157,7 +157,16 @@ class BuildRs01 {
                                 hooks++;
                                 return;
                             }
-                            if (owner.equals(FIRE) && call.equals("attackDelay")) delays++;
+                            // The first delay belongs to RELOADING -> LOADED, not a burst.
+                            if (owner.equals(FIRE) && call.equals("attackDelay") && type.equals("()V")) {
+                                if (++delays == 1) {
+                                    mob();
+                                    mv.visitMethodInsn(INVOKESTATIC, COMBAT, "afterReload",
+                                            "(L" + FIRE + ";L" + NPC + ";)V", false);
+                                    hooks++;
+                                    return;
+                                }
+                            }
                             super.visitMethodInsn(op, owner, call, type, itf);
                         }
 
@@ -198,10 +207,14 @@ class BuildRs01 {
                     @Override
                     public void visitCode() {
                         super.visitCode();
-                        Label vanilla = new Label(), stay = new Label();
-                        // spawn/init tags RS-01 at test and field points. entity/unlock removes guard.
+                        Label vanilla = new Label(), stay = new Label(), stationary = new Label();
+                        // Scripted patrols cannot finish a reload/bolt avoidance path while movement is locked.
                         hasTag("gosh.en.smoke");
+                        visitJumpInsn(IFNE, stationary);
+                        hasTag("gosh.en.patrol");
                         visitJumpInsn(IFEQ, vanilla);
+                        visitLabel(stationary);
+                        visitFrame(F_SAME, 0, null, 0, null);
                         hasTag("gosh.en.guard");
                         visitJumpInsn(IFNE, stay);
                         hasTag("gosh.en.hold");
@@ -218,7 +231,7 @@ class BuildRs01 {
         };
         reader.accept(visitor, 0);
         if (visitor.changes != (reader.getClassName().equals(NPC) ? 3 : 1)
-                || visitor.hooks != (reader.getClassName().equals(GOAL) ? 0 : 3)) {
+                || visitor.hooks != (reader.getClassName().equals(GOAL) ? 0 : reader.getClassName().equals(FIRE) ? 4 : 3)) {
             throw new IllegalStateException("Unexpected hook count in " + reader.getClassName());
         }
         return writer.toByteArray();
