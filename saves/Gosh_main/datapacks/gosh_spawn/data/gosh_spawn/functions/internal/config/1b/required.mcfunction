@@ -1,0 +1,2 @@
+execute unless data storage gosh_spawn:runtime zones."1b".points[{id:"trade_white",actor_id:"RS-07",required:1b}] run data modify storage gosh_spawn:work out set value {ok:0b,reason:"missing_required",point_id:"trade_white"}
+execute unless data storage gosh_spawn:runtime zones."1b".points[{id:"trade_cuff",actor_id:"RS-08",required:1b}] run data modify storage gosh_spawn:work out set value {ok:0b,reason:"missing_required",point_id:"trade_cuff"}

@@ -1,4 +1,4 @@
-# gosh_loadout · 204 室整备（v1.1）
+# gosh_loadout · 204 室整备（v1.2）
 
 适用于 Minecraft Java 1.20.1 单人地图，数据包格式 `pack_format: 15`，启用模式 `mode: "auto"`。运行环境为 Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。必选依赖为 [gosh_core](../gosh_core/)（`required: ["gosh_core"]`），可选依赖为 `["gosh_chapter", "gosh_safehouse"]`；将总管与本包复制到世界的 `datapacks/`，安装 [gosh_safehouse](../gosh_safehouse/README.md) 可使用 204 室的实际交互点。进入世界后执行 `/reload`。
 
@@ -55,14 +55,16 @@
 
 ### 起始小屋难度对接约定
 
-- 起始小屋 `gosh_hub` 1.2 已声明空函数标签 `data/gosh_hub/tags/functions/loadout_set_difficulty.json`（`{"values":[]}`），并在确认 `gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}]` 后写入 `packet` 并调用 `#gosh_hub:loadout_set_difficulty`（本包已自动挂载 `gosh_loadout:api/set_difficulty`）。
+- 起始小屋 `gosh_hub` 1.3 已声明空函数标签 `data/gosh_hub/tags/functions/loadout_set_difficulty.json`（`{"values":[]}`），并在确认 `gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}]` 后写入 `packet` 并调用 `#gosh_hub:loadout_set_difficulty`（本包已自动挂载 `gosh_loadout:api/set_difficulty`）。
 - 可直接传入 `{from:"gosh_hub",difficulty:"easy"|"normal"|"hard"|"peaceful"}`，或直接把 `#gosh gosh.cfg.diff` 的数值 `0..3` 写入 `packet.difficulty`。未锁定且处于阶段 0 时立即生效，锁定后返回 `{ok:0b,reason:"locked",...}`。
 
 ### 章节与检查点约定
 
+[章节真实跳关](../gosh_chapter/README.md#真实跳关与调试面板)进入货仓整备区时，只有阶段查询同时返回 `stage:30` 和 `can_equip:1b` 才放行打开面板和换装操作。每次点击重新检查权限。此时难度仍锁定，隐藏并拒绝手动补足备弹。换枪与预设沿用现有背包结算规则。
+
 - 同步参数和结果使用 `gosh_protocol:call` 的 `packet` 与 `result`。调用前清旧结果，接收方复制参数后清槽，读取结果后由调用方清理两个字段。不要让倒计时占用通道。
 - 本包在安全屋侧挂载了 5 条已生效函数标签：`#gosh_safehouse:loadout_open`（`api/open`）、`#gosh_safehouse:loadout_resupply`（`api/resupply`）、`#gosh_safehouse:loadout_check_ready`（`api/check_ready`）、`#gosh_safehouse:loadout_provide_rack`（`api/provide_rack`）与 `#gosh_safehouse:loadout_close_session`（`api/close_session`）；自身提供 `#gosh_loadout:on_state_change`（供安全屋刷新展示）。
-- 章节包订阅 `#gosh_loadout:query_stage`（预留接口）和 `#gosh_safehouse:chapter_query_stage`（预留接口），返回 `{ok:1b,stage:0}` 等整数阶段。已激活却不返回阶段时禁止整备。
+- 章节包（仓库内未检验草稿）挂载 `#gosh_loadout:query_stage` 与 `#gosh_safehouse:chapter_query_stage`。返回 `{ok:0b,reason:"not_started"}` 时按阶段 0 放行，返回 `{ok:1b,stage:0}` 时也放行；章节激活但无有效阶段回执时禁止整备。
 - 出车初检和倒计时结束时的复检使用相同规则。整备包缺失或停用时跳过。激活时只有 `{ok:1b,status:"active",ready:1b,reason:"ok"}` 表示通过。未选或实物缺失分别返回 `ready:0b` 和 `reason:"no_loadout"` 或 `"missing_in_inventory"`。无有效返回时取消出车。章节包成功切关后再锁档并调用 `gosh_safehouse:api/close_sessions`。
 - 检查点医疗、限领和关内换装仍未接入。调用补给或恢复后应检查 `result.ok`。空间不足、物品仍在合成栏或光标、回写校验失败等情况返回 `ok:0b`，不应消耗领取机会。
 
