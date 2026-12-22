@@ -22,6 +22,9 @@ execute unless score #land gosh.ch.tmp matches 1 run return 0
 execute unless data storage gosh_chapter:state run{started:1b} run function gosh_chapter:internal/jump/start
 execute unless data storage gosh_chapter:work {destination:"off"} at @s run function gosh_chapter:internal/jump/activate
 execute unless data storage gosh_chapter:work {destination:"off"} unless data storage gosh_chapter:work accepted run return 0
+# 新局在目标片区确认后才提交。正常重试保留计时和局号。
+execute if data storage gosh_chapter:work jump{fresh:1b} run function gosh_chapter:internal/jump/start
+data remove storage gosh_chapter:runtime restart
 data remove storage gosh_chapter:state run.spawn
 data remove storage gosh_chapter:state run.facts
 data remove storage gosh_chapter:state run.respawn

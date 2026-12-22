@@ -3,11 +3,11 @@
 > 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-15）
 > 配套文档：[项目宪法](01-constitution.md) · [风格清单](02-style-guide.md) · [GDD](03-gdd.md) · [行动清单](05-action-plan.md)
 >
-> **红线统计**：当前开发环境共 **23 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **19 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
+> **红线统计**：当前开发环境共 **24 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **20 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
 
 ---
 
-## 一、发布态模组清单（19 个）
+## 一、发布态模组清单（20 个）
 
 TacZ: NPCs 计时兼容版替换同名原版 JAR，不增加模组数量。原版备份须移出实例 `mods/`。
 
@@ -21,6 +21,7 @@ TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击�
 | 敌方 NPC | TacZ: NPCs（`tacznpcs`），使用[计时兼容替换版](../compat/tacznpcs-clock/README.md) | `tacznpcs-2.1.0-1.20.1.jar` | `2.1.0` | [本仓库：下载、校验、回退](../compat/tacznpcs-clock/README.md) | `tacz`、`geckolib`、`smartbrainlib` |
 | NPC 动画前置 | GeckoLib 4（`geckolib`） | `geckolib-forge-1.20.1-4.8.6.jar` | `4.8.6` | http://geckolib.com/ | 无 |
 | NPC AI 前置 | SmartBrainLib（`smartbrainlib`） | `SmartBrainLib-forge-1.20.1-1.15.jar` | `1.15` | CurseForge / Modrinth | 无 |
+| 单人任务失败界面 | GOSH Checkpoint（`gosh_checkpoint`） | [gosh_checkpoint-0.1.0.jar](../compat/gosh-checkpoint/gosh_checkpoint-0.1.0.jar) | `0.1.0` | [本地构建脚本](../compat/gosh-checkpoint/build.py) | [Chapter 死亡接口](../packs/gosh_chapter/README.md#单人任务失败界面) |
 | 击杀信息横幅（客户端+服务端） | TACZ Advanced DeathInfo (Kill Banners)（`taczcustomdeath`） | `taczcustomdeath-1.0.2c.jar` | `1.0.2c` | https://modrinth.com/mod/tacz-advanced-deathinfo | `tacz` |
 | 物品注册、事件转接与轻量客户端视觉辅助 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
 | KubeJS 前置 | Rhino（`rhino`） | `rhino-forge-2001.2.3-build.10.jar` | `2001.2.3-build.10` | CurseForge / Modrinth | 无 |

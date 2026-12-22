@@ -2,6 +2,8 @@
 data remove storage gosh_chapter:work jump
 data modify storage gosh_chapter:work jump set from storage gosh_protocol:call packet
 data remove storage gosh_protocol:call packet
+execute unless data storage gosh_chapter:work jump{mode:"debug",stage:10} unless data storage gosh_chapter:work jump{mode:"debug",stage:0} run data remove storage gosh_chapter:work jump.fresh
+execute unless data storage gosh_chapter:state run{started:1b} run data remove storage gosh_chapter:work jump.fresh
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"inactive"}
 execute unless data storage gosh_chapter:runtime info{state:"active"} run return 0
 execute unless data storage gosh_chapter:state {enabled:1b} run return 0

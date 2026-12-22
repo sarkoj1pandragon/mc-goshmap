@@ -45,7 +45,7 @@ flowchart LR
 ### 3. 回血、急救包与检查点系统
 - **脱战缓慢回血**：`gosh_checkpoint` 记录玩家的 `last_hurt_tick`；连续 **6 秒**未受伤害且当前血量低于 **50%** 时，缓慢回复至 50%（保证掩体喘息能力，但仍需依靠医疗道具回满）。
 - **战地急救包**：右键读条 2 秒使用，立即回满血量并使用原版音效提示（不新增自定义包扎音效）；安全屋配发 2 个，检查点补给箱可少量补充。
-- **阶段一只测手动重置**。由 `gosh_chapter` 发起一次关卡重置。阶段二接入阵亡回档，`gosh_checkpoint` 在阵亡时请求相同的重置流程。两种入口对同一次重置只执行一次。
+- **单人阵亡重试**。GOSH Checkpoint 模组通过[任务失败界面](../packs/gosh_chapter/README.md#单人任务失败界面)请求 Chapter 跳转。下列完整恢复流程是后续目标。
   1. 章节包确定目标场景、原轮次与恢复节点，锁定这次重置，阻止旧轮次的延时事件继续生效。
   2. 敌人包只清理该场景原轮次中属于自己的敌人。警报包结束该实例的声光，机关包恢复检查点对应的机关状态。其他场景、无关掉落物、展示实体和非战斗角色保留。
   3. 章节包为该关开启新一轮。恢复玩家位置、生命、补给及必要道具后，敌人包按恢复节点启用普通点，增援点等待警报。恢复完成后解除重置锁。
@@ -227,7 +227,7 @@ flowchart LR
 
 **图 3 · 第一章关卡调用与规划**
 
-[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)与手动重开已有代码，阵亡回档仍待接入。
+[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)与手动重开已有代码，死亡界面已接入跳关，固定配给和场景恢复仍待接入。
 
 ```mermaid
 flowchart TB
@@ -235,6 +235,7 @@ flowchart TB
     SH["已实现 · 安全屋<br/>gosh_safehouse · 2.3"]
     LO["已实现 · 整备系统<br/>gosh_loadout · 1.2"]
     CH["未检验 · 章节、切关与真实跳关<br/>gosh_chapter · 0.2"]
+    UI["Forge 模组 · GOSH Checkpoint"] -->|死亡菜单与重生选择| CH
     SP["未检验 · 片区和点位<br/>gosh_spawn · 0.1"]
     CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
     IT["未实现 · 机关与任务物品<br/>gosh_interact"]
