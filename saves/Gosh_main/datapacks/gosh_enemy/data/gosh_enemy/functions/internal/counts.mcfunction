@@ -11,5 +11,6 @@ data modify storage gosh_enemy:work required append from storage gosh_enemy:work
 data remove storage gosh_enemy:work required[{pause:2b}]
 execute store result score #must gosh.en.tmp run data get storage gosh_enemy:work required
 execute if data storage gosh_enemy:work required[0] run function gosh_enemy:internal/reserve
+execute if data storage gosh_enemy:work s{code:3} run function gosh_enemy:internal/field/reserve
 data modify storage gosh_enemy:work limits set from storage gosh_enemy:state tuning
 function gosh_enemy:internal/capacity

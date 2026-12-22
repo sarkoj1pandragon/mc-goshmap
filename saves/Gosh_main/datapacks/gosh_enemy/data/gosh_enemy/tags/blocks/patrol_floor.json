@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:andesite",
+    "minecraft:cracked_stone_bricks",
+    "minecraft:deepslate_tiles",
+    "minecraft:gravel",
+    "minecraft:gray_concrete",
+    "minecraft:iron_trapdoor",
+    "minecraft:light_gray_concrete",
+    "minecraft:polished_andesite",
+    "minecraft:polished_deepslate",
+    "minecraft:red_terracotta",
+    "minecraft:red_wool",
+    "minecraft:smooth_sandstone",
+    "minecraft:stone_bricks",
+    "minecraft:waxed_weathered_cut_copper",
+    "minecraft:white_terracotta"
+  ]
+}

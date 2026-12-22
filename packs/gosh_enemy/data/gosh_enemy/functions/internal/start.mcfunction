@@ -1,6 +1,8 @@
 scoreboard objectives add gosh.en.tmp dummy
 scoreboard objectives add gosh.en.rev dummy
 scoreboard objectives add gosh.en.kind dummy
+scoreboard objectives add gosh.en.react dummy
+scoreboard objectives add gosh.en.wait dummy
 scoreboard objectives add gosh.en.dmg dummy
 scoreboard objectives add gosh.en.shot dummy
 scoreboard objectives add gosh.en.burst dummy

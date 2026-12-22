@@ -22,6 +22,9 @@ execute if score @s gosh.en.kind matches 17 run data modify storage gosh_enemy:c
 execute if score @s gosh.en.kind matches 18 run data modify storage gosh_enemy:config weapon set from storage gosh_enemy:config active.tests.heavy
 execute if score @s gosh.en.kind matches 19 run data modify storage gosh_enemy:config weapon set from storage gosh_enemy:config active.tests.lt
 execute if score @s gosh.en.kind matches 20 run data modify storage gosh_enemy:config weapon set from storage gosh_enemy:config active.tests.boss
+scoreboard players reset @s gosh.en.wait
+scoreboard players set @s gosh.en.react 0
+execute if data storage gosh_enemy:config weapon.reaction_ticks store result score @s gosh.en.react run data get storage gosh_enemy:config weapon.reaction_ticks
 # 第一阶段留下的有效快照尚无枪械字段，保留模组默认值。
 execute unless data storage gosh_enemy:config weapon.combat run return 0
 execute store result score @s gosh.en.dmg run data get storage gosh_enemy:config weapon.combat.damage

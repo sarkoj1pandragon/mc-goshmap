@@ -43,6 +43,24 @@ execute if score #different gosh.en.tmp matches 1 run return 0
 function gosh_enemy:internal/config/combat_role
 execute if data storage gosh_enemy:config issue.field run return 0
 
+scoreboard players set #reactRole gosh.en.tmp 0
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-01"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-02"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-03"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-04"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-05"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-06"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-07"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-08"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-10"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if score #reactRole gosh.en.tmp matches 1 run function gosh_enemy:internal/config/reaction
+execute if score #reactRole gosh.en.tmp matches 1 if data storage gosh_enemy:config issue.field run return 0
+execute if score #reactRole gosh.en.tmp matches 0 if data storage gosh_enemy:config row.reaction_ticks run data modify storage gosh_enemy:config issue.field set value "reaction_ticks"
+execute if score #reactRole gosh.en.tmp matches 0 if data storage gosh_enemy:config row.reaction_ticks run return 0
+
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-06"} run function gosh_enemy:internal/config/close_sight
+execute if data storage gosh_enemy:config issue.field run return 0
+
 # 只有已有主动发现机制的角色需要独立视野。固定哨允许 0 继承，特殊路线必须指定。
 scoreboard players set #sightMin gosh.en.tmp -1
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-01"} run scoreboard players set #sightMin gosh.en.tmp 0

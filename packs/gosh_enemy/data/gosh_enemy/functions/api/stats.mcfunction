@@ -12,6 +12,7 @@ tellraw @s [{"text":"特殊点追踪  RS-05 巡逻 ","color":"gray"},{"nbt":"act
 execute if data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"枪械全局  伤害 ×","color":"gray"},{"nbt":"tuning.damage_multiplier","storage":"gosh_enemy:state","color":"aqua"},{"text":"  间隔 ×","color":"gray"},{"nbt":"tuning.interval_multiplier","storage":"gosh_enemy:state","color":"aqua"},{"text":"  精准加成 ","color":"gray"},{"nbt":"tuning.accuracy_bonus","storage":"gosh_enemy:state","color":"aqua"},{"text":"  换弹速度 ×","color":"gray"},{"nbt":"tuning.reload_multiplier","storage":"gosh_enemy:state","color":"aqua"}]
 execute unless data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"当前沿用旧版数值，枪械使用模组默认设置。","color":"yellow"}]
 execute if data storage gosh_enemy:config active.global.damage_multiplier run tellraw @s [{"text":""},{"text":"下列为数据包计算值，需安装枪械参数补丁。单发与组间单位为 tick，0 沿用原节奏，精准 -1 沿用原值。","color":"dark_gray"}]
+execute if data storage gosh_enemy:config active.actors.RS-06.close_sight run tellraw @s [{"text":"RS-06 未过线近身范围（格，0 关闭）  ","color":"gray"},{"nbt":"active.actors.RS-06.close_sight","storage":"gosh_enemy:config"}]
 data modify storage gosh_enemy:config view set value {rows:[]}
 data modify storage gosh_enemy:config view.actors set from storage gosh_enemy:runtime actors
 data modify storage gosh_enemy:config view.tests set from storage gosh_enemy:runtime tests
@@ -39,7 +40,7 @@ data modify storage gosh_enemy:config view.rows append from storage gosh_enemy:c
 data modify storage gosh_enemy:config view.rows append from storage gosh_enemy:config view.tests.heavy
 data modify storage gosh_enemy:config view.rows append from storage gosh_enemy:config view.tests.lt
 data modify storage gosh_enemy:config view.rows append from storage gosh_enemy:config view.tests.boss
-tellraw @s [{"text":""},{"text":"角色  生命 / 移速 / 弹匣 / 上膛 / 追踪 / 视野","color":"aqua"}]
+tellraw @s [{"text":""},{"text":"角色  生命 / 移速 / 弹匣 / 上膛 / 追踪 / 视野 / 反应(刻)","color":"aqua"}]
 execute if data storage gosh_enemy:config view.rows[0] run function gosh_enemy:internal/config/show
 data remove storage gosh_enemy:config view
-tellraw @s [{"text":""},{"text":"追踪为 0 时继承特殊点或全局距离。RS-01、RS-10 显示固定哨视野。","color":"gray"}]
+tellraw @s [{"text":""},{"text":"20 刻约 1 秒，反应 0 为立即，— 为不适用。追踪为 0 时继承特殊点或全局距离。RS-01、RS-10 显示固定哨视野。","color":"gray"}]

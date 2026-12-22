@@ -16,22 +16,7 @@ execute store result storage gosh_enemy:work cmp int 1 run scoreboard players ge
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work limits.cap_alarm
 execute if score #diff gosh.en.tmp matches 1 run data modify storage gosh_enemy:work out set value {ok:0b,reason:"invalid_cap"}
 execute unless data storage gosh_enemy:work out{ok:1b} run return 0
-data modify storage gosh_enemy:work settings set from storage gosh_enemy:work limits
-data modify storage gosh_enemy:work s set from storage gosh_enemy:state scenes.test_a
-execute store result score #round gosh.en.tmp run data get storage gosh_enemy:work s.active_round
-function gosh_enemy:internal/counts
-data modify storage gosh_enemy:work limits set from storage gosh_enemy:work settings
-function gosh_enemy:internal/capacity
-execute if score #conflict gosh.en.tmp matches 1 run data modify storage gosh_enemy:work out set value {ok:0b,reason:"cap_conflict"}
-execute if score #conflict gosh.en.tmp matches 1 run data modify storage gosh_enemy:work out.scene set value "test_a"
-execute unless data storage gosh_enemy:work out{ok:1b} run return 0
-data modify storage gosh_enemy:work s set from storage gosh_enemy:state scenes.test_b
-execute store result score #round gosh.en.tmp run data get storage gosh_enemy:work s.active_round
-function gosh_enemy:internal/counts
-data modify storage gosh_enemy:work limits set from storage gosh_enemy:work settings
-function gosh_enemy:internal/capacity
-execute if score #conflict gosh.en.tmp matches 1 run data modify storage gosh_enemy:work out set value {ok:0b,reason:"cap_conflict"}
-execute if score #conflict gosh.en.tmp matches 1 run data modify storage gosh_enemy:work out.scene set value "test_b"
+function gosh_enemy:internal/tune/check_capacity
 execute unless data storage gosh_enemy:work out{ok:1b} run return 0
 data modify storage gosh_enemy:state tuning.cap_normal set from storage gosh_enemy:work settings.cap_normal
 data modify storage gosh_enemy:work out.cap_normal set from storage gosh_enemy:work settings.cap_normal

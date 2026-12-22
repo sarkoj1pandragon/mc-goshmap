@@ -4,6 +4,8 @@ data modify storage gosh_enemy:work cmp set from entity @s template
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.template
 execute if score #diff gosh.en.tmp matches 1 run return 0
 execute unless data entity @s HandItems[0].tag.GunId run return 0
+# 兼容实例旧模板，仅将 RS-06 的原配 MP5 换为目录中的狙击枪，再走常规校验。
+execute if data storage gosh_enemy:work spec{template:"rs_06_spider"} if data entity @s HandItems[0].tag{GunId:"tacz:hk_mp5a5"} run data modify entity @s HandItems[0].tag set from storage gosh_enemy:work spec.gun
 data modify storage gosh_enemy:work cmp set from entity @s HandItems[0].tag.GunId
 execute store success score #diff gosh.en.tmp run data modify storage gosh_enemy:work cmp set from storage gosh_enemy:work spec.gun.GunId
 # 冲锋兵白盒复用已验证的哨兵模板。模板初始枪械是 Glock，随后会在本函数中改写为 MP5，
@@ -28,7 +30,11 @@ attribute @s minecraft:generic.max_health base set 20
 attribute @s minecraft:generic.follow_range base set 28
 attribute @s minecraft:generic.movement_speed base set 0
 data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_normal
+execute if data storage gosh_enemy:work unit.patrol if data storage gosh_enemy:work unit{actor_id:"RS-05"} unless data storage gosh_enemy:work spec{route_follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.route_follow
+execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit{actor_id:"RS-06"} if data storage gosh_enemy:work unit.watch_z unless data storage gosh_enemy:work spec{route_follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.route_follow
 execute if data storage gosh_enemy:work member{source:"wave"} run data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_reinforce
+# 角色追踪距离为 0 时沿用对应来源的全局设置。
+execute unless data storage gosh_enemy:work spec{follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.follow
 data modify entity @s Attributes[{Name:"minecraft:generic.max_health"}].Base set from storage gosh_enemy:work spec.hp
 data modify entity @s Attributes[{Name:"minecraft:generic.follow_range"}].Base set from storage gosh_enemy:work follow
 execute store result entity @s Health float 0.001 run scoreboard players get #hp gosh.en.tmp
@@ -73,9 +79,14 @@ scoreboard players set #mounted gosh.en.tmp 0
 execute at @s summon minecraft:marker run function gosh_enemy:internal/entity/mount
 execute unless score #mounted gosh.en.tmp matches 1 run return 0
 tag @s add gosh.en.owned
+data modify storage gosh_enemy:config identity set from storage gosh_enemy:work unit
+function gosh_enemy:internal/combat/bind
+function gosh_enemy:internal/combat/refresh
 tag @s add gosh.enemy
 execute if data storage gosh_enemy:work member{source:"wave"} run tag @s add gosh.en.wave
 execute if data storage gosh_enemy:work member{source:"point"} if data storage gosh_enemy:work unit.actor_id run tag @s add gosh.en.actor
+# 单点测试与正式普通点共用烟哨身份，供换弹躲避补丁识别。视野门槛仍只在正式点分配。
+execute if entity @s[tag=gosh.en.actor] if data storage gosh_enemy:work unit{actor_id:"RS-01"} run tag @s add gosh.en.smoke
 execute if data storage gosh_enemy:work unit{actor_id:"RS-07"} run tag @s add gosh.elite
 execute if data storage gosh_enemy:work unit{actor_id:"RS-09"} run tag @s add gosh.elite
 execute if data storage gosh_enemy:work unit{actor_id:"RS-14"} run tag @s add gosh.elite
@@ -89,8 +100,12 @@ data modify storage gosh_enemy:work member.scene set from storage gosh_enemy:wor
 data modify storage gosh_enemy:work member.zone set from storage gosh_enemy:work req.zone
 data modify storage gosh_enemy:work member.round set from storage gosh_enemy:work s.active_round
 data modify storage gosh_enemy:work member.clear_epoch set from storage gosh_enemy:work s.clear_epoch
+execute if data storage gosh_enemy:work s{code:3} run data modify storage gosh_enemy:work member.zone_epoch set from storage gosh_enemy:work s.context.zone_epoch
 data modify storage gosh_enemy:work member.post set from storage gosh_enemy:work unit.post
 data modify storage gosh_enemy:work member.actor_id set from storage gosh_enemy:work unit.actor_id
 data modify storage gosh_enemy:work member.test_role set from storage gosh_enemy:work unit.test_role
+execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} run function gosh_enemy:internal/sight/assign
+# 警戒已发生时，新入场的站岗者也要执行在场守卫的解锁逻辑。定点岗保持锁速。
+execute if data storage gosh_enemy:work s{code:3,alerted:1b} if entity @s[tag=gosh.en.guard] run function gosh_enemy:internal/entity/unlock
 tag @s remove gosh.en.init
 data remove storage gosh_enemy:work fail

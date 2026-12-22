@@ -1,6 +1,6 @@
 # GOSH 地图工程
 
-《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。正式清单有六个数据包，包括总管、示例、起始小屋、204 安全屋、整备和白盒敌人。**`gosh_chapter` 未检验**，草稿单独存放在 `packs/待检验gosh_chapter/`，不计入正式清单，也不装入主存档。检查点、机关、警报和无线电尚未实现。建筑已迁移，正式关卡流程待接入。
+《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。[功能包源码](packs/)包含六个正式包，另有 Chapter 和 Spawn 两个**未检验**的联调包。起始小屋、204 室、加油站和货仓已迁入地图。章节出车和片区刷敌已有代码，完整流程仍待验收。检查点、机关、警报和无线电尚未实现。
 
 ## 文档写作与维护规范
 
@@ -24,18 +24,25 @@
 
 ## 选择数据包
 
-| 目录 | 用途 | 联合验收 |
-|---|---|---|
-| [gosh_core](packs/gosh_core/) · 1.0 | 总管，负责注册、依赖检查和状态汇总 | 必装 |
-| [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 极简开局大厅（难度联动、简要说明、进入 204 室）与管理员调试终端 | 装 |
-| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 第一章开场的 204 室、简报桌、发光挂板展示墙、补给桌和车门 | 装，依赖 TaCZ |
-| [gosh_loadout](packs/gosh_loadout/README.md) · 1.2 | 双槽整备、补给难度接口、各档备弹调试和背包结算 | 装，依赖 TaCZ |
-| [gosh_enemy](packs/gosh_enemy/README.md) · 1.1 | 白盒录点、站位、分区生成、一次性增援和角色事件 | 敌人联合验收时加装，依赖 gosh_core、TaCZ、TacZ: NPCs |
-| [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 建包模板，验证手动启用与双实例隔离 | 仅测模板时装 |
+基础验收安装前四包。白盒测试加装 Enemy，正式点位联调再加 Chapter 和 Spawn。Sample 只用于测试模板。
 
-## 客户端兼容补丁与可选资源
+| 数据包 | 用途 | 必需依赖 | 可选依赖 |
+|---|---|---|---|
+| [gosh_core](packs/gosh_core/) · 1.0 | 注册、依赖检查和状态汇总 | — | — |
+| [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 起始小屋、难度选择、开章入口和调试终端 | Core | Loadout、Safehouse、Chapter |
+| [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 204 室、简报桌、展示墙、补给桌和车门 | Core | Enemy、Loadout、Chapter、Checkpoint |
+| [gosh_loadout](packs/gosh_loadout/README.md) · 1.2 | 双槽整备、备弹调试和背包结算 | Core | Chapter、Safehouse |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.2 | 白盒录点、NPC 生成、视野与战斗参数、增援和角色事件 | Core | Chapter、Alarm、Radio |
+| [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 手动启用与双实例隔离测试 | Core | Radio |
+| [gosh_chapter](packs/gosh_chapter/README.md) · 0.2 **未检验** | 开章、出车、阶段管理、片区授权和任务重开 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
+| [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 管理片区、点位和触发条件，调用 Enemy 生成敌人 | Core、Enemy | Chapter |
 
-- [TacZ: NPCs 计时兼容补丁](compat/tacznpcs-clock/README.md)：用于 TaCZ 1.2.0-hotfix2 与 TacZ: NPCs 2.1.0 的组合，针对重装兵等泵动武器只开一枪的问题。关闭游戏后，把替换版 JAR 放入实例 `mods/`，不要与上游原版同时安装。安装、回退和 MIT 许可见链接。
+依赖列对应数据包登记信息。Spawn 可单独配合 Core 和 Enemy 做预检，正式出兵还需要 Chapter 授权。未实现模块列在可选依赖中时仅表示预留接口。
+
+## 模组补丁、脚本与可选资源
+
+- **敌人模组**使用 [TacZ: NPCs 枪械参数与首次开火补丁](compat/tacznpcs-rs01/README.md)，适配 TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0，已包含计时修复。关闭游戏后替换实例 `mods/` 中的 JAR，只保留这一版，再完整启动游戏。
+- **场景脚本**按 [KubeJS 安装说明](kubejs/README.md)部署普通巡逻、广告牌哨兵和玻璃恢复脚本。它们放在实例的 `kubejs/server_scripts/`，由该实例的存档共用。
 - [「红沙落日」天空盒](docs/02-style-guide.md#可选天空盒红沙落日)：从 [resourcepacks/gosh_sky/](resourcepacks/gosh_sky/) 安装可选资源包；日月随世界时间移动需要配套的 [KubeJS 客户端脚本](kubejs/client_scripts/gosh_sky.js)。
 - **第一章敌人皮肤**：RS-01～RS-15 的 15 张皮肤已全部收入唯一敌人皮肤资源包 [resourcepacks/gosh_assets/](resourcepacks/gosh_assets/)。皮肤 ID 见[敌人皮肤规范](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)，实例模板绑定、重启与登记按[敌人包说明](packs/gosh_enemy/README.md)操作。
 
@@ -64,7 +71,13 @@
 
 ### 加测敌人包
 
-将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，按上文安装 [TacZ: NPCs 2.1.0 计时兼容替换版](compat/tacznpcs-clock/README.md)，再按[敌人包说明](packs/gosh_enemy/README.md)核对白盒模板并重启客户端。重载后总管应多出一条启用的 `gosh_enemy` 1.1。用独立超平坦副本手搭场地，再用 `/function gosh_enemy:api/debug` 录点。联合验收时检查掉落备弹能和整备包同口径物品堆叠，清场不影响 204 室或地面物品。单独试刷重装兵，确认第一枪后能上膛并再次开火。完整步骤见[敌人模块验收](docs/09-敌人模块设计.md)。
+**从仓库的 `saves/Gosh_main` 复制测试世界时，先在副本中替换旧版 Enemy 目录。** 使用 [packs/gosh_enemy/](packs/gosh_enemy/) 的完整内容，避免旧函数残留。保留原存档不动。
+
+将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，安装上面的枪械参数补丁，按 [Enemy 安装说明](packs/gosh_enemy/README.md#安装和身份)核对 NPC 模板。重启后检查总管清单，`gosh_enemy` 1.2 应为 `active`。
+
+- **白盒测试**在独立超平坦副本中用 `/function gosh_enemy:api/debug` 录点，检查生成、首次开火、换弹续射和掉落物堆叠。白盒试刷不分配正式巡逻路线，也不使用正式点位的反应计时。
+- **正式点位联调**使用已迁入场景的独立存档副本，加装 Chapter、Spawn 和上述服务端脚本。按 [Spawn 安装与预检](packs/gosh_spawn/README.md#安装与预检)登记正式模板、检查场景，再从起始小屋开章，经 204 室出车。检查巡逻、发现玩家、交火和脱战恢复。
+- **调整敌人数值**修改测试存档实际加载的 [enemy_stats.mcfunction](packs/gosh_enemy/data/gosh_enemy/functions/config/enemy_stats.mcfunction)，执行 `/reload` 后用 `/function gosh_enemy:api/stats` 查看生效值和错误。视野、反应时间、RS-06 近身范围和枪械参数见 [Enemy 配置说明](packs/gosh_enemy/README.md#统一调整敌人数值)。面板无法确认配套 JAR 是否已加载。
 
 ## 2. 选择一种场景准备方式
 
@@ -167,4 +180,4 @@
 
 废旧货仓已迁入 `Gosh_main`，原点为 `(400, 0, 0)`，无需重复粘贴。仅在独立副本中按[创世神迁移指南](docs/scene2-worldedit.md)复现。禁止在主存档安装 `gosh_scene2_build` 或执行其生成、清场函数。
 
-[场景 2 点位与功能接入表](docs/scene2-points.md)给出 32 个标记的本地与主地图坐标、`gosh_enemy` 片区边界与点位清单，以及供 `gosh_interact` 使用的门禁、C4、配电箱、47 组红石灯与 300 个光源方块完整坐标。
+[场景 2 点位与功能接入表](docs/scene2-points.md)给出 32 个标记的本地与主地图坐标、片区边界与点位清单，以及供 `gosh_interact` 使用的门禁、C4、配电箱、47 组红石灯与 300 个光源方块完整坐标。

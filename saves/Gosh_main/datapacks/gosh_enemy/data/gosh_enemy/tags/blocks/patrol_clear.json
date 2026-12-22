@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:light",
+    "minecraft:dark_oak_sign",
+    "minecraft:red_carpet",
+    "minecraft:white_carpet"
+  ]
+}

@@ -111,17 +111,15 @@ flowchart LR
 
 ### 2. GOSH 功能包体系与状态机
 
-逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**，统一存放在仓库的 `packs/` 目录下（`packs/gosh_core/` 与各 `packs/gosh_<功能>/`）。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，只通过 `api/` 公开接口协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
+逻辑按 [06-功能包架构.md](06-功能包架构.md) 拆分为 **`gosh_core` 总管包 + 若干独立功能包**，统一存放在仓库的 `packs/` 目录下（`packs/gosh_core/` 与各 `packs/gosh_<功能>/`）。`gosh_core` 必装，负责注册、依赖检查和状态汇总；每项玩法功能单独成包，通过公开 API 和函数标签协作，不互相调用 `internal/`。新增功能包时向 `gosh_core` 的公共注册标签报到，原则上不需要改总管代码。
 
 #### 模块关系图
 
-**正式清单共 6 个包（1 个总管包和 5 个功能包）。Chapter 草稿未检验，另外 4 个玩法包未实现**。现有包可按各自说明测试，不代表全章已接通。其中 [gosh_enemy 1.1](../packs/gosh_enemy/) 已入库，待游戏内实机验收。节点标明已实现、未检验或未实现，连线说明两个模块能否协作。**实线**表示已接通，**虚线**表示尚未接通。TaCZ 与 TacZ: NPCs 是外部模组，单独标注。
-
-其中，起始小屋、安全屋、整备包与敌人包均已按各自职责预留接口。玩家可以在 204 室整备和补充备弹，车门能做出车初检。正式包尚未接通倒计时切关、急救包发放和阵亡回档。小屋目前会先设置开场环境；章节未激活或缺少该服务时仍会回退传送到 204，章节已激活但请求失败或没有回执时只提示原因并留在原地，不能据此判定章节已启动。
+[功能包清单](../README.md#选择数据包)列出六个正式包和两个未检验的联调包。Chapter 0.2 和 Spawn 0.1 已接入出车与片区刷敌流程，完整关卡仍待独立副本验收。图中实线表示已有调用或依赖，虚线表示预留接口或规划。节点状态区分实现与验收进度。
 
 **图 1 · 整体架构与直接依赖**
 
-总管通过函数标签调度已安装的功能包。五个功能包都依赖总管，可分别选装。安全屋和整备包同时启用时，204 室会开放整备交互。
+Core 通过函数标签调度其余七个包。Spawn 还必须安装 Enemy 才能启用。Chapter 是 Spawn 的可选依赖，缺少 Chapter 时可预检，正式出兵需要章节授权。图中展示主要调用，完整登记依赖见根目录清单。
 
 ```mermaid
 flowchart TB
@@ -130,7 +128,9 @@ flowchart TB
     SH["已实现 · 安全屋<br/>gosh_safehouse · 2.3<br/>204 室场景与交互"]
     LO["已实现 · 整备包<br/>gosh_loadout · 1.2<br/>补给难度接口、备弹调试与背包结算"]
     SAMPLE["已实现 · 开发模板<br/>gosh_sample · 1.0<br/>双实例测试"]
-    EN["已实现 · 1.1 · 敌人管理<br/>gosh_enemy"]
+    EN["已实现 · 敌人管理<br/>gosh_enemy · 1.2"]
+    CH["未检验 · 章节管理<br/>gosh_chapter · 0.2"]
+    SP["未检验 · 关卡刷新<br/>gosh_spawn · 0.1"]
     AL["未实现 · 警报<br/>gosh_alarm<br/>已预留接口"]
     TACZ["TaCZ<br/>外部模组"]
     TACZNPC["TacZ: NPCs 2.1.0<br/>外部模组"]
@@ -140,17 +140,24 @@ flowchart TB
     CORE --> LO
     CORE --> SAMPLE
     CORE --> EN
+    CORE --> CH
+    CORE --> SP
+    CH -->|准备场景、切换片区| SP
+    SP -->|出兵授权、重开请求| CH
+    SP -->|生成、查询、增援| EN
     SH <-->|可选联动| LO
     HUB -->|同步补给难度| LO
-    HUB -->|开始第一章| SH
-    HUB -.->|开场接口（预留）| CH
+    HUB -->|章节未激活时入室| SH
+    HUB -->|开章| CH
     SH -->|发光挂板| TACZ
     LO -->|依赖| TACZ
     EN -->|武器与模板| TACZ
     EN -->|NPC 与 AI| TACZNPC
 
-    SH -.->|出车与阶段查询| CH["未检验 · 章节管理<br/>gosh_chapter<br/>已预留接口"]
-    LO -.->|阶段查询| CH
+    SH -->|出车与阶段查询| CH
+    CH -->|入室、关闭会话| SH
+    CH -->|复检与锁档| LO
+    LO -->|阶段查询| CH
     SH -.->|医疗补给| CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
     SH -.->|仅声明（预留）| EN
     EN -.->|角色事件（预留）| CH
@@ -166,7 +173,7 @@ flowchart TB
     classDef sample fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
     class CORE core
     class HUB,SH,LO,EN active
-    class CH,CP,AL reserved
+    class CH,SP,CP,AL reserved
     class RADIO future
     class TACZ,TACZNPC external
     class SAMPLE sample
@@ -174,7 +181,7 @@ flowchart TB
 
 **图 2 · 安全屋与整备包的调用关系**
 
-安全屋持有房间里的发光挂板和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板。起始小屋开局大厅通过 `#gosh_hub:loadout_set_difficulty` 同步调整整备包备弹档位，并在「开始第一章」时通过 `#gosh_hub:safehouse_tp` 将玩家送入 204 室。
+安全屋持有房间里的发光挂板和交互实体。整备包提供展示物品数据，启停时通知安全屋刷新。离屋时安全屋关闭整备面板。起始小屋开局大厅通过 `#gosh_hub:loadout_set_difficulty` 同步调整整备包备弹档位。玩家选择「开始第一章」时，若 Chapter 已激活，小屋通过 `#gosh_hub:chapter_start` 请求开章，由 Chapter 调用安全屋传送。开章失败时留在原地。Chapter 未激活时，小屋通过 `#gosh_hub:safehouse_tp` 请求直接入室。
 
 ```mermaid
 flowchart LR
@@ -197,7 +204,9 @@ flowchart LR
     end
 
     HUB["已实现 · 起始小屋 gosh_hub<br/>开局大厅与难度联动"] -->|调整补给难度| G
-    HUB -->|开始第一章| M
+    HUB -->|章节未激活时入室| M
+    HUB -->|请求开章| CH["未检验 · 开章、倒计时与切关<br/>gosh_chapter · 0.2"]
+    CH -->|入室| M
     B -->|打开面板| H
     C -->|补足差额| I
     D -->|出车初检| J
@@ -206,7 +215,7 @@ flowchart LR
     H -->|提交选择| I
     G -->|确定额度| I
     C -.->|请求急救包| CP["未实现 · 急救包发放<br/>gosh_checkpoint<br/>已预留接口"]
-    D -.->|提交出车请求| CH["未检验 · 倒计时与切关<br/>gosh_chapter<br/>已预留接口"]
+    D -->|提交出车请求| CH
 
     style SH fill:#eff6ff,stroke:#3b82f6,color:#1e40af
     style LO fill:#f0fdf4,stroke:#16a34a,color:#166534
@@ -216,36 +225,40 @@ flowchart LR
     class CP,CH reserved
 ```
 
-**图 3 · 第一章玩法模块规划**
+**图 3 · 第一章关卡调用与规划**
 
-箭头从发起请求的模块指向处理请求的模块。章节包收到出车请求后，计划在 3 秒倒计时结束时再次检查配装，确认抵达加油站后再锁定补给难度、关闭旧会话并开始任务计时。阵亡重试与手动重置共用章节包的关卡重置流程。
+[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。手动重开已有代码，阵亡回档仍待接入。
 
 ```mermaid
 flowchart TB
     HUB["已实现 · 起始小屋<br/>gosh_hub · 1.3"]
     SH["已实现 · 安全屋<br/>gosh_safehouse · 2.3"]
     LO["已实现 · 整备系统<br/>gosh_loadout · 1.2"]
-    CH["未检验 · 章节与切关<br/>gosh_chapter<br/>已预留接口"]
+    CH["未检验 · 章节与切关<br/>gosh_chapter · 0.2"]
+    SP["未检验 · 片区和点位<br/>gosh_spawn · 0.1"]
     CP["未实现 · 检查点与医疗<br/>gosh_checkpoint<br/>已预留接口"]
     IT["未实现 · 机关与任务物品<br/>gosh_interact"]
     AL["未实现 · 警报系统<br/>gosh_alarm<br/>已预留接口"]
-    EN["已实现 · 1.1 · 敌人系统<br/>gosh_enemy"]
+    EN["已实现 · 敌人系统<br/>gosh_enemy · 1.2"]
     RA["未实现 · 无线电与剧情提示<br/>gosh_radio"]
 
     HUB -->|同步补给难度| LO
-    HUB -->|进入 204 室| SH
-    HUB -.->|开场接口| CH
+    HUB -->|章节未激活时入室| SH
+    HUB -->|开章| CH
+    CH -->|进入 204 室| SH
     SH <-->|整备交互| LO
-    SH -.->|请求出车| CH
+    SH -->|请求出车| CH
     SH -.->|医疗补给| CP
-    CH -.->|复检与锁档| LO
+    CH -->|复检与锁档| LO
     CH -.->|更新检查点| CP
     CP -.->|恢复配装| LO
     CP -.->|阵亡重试| CH
     IT -.->|报告机关结果，查询任务资格| CH
     AL -.->|查询已确认供电状态| CH
     IT -.->|触发警报| AL
-    CH -.->|管理场景与轮次| EN
+    CH -->|准备场景、启停片区| SP
+    SP -->|请求授权与重开| CH
+    SP -->|选择片区、生成与查询| EN
     AL -.->|查询片区、请求增援| EN
     EN -.->|角色事实，已预留接口| AL
     EN -.->|角色事实，已预留接口| CH
@@ -256,29 +269,24 @@ flowchart TB
     classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
     classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
     class HUB,SH,LO,EN active
-    class CH,CP reserved
+    class CH,SP,CP reserved
     class IT,RA future
     class AL reserved
 ```
 
 #### 功能包清单
 
-**正式清单中的包**
+已实现包的版本、职责及登记依赖见[根目录清单](../README.md#选择数据包)。各包 README 维护当前 API。以下两个包已有代码，仍需在独立副本联调。
 
-| 包 | 职责 | 现有入口 |
+| 联调包 | 职责 | 验证入口 |
 |---|---|---|
-| `gosh_core` | 注册、依赖检查与状态汇总 | `gosh_core:api/status` |
-| `gosh_hub` | 极简开局大厅（难度联动、简要说明、开始第一章进 204 室）与管理员调试终端 | `gosh_hub:api/lobby`、`gosh_hub:api/start_panel` |
-| `gosh_safehouse` | 旅馆 204 室、悬赏简报和整备位置。现有登记中列出的可选依赖不赋予它管理敌人的职责 | `gosh_safehouse:api/install_origin`、`gosh_safehouse:api/briefing` |
-| `gosh_loadout` | 双槽整备、补给难度接口、各档备弹调试、库存结算和出车检查 | `gosh_loadout:api/open`、`gosh_loadout:api/set_difficulty`、`gosh_loadout:api/debug_ammo` |
-| `gosh_enemy` | 点位录入、三档站位、敌人归属、增援记录、动态上限与清场（实机待验） | `gosh_enemy:api/begin_round`、`gosh_enemy:api/spawn_zone`、`gosh_enemy:api/clear_scene`、`gosh_enemy:api/debug` |
-| `gosh_sample` | 手动启用和双实例隔离示例 | `gosh_sample:api/enable`、`gosh_sample:api/instances` |
+| [gosh_chapter](../packs/gosh_chapter/README.md) | 开章、出车、阶段查询与重开 | `gosh_chapter:api/status` |
+| [gosh_spawn](../packs/gosh_spawn/README.md) | 场景预检、片区及刷新点调度 | [安装与预检](../packs/gosh_spawn/README.md#安装与预检) |
 
-**未检验的章节包与规划中的玩法包**。下表与跳关表是接口约定，尚不能直接在当前六个包上执行。
+以下四个模块尚未实现，表中入口为设计约定。
 
 | 包 | 独立管理的内容 | 计划入口示例 |
 |---|---|---|
-| `gosh_chapter` | 章节阶段、场景切换、关卡轮次与重置流程、任务资格与供电记录 | `gosh_chapter:api/reset_level`、`gosh_chapter:api/goto_30` |
 | `gosh_radio` | 无线电字幕和音效 | `gosh_radio:api/say` |
 | `gosh_alarm` | 按实例判定警报、控制声光、请求增援。缺少敌人包时只保留独立声光功能 | `gosh_alarm:api/alarm_on`、`gosh_alarm:api/alarm_reset` |
 | `gosh_interact` | 关卡车辆、门禁、配电箱、破门、任务实物发放与核验。204 室车辆交给安全屋包 | 按机关提供交互入口 |
@@ -286,7 +294,7 @@ flowchart TB
 
 #### 章节状态机
 
-`chapter_stage` 取 `0 / 10 / 15 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口查询或请求推进。按[章节调试设计](11-章节模块设计与实施方案.md#调试面板历史与回退)，跳关只改变模拟阶段和必要任务事实，不自动传送、发放实物或重置正式点位。现场传送另设按钮，须先核验落点。下表使用拟定的调试入口 `gosh_chapter:api/goto_XX`：
+`chapter_stage` 取 `0 / 10 / 15 / 20 / 30 / 40 / 50`，由 `gosh_chapter` 包持有；其他包只通过其公开接口查询或请求推进。按[章节调试设计](11-章节模块设计与实施方案.md#调试面板历史与回退)，跳关只改变模拟阶段和必要任务事实，不自动传送、发放实物或重置正式点位。现场传送另设按钮，须先核验落点。下表列出设计目标。`gosh_chapter:api/goto_XX` 目前为预留接口，不能用于实际跳关。
 
 | `chapter_stage` | 对应节点 | 调试指令约定 |
 | :--- | :--- | :--- |

@@ -4,7 +4,8 @@
 # ammo 为弹匣初始计数（整数 0～1024，按枪械实际容量设置），chamber 为膛内有弹（1b 是，0b 否）。
 # follow 为该角色普通点与增援共用的追踪距离（整数 1～2048 格），0 表示继承对应来源的距离。
 # RS-05 与 RS-06 的特殊点位优先级为 follow > route_follow > 全局普通点距离。
-# 已生成敌人更新视野和枪械参数，不重置血量、移速、追踪或弹药。枪械参数需配套新版 TacZ: NPCs 补丁。
+# reaction_ticks 为连续发现后等待的游戏刻（整数 0～200，20 刻约 1 秒）。0 为立即，受击和片区警戒跳过等待。
+# 已生成敌人更新视野、反应时间和枪械参数，不重置血量、移速、追踪或弹药。枪械参数需配套新版 TacZ: NPCs 补丁。
 #
 # ── 各兵种的枪械参数 ──
 # damage_multiplier  子弹基础伤害倍率（0～10）。reload_speed  换弹速度倍率（0.1～10），2 表示耗时减半。
@@ -43,6 +44,7 @@ data modify storage gosh_enemy:config draft.actors.RS-01.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-01.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-01.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-01.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-01.reaction_ticks set value 24
 # 固定哨视野（1～128 格，0 继承全局 sight，带巡逻路线时改用 patrol_sight）
 data modify storage gosh_enemy:config draft.actors.RS-01.sight set value 0
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
@@ -59,6 +61,7 @@ data modify storage gosh_enemy:config draft.actors.RS-02.speed set value 0.21d
 data modify storage gosh_enemy:config draft.actors.RS-02.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-02.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-02.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-02.reaction_ticks set value 30
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-02.damage_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.actors.RS-02.shot_interval set value 0
@@ -73,6 +76,7 @@ data modify storage gosh_enemy:config draft.actors.RS-03.speed set value 0.27d
 data modify storage gosh_enemy:config draft.actors.RS-03.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-03.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-03.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-03.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-03.damage_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.actors.RS-03.shot_interval set value 0
@@ -87,6 +91,7 @@ data modify storage gosh_enemy:config draft.actors.RS-04.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-04.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-04.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-04.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-04.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-04.damage_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.actors.RS-04.shot_interval set value 0
@@ -101,6 +106,7 @@ data modify storage gosh_enemy:config draft.actors.RS-05.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-05.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-05.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-05.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-05.reaction_ticks set value 10
 # 无线电手巡逻路线视野（1～128 格）
 data modify storage gosh_enemy:config draft.actors.RS-05.sight set value 32
 # 上述特殊点位的追踪距离（整数 1～2048 格，0 继承全局普通点距离）
@@ -119,8 +125,11 @@ data modify storage gosh_enemy:config draft.actors.RS-06.speed set value 0.27d
 data modify storage gosh_enemy:config draft.actors.RS-06.ammo set value 5
 data modify storage gosh_enemy:config draft.actors.RS-06.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-06.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-06.reaction_ticks set value 8
 # 带 watch_z 的广告牌哨兵视野（1～128 格）
 data modify storage gosh_enemy:config draft.actors.RS-06.sight set value 64
+# 未过线时的近身发现范围（整数 0～128 格，0 关闭，仍受 sight 和遮挡限制）。
+data modify storage gosh_enemy:config draft.actors.RS-06.close_sight set value 8
 # 上述特殊点位的追踪距离（整数 1～2048 格，0 继承全局普通点距离）
 data modify storage gosh_enemy:config draft.actors.RS-06.route_follow set value 64
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
@@ -137,6 +146,7 @@ data modify storage gosh_enemy:config draft.actors.RS-07.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-07.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-07.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-07.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-07.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-07.damage_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.actors.RS-07.shot_interval set value 0
@@ -151,6 +161,7 @@ data modify storage gosh_enemy:config draft.actors.RS-08.speed set value 0.26d
 data modify storage gosh_enemy:config draft.actors.RS-08.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-08.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-08.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-08.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-08.damage_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.actors.RS-08.shot_interval set value 0
@@ -179,6 +190,7 @@ data modify storage gosh_enemy:config draft.actors.RS-10.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-10.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-10.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-10.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-10.reaction_ticks set value 16
 # 固定哨视野（1～128 格，0 继承全局 sight，带巡逻路线时改用 patrol_sight）
 data modify storage gosh_enemy:config draft.actors.RS-10.sight set value 0
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 精准度 / 换弹速度
