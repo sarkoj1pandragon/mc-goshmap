@@ -1,6 +1,6 @@
 # 模组台账（Mod List）
 
-> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-15）
+> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-24）
 > 配套文档：[项目宪法](01-constitution.md) · [风格清单](02-style-guide.md) · [GDD](03-gdd.md) · [行动清单](05-action-plan.md)
 >
 > **红线统计**：当前开发环境共 **24 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **20 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
@@ -9,7 +9,7 @@
 
 ## 一、发布态模组清单（20 个）
 
-TacZ: NPCs 计时兼容版替换同名原版 JAR，不增加模组数量。原版备份须移出实例 `mods/`。
+TacZ: NPCs 使用[枪械参数与首次开火补丁](../compat/tacznpcs-rs01/README.md)，已包含计时修复。各版 JAR 同名，安装前按补丁说明核对 SHA-256，实例 `mods/` 只保留这一版。单独的计时版只供构建和旧版排查。
 
 TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击杀横幅；其 `config/taczcustomdeath-common.toml` 的 `displayMode` 必须设为 `ALL_GUN`（默认 `PLAYERS_GUN` 不显示生物击杀）。单机放客户端即可，联机时客户端与服务端都要安装。
 
@@ -18,12 +18,12 @@ TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击�
 | 核心枪械 | Timeless & Classics Guns: Zero（`tacz`） | `tacz-forge-1.20.1-1.2.0-hotfix2.jar` | `1.2.0-hotfix2` | CurseForge / Modrinth | `playeranimator`、`cloth_config`（推荐配套） |
 | 枪械前置 | Player Animator（`playeranimator`） | `player-animation-lib-forge-1.0.2-rc1+1.20.jar` | `1.0.2-rc1+1.20` | CurseForge / Modrinth | 无 |
 | 枪械配置前置 | Cloth Config API（`cloth_config`） | `cloth-config-11.1.136-forge.jar` | `11.1.136` | https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge/ | 无 |
-| 敌方 NPC | TacZ: NPCs（`tacznpcs`），使用[计时兼容替换版](../compat/tacznpcs-clock/README.md) | `tacznpcs-2.1.0-1.20.1.jar` | `2.1.0` | [本仓库：下载、校验、回退](../compat/tacznpcs-clock/README.md) | `tacz`、`geckolib`、`smartbrainlib` |
+| 敌方 NPC | TacZ: NPCs（`tacznpcs`），使用[枪械参数与首次开火版](../compat/tacznpcs-rs01/README.md) | `tacznpcs-2.1.0-1.20.1.jar` | `2.1.0` | [本仓库：下载、校验、回退](../compat/tacznpcs-rs01/README.md) | `tacz`、`geckolib`、`smartbrainlib` |
 | NPC 动画前置 | GeckoLib 4（`geckolib`） | `geckolib-forge-1.20.1-4.8.6.jar` | `4.8.6` | http://geckolib.com/ | 无 |
 | NPC AI 前置 | SmartBrainLib（`smartbrainlib`） | `SmartBrainLib-forge-1.20.1-1.15.jar` | `1.15` | CurseForge / Modrinth | 无 |
 | 单人任务失败界面 | GOSH Checkpoint（`gosh_checkpoint`） | [gosh_checkpoint-0.1.0.jar](../compat/gosh-checkpoint/gosh_checkpoint-0.1.0.jar) | `0.1.0` | [本地构建脚本](../compat/gosh-checkpoint/build.py) | [Chapter 死亡接口](../packs/gosh_chapter/README.md#单人任务失败界面) |
 | 击杀信息横幅（客户端+服务端） | TACZ Advanced DeathInfo (Kill Banners)（`taczcustomdeath`） | `taczcustomdeath-1.0.2c.jar` | `1.0.2c` | https://modrinth.com/mod/tacz-advanced-deathinfo | `tacz` |
-| 物品注册、事件转接与轻量客户端视觉辅助 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
+| 物品注册、事件转接、巡逻、场景恢复、章节命令与天空盒 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
 | KubeJS 前置 | Rhino（`rhino`） | `rhino-forge-2001.2.3-build.10.jar` | `2001.2.3-build.10` | CurseForge / Modrinth | 无 |
 | KubeJS 前置 | Architectury（`architectury`） | `architectury-9.2.14-forge.jar` | `9.2.14` | CurseForge / Modrinth | 无 |
 | 异形建筑 / 静态车 | FramedBlocks（`framedblocks`） | `[框架方块] FramedBlocks-9.4.3.jar` | `9.4.3` | https://www.curseforge.com/minecraft/mc-mods/framedblocks | 无 |
@@ -36,7 +36,9 @@ TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击�
 | 内存占用优化 | FerriteCore（`ferritecore`） | `ferritecore-6.0.1-forge.jar` | `6.0.1` | CurseForge / Modrinth | 无 |
 | 输入法修复（客户端） | IMBlocker（`imblocker`） | `[输入法冲突修复] IMBlocker-5.6.3-forge-1.17-1.20.4.jar` | `5.6.3` | https://github.com/reserveword/IMBlocker | 无 |
 
----
+
+**配套文件**　[GOSH Checkpoint 模组](../compat/gosh-checkpoint/README.md)提供死亡菜单，同名[功能包](06-功能包架构.md#医疗与配给的版本要求)负责医疗与配给。安装功能包时还需注册急救包物品。数据包、[KubeJS 脚本](../kubejs/README.md)和资源包均不计入 JAR 数量。
+
 
 ## 二、仅开发期 / 暂缓项（发布打包前移出，4 个）
 
