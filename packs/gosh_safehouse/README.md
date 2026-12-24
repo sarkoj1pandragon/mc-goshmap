@@ -1,14 +1,25 @@
 # gosh_safehouse — 汽车旅馆 204 室安全屋功能包
 
-Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
+进 204 室后，先去东墙选枪，再去东南角拿补给。准备好了就右键门口的黑车，在车门旁等 3 秒。
 
-严格遵循 `docs/02-style-guide.md` 美术风格与 `docs/06-功能包架构.md` 规范制作（MC 1.20.1 原版 16×16 像素风建筑 + TaCZ 发光挂板武器展示墙）。
+## 204 室玩法
 
-## 美术与场景元素
-- **荒漠地表与公路**：红沙 / 红砂岩 / 粗泥 / 枯萎灌木 / 仙人掌 + 深灰柏油双车道公路、黄色实线、金属防撞护栏与高杆路灯。
-- **汽车旅馆 204 室**：风化陶瓦与平滑砂岩立面、锈铜/深板岩波纹金属屋顶、屋顶空调外机、百叶窗、褪色青/品红/暖黄霓虹檐带与路边 `ROUTE 66 MOTEL` 高架霓虹招牌。
-- **室内整备区**有独立隔断卫生间、旧双人床、复古小电视、讲台《悬赏档案 #01》、东墙 5×2 TaCZ 发光挂板（五把武器错落展示）、弹药急救补给桌与无线电。
-- **门口静态肌肉车**：纯原版 16×16 手拼黑色美式肌肉车（预留 `gosh_chapter` 出击交互）。
+| 去哪儿 | 右键能做什么 |
+|---|---|
+| 北边的简报桌 | 领三页的《悬赏档案 #01》，看看这趟任务要做什么 |
+| 东墙的枪架 | 从五把枪里选两把。想省事就点聊天栏里的[配装预设](../gosh_loadout/README.md#玩家流程) |
+| 东南角的补给桌 | 补齐备弹和[急救包](../gosh_checkpoint/README.md#玩法)。房里另外四个上锁的容器只是摆设 |
+| 门口的黑色肌肉车 | 出发去加油站。倒计时结束前别离开车门，走远了就得再点一次 |
+
+**车开不走？** 先确认你已经在起始小屋点过「开始第一章」，身上还带着至少一把从枪架选的配发枪。刚点过车门要等 2 秒才能再点。如果聊天栏提示缺少功能包，按下面的表检查安装。
+
+难度在起始小屋选。选枪不用管理员权限。离开房间或离枪架超过 8 格后，回到枪架旁重新右键就能打开新面板。
+
+## 更新旧存档
+
+**已有 204 室不用重建。** 先备份存档，替换副本里 `datapacks/` 下的同名包，执行 `/reload`，再进一次房间。建筑和箱子里的东西会保留。
+
+首次加载旧房间时，程序会自动校正房间位置标记、门牌和霓虹招牌，补上容器锁和新版任务书，把东墙展示框换成 5×2 发光挂板，并清掉旧版难度按钮。用 `/data get storage gosh_safehouse:state` 查到 `schema_version:4` 就表示升级完成（v1 → v2 → v3 → v4）。之后只刷新展示。
 
 ## 依赖关系
 安装必选的 `gosh_core`、对应版本的 TaCZ（提供东墙 `tacz:glow_gun_pegboard` 发光挂板）和本包即可建造 204 室。未启用整备包时，发光挂板使用原版物品作占位。完整整备需要另装 [gosh_loadout](../gosh_loadout/README.md)。
@@ -17,26 +28,24 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
 |---|---|---|
 | `gosh_loadout` | 展示五件装备，提供双槽整备、备弹和出车实物检查 | 展示五件原版占位物，交互提示整备不可用，出车跳过整备检查 |
 | `gosh_chapter` | 查询阶段，接收出车请求并负责倒计时和切关 | 可在安全屋整备。车门只提示暂不出车，补给难度保持原状态 |
-| `gosh_checkpoint` | 接收补给桌的医疗请求，计划补至 2 个战地急救包 | 当前提示医疗模块未激活，不发急救包；备弹独立结算 |
-| `gosh_enemy` | 仅声明预留解耦，不负责敌人管理 | 不影响 204 室 |
+| [gosh_checkpoint](../gosh_checkpoint/README.md) | 补给桌按整备难度补足急救包，保留超额 | 提示医疗模块未激活，备弹独立结算 |
+| `gosh_enemy` | 预留接口，安全屋不会刷敌人 | 不影响 204 室 |
 
 总管发布阶段用 `current.ready` 识别可选缺失。运行时按 `current.status` 的 `active` 状态调用。用本包的 `api/status` 可查看 `optional_missing` 和 `optional_inactive`。
 
-## 204 室玩法
+Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
 
-1. 右键北侧简报桌领取三页《悬赏档案 #01》。补给难度不再由安全屋调整，统一由起始小屋控制。
-2. 右键东墙任一展示位，打开五选二整备面板。右键东南角补给桌补足备弹，并独立请求医疗补给。房内四处装饰容器均已上锁。
-3. 右键门口肌肉车。连续点击有 40 tick 冷却。整备在线时必须携带至少一件与已选型号匹配的正式配发物品。未选、缺少实物、接口异常有不同提示，均取消请求。
+## 美术与场景元素
+- **荒漠地表与公路**：红沙 / 红砂岩 / 粗泥 / 枯萎灌木 / 仙人掌 + 深灰柏油双车道公路、黄色实线、金属防撞护栏与高杆路灯。
+- **汽车旅馆 204 室**：风化陶瓦与平滑砂岩立面、锈铜/深板岩波纹金属屋顶、屋顶空调外机、百叶窗、褪色青/品红/暖黄霓虹檐带与路边 `ROUTE 66 MOTEL` 高架霓虹招牌。
+- **室内整备区**有独立隔断卫生间、旧双人床、复古小电视、讲台《悬赏档案 #01》、东墙 5×2 TaCZ 发光挂板（五把武器错落展示）、弹药急救补给桌与无线电。
 
-东墙整备面板按钮使用 `/trigger gosh_lo`，普通玩家无需 OP。非创造玩家须与对应交互体同维度且不超过 8 格。章节在线时只有阶段 0 可以整备。离屋、超距操作、停用、重载和成功出车都会使旧按钮失效。
-
-## 更新旧存档
-
-备份世界后替换存档 `datapacks/` 中的同名包，执行 `/reload`。**已有 204 室无需重建。** 旧锚点和房间区块加载后，首次刷新会自动执行迁移（`v1 -> v2 -> v3 -> v4`）：对齐锚点，补齐容器锁与新版讲台成书，校正 `ROOM 204` 门牌与路边霓虹标牌位置，将东墙展示框替换为 5×2 TaCZ 发光挂板及防误拿交互体，并清理旧安全屋难度会话。程序保留建筑与容器内容，写入 `schema_version:4`。再次加载只刷新展示。可用 `/data get storage gosh_safehouse:state` 查看版本。
-
-新建时会向下对齐坐标，覆盖场地、设置世界出生点和黄昏氛围。非原点测试可在独立世界执行 `/execute positioned 100 10 100 run function gosh_safehouse:api/install`。当前只支持一个 204 室实例。
+门口的黑色肌肉车用原版方块搭成。右键车门后，由[章节包](../gosh_chapter/README.md#010-出车)倒计时并送玩家去加油站。
 
 ## 公开命令（`gosh_safehouse:api/*`）
+
+**建造、重建和移除会改动地图，只在独立测试副本里操作。** 新建时会向下对齐坐标，覆盖场地、设置世界出生点和黄昏氛围。非原点测试可在独立世界执行 `/execute positioned 100 10 100 run function gosh_safehouse:api/install`。当前只支持一个 204 室实例。
+
 - `/function gosh_safehouse:api/install_origin` — 在主世界 `minecraft:overworld` 默认出生点 `(0, 0, 0)` 建造安全屋（地表层 `y=-1`，站立面 `y=0`）
 - `/execute positioned <x> <y> <z> run function gosh_safehouse:api/install` — 在主世界 `minecraft:overworld` 的指定坐标建造安全屋（`y` 为站立地面高度）
 - `/function gosh_safehouse:api/tp` — 传送回 204 室安全屋内部
@@ -55,7 +64,8 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
 - `#gosh_safehouse:loadout_open`、`loadout_resupply`、`loadout_check_ready`、`loadout_provide_rack`、`loadout_close_session` 由整备包实现。返回结构见[整备接口](../gosh_loadout/README.md)。
 - 章节包订阅的 `#gosh_safehouse:chapter_query_stage`（由补给桌调用）、`#gosh_safehouse:chapter_depart_request`，以及整备包转发的 `#gosh_loadout:query_stage`（由东墙武器架调用），由仓库内未检验的章节草稿挂载实现。章节包 `active` 时查询阶段：`{ok:0b,reason:"not_started"}` 与 `{ok:1b,stage:0}` 均按阶段 0 放行；其他阶段或无有效回执时不开整备和补给；章节未启用时保留独立整备。
 - 通过初检后，`#gosh_safehouse:chapter_depart_request` 接收 `{from:"motel_204"}`。章节包负责去重、3 秒倒计时、切关前复检及成功后调用 `gosh_loadout:api/lock_difficulty` 和 `gosh_safehouse:api/close_sessions`。本包不会自行切关或锁档。
-- `#gosh_safehouse:checkpoint_safehouse_medkit`（预留接口）接收相同的来源参数，检查点包尚未接入，现有补给桌独立结算备弹和医疗提示。`tp` 不返回抵达回执；`close_sessions` 的 `{ok:1b}` 不验证整备包的下游回执。车门当前冷却 40 tick，章节未激活时只提示，激活后发请求但不消费受理回执。
+- `#gosh_safehouse:checkpoint_safehouse_medkit` 由 [检查点包](../gosh_checkpoint/README.md)的 `api/safehouse_medkit` 订阅，接收 `{from:"motel_204"}`。补给桌分别请求备弹和急救包，整备面板只请求备弹。
+- `tp` 不返回抵达回执。`close_sessions` 的 `{ok:1b}` 不验证整备包的下游回执。车门当前冷却 40 tick，章节未激活时只提示，激活后发请求但不消费受理回执。
 
 | 数据位置 | 内容 |
 |---|---|

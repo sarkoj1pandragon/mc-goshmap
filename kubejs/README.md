@@ -1,32 +1,49 @@
-# GOSH 服务端脚本
+# GOSH 启动脚本与服务端脚本
 
-适用于 Minecraft Java 1.20.1、Forge 47.4.29。当前实例使用 KubeJS 2001.6.5-build.26、TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0。
+急救包、敌人巡逻、跳关和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
 
 ## 安装
 
-把需要的文件复制到游戏实例的 `kubejs/server_scripts/`。该目录由实例内所有存档共用。首次安装或新增命令后退回主菜单再进入存档。修改已有脚本可执行 `/reload`，在实例的 `logs/kubejs/server.log` 中检查脚本加载和报错。替换模组文件需完全重启游戏。
+先关游戏。打开启动器里当前版本的游戏目录，找到和 `mods` 同级的 `kubejs` 文件夹，按下表放好文件，再重新启动游戏。
 
-| 脚本 | 作用 | 配套内容 |
+| 文件 | 放进哪个文件夹 | 做什么用 |
 |---|---|---|
-| [gosh_patrol.js](server_scripts/gosh_patrol.js) | 场景一普通路线、便利店环线、高台限位及索敌 | [Enemy](../packs/gosh_enemy/README.md#哨兵视野) 和 [Spawn](../packs/gosh_spawn/README.md#配置点位) |
-| [gosh_rs06.js](server_scripts/gosh_rs06.js) | 广告牌哨兵单独巡逻，交战时限制在平台内 | 同上，另需正确安装 NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md) |
-| [gosh_restore.js](server_scripts/gosh_restore.js) | 记录 TaCZ 子弹击碎的玻璃，按需恢复 | 可在安装 TaCZ 和 KubeJS 的任意存档单独使用。自动重开由 [Chapter](../packs/gosh_chapter/README.md#重开与个人重生点) 调用 |
+| [gosh_medkit.js](startup_scripts/gosh_medkit.js) | `startup_scripts/` | 加入[战地急救包](../packs/gosh_checkpoint/README.md#玩法)，用法和吃金苹果一样 |
+| [gosh_chapter.js](server_scripts/gosh_chapter.js) | `server_scripts/` | 提供 [`/goshchapter` 跳关和重试命令](../packs/gosh_chapter/README.md#真实跳关与调试面板) |
+| [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 记下被子弹打碎的玻璃，重试时补回去 |
+| [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制普通敌人和便利店内的巡逻路线，限制高台敌人的活动范围 |
+| [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
+| [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。配合[红沙落日](../resourcepacks/gosh_sky/)，让日月随时间移动 |
+
+急救包还要在游戏里启用 [gosh_assets](../resourcepacks/gosh_assets/) 才能看到[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
+
+改了已有的服务端脚本，可以执行 `/reload`。加了新命令，退到主菜单再进存档。换了模组或急救包启动脚本，要彻底退出并重启游戏。服务端脚本有没有加载成功，看 `logs/kubejs/server.log`。
 
 ## 玻璃记录与恢复
 
-脚本通过 `TimelessGunEvents.ammoHitBlock` 读取命中前的材质和属性。仅处理 `forge:glass` 和 `forge:glass_panes`，在服务器 tick 确认原位变为空气或含水玻璃留下的水源后才记账。玩家和 NPC 的 TaCZ 子弹均可触发。普通挖掘、创世神编辑和未击碎的命中不会单独创建记录。
+**重试后窗户还有洞？** 先走回那扇窗附近。重生时远处的地图可能还没加载，脚本会等这片地方加载好再补。只有玩家或敌人用 TaCZ 子弹打碎的玻璃和玻璃板会恢复。手动拆掉的窗户、重试后新打出的弹孔，这次都不会补。
 
-记录随当前存档的 `server.persistentData` 保存，键名为 `gosh_glass_v1`，同一存档按维度和坐标区分。修改存档名无需修改脚本。复制整个存档会带上当时已有的记录，此后两个副本独立保存。
+[章节包](../packs/gosh_chapter/README.md#单人任务失败界面)会在跳关、重试和重开时请求恢复。只想查还剩几块没修，可以用下面第一条命令。**最后一条会删掉所有修复记录，无法用它修窗。**
 
 以下命令需要权限等级 2。恢复和清空针对当前存档的所有维度。
 
 | 命令 | 用法 |
 |---|---|
 | `/goshrestore status` | 查看待恢复点数 |
-| `/goshrestore restore` | 只在原位仍为空气或预期水源时补回玻璃。已被其他方块占用的记录会跳过并移除。未加载或恢复失败的记录保留，靠近后再次执行 |
-| `/goshrestore clear` | 删除全部待恢复记录，保持地图原状。用于决定永久保留缺口时 |
+| `/goshrestore restore` | 只在原位仍为空气或预期水源时补回玻璃。已被其他方块占用的记录会跳过并移除。尚未加载的坐标自动重试。若方块放置失败，保留记录并写入日志，待下次恢复再试 |
+| `/goshrestore clear` | 删除全部待恢复记录和自动重试队列，保持地图原状。用于决定永久保留缺口时 |
 
 改建前建议先恢复旧记录，再用创世神拆窗。如果直接把已击碎的位置改成空门洞，脚本无法区分门洞和弹孔。需要保留这些缺口时，先确认其他破损也可以放弃，再清空记录。
+
+### 记录存在哪里
+
+脚本通过 `TimelessGunEvents.ammoHitBlock` 读取命中前的材质和属性。仅处理 `forge:glass` 和 `forge:glass_panes`，在服务器 tick 确认原位变为空气或含水玻璃留下的水源后才记账。玩家和 NPC 的 TaCZ 子弹均可触发。普通挖掘、创世神编辑和未击碎的命中不会单独创建记录。
+
+记录随当前存档的 `server.persistentData` 保存，键名为 `gosh_glass_v1`，同一存档按维度和坐标区分。重生时区块可能晚于章节的两次清理才就绪。脚本把本次请求中尚未加载的坐标存入 `gosh_glass_restore_v1`，等区块就绪再补，不强制加载区块。后续新打碎的玻璃留到下一次恢复。修改存档名无需修改脚本。复制整个存档会带上当时已有的记录，此后两个副本独立保存。
+
+适用于 Minecraft Java 1.20.1、Forge 47.4.29。当前实例使用 KubeJS 2001.6.5-build.26、TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0。
+
+急救包的物品名是 `gosh:medkit_field`，原版金苹果不受影响。玻璃脚本只需要 TaCZ 和 KubeJS 就能单独使用。
 
 ## 调整巡逻视野和反应时间
 

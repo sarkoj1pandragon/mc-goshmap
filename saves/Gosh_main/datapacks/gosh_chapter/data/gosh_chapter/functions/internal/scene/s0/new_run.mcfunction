@@ -1,5 +1,6 @@
 function gosh_chapter:internal/jump/start
 function gosh_chapter:internal/scene/s0/respawn
+function gosh_chapter:internal/ration/initial
 function gosh_chapter:internal/book/issue
 playsound minecraft:ui.button.click master @s ~ ~ ~ 0.7 1.0
 title @s times 10 50 15

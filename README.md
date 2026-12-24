@@ -1,61 +1,72 @@
 # GOSH 地图工程
 
-《GOSH》是 Minecraft Java 1.20.1 的单人沙漠小镇地图。[功能包源码](packs/)包含六个正式包，另有 Chapter 和 Spawn 两个**未检验**的联调包。起始小屋、204 室、加油站和货仓已迁入地图。章节出车、[真实跳关面板](packs/gosh_chapter/README.md#真实跳关与调试面板)和片区刷敌已有代码，完整流程仍待验收。[单人死亡菜单](packs/gosh_chapter/README.md#单人任务失败界面)已接入章节跳转。固定配给恢复、机关、警报和无线电尚未实现。
+《GOSH》是一张单人枪战地图。第一章《红沙账本》从荒漠公路旁的小屋开始。你要去 204 室选枪，开车到加油站，再从北院车库下到地下。
 
-## 文档写作与维护规范
+**目前主线能玩到北院车库。** 地下已经有敌人，后面的取卡、去货仓和结案还没接上。想提前看看货仓，可以在存档副本里[跳关](packs/gosh_chapter/README.md#真实跳关与调试面板)。
 
-以下规则仅适用于 `mc-goshmap`。
+## 第一次玩
 
-- **新建、修改或删除任何项目文档前，必须先征得用户明确同意。** 这条规则也适用于测试报告、临时记录、`PLAN.md`、`PROGRESS.md` 和 `HANDOFF.md`。用户已明确要求的操作无需重复确认。涉及授权范围外的文档时，即使只是修复链接、调整编号或按同步规则更新，也必须先列出涉及的文件和拟做的改动，取得同意后再操作。
-- **以独立阅读为准。** 可适当重复读者需要的信息。例如，迁移指南可列出抽查坐标，完整清单链接到[场景 1 点位表](docs/scene1-points.md)。
-- **遵循唯一事实源与同步规范。** 所有 AI 协作强制规则与交付前自检清单见 [AGENTS.md](AGENTS.md)。已实现行为以 `packs/` 下的正式源码为准，接口与参数查对应包 README，总管查[功能包架构](docs/06-功能包架构.md)；场景坐标只以点位表为准；正式敌人基线只以[第一章敌人大全](docs/08-第一章敌人大全.md)为准；其余文档只写职责并链接回主源。
-- **按实际影响更新。** 只修改因本次变更而过时的内容。新增或移除模块，或模块职责、依赖、调用关系、实现状态变化时，同步更新 [GDD 中的模块关系图](docs/03-gdd.md#模块关系图)和功能包清单中受影响的部分。
+已经装好配套客户端和地图的话，从起始小屋开始就行。
 
-关系图标明「已实现」「未检验」或「未实现」。已有草稿但尚未通过检验的包标为「未检验」。预留接口单独注明，未接通的连线用虚线，接通后改用实线。
+1. 右键北侧的「难度与说明」选难度，再去东侧点「开始第一章」，在聊天栏确认进入 204 室。
+2. 右键东墙上的枪选装备。想省事就点一个预设。出门前去东南角的补给桌拿备弹和急救包。
+3. 右键门口的黑色肌肉车，在车门旁等 3 秒。到加油站后，进北院车库就会自动存点。
 
-| 文档类型 | 每篇建议正文篇幅 |
-|---|---:|
-| 点位表附加说明 | 390 字 |
-| README、操作指南 | 1,560 字 |
-| MVP 验收清单 | 1,950 字 |
-| GDD、剧情、行动清单 | 3,900 字 |
+**受伤后不会自然回血。** 路上可以按住右键用急救包。如果已经到了车库，先右键「治疗与补给」箱就能回满血，省下随身的包。每处箱子一局只能领一次。详见[急救包和补给箱](packs/gosh_checkpoint/README.md#玩法)。
 
-数据表、代码、命令和关系图不计入正文。内容确有需要时可超出建议篇幅。
+死了想接着打，点「重试检查点」。想从加油站重新打，点「重新开始任务」。想回 204 室换枪，点「返回安全屋」。
+
+## 从仓库安装
+
+用 Minecraft Java 1.20.1、Forge 47.4.29 和 Java 17。先关掉游戏。下面说的「游戏目录」就是启动器里这个版本实际使用的文件夹，打开后能看到 `mods` 和 `saves`。
+
+| 要做什么 | 文件放在哪 |
+|---|---|
+| 准备地图 | 把 [Gosh_main](saves/Gosh_main/) 整个复制到游戏目录的 `saves/` 下。已有同名存档就给新副本换个文件夹名，别覆盖自己的进度。地图里已装好数据包，也已建好小屋和 204 室 |
+| 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
+| 装脚本 | 把 [startup_scripts](kubejs/startup_scripts/) 和 [server_scripts](kubejs/server_scripts/) 里的脚本分别放进游戏目录 `kubejs/` 下的同名文件夹。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
+| 装贴图 | 把 [gosh_assets](resourcepacks/gosh_assets/) 放进 `resourcepacks/`。启动游戏后，在「选项 → 资源包」里启用它，急救包和敌人才有对应贴图 |
+
+**第一次自己配客户端，还要找队友拿 NPC 配置。** 仓库没有附带 `config/tacznpc_loadouts.json` 和 `config/tacznpc_factions.json`。已有配套客户端的话，按[敌人安装说明](packs/gosh_enemy/README.md#安装和身份)核对这两个文件就行。
+
+装好后重新启动游戏，进「单人游戏」打开刚复制的世界。下面的命令留给单独测试功能包的人，正常玩可以跳过。
 
 ## 选择数据包
 
-基础验收安装前四包。白盒测试加装 Enemy，正式点位联调再加 Chapter 和 Spawn。Sample 只用于测试模板。
+只测小屋和 204 室，装表中前四个包就够了。想单独试刷敌人，再装 Enemy。要跟着第一章打，还需要 Chapter、Spawn 和 Checkpoint。Sample 只用来测试。
 
 | 数据包 | 用途 | 必需依赖 | 可选依赖 |
 |---|---|---|---|
 | [gosh_core](packs/gosh_core/) · 1.0 | 注册、依赖检查和状态汇总 | — | — |
 | [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 起始小屋、难度选择、开章入口和调试终端 | Core | Loadout、Safehouse、Chapter |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 204 室、简报桌、展示墙、补给桌和车门 | Core | Enemy、Loadout、Chapter、Checkpoint |
-| [gosh_loadout](packs/gosh_loadout/README.md) · 1.2 | 双槽整备、备弹调试和背包结算 | Core | Chapter、Safehouse |
-| [gosh_enemy](packs/gosh_enemy/README.md) · 1.2 | 白盒录点、NPC 生成、视野与战斗参数、增援和角色事件 | Core | Chapter、Alarm、Radio |
+| [gosh_loadout](packs/gosh_loadout/README.md) · 1.3 | 选枪、换配件、发放备弹 | Core | Chapter、Safehouse |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.2 | 测试刷怪点、生成敌人、管理视野、战斗和增援 | Core | Chapter、Alarm、Radio |
 | [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 手动启用与双实例隔离测试 | Core | Radio |
-| [gosh_chapter](packs/gosh_chapter/README.md) · 0.2 **未检验** | 开章、出车、阶段管理、真实跳关、片区授权和任务重开 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
-| [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 管理片区、点位和触发条件，调用 Enemy 生成敌人 | Core、Enemy | Chapter |
+| [gosh_chapter](packs/gosh_chapter/README.md) · 0.3 **未检验** | 开始任务、出车、保存进度、切换战斗区域和重试 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
+| [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 决定敌人在哪里、什么时候出现 | Core、Enemy | Chapter |
+| [gosh_checkpoint](packs/gosh_checkpoint/README.md) · 0.1 | 发急救包、记录补给箱领取次数、重试时补齐物资 | Core、Loadout | Chapter、Safehouse |
 
-依赖列对应数据包登记信息。Spawn 可单独配合 Core 和 Enemy 做预检，正式出兵还需要 Chapter 授权。未实现模块列在可选依赖中时仅表示预留接口。
+表里的「必需依赖」指数据包启动时必须装的包。比如 Spawn 配上 Core 和 Enemy 就能检查刷怪点，实际出兵还得等 Chapter 选好战斗区域。Chapter 和 Spawn 的完整流程仍标为「未检验」。警报、机关和无线电尚未实现，表中相关项是预留接口。
 
 ## 模组补丁、脚本与可选资源
 
-- **敌人模组**使用 [TacZ: NPCs 枪械参数与首次开火补丁](compat/tacznpcs-rs01/README.md)，适配 TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0，已包含计时修复。关闭游戏后替换实例 `mods/` 中的 JAR，只保留这一版，再完整启动游戏。
-- **场景脚本**按 [KubeJS 安装说明](kubejs/README.md)部署普通巡逻、广告牌哨兵和玻璃恢复脚本。它们放在实例的 `kubejs/server_scripts/`，由该实例的存档共用。
-- [「红沙落日」天空盒](docs/02-style-guide.md#可选天空盒红沙落日)：从 [resourcepacks/gosh_sky/](resourcepacks/gosh_sky/) 安装可选资源包；日月随世界时间移动需要配套的 [KubeJS 客户端脚本](kubejs/client_scripts/gosh_sky.js)。
-- **第一章敌人皮肤**：RS-01～RS-15 的 15 张皮肤已全部收入唯一敌人皮肤资源包 [resourcepacks/gosh_assets/](resourcepacks/gosh_assets/)。皮肤 ID 见[敌人皮肤规范](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)，实例模板绑定、重启与登记按[敌人包说明](packs/gosh_enemy/README.md)操作。
+- 名字里都有 Checkpoint 的两个文件分别放在不同地方。存档里的[数据包](packs/gosh_checkpoint/README.md#安装)管急救包和补给，`mods/` 里的 [JAR](compat/gosh-checkpoint/README.md) 管死亡时的三个按钮。
+- [敌人补丁](compat/tacznpcs-rs01/README.md)适配 TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0，已经包含计时修复。换过 JAR 后要重启游戏。
+- [场景脚本](kubejs/README.md)负责巡逻、广告牌哨兵、玻璃恢复和跳关命令。同一游戏目录下的所有存档共用这些脚本。
+- 想看「红沙落日」，可以选装 [gosh_sky](resourcepacks/gosh_sky/)。想让日月跟着时间移动，再装[客户端脚本](kubejs/client_scripts/gosh_sky.js)。详见[天空盒说明](docs/02-style-guide.md#可选天空盒红沙落日)。
+- [gosh_assets](resourcepacks/gosh_assets/) 还包含第一章 RS-01～RS-15 的 15 张皮肤。替换皮肤时查[皮肤编号](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)和[模板设置](packs/gosh_enemy/README.md#安装和身份)。
 
 ## 本地安装包与验收记录（`dist/`）
 
 `dist/` 用于存放本地打包和测试生成的文件。[.gitignore](.gitignore) 已忽略该目录，克隆或拉取仓库时不会下载这些文件。没有 `dist/` 也可以直接从 [packs/](packs/) 安装。
 
-- **数据包 ZIP**（如 `gosh_safehouse-2.3.zip`、`gosh_loadout-1.2.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
+- **数据包 ZIP**（如 `gosh_safehouse-2.3.zip`、`gosh_loadout-1.3.zip`）可直接复制到存档的 `datapacks/`，无需解压。修改 `packs/` 中的源码后，已有 ZIP 不会自动更新。
 - **验收记录**（如 `gosh-204-checks.txt`）用于查阅测试环境、覆盖范围和检查结果，留在本地即可。
 
 ## 1. 准备测试存档
 
-使用允许命令的单人测试世界或**存档副本**。联合验收环境为 Java 17、Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。整备操作会改变背包，请用测试物品。
+**已经复制完整地图的玩家可以跳过这一步。** 如果只想测单个功能，请另开允许使用命令的单人世界，或复制一份现有世界。选枪、补给会改动背包。测试时使用 Java 17、Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。
 
 退出世界，将表中前四个包分别复制到测试存档的 `datapacks/`。每个包可选用 `packs/` 下的目录或 `dist/` 下对应版本的 ZIP，同一个包只保留一份。使用目录时，检查路径形如 `datapacks/gosh_core/pack.mcmeta`。更新仓库后，需另行替换存档中已安装的副本。
 
@@ -67,13 +78,13 @@
 /function gosh_core:api/status
 ```
 
-启用列表应包含上述四包。总管清单应各登记一次小屋 1.3、安全屋 2.3、整备 1.2，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
+启用列表应包含上述四包。总管清单应各登记一次小屋 1.3、安全屋 2.3、整备 1.3，三者均为 `active`。若为 `standby`，用对应包的 `api/enable` 启用。若为 `missing_core`，先检查总管是否已加载。未安装的可选包可以出现在 `optional_missing`。
 
 ### 加测敌人包
 
-**从仓库的 `saves/Gosh_main` 复制测试世界时，先在副本中替换旧版 Enemy 目录。** 使用 [packs/gosh_enemy/](packs/gosh_enemy/) 的完整内容，避免旧函数残留。保留原存档不动。
+用最新的 `Gosh_main` 副本时，先检查 `gosh_enemy` 是否已启用。只在使用旧存档或单独更新敌人包时，才需要退出世界，用 [gosh_enemy](packs/gosh_enemy/) 整个替换副本里原来的同名目录。
 
-将 `packs/gosh_enemy/` 复制到测试存档的 `datapacks/`，安装上面的枪械参数补丁，按 [Enemy 安装说明](packs/gosh_enemy/README.md#安装和身份)核对 NPC 模板。重启后检查总管清单，`gosh_enemy` 1.2 应为 `active`。
+装好枪械补丁，按 [Enemy 安装说明](packs/gosh_enemy/README.md#安装和身份)核对 NPC 模板。重启后检查总管清单，`gosh_enemy` 1.2 应为 `active`。
 
 - **白盒测试**在独立超平坦副本中用 `/function gosh_enemy:api/debug` 录点，检查生成、首次开火、换弹续射和掉落物堆叠。白盒试刷不分配正式巡逻路线，也不使用正式点位的反应计时。
 - **正式点位联调**使用已迁入场景的独立存档副本，加装 Chapter、Spawn 和上述服务端脚本。按 [Spawn 安装与预检](packs/gosh_spawn/README.md#安装与预检)登记正式模板、检查场景，再从起始小屋开章，经 204 室出车。检查巡逻、发现玩家、交火和脱战恢复。
@@ -83,7 +94,7 @@
 
 ### 已有小屋和 204 室
 
-**跳过建造和重建。** 先靠近小屋，执行以下命令更新门牌、路牌和开局大厅终端浮空字。原位置材质不符的牌子会跳过。
+**旧存档才需要检查门牌和展示墙。** 不用重建地图。先到起始小屋旁，执行下面两条命令更新门牌、路牌和终端上方的文字。原位置的方块已被换掉时，命令会跳过这块牌子。
 
 ```mcfunction
 /function gosh_hub:api/repair_signs
@@ -127,7 +138,7 @@
 | 简报 | 右键北侧简报桌 | 收到三页《悬赏档案 #01》，安全屋不再弹出补给难度按钮 |
 | 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，并已与起始小屋 1.3 联动 |
 | 展示墙 | 右键东墙展示位，选择两个不同选项，再选另一槽已有的选项 | 能打开面板，两槽互换且背包无重复发放 |
-| 补给 | 连续右键两次东南角补给桌 | 整备包只补备弹差额；现有版本提示医疗模块未激活，不发急救包 |
+| 补给 | 连续右键两次东南角补给桌 | 第一次补齐备弹和急救包，第二次不会越领越多。没装检查点包时仍能补备弹 |
 | 车门 | 完成整备后右键门口车辆 | 未装章节包时提示暂不出车，不切关 |
 | 会话 | 打开面板，执行重载，再点击旧按钮 | 旧按钮失效，重新右键可打开，已保存选择保留 |
 
@@ -181,3 +192,23 @@
 废旧货仓已迁入 `Gosh_main`，原点为 `(400, 0, 0)`，无需重复粘贴。仅在独立副本中按[创世神迁移指南](docs/scene2-worldedit.md)复现。禁止在主存档安装 `gosh_scene2_build` 或执行其生成、清场函数。
 
 [场景 2 点位与功能接入表](docs/scene2-points.md)给出 32 个标记的本地与主地图坐标、片区边界与点位清单，以及供 `gosh_interact` 使用的门禁、C4、配电箱、47 组红石灯与 300 个光源方块完整坐标。
+
+## 文档写作与维护规范
+
+以下规则仅适用于 `mc-goshmap`。
+
+- **新建、修改或删除任何项目文档前，必须先征得用户明确同意。** 这条规则也适用于测试报告、临时记录、`PLAN.md`、`PROGRESS.md` 和 `HANDOFF.md`。用户已明确要求的操作无需重复确认。涉及授权范围外的文档时，即使只是修复链接、调整编号或按同步规则更新，也必须先列出涉及的文件和拟做的改动，取得同意后再操作。
+- **以独立阅读为准。** 可适当重复读者需要的信息。例如，迁移指南可列出抽查坐标，完整清单链接到[场景 1 点位表](docs/scene1-points.md)。
+- **遵循唯一事实源与同步规范。** 所有 AI 协作强制规则与交付前自检清单见 [AGENTS.md](AGENTS.md)。已实现行为以 `packs/` 下的正式源码为准，接口与参数查对应包 README，总管查[功能包架构](docs/06-功能包架构.md)；场景坐标只以点位表为准；正式敌人基线只以[第一章敌人大全](docs/08-第一章敌人大全.md)为准；其余文档只写职责并链接回主源。
+- **按实际影响更新。** 只修改因本次变更而过时的内容。新增或移除模块，或模块职责、依赖、调用关系、实现状态变化时，同步更新 [GDD 中的模块关系图](docs/03-gdd.md#模块关系图)和功能包清单中受影响的部分。
+
+关系图标明「已实现」「未检验」或「未实现」。已有草稿但尚未通过检验的包标为「未检验」。预留接口单独注明，未接通的连线用虚线，接通后改用实线。
+
+| 文档类型 | 每篇建议正文篇幅 |
+|---|---:|
+| 点位表附加说明 | 390 字 |
+| README、操作指南 | 1,560 字 |
+| MVP 验收清单 | 1,950 字 |
+| GDD、剧情、行动清单 | 3,900 字 |
+
+数据表、代码、命令和关系图不计入正文。内容确有需要时可超出建议篇幅。

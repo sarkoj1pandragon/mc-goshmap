@@ -367,7 +367,8 @@
   },
   "minecraft:adventure/kill_all_mobs": {
     "criteria": {
-      "minecraft:slime": "2026-12-13 21:38:46 +0800"
+      "minecraft:slime": "2026-12-13 21:38:46 +0800",
+      "minecraft:zombie": "2026-12-24 16:39:54 +0800"
     },
     "done": false
   },
@@ -2030,6 +2031,12 @@
   "framedblocks:recipes/building_blocks/framed_divided_panel_horizontal_rotate_to_framed_divided_slab": {
     "criteria": {
       "hasFramedDividedPanelHorizontal": "2026-12-23 01:34:37 +0800"
+    },
+    "done": true
+  },
+  "minecraft:husbandry/root": {
+    "criteria": {
+      "consumed_item": "2026-12-24 16:29:10 +0800"
     },
     "done": true
   },

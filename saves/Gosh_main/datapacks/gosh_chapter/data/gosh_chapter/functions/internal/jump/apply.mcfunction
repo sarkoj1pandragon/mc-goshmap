@@ -31,22 +31,29 @@ execute unless score #land gosh.ch.tmp matches 1 run return 0
 function gosh_chapter:internal/restart/restore_glass
 kill @e[type=minecraft:item]
 execute unless data storage gosh_chapter:state run{started:1b} run function gosh_chapter:internal/jump/start
-execute unless data storage gosh_chapter:work {destination:"off"} at @s run function gosh_chapter:internal/jump/activate
-execute unless data storage gosh_chapter:work {destination:"off"} unless data storage gosh_chapter:work accepted run return 0
+execute at @s run function gosh_chapter:internal/ration/restore
+execute if data storage gosh_protocol:call result{reason:"stop_failed"} run return 0
+execute unless data storage gosh_chapter:work target{ration_wait:1b} unless data storage gosh_chapter:work {destination:"off"} at @s run function gosh_chapter:internal/jump/activate
+execute unless data storage gosh_chapter:work target{ration_wait:1b} unless data storage gosh_chapter:work {destination:"off"} unless data storage gosh_chapter:work accepted run return 0
 # 新局在目标片区确认后才提交。正常重试保留计时和局号。
 execute if data storage gosh_chapter:work jump{fresh:1b} run function gosh_chapter:internal/jump/start
 data remove storage gosh_chapter:runtime restart
 data remove storage gosh_chapter:state run.spawn
 data remove storage gosh_chapter:state run.facts
 data remove storage gosh_chapter:state run.respawn
+data remove storage gosh_chapter:state run.ration_wait
 data modify storage gosh_chapter:state run merge from storage gosh_chapter:work target
+execute if data storage gosh_chapter:work jump{mode:"retry",stage:15} run data modify storage gosh_chapter:state run.closed_15 set value 1b
+execute if data storage gosh_chapter:work jump{mode:"retry",stage:40} run data modify storage gosh_chapter:state run.closed_40 set value 1b
 execute if data storage gosh_chapter:work target{scene:"s1"} run data modify storage gosh_chapter:state run.visits.s1 set from storage gosh_chapter:work visit
 execute if data storage gosh_chapter:work target{scene:"s2"} run data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapter:work visit
-execute unless data storage gosh_chapter:work {destination:"off"} run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
+execute unless data storage gosh_chapter:work target{ration_wait:1b} unless data storage gosh_chapter:work {destination:"off"} run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
+execute if data storage gosh_chapter:work jump{stage:0} at @s run function gosh_chapter:internal/ration/initial
 execute at @s run spawnpoint @s ~ ~ ~
 data modify storage gosh_chapter:state run.respawn set from storage gosh_chapter:state run.scene
 data modify storage gosh_protocol:call result set value {ok:1b,live:1b}
 data modify storage gosh_protocol:call result.stage set from storage gosh_chapter:state run.chapter_stage
 data modify storage gosh_protocol:call result.zone set from storage gosh_chapter:work destination
+execute if data storage gosh_chapter:state run{ration_wait:1b} run data modify storage gosh_protocol:call result merge value {ration_wait:1b,zone:"off"}
 scoreboard players set #cleanup_wait gosh.ch.tmp 2
-execute if data storage gosh_chapter:state run{safe:1b} run function gosh_chapter:internal/jump/notice
+execute if data storage gosh_chapter:state run{safe:1b} unless data storage gosh_chapter:state run.ration_wait run function gosh_chapter:internal/jump/notice

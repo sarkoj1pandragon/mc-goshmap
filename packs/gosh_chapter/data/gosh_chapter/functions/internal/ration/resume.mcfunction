@@ -1,0 +1,14 @@
+execute unless score #scan gosh.ch.tmp matches 0 run return 0
+execute unless entity @s[gamemode=!spectator,nbt=!{Health:0f}] run return 0
+execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_checkpoint",state:"active"}] run data remove storage gosh_chapter:runtime previous_inv
+execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}] run data remove storage gosh_chapter:runtime previous_inv
+execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_checkpoint",state:"active"}] run return 0
+execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}] run return 0
+execute store success score #changed gosh.ch.tmp run data modify storage gosh_chapter:runtime previous_inv set from entity @s Inventory
+execute if score #changed gosh.ch.tmp matches 0 run return 0
+function gosh_chapter:internal/ration/request
+execute unless data storage gosh_chapter:work ration{ok:1b} run return 0
+data remove storage gosh_chapter:runtime previous_inv
+data remove storage gosh_chapter:state run.ration_wait
+execute if data storage gosh_chapter:state run{safe:1b} run function gosh_chapter:internal/jump/notice
+tellraw @s {"text":"[配给] 物资已补发，恢复行动。","color":"green"}

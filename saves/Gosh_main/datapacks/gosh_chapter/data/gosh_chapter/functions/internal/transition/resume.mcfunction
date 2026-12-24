@@ -1,6 +1,10 @@
 execute unless entity @s[type=minecraft:player] run return 0
 execute unless data storage gosh_chapter:state run{started:1b} run return 0
+# 死亡会清除药水效果。原版重生、死亡菜单和旧局续玩共用此检查，不依赖配给是否成功。
+execute unless predicate gosh_chapter:has_saturation if data storage gosh_chapter:state {debug:0b,run:{settled:0b}} run function gosh_chapter:internal/saturation/give
 # 老存档第一次加载时补齐手册和当前阶段重生点。转场中的落点由抵达逻辑负责。
+execute unless data storage gosh_chapter:state pending if data storage gosh_chapter:state run{ration_wait:1b} run function gosh_chapter:internal/ration/resume
+execute if data storage gosh_chapter:state run{ration_wait:1b} run return 0
 execute unless data storage gosh_chapter:state {debug:1b} run function gosh_chapter:internal/book/owner
 execute unless data storage gosh_chapter:state run{started:1b} run return 0
 execute unless data storage gosh_chapter:state pending unless data storage gosh_chapter:state {debug:1b} unless data storage gosh_chapter:state run{chapter_stage:0} run function gosh_chapter:internal/spawn/tick

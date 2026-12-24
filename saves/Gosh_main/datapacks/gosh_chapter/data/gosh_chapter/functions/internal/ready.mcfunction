@@ -1,4 +1,5 @@
 data modify storage gosh_chapter:runtime info.optional_missing set value []
+data remove storage gosh_chapter:runtime previous_inv
 data modify storage gosh_chapter:runtime info.missing set value []
 data modify storage gosh_chapter:runtime info.state set value "standby"
 data modify storage gosh_protocol:call packet set value {id:"gosh_chapter"}
