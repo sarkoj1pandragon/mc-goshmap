@@ -1,6 +1,7 @@
 data remove storage gosh_chapter:work visit
 execute unless data storage gosh_chapter:work jump{stage:0} run function gosh_chapter:internal/jump/prepare
 execute unless data storage gosh_chapter:work jump{stage:0} unless data storage gosh_chapter:work visit.op run return 0
+execute if data storage gosh_chapter:work jump{mode:"debug"} if data storage gosh_chapter:work visit.op run function gosh_chapter:internal/jump/items
 data modify storage gosh_protocol:call packet set value {}
 execute if data storage gosh_chapter:work jump{stage:0} run function gosh_chapter:internal/call/loadout/unlock_difficulty
 execute unless data storage gosh_chapter:work jump{stage:0} run function gosh_chapter:internal/call/loadout/lock_difficulty
@@ -43,14 +44,13 @@ data remove storage gosh_chapter:state run.facts
 data remove storage gosh_chapter:state run.respawn
 data remove storage gosh_chapter:state run.ration_wait
 data modify storage gosh_chapter:state run merge from storage gosh_chapter:work target
-execute if data storage gosh_chapter:work jump{mode:"debug",stage:30,test_warehouse:1b} run data modify storage gosh_chapter:state run.facts merge value {warehouse_test:1b,card_verified:1b,card_eligible:1b}
-execute if data storage gosh_chapter:state run.facts{warehouse_test:1b} if data storage gosh_chapter:work jump{mode:"debug",stage:30} run data modify storage gosh_chapter:state run.facts.card_source set from storage gosh_chapter:work visit.op
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:15} run data modify storage gosh_chapter:state run.closed_15 set value 1b
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:40} run data modify storage gosh_chapter:state run.closed_40 set value 1b
 execute if data storage gosh_chapter:work target{scene:"s1"} run data modify storage gosh_chapter:state run.visits.s1 set from storage gosh_chapter:work visit
 execute if data storage gosh_chapter:work target{scene:"s2"} run data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapter:work visit
 execute unless data storage gosh_chapter:work target{ration_wait:1b} unless data storage gosh_chapter:work {destination:"off"} run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
-execute if data storage gosh_chapter:work jump{stage:0} at @s run function gosh_chapter:internal/ration/initial
+execute if data storage gosh_chapter:work jump{stage:0,fresh:1b} at @s run function gosh_chapter:internal/ration/initial
+execute if data storage gosh_chapter:work jump{stage:0,mode:"retry"} at @s run function gosh_chapter:internal/ration/initial
 execute at @s run spawnpoint @s ~ ~ ~
 data modify storage gosh_chapter:state run.respawn set from storage gosh_chapter:state run.scene
 data modify storage gosh_protocol:call result set value {ok:1b,live:1b}

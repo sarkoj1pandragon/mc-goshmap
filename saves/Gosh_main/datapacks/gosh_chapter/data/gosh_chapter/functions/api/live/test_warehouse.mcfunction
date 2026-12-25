@@ -1,4 +1,2 @@
-# 仅用于独立副本，显式开一轮带装备的货仓测试。
-data modify storage gosh_protocol:call packet set value {mode:"debug",stage:30,test_warehouse:1b}
-function gosh_chapter:api/jump
-function gosh_chapter:internal/jump/feedback
+# 兼容旧测试入口，统一由 CP-30 调试跳关准备任务装备。
+function gosh_chapter:api/live/goto_30

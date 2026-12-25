@@ -33,7 +33,7 @@ execute if data storage gosh_chapter:work jump{stage:40} run data modify storage
 execute if data storage gosh_chapter:work jump{stage:40} run data modify storage gosh_chapter:work destination set value "2b"
 execute if data storage gosh_chapter:work jump{stage:50} run data modify storage gosh_chapter:work target set value {chapter_stage:50,checkpoint:50,scene:"s2",safe:0b,facts:{},settled:0b}
 execute if data storage gosh_chapter:work jump{stage:50} run data modify storage gosh_chapter:work destination set value "off"
-# 只有真正从出口逃脱的存档才继承门禁卡。调试跳转和 CP-15 重试都重置。
+# 重试继承已保存的事实。调试跳关在准备好访问号后单独设置目标阶段。
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:20} if data storage gosh_chapter:state run.facts{escaped:1b} run data modify storage gosh_chapter:work target.facts set from storage gosh_chapter:state run.facts
 execute if data storage gosh_chapter:work jump{mode:"retry"} if data storage gosh_chapter:work target{scene:"s2"} run function gosh_chapter:internal/warehouse/retry
 data modify storage gosh_protocol:call result.reason set value "invalid_stage"

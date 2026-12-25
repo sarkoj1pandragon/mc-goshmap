@@ -14,4 +14,4 @@ execute if data storage gosh_enemy:work power{power_cut:1b,context:{zone:"2b"}} 
 execute store result score #gridZone gosh.en.tmp run data get storage gosh_enemy:state field.context.zone_epoch
 execute store result score #gridRound gosh.en.tmp run data get storage gosh_enemy:state field.context.round
 data modify storage gosh_protocol:call result set value {ok:1b,ready:0b}
-execute if score #grid gosh.en.tmp matches 1 positioned 363.5 0 -1.5 as @e[type=tacznpcs:npc,tag=gosh.en.owned,tag=gosh.en.sparky,nbt={NoAI:1b},distance=..0.95] if score @s gosh.en.zone = #gridZone gosh.en.tmp if score @s gosh.en.round = #gridRound gosh.en.tmp run data modify storage gosh_protocol:call result.ready set value 1b
+execute if score #grid gosh.en.tmp matches 1 if block 365 1 -2 minecraft:waxed_exposed_cut_copper positioned 366.5 0 -1.5 as @e[type=tacznpcs:npc,tag=gosh.en.owned,tag=gosh.en.sparky,tag=gosh.en.walk,scores={gosh.en.leg=7},nbt={NoAI:1b},distance=..0.45] if score @s gosh.en.zone = #gridZone gosh.en.tmp if score @s gosh.en.round = #gridRound gosh.en.tmp run data modify storage gosh_protocol:call result.ready set value 1b

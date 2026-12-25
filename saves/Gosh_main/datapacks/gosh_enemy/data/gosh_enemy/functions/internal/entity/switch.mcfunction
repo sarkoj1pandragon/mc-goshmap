@@ -1,8 +1,18 @@
-# 配电房内侧检修位。只在室内且未接敌时移动，恢复供电必须由章节再次核实到位。
-execute unless entity @s[x=357,y=0,z=-5,dx=6,dy=1,dz=7,nbt={NoAI:1b}] run return 0
-execute positioned 363.5 0 -1.5 if entity @s[distance=..0.82] run return 0
-execute if block ~ ~-0.2 ~ minecraft:air run return 0
-execute store result score #switchZ gosh.en.tmp run data get entity @s Pos[2]
-execute if score #switchZ gosh.en.tmp matches ..-3 if block ~ ~ ~0.46 #gosh_enemy:patrol_clear if block ~ ~1 ~0.46 #gosh_enemy:patrol_clear run tp @s ~ ~ ~0.09 0 0
-execute if score #switchZ gosh.en.tmp matches -1.. if block ~ ~ ~-0.46 #gosh_enemy:patrol_clear if block ~ ~1 ~-0.46 #gosh_enemy:patrol_clear run tp @s ~ ~ ~-0.09 180 0
-execute if score #switchZ gosh.en.tmp matches -2 if block ~0.52 ~ ~ #gosh_enemy:patrol_clear if block ~0.52 ~1 ~ #gosh_enemy:patrol_clear run tp @s ~0.09 ~ ~ -90 0
+# 沿北门出入，经变压器西侧通道绕到东墙外。只由未接敌的巡逻电工执行。
+scoreboard players set #turn gosh.en.tmp 2
+scoreboard players set #end gosh.en.tmp 10
+execute if score #leg gosh.en.tmp matches 3 positioned 360.5 0 -4.5 run function gosh_enemy:internal/route/step
+# 进出门时逐步检查，玩家在途中关门也能再次打开。
+execute if score #leg gosh.en.tmp matches 4 positioned 360.5 0 -5.5 if entity @s[distance=..2.1] run function gosh_enemy:internal/entity/switch_door
+execute if score #leg gosh.en.tmp matches 9 positioned 360.5 0 -5.5 if entity @s[distance=..2.1] run function gosh_enemy:internal/entity/switch_door
+execute if score #leg gosh.en.tmp matches 4 positioned 360.5 0 -7.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 5 positioned 366.5 0 -7.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 6 positioned 366.5 0 -1.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 6 if score @s gosh.en.leg matches 7 run tp @s ~ ~ ~ 90 0
+# 等章节确认满 20 秒并复电。若被撞离开关，重新靠近。
+execute if score #leg gosh.en.tmp matches 7 if score #grid gosh.en.tmp matches 1 positioned 366.5 0 -1.5 unless entity @s[distance=..0.45] run scoreboard players set @s gosh.en.leg 6
+execute if score #leg gosh.en.tmp matches 7 if score #grid gosh.en.tmp matches 1 run return 0
+execute if score #leg gosh.en.tmp matches 7 positioned 366.5 0 -7.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 8 positioned 360.5 0 -7.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 9 positioned 360.5 0 -4.5 run function gosh_enemy:internal/route/step
+execute if score #leg gosh.en.tmp matches 10 positioned 360.5 0 -1.5 run function gosh_enemy:internal/route/step

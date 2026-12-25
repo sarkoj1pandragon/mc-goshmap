@@ -14,7 +14,7 @@ playsound minecraft:block.piston.extend block @s ~ ~ ~ 0.5 0.6
 effect give @s minecraft:blindness 3 0 true
 title @s times 10 80 20
 title @s subtitle {"text":"账本已送达 · 成功撤离","color":"aqua"}
-title @s title {"text":"第一章 完 · 红沙账本","color":"gold","bold":true}
+title @s title {"text":"第一章 红沙账本 · 完","color":"gold","bold":true}
 execute store result score #seconds gosh.ch.tmp run data get storage gosh_chapter:state run.elapsed 0.05
 tellraw @s [{"text":"第一章已结案 · 行动用时 ","color":"gold"},{"score":{"name":"#seconds","objective":"gosh.ch.tmp"}},{"text":" 秒"}]
 data modify storage gosh_protocol:call result set value {ok:1b}

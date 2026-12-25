@@ -6,11 +6,12 @@ execute if data storage gosh_interact:work task{scene:"s2"} if data storage gosh
 # CP-15 重试和重新开局都不继承旧物。合法取卡后，在离开地下前始终保留残敌。
 execute unless data storage gosh_interact:work task.card_source if data entity @s Inventory[{id:"minecraft:paper",tag:{gosh_interact:"keycard_warehouse"}}] run clear @s minecraft:paper{gosh_interact:"keycard_warehouse"}
 execute unless data storage gosh_interact:work task.card_source run data remove storage gosh_interact:state ticket
-execute unless data storage gosh_interact:work task.card_source run data remove storage gosh_interact:state restored
+execute unless data storage gosh_interact:work task.card_source unless data storage gosh_interact:work task{ledger_verified:1b} run data remove storage gosh_interact:state restored
+execute unless data storage gosh_interact:state restored run data remove storage gosh_interact:state pending_inv
 execute if loaded -20 -12 -442 unless data storage gosh_interact:work task{passage_open:1b} run function gosh_interact:internal/door/lock
 execute if data storage gosh_interact:work task{stage:15} positioned 0.5 -11 -444.5 if entity @s[distance=..44] run function gosh_interact:internal/table/place
 execute unless data storage gosh_interact:work task{stage:15} run kill @e[tag=gosh.it.desk]
 execute if data storage gosh_interact:work task{stage:20,escaped:1b} positioned -16.5 0 -377.5 if entity @s[distance=..45] run function gosh_interact:internal/car/place
 execute unless data storage gosh_interact:work task{stage:20,escaped:1b} run kill @e[tag=gosh.it.vehicle]
 execute if data storage gosh_interact:work task{stage:20,escaped:1b} run function gosh_interact:internal/card/restore
-execute if data storage gosh_interact:work task{stage:30,escaped:1b} run function gosh_interact:internal/card/restore
+execute if data storage gosh_interact:work task{scene:"s2"} run function gosh_interact:internal/card/restore

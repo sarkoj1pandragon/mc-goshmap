@@ -22,4 +22,5 @@ data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapt
 data remove storage gosh_chapter:state run.spawn
 data modify storage gosh_chapter:state run merge value {chapter_stage:30,checkpoint:30,scene:"s2",safe:1b,respawn:"s2"}
 title @s actionbar {"text":"CP-30 · 货仓入口已保存","color":"green"}
-function gosh_chapter:internal/jump/notice
+execute at @s run function gosh_chapter:internal/ration/warehouse
+execute unless data storage gosh_chapter:state run.ration_wait run function gosh_chapter:internal/jump/notice

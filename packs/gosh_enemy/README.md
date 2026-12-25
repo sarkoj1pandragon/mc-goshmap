@@ -20,7 +20,7 @@
 | `sight`、`patrol_sight` | 控制正式巡逻点和固定哨的[主动发现范围](#哨兵视野)。普通巡逻使用 patrol_sight，固定哨默认使用 sight，RS-05 和 RS-06 各用自己的 sight |
 | `reaction_ticks` | RS-01～08、RS-10 正式巡逻与哨兵连续发现玩家后等待 0～200 个游戏刻再进入战斗。20 刻约 1 秒，0 立即。失去目标或重载会清除等待进度，已在战斗中不重复等待。受击和片区警戒跳过等待。首枪仍受模组影响。增援、白盒不使用此机制 |
 | `actors.RS-06.close_sight` | 广告牌未过线时的近身范围，整数 0～128 格，默认 8，0 关闭。实际范围不超过该角色视野，仍检查遮挡和反应时间 |
-| `cap_normal`、`cap_alarm` | 默认配置下，1A 正式地面单独使用 17 / 20。其他片区为 12 / 15。两项分别限制普通人数和含增援总人数，均计入预留。下次刷新判定生效，不移除已有成员 |
+| `cap_normal`、`cap_alarm` | 默认配置下，1A 正式地面单独使用 21 / 24。其他片区为 12 / 15。两项分别限制普通人数和含增援总人数，均计入预留。下次刷新判定生效，不移除已有成员 |
 
 **重载不会给在场敌人回血、补弹或改写其移速与追踪属性。** 调试面板和 `api/tune/*` 临时调整最终值，不重复乘倍率。重载或重新启用时清除临时值，旧存档中的调参也会被文件设置替换。需要保留的旧调整请先写入文件。
 
@@ -138,7 +138,9 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 
 `guard` 和 `hold` 限制模组原生移动。非战斗时脚本可沿路线分步移动，接敌时交给 TaCZ NPC。片区报警跳过反应等待，未接敌的巡逻员继续移动。丢失目标 20 刻后，数据包巡逻员会从当前位置走向上次未到达的路点。原有 KubeJS 巡逻员如果离脱队位置超过 2 格，会先保留模组 AI，每 10 刻再检查一次。
 
-场景一原有路线继续使用 [KubeJS 脚本](../../kubejs/README.md)，广告牌哨兵单独处理。新增地面点和货仓路线由[路线调度](data/gosh_enemy/functions/internal/route/tick.mcfunction)按 `gosh.path.<点位 id>` 分配，每刻前进约 0.1 格，转角和端点短暂停留。地面、脚部或头部通行检查失败时停步。电工断电后优先去配电箱，合闸后恢复巡逻。
+场景一原有路线继续使用 [KubeJS 脚本](../../kubejs/README.md)，广告牌哨兵单独处理。场景一编辑器新增的地上、地下路线和货仓路线由[路线调度](data/gosh_enemy/functions/internal/route/tick.mcfunction)按 `gosh.path.<点位 id>` 分配，每刻前进约 0.1 格，转角和端点短暂停留。地面、脚部或头部通行检查失败时停步。
+
+[电工](data/gosh_enemy/functions/internal/entity/switch.mcfunction)在 2A 断电时改走北门，经变压器旁的通道到配电箱外侧。进出时会检查[北门右扇](data/gosh_enemy/functions/internal/entity/switch_door.mcfunction)，遇到关门就一起打开上下两半。左扇保持原状，门洞被其他方块堵住时停步。交战时暂停，合闸后原路回屋。防爆闸室暗哨驻守东侧掩体开口，朝向 C4 安放点，按实际视线接敌。两处站位见[货仓点位表](../../docs/scene2-points.md)。
 
 ### 视野调参范围
 
@@ -169,7 +171,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 | `spawn` | 当前 `context`、一个 `point` 和正整数 `slot`。成功返回 `receipt`，同点同序号重放返回 `already_spawned`。失败不扣次数 |
 | `reinforce` | 当前 `context`、`entrances`、`wave`，可选 `alert_only` 和 `power_cut`。同关同轮共用一次增援 |
 | `observe` | Alarm 提供当前 `context`，同步返回 `alive` 和 `observers`。常驻成员携带 `id`、`seen` 和 `limit`，增援只计入存活人数 |
-| `power` | Chapter 提供 `context` 和 `power_cut`，成功返回 `ok:1b` 与 `ready`。2A 确认电工到位，2B 断电时缩短首次目视距离 |
+| `power` | Chapter 提供 `context` 和 `power_cut`。2A 仅在同轮电工抵达室外闸前、未交战且铜箱仍在时返回 `ready:1b`。2B 断电时缩短首次目视距离 |
 
 上下文含 `run_id`、`scene`、`round`、`clear_epoch`、`zone`、`zone_epoch` 和 `op`。代号 3 留给正式现场，实体的 `gosh.en.zone` 保存片区代号，区块重载时过期成员静默清退。旧版 1.1 的加油站数据仅供首次迁移，沿用同轮已消耗点、派兵记录与匹配的成员。旧版自改坐标和编组不会自动改写 Spawn 的配置文件。
 

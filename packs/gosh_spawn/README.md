@@ -26,29 +26,30 @@
 
 [配置目录](data/gosh_spawn/functions/internal/config/)按片区分组。每区的 `load.mcfunction` 写入边界、触发方式、活动范围、增援入口与编组，并逐个加载普通点。坐标以[加油站](../../docs/scene1-points.md)与[货仓](../../docs/scene2-points.md)为准。
 
-- 每个普通点一个文件。1A 停用旧天线点，改用 [Static 西](data/gosh_spawn/functions/internal/config/1a/s1a_static_w.mcfunction)、[Static 东](data/gosh_spawn/functions/internal/config/1a/s1a_static_e.mcfunction) 和 [Spider 广告牌](data/gosh_spawn/functions/internal/config/1a/s1a_spider.mcfunction)，各一人。保留稳定 `id`，按需改 `actor_id`、`count`、`pos`、`rot`、`post`、`required`。室内可另配整数 `distance`。文件调整后执行 `/reload`。任务必需身份由对应区的 `required.mcfunction` 校验。
-- `patrol` 填唯一的 `gosh.path.<点位 id>` 标签。新地面点与货仓点由 [Enemy 路线调度](../gosh_enemy/data/gosh_enemy/functions/internal/route/)驱动。已有场景一巡逻仍用 [KubeJS](../../kubejs/README.md#新增巡逻路线)。广告牌哨兵用 `watch_z` 指定触发完整视野的 Z 坐标。
+- 每个普通点一个文件。1A 停用旧天线点，改用 [Static 西](data/gosh_spawn/functions/internal/config/1a/s1a_static_w.mcfunction)、[Static 东](data/gosh_spawn/functions/internal/config/1a/s1a_static_e.mcfunction) 和 [Spider 广告牌](data/gosh_spawn/functions/internal/config/1a/s1a_spider.mcfunction)，各一人。保留稳定 `id`，按需改 `actor_id`、`count`、`pos`、`rot`、`post`、`required`。文件调整后执行 `/reload`。任务必需身份由对应区的 `required.mcfunction` 校验。
+- `patrol` 填唯一的 `gosh.path.<点位 id>` 标签。场景一编辑器新增的地上、地下点和货仓点由 [Enemy 路线调度](../gosh_enemy/data/gosh_enemy/functions/internal/route/)驱动。已有场景一巡逻仍用 [KubeJS](../../kubejs/README.md#新增巡逻路线)。广告牌哨兵用 `watch_z` 指定触发完整视野的 Z 坐标。
 - 启用 1A 时向 Enemy 传入 `must:0`，地上成员在进入 1B 前清退。1B 为 White 和 Cuff 保留两个必需名额。
-- 当前 1A、1B、2A、2B 分别为 17、5、7、10 个常驻点。离开 CP-30 整备区启动外围，实际刷卡穿门后才启动主仓。主仓西侧重甲兵 `s2b_ironclad_w` 的生成距离单独设为 32 格，其他室内点默认 15 格。
+- 当前 1A、1B、2A、2B 分别为 21、7、7、12 个常驻点。新增点见[加油站](../../docs/scene1-points.md)和[货仓](../../docs/scene2-points.md)的红羊毛标牌表。离开 CP-30 整备区启动外围，实际刷卡穿门后才启动主仓。屠夫随主仓一起生成，炸门时不会再刷一个。
+- 防爆闸室暗哨 [`s2b_vestibule`](data/gosh_spawn/functions/internal/config/2b/s2b_vestibule.mcfunction) 使用 `guard`，不分配巡逻路线。建筑红标仍在掩体内，实际刷新在北侧开口，朝向 C4 点。重新导出路线时要保留这个偏移和朝向。
 - `count` 为 1～32。第一人按配置落位，其他成员尝试中心或相邻的安全空位。人数超过可用位置时分批重试。每个成员按点号和序号独立确认，已消耗的序号本轮不再生成。
-- 进场与警戒设计见 [GDD](../../docs/03-gdd.md)。外场不查距离，室内只查已授权片区。1B 通过楼梯底后立即尝试生成西侧猫道守卫 `s1b_sort_catwalk`。该点跳过距离检查，调小单点距离也不会延迟它。其余点位从此时起按室内距离检查。重载保留通过记录，区块未就绪和容量不足均在后续有效扫描时重试。
+- 四个片区都用 `enter`。玩家进入已授权区域后，一次扫描会尝试该区所有未消耗成员，1B 还需先通过楼梯底。区块未加载、站位受阻或名额不足时只重试失败的成员。折返、重登和重载不会复活本轮已击杀的敌人。增援单独等待[警报](../gosh_alarm/README.md)。
 
 ## 游戏内调节
 
 每次先写 `packet`，再调用 `api/tune` 并查看 `result`。查询、修改和复位都不需要重载。下一次检测生效，重登保留。
 
 ```mcfunction
-/data modify storage gosh_protocol:call packet set value {zone:"1b",point_id:"s1b_cellar",distance:22}
+/data modify storage gosh_protocol:call packet set value {zone:"1b"}
 /function gosh_spawn:api/tune
 /data get storage gosh_protocol:call result
 ```
 
 | packet 示例 | 作用 |
 |---|---|
-| `{}` 或 `{distance:18}` | 查询或修改全局室内距离。允许整数 1～512 格 |
-| `{zone:"1b",distance:20}` | 调整室内片区 |
-| `{zone:"1b",point_id:"s1b_cellar"}` | 查询单点有效距离与来源。优先级为游戏内单点、文件单点、片区、默认 |
-| `{zone:"1b",point_id:"s1b_cellar",reset:1b}` | 清除单点覆盖。省略点号清除该区距离和边界覆盖，只有 `reset:1b` 时恢复全局默认 |
+| `{zone:"1b"}` | 查看地下片区当前边界。四区都用 `enter`，没有单点生成距离 |
+| `{zone:"1b",reset:1b}` | 清除该区覆盖。只传 `{reset:1b}` 时恢复全局默认 |
+| `{}` 或 `{distance:18}` | 查询或设置备用的全局距离，仅供 `distance` 模式使用，对现有四区无效 |
+| 现有片区携带 `distance` 或 `point_id` | 返回 `invalid_settings`。要调整进区范围请使用 `bounds` |
 | `{zone:"1b",bounds:[{min:[-46,-15,-514],max:[20,-4,-417]}]}` | 替换目标区全部检测盒。下界包含、上界排除。多盒片区要一次给全，先查询原值 |
 
 ## 调度接口

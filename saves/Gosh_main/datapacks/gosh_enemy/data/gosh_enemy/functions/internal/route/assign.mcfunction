@@ -20,7 +20,12 @@ execute if entity @s[tag=gosh.path.s2b_new_8296802c5740] run scoreboard players 
 execute if entity @s[tag=gosh.path.s2b_new_50bf556abf67] run scoreboard players set @s gosh.en.route 37
 execute if entity @s[tag=gosh.path.s2b_new_de64134b76b3] run scoreboard players set @s gosh.en.route 38
 execute if entity @s[tag=gosh.path.s2b_new_ea63e361fb89] run scoreboard players set @s gosh.en.route 39
-execute unless score @s gosh.en.route matches 17..39 run return 0
+execute if entity @s[tag=gosh.path.s1a_new_0c9537e7ec05] run scoreboard players set @s gosh.en.route 40
+execute if entity @s[tag=gosh.path.s1a_new_06ed0d5d000a] run scoreboard players set @s gosh.en.route 41
+execute if entity @s[tag=gosh.path.s1a_new_48c08cc34483] run scoreboard players set @s gosh.en.route 42
+execute if entity @s[tag=gosh.path.s1b_new_b016d967b61d] run scoreboard players set @s gosh.en.route 44
+execute if entity @s[tag=gosh.path.s2b_new_da022eab453f] run scoreboard players set @s gosh.en.route 46
+execute unless score @s gosh.en.route matches 17..46 run return 0
 scoreboard players set @s gosh.en.leg 1
 scoreboard players set @s gosh.en.lap 0
 scoreboard players operation @s gosh.en.rest = @s gosh.en.route

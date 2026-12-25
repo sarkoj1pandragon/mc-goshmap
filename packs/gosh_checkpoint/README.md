@@ -6,7 +6,7 @@
 
 拿着急救包按住右键约 1.6 秒（32 游戏刻），就能回满血，再多两颗黄心，持续 15 秒。中途松手不扣包。满血、吃饱了也能用。再用一个只会补回两颗黄心并刷新时间，黄心不会越攒越多。
 
-开局和重试时会按难度发急救包。平时去补给点，身上少几个就补几个，副手里的也算。已经够了就不再发，多出来的也会保留。
+开章和重试时按难度发急救包。坐肌肉车抵达场景二时，会按下表补齐一次。副手里的也计入总数，超过配给的部分可以带进货仓。
 
 | 难度 | 简单 | 普通 | 困难 |
 |---|---:|---:|---:|
@@ -16,7 +16,9 @@
 |---|---|
 | [204 室](../gosh_safehouse/README.md#204-室玩法)东南角的补给桌 | 补足急救包和[备弹](../gosh_loadout/README.md#玩家流程)，可以再来 |
 | [车库](../../docs/scene1-points.md)和[主仓入口](../../docs/scene2-points.md)的箱子 | 先回满血，再补足急救包和备弹。不会消耗手里的包，也不会给黄心或刷新黄心时间。枪和弹匣保持原样 |
-| 只走进检查点 | 自动存进度。想回血或拿物资，还得自己右键箱子 |
+| 坐车抵达货仓 CP-30 | 只补齐战地急救包。保留当前血量、弹匣和备弹，不消耗补给箱次数。放不下时先暂停刷敌，腾出空位后自动补发 |
+| `/goshchapter goto` 跳关 | 补足急救包和已选配装的备弹。保留生命值、现有武器、弹匣与超额物资，没选配装就只补急救包 |
+| 走进车库或主仓入口 | 自动存进度。想回血或领物资，右键对应的补给箱 |
 
 **两个箱子各能用一次。** 只缺血也能开箱，回满血就算用过了。血和物资都满时不扣次数。要是背包装不下，这次就不会治疗或扣次数，腾出位置再点就行。
 
@@ -39,7 +41,8 @@
 1. 从小屋选困难，进 204 室选枪，拿好一个包和全额备弹。出车后带伤走进车库，确认只存进度，没自动回血。
 2. 右键箱子，确认红心回满、没有多出黄心、包还在。用掉包再点一次，应该领不到。执行 `/reload` 后也一样。
 3. 死后选「重试检查点」，确认满血、物资齐全，车库箱子已经关闭。
-4. 想测后半段，用 `/goshchapter goto 30` 换枪、走出整备区再重试。用 `/goshchapter goto 40` 测主仓的箱子。跳关会改写这局进度，主线暂时还走不到主仓。
+4. 在加油站用掉急救包，带伤坐车进货仓。确认 CP-30 自动补齐急救包，血量和备弹不变。再用一个，换枪、重载或折返都不会多发。背包满时腾出空位，确认只补发一次。
+5. 在独立副本带伤、用掉部分备弹后执行 `/goshchapter goto 30`。检查备弹、急救包和[阶段道具](../gosh_chapter/README.md#真实跳关与调试面板)，确认不回血、不补枪、不换弹。背包满时腾出空间，核对仍只补差额。再重试 CP-30，应恢复完整配给。
 
 ## 接口和存储
 
@@ -49,10 +52,10 @@
 
 | 入口 | 约定 |
 |---|---|
-| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `{from:"gosh_chapter",mode:"initial"}`（204）或 `mode:"restore"`（战斗）。只结算物资与生命，不改阶段或开轮 |
+| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命，`mode:"medkits"` 只补急救包差额。`mode:"jump"` 调用 `resupply` 补备弹并补急救包，带 `no_loadout:1b` 时跳过备弹。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
 | `api/safehouse_medkit` | 订阅 `#gosh_safehouse:checkpoint_safehouse_medkit`，由补给桌传入 `{from:"motel_204"}`。独立补足急救包 |
 | `api/claim` | 补给箱交互触发。检查主世界、距离、章节、局号、检查点及限领记录。成功返回 `{ok:1b,medkits:数量}`，触发治疗时附带 `healed:1b`。失败返回 `ok:0b` 和 `reason` |
 
 通过 `#gosh_checkpoint:call/chapter/query_stage` 读取已提交的阶段。通过 `#gosh_checkpoint:call/loadout/` 下的 `set_difficulty`、`restore_loadout`、`resupply` 标签查询难度和结算背包。副手计入持有量，可直接补到副手的普通急救包堆。需要新增药品堆时先预留一格。重试时背包装不下，Chapter 暂停刷敌，整理背包后自动重试。只有核验通过才记账。
 
-`gosh_checkpoint:state` 保存 `enabled` 和 `boxes{run_id,garage,warehouse}`，重载不会清空。重试关闭状态由 Chapter 按局保存。停用本包或章节包后撤去补给箱的交互与展示，重新启用保留本局记录。`gosh_checkpoint:runtime` 保存运行状态，`gosh_checkpoint:work` 与 `gosh.cp.tmp` 用于单次结算。脱战回血、机关恢复和任务凭据另行接入。
+`gosh_checkpoint:state` 保存 `enabled` 和 `boxes{run_id,garage,warehouse}`，重载不会清空。重试关闭状态由 Chapter 按局保存。停用本包或章节包后撤去补给箱的交互与展示，重新启用保留本局记录。`gosh_checkpoint:runtime` 保存运行状态，`gosh_checkpoint:work` 与 `gosh.cp.tmp` 用于单次结算。机关恢复和任务凭据由[机关包](../gosh_interact/README.md)与章节包管理。脱战回血仍为规划。

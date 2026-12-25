@@ -3,7 +3,8 @@ scoreboard players set #held gosh.cp.tmp -1
 function #gosh_checkpoint:items
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"missing_item"}
 execute if score #held gosh.cp.tmp matches ..-1 run return 0
-execute if data storage gosh_checkpoint:work {mode:"desk"} run scoreboard players operation #target gosh.cp.tmp > #held gosh.cp.tmp
+execute if data storage gosh_checkpoint:work {mode:"medkits"} run scoreboard players operation #target gosh.cp.tmp > #held gosh.cp.tmp
+execute if data storage gosh_checkpoint:work {mode:"jump"} run scoreboard players operation #target gosh.cp.tmp > #held gosh.cp.tmp
 execute if data storage gosh_checkpoint:work {mode:"box"} run scoreboard players operation #target gosh.cp.tmp > #held gosh.cp.tmp
 scoreboard players operation #delta gosh.cp.tmp = #target gosh.cp.tmp
 scoreboard players operation #delta gosh.cp.tmp -= #held gosh.cp.tmp
@@ -25,5 +26,6 @@ data remove storage gosh_checkpoint:work inv
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"inventory_conflict"}
 execute unless score #held gosh.cp.tmp = #sum gosh.cp.tmp run return 0
 data modify storage gosh_protocol:call result.reason set value "no_space"
-execute if data storage gosh_checkpoint:work {mode:"desk"} if score #reserve gosh.cp.tmp matches 1 if score #used gosh.cp.tmp matches 36.. run return 0
+execute if data storage gosh_checkpoint:work {mode:"medkits"} if score #reserve gosh.cp.tmp matches 1 if score #used gosh.cp.tmp matches 36.. run return 0
+execute if data storage gosh_checkpoint:work {mode:"jump",request:{no_loadout:1b}} if score #reserve gosh.cp.tmp matches 1 if score #used gosh.cp.tmp matches 36.. run return 0
 data modify storage gosh_protocol:call result set value {ok:1b}

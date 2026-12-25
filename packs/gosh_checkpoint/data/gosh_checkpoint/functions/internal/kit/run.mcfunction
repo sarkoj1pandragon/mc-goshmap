@@ -17,7 +17,7 @@ data modify storage gosh_protocol:call result set value {ok:0b,reason:"invalid_t
 execute if score #target gosh.cp.tmp matches 0 run return 0
 function gosh_checkpoint:internal/kit/plan
 execute unless data storage gosh_protocol:call result{ok:1b} run return 0
-execute unless data storage gosh_checkpoint:work {mode:"desk"} run function gosh_checkpoint:internal/kit/loadout
+execute unless data storage gosh_checkpoint:work {mode:"medkits"} run function gosh_checkpoint:internal/kit/loadout
 execute unless data storage gosh_protocol:call result{ok:1b} run return 0
 execute if data storage gosh_checkpoint:work {mode:"box"} run function gosh_checkpoint:internal/box/treat
 execute unless data storage gosh_protocol:call result{ok:1b} run return 0
