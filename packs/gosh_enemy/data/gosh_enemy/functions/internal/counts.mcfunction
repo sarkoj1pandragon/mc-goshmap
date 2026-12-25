@@ -13,6 +13,6 @@ execute store result score #must gosh.en.tmp run data get storage gosh_enemy:wor
 execute if data storage gosh_enemy:work required[0] run function gosh_enemy:internal/reserve
 execute if data storage gosh_enemy:work s{code:3} run function gosh_enemy:internal/field/reserve
 data modify storage gosh_enemy:work limits set from storage gosh_enemy:state tuning
-# 1A 共 21 个常驻点，另留 3 个增援位置。只扩展默认配置，保留玩家自定义上限。
-execute if data storage gosh_enemy:work s{code:3,context:{scene:"s1",zone:"1a"}} if data storage gosh_enemy:work limits{cap_normal:12,cap_alarm:15} run data modify storage gosh_enemy:work limits merge value {cap_normal:21,cap_alarm:24}
+# 1A 共 24 个常驻点，另留 3 个增援位置。只扩展默认配置，保留玩家自定义上限。
+execute if data storage gosh_enemy:work s{code:3,context:{scene:"s1",zone:"1a"}} if data storage gosh_enemy:work limits{cap_normal:12,cap_alarm:15} run data modify storage gosh_enemy:work limits merge value {cap_normal:24,cap_alarm:27}
 function gosh_enemy:internal/capacity

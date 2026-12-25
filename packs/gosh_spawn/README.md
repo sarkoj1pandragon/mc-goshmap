@@ -29,8 +29,8 @@
 - 每个普通点一个文件。1A 停用旧天线点，改用 [Static 西](data/gosh_spawn/functions/internal/config/1a/s1a_static_w.mcfunction)、[Static 东](data/gosh_spawn/functions/internal/config/1a/s1a_static_e.mcfunction) 和 [Spider 广告牌](data/gosh_spawn/functions/internal/config/1a/s1a_spider.mcfunction)，各一人。保留稳定 `id`，按需改 `actor_id`、`count`、`pos`、`rot`、`post`、`required`。文件调整后执行 `/reload`。任务必需身份由对应区的 `required.mcfunction` 校验。
 - `patrol` 填唯一的 `gosh.path.<点位 id>` 标签。场景一编辑器新增的地上、地下点和货仓点由 [Enemy 路线调度](../gosh_enemy/data/gosh_enemy/functions/internal/route/)驱动。已有场景一巡逻仍用 [KubeJS](../../kubejs/README.md#新增巡逻路线)。广告牌哨兵用 `watch_z` 指定触发完整视野的 Z 坐标。
 - 启用 1A 时向 Enemy 传入 `must:0`，地上成员在进入 1B 前清退。1B 为 White 和 Cuff 保留两个必需名额。
-- 当前 1A、1B、2A、2B 分别为 21、7、7、12 个常驻点。新增点见[加油站](../../docs/scene1-points.md)和[货仓](../../docs/scene2-points.md)的红羊毛标牌表。离开 CP-30 整备区启动外围，实际刷卡穿门后才启动主仓。屠夫随主仓一起生成，炸门时不会再刷一个。
-- 防爆闸室暗哨 [`s2b_vestibule`](data/gosh_spawn/functions/internal/config/2b/s2b_vestibule.mcfunction) 使用 `guard`，不分配巡逻路线。建筑红标仍在掩体内，实际刷新在北侧开口，朝向 C4 点。重新导出路线时要保留这个偏移和朝向。
+- 当前 1A、1B、2A、2B 分别为 24、7、7、12 个常驻点。新增点见[加油站](../../docs/scene1-points.md)和[货仓](../../docs/scene2-points.md)的红羊毛标牌表。离开 CP-30 整备区启动外围，实际刷卡穿门后才启动主仓。屠夫随主仓一起生成，炸门时不会再刷一个。
+- 防爆闸室暗哨 [`s2b_vestibule`](data/gosh_spawn/functions/internal/config/2b/s2b_vestibule.mcfunction) 使用 `hold`，在红标所在格内靠近北侧开口，透过窄缝看向 C4。导入编辑器路线时保留[暗哨在掩体内的偏移和朝向](../../docs/scene2-points.md)，不要自动吸附到方块中心。
 - `count` 为 1～32。第一人按配置落位，其他成员尝试中心或相邻的安全空位。人数超过可用位置时分批重试。每个成员按点号和序号独立确认，已消耗的序号本轮不再生成。
 - 四个片区都用 `enter`。玩家进入已授权区域后，一次扫描会尝试该区所有未消耗成员，1B 还需先通过楼梯底。区块未加载、站位受阻或名额不足时只重试失败的成员。折返、重登和重载不会复活本轮已击杀的敌人。增援单独等待[警报](../gosh_alarm/README.md)。
 

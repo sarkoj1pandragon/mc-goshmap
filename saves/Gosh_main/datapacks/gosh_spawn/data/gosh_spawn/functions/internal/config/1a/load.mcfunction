@@ -24,3 +24,6 @@ function gosh_spawn:internal/config/1a/s1a_new_0c9537e7ec05
 function gosh_spawn:internal/config/1a/s1a_new_06ed0d5d000a
 function gosh_spawn:internal/config/1a/s1a_new_48c08cc34483
 function gosh_spawn:internal/config/1a/s1a_new_19c9e74ec064
+function gosh_spawn:internal/config/1a/s1a_new_26aa0bd7c1ef
+function gosh_spawn:internal/config/1a/s1a_new_9430c50448eb
+function gosh_spawn:internal/config/1a/s1a_new_6f5d48dbada2

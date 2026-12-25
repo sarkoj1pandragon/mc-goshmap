@@ -8,6 +8,7 @@ execute if data storage gosh_enemy:work unit.patrol run tag @s add gosh.en.patro
 execute if data storage gosh_enemy:work unit.patrol if data storage gosh_enemy:work unit{actor_id:"RS-05"} run tag @s add gosh.en.static
 tag @s add gosh.en.sentry
 execute if data storage gosh_enemy:work unit{id:"s2a_sparky",actor_id:"RS-12"} run tag @s add gosh.en.sparky
+execute if data storage gosh_enemy:work unit{id:"s2b_vestibule",actor_id:"RS-10"} run tag @s add gosh.en.ambush
 # 警戒中补刷也先巡逻，避免脚本在首次目视判定前把新兵当作已交战。
 execute if entity @s[tag=gosh.en.patrol] run tag @s add gosh.en.walk
 data merge entity @s {NoAI:1b}

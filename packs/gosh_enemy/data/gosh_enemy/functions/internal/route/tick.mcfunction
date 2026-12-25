@@ -30,3 +30,5 @@ execute if score @s gosh.en.route matches 41 run function gosh_enemy:internal/ro
 execute if score @s gosh.en.route matches 42 run function gosh_enemy:internal/route/s1a_new_48c08cc34483
 execute if score @s gosh.en.route matches 44 run function gosh_enemy:internal/route/s1b_new_b016d967b61d
 execute if score @s gosh.en.route matches 46 run function gosh_enemy:internal/route/s2b_new_da022eab453f
+execute if score @s gosh.en.route matches 49 run function gosh_enemy:internal/route/s1a_new_9430c50448eb
+execute if score @s gosh.en.route matches 50 run function gosh_enemy:internal/route/s1a_new_6f5d48dbada2
