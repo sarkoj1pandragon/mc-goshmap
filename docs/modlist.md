@@ -1,6 +1,6 @@
 # 模组台账（Mod List）
 
-> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-24）
+> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-25）
 > 配套文档：[项目宪法](01-constitution.md) · [风格清单](02-style-guide.md) · [GDD](03-gdd.md) · [行动清单](05-action-plan.md)
 >
 > **红线统计**：当前开发环境共 **24 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **20 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
@@ -11,7 +11,15 @@
 
 TacZ: NPCs 使用[枪械参数与首次开火补丁](../compat/tacznpcs-rs01/README.md)，已包含计时修复。各版 JAR 同名，安装前按补丁说明核对 SHA-256，实例 `mods/` 只保留这一版。单独的计时版只供构建和旧版排查。
 
-TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击杀横幅；其 `config/taczcustomdeath-common.toml` 的 `displayMode` 必须设为 `ALL_GUN`（默认 `PLAYERS_GUN` 不显示生物击杀）。单机放客户端即可，联机时客户端与服务端都要安装。
+### 击杀提示模组
+
+[TACZ Advanced DeathInfo](https://modrinth.com/mod/tacz-advanced-deathinfo) **必须使用本仓库的内存泄漏修复版。** 完全退出游戏后，把 `compat/taczcustomdeath/` 里的 [`taczcustomdeath-1.0.2c.jar`](../compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 复制到游戏目录的 `mods/`，覆盖同名原版。首次安装直接用修复版。同一目录只保留一份，替换后重新启动游戏。
+
+修复版和原版的文件名、版本号相同。修复版的 SHA-256 为 `a51eece3d7224684339038bedcb1d0c821d88a154dbbd89aaf56dcc2ca02e438`。
+
+单机只需安装在客户端。联机时客户端和服务端都要安装修复版。要显示击杀 NPC 的横幅，请在 `config/taczcustomdeath-common.toml` 中设置 `displayMode = "ALL_GUN"`。默认值 `PLAYERS_GUN` 只显示击杀玩家的横幅。
+
+### 发布模组一览
 
 | 用途 | Mod 名（`modId`） | jar 文件名 | 版本 | 下载页 | 依赖 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -22,7 +30,7 @@ TACZ Advanced DeathInfo 在服务端监听 TaCZ 枪械击杀事件并下发击�
 | NPC 动画前置 | GeckoLib 4（`geckolib`） | `geckolib-forge-1.20.1-4.8.6.jar` | `4.8.6` | http://geckolib.com/ | 无 |
 | NPC AI 前置 | SmartBrainLib（`smartbrainlib`） | `SmartBrainLib-forge-1.20.1-1.15.jar` | `1.15` | CurseForge / Modrinth | 无 |
 | 单人任务失败界面 | GOSH Checkpoint（`gosh_checkpoint`） | [gosh_checkpoint-0.1.0.jar](../compat/gosh-checkpoint/gosh_checkpoint-0.1.0.jar) | `0.1.0` | [本地构建脚本](../compat/gosh-checkpoint/build.py) | [Chapter 死亡接口](../packs/gosh_chapter/README.md#单人任务失败界面) |
-| 击杀信息横幅（客户端+服务端） | TACZ Advanced DeathInfo (Kill Banners)（`taczcustomdeath`） | `taczcustomdeath-1.0.2c.jar` | `1.0.2c` | https://modrinth.com/mod/tacz-advanced-deathinfo | `tacz` |
+| 击杀信息横幅（客户端+服务端） | TACZ Advanced DeathInfo (Kill Banners)（`taczcustomdeath`） | `taczcustomdeath-1.0.2c.jar` | `1.0.2c` 修复版 | [下载修复版](../compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) · [覆盖与校验](#击杀提示模组) | `tacz` |
 | 物品注册、事件转接、巡逻、场景恢复、章节命令与天空盒 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
 | KubeJS 前置 | Rhino（`rhino`） | `rhino-forge-2001.2.3-build.10.jar` | `2001.2.3-build.10` | CurseForge / Modrinth | 无 |
 | KubeJS 前置 | Architectury（`architectury`） | `architectury-9.2.14-forge.jar` | `9.2.14` | CurseForge / Modrinth | 无 |

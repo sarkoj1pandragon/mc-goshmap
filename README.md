@@ -24,6 +24,7 @@
 |---|---|
 | 准备地图 | 把 [Gosh_main](saves/Gosh_main/) 整个复制到游戏目录的 `saves/` 下。已有同名存档就给新副本换个文件夹名，别覆盖自己的进度。地图里已装好数据包，也已建好小屋和 204 室 |
 | 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
+| 替换击杀提示模组 | **用 `compat/taczcustomdeath/` 里的[修复版 JAR](compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 覆盖 `mods/` 中的同名原版。** 首次安装直接放入修复版即可 |
 | 装脚本 | 把 [startup_scripts](kubejs/startup_scripts/) 和 [server_scripts](kubejs/server_scripts/) 里的脚本分别放进游戏目录 `kubejs/` 下的同名文件夹。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
 | 装贴图 | 把 [gosh_assets](resourcepacks/gosh_assets/) 放进 `resourcepacks/`。启动游戏后，在「选项 → 资源包」里启用它，急救包和敌人才有对应贴图 |
 
@@ -55,6 +56,7 @@
 
 - 名字里都有 Checkpoint 的两个文件分别放在不同地方。存档里的[数据包](packs/gosh_checkpoint/README.md#安装)管急救包和补给，`mods/` 里的 [JAR](compat/gosh-checkpoint/README.md) 管死亡时的三个按钮。
 - [敌人补丁](compat/tacznpcs-rs01/README.md)适配 TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0，已经包含计时修复。换过 JAR 后要重启游戏。
+- 击杀提示补丁修复了反复读取枪械图标造成的内存泄漏。它与原版同名同版本，详见[文件校验和 NPC 击杀提示设置](docs/modlist.md#击杀提示模组)。
 - [场景脚本](kubejs/README.md)负责巡逻、广告牌哨兵、玻璃恢复和跳关命令。同一游戏目录下的所有存档共用这些脚本。
 - 想看「红沙落日」，可以选装 [gosh_sky](resourcepacks/gosh_sky/)。想让日月跟着时间移动，再装[客户端脚本](kubejs/client_scripts/gosh_sky.js)。详见[天空盒说明](docs/02-style-guide.md#可选天空盒红沙落日)。
 - [gosh_assets](resourcepacks/gosh_assets/) 还包含第一章 RS-01～RS-15 的 15 张皮肤。替换皮肤时查[皮肤编号](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)和[模板设置](packs/gosh_enemy/README.md#安装和身份)。
