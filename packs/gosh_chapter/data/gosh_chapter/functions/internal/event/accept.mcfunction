@@ -1,2 +1,2 @@
-data remove storage gosh_protocol:call packet
-data modify storage gosh_protocol:call result set value {ok:0b,reason:"not_implemented"}
+execute if data storage gosh_chapter:state run{chapter_stage:15,checkpoint:15,spawn:{scene:"s1",zone:"1b"}} if data storage gosh_chapter:work action{event:"table"} positioned 0.5 -11 -444.5 if entity @s[distance=..5] run function gosh_chapter:internal/event/stage_15
+execute if data storage gosh_chapter:state run{chapter_stage:20,checkpoint:20,facts:{card_verified:1b,escaped:1b}} if data storage gosh_chapter:work action{event:"depart"} positioned -16.5 0 -377.5 if entity @s[distance=..5.5] run function gosh_chapter:internal/event/stage_20

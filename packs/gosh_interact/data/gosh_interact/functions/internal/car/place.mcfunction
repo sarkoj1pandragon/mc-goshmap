@@ -1,0 +1,4 @@
+execute unless block -17 1 -377 minecraft:black_stained_glass run return 0
+execute positioned -16.5 0.6 -376.45 unless entity @e[type=minecraft:interaction,tag=gosh.it.car,distance=..0.2] run summon minecraft:interaction ~ ~ ~ {Tags:["gosh.it.car","gosh.it.vehicle"],width:1.9f,height:1.6f,response:1b,Invulnerable:1b}
+execute positioned -16.5 0.6 -378.55 unless entity @e[type=minecraft:interaction,tag=gosh.it.car,distance=..0.2] run summon minecraft:interaction ~ ~ ~ {Tags:["gosh.it.car","gosh.it.vehicle"],width:1.9f,height:1.6f,response:1b,Invulnerable:1b}
+execute unless entity @e[type=minecraft:text_display,tag=gosh.it.vehicle,distance=..4] run summon minecraft:text_display ~ ~2.7 ~ {Tags:["gosh.it.vehicle"],alignment:"center",billboard:"center",shadow:1b,view_range:0.40f,text:'{"text":"右键车窗 · 前往货仓","color":"aqua"}'}

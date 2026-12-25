@@ -8,3 +8,7 @@ function gosh_spawn:internal/config/2b/s2b_ironclad_e
 function gosh_spawn:internal/config/2b/s2b_catwalk_w
 function gosh_spawn:internal/config/2b/s2b_vestibule
 function gosh_spawn:internal/config/2b/s2b_butcher
+function gosh_spawn:internal/config/2b/s2b_new_8296802c5740
+function gosh_spawn:internal/config/2b/s2b_new_50bf556abf67
+function gosh_spawn:internal/config/2b/s2b_new_de64134b76b3
+function gosh_spawn:internal/config/2b/s2b_new_ea63e361fb89

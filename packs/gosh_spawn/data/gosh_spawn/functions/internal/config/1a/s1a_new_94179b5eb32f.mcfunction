@@ -1,0 +1,1 @@
+data modify storage gosh_spawn:runtime zones."1a".points append value {id:"s1a_new_94179b5eb32f",actor_id:"RS-02",count:1,patrol:"gosh.path.s1a_new_94179b5eb32f",post:"roam",required:0b,pos:[-9.5d,0.0d,-477.5d],rot:[-90.0f,0.0f]}

@@ -1,0 +1,2 @@
+execute unless entity @e[type=minecraft:interaction,tag=gosh.it.plant,distance=..0.15] run summon minecraft:interaction ~ ~ ~ {Tags:["gosh.it.s2","gosh.it.plant"],width:1.25f,height:1.6f,response:1b,Invulnerable:1b}
+execute unless entity @e[type=minecraft:text_display,tag=gosh.it.plant,distance=..3] run summon minecraft:text_display ~ ~1.73 ~ {Tags:["gosh.it.s2","gosh.it.plant"],alignment:"center",billboard:"center",shadow:1b,view_range:0.22f,text:'{"text":"右键 · 安放 C4","color":"aqua"}'}

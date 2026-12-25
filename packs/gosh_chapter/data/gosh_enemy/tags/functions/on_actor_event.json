@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "gosh_chapter:internal/event/white",
+    "gosh_chapter:internal/warehouse/actor"
+  ]
+}

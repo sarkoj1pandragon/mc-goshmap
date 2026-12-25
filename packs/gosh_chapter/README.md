@@ -1,6 +1,6 @@
 # gosh_chapter
 
-**现在能打到哪儿？** 从起始小屋开始第一章，去 [204 室](../gosh_safehouse/README.md#204-室玩法)选枪，坐黑车到加油站，再进北院车库。进车库会自动存点，走到楼梯底下才会刷地下的敌人。取卡、去货仓和结案还没接上。
+**现在能打到哪儿？** 从起始小屋开始第一章，去 [204 室](../gosh_safehouse/README.md#204-室玩法)选枪，坐黑车到加油站，再进北院车库。进车库会自动存点，走到楼梯底下才会刷地下的敌人。击杀怀特后去长桌领卡，走出单向门保存 CP-20，回肌肉车去货仓。刷卡穿门保存 CP-40，破门击杀屠夫并拿到加密账本保存 CP-50，最后上皮卡结案。
 
 《红沙账本》章节包 `0.3`，适用 Minecraft Java 1.20.1、Forge 47.4.29、`pack_format: 15`。完整流程仍标为**未检验**，需要在独立存档副本里跑完。
 
@@ -10,7 +10,7 @@
 
 | 想做什么 | 点哪个按钮 | 接下来会怎样 |
 |---|---|---|
-| 从刚才存的地方接着打 | 重试检查点 | 计时接着走，当前区域的敌人重新出现。在货仓车旁重试还能再换枪 |
+| 从刚才存的地方接着打 | 重试检查点 | 计时接着走，按保存的阶段重新刷敌。CP-20 和 CP-50 停刷，CP-30 能在车旁重新选枪 |
 | 从加油站重新打 | 重新开始任务 | 确认后开新局，计时归零，保留配装和难度 |
 | 回 204 室换枪 | 返回安全屋 | 确认后开新局，回到 204 室，解除难度锁定 |
 
@@ -24,11 +24,13 @@
 - **重试检查点**会回满血，按你选的枪和难度补齐弹匣、备弹和急救包。这里的箱子会关上，没领过也一样，下一处仍能领。
 - **背包装不下**时，游戏会先暂停刷敌。腾出空位就会自动补发，接着打就行。
 
-重试、跳关和重开会尝试[修复被子弹打碎的玻璃](../../kubejs/README.md#玻璃记录与恢复)。**已经加载的地方，地上掉的东西会清掉，包括你自己扔的。** 清理不会动背包、箱子或经验球。机关和任务物品暂时不会一起恢复。
+重试、跳关和重开会尝试[修复被子弹打碎的玻璃](../../kubejs/README.md#玻璃记录与恢复)。**已经加载的地方，地上掉的东西会清掉，包括你自己扔的。** 清理地面掉落物不会影响背包、箱子或经验球。门体与任务道具会按已确认的节点恢复，见[机关包的重试规则](../gosh_interact/README.md#重试与遗失物品)。
 
 ## 真实跳关与调试面板
 
 **只在测试副本里跳关。** 跳关会改写当前进度、检查点、重生点和剧情记录。已经开局就沿用这局和计时，没开局就新建一局。跳到后面不会凭空拿到门禁卡或账本。
+
+要单测货仓，可在独立副本执行 `/function gosh_chapter:api/live/test_warehouse`。这个调试入口会从 CP-30 准备有效卡和 C4，不伪造怀特阵亡。普通 `goto 30` 可测试外围，不能代替领卡流程。
 
 装好[快捷命令脚本](../../kubejs/server_scripts/gosh_chapter.js)并重启游戏，用 `/goshchapter` 或 `/goshchapter status` 打开面板。没装脚本也能用 `/function gosh_chapter:api/panel`。需要有命令权限，活着的时候用。
 
@@ -49,13 +51,17 @@
 | 已提交阶段 | Chapter 指令 |
 |---|---|
 | 10 | 1A。进入车库地面内侧后请求 1B，收齐回执才原地保存 15 |
-| 15 | 1B，仍按楼梯底与室内距离条件生成 |
-| 20 | 逃生出口，停刷 |
-| 30 | 真实跳关先进入整备区，离开后才启用 2A |
-| 40 | 2B |
-| 50 或结案 | `off`，关闭并清退 |
+| 15 | 1B 在楼梯底启动。怀特死亡后开放长桌领卡，拿卡仍保留残敌，穿过单向出口后才停刷并保存 20 |
+| 20 | 地面出口，停刷。持有效卡右键肌肉车前往货仓 |
+| 30 | 离开整备区启用 2A。刷卡开门，实际穿过授权门洞才切到 2B |
+| 40 | 2B 按距离生成。防爆门破开、屠夫死亡且账本入包后保存 50 |
+| 50 或结案 | 正常拿账本后停刷，残敌保留到上车。重试或直接跳转 50 不重新出兵，结案清退 |
 
-后半段只消费已确认的阶段与访问轮次。现有剧情入口到 15 为止，取卡、切关、门禁和结案事件尚未接通。仅走到货仓坐标无法触发 2A 或 2B。
+### 任务事件与恢复
+
+- `api/query_task` 向机关和警报包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
+- `api/on_event` 接收来源为 `interact` 的玩家操作。按阶段、位置和本轮凭据复核。货仓还要匹配访问号。物品、门体和重试规则见[机关包](../gosh_interact/README.md)。
+- Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求开闸或最后警报。见[警报包](../gosh_alarm/README.md)。
 
 正式出车和车库切区由 Chapter 发起。每个游戏刻只选一名在线玩家推进共享流程，每 5 tick 请求一次当前片区。此处仍按单人流程处理，未实现多人同步。调试、停用、玩家离线和未开章时停止调度。Spawn 通过 `api/authorize_spawn` 同步核对本次指令，过期请求无效。关卡点位、楼梯底检测、调参和失败重试见 [Spawn](../gosh_spawn/README.md)。
 
@@ -174,7 +180,7 @@
 - `gosh_safehouse`：`api/tp`、`api/close_sessions`；`tp` 没有抵达回执，章节自行核验落点
 - `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/unlock_difficulty`、`api/close_session`
 - `gosh_checkpoint` 经 `api/restore` 结算初始和重试物资，补给箱通过 `api/query_stage` 核对进度。
-- `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Enemy 的正式关卡接口由 Spawn 调用。
+- `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Spawn 管理敌人调度。Chapter 另向 Enemy 传递货仓供电与片区上下文。
 
 章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
 
@@ -182,10 +188,10 @@
 
 ## 已知边界
 
-- 车库之后的主线推进尚未实装：`api/on_event`、`api/reset_level` 始终返回 `{ok:0b,reason:"not_implemented"}`，且不修改 `run.*` 与 `next_op`；`internal/event/stage_*` 七个文件只保留安全骨架，各自返回 `not_implemented`。
+- `api/reset_level` 是预留接口，仍返回 `not_implemented`。
 - `api/goto_*`（含 `api/debug/goto_*`）、`api/debug/event`、`api/debug/fail_next` 在非调试态返回 `{ok:0b,reason:"not_in_debug"}`，在调试态返回 `{ok:0b,reason:"not_implemented"}`，不再改写 `sandbox.stage` 或记录调试失败注入；`api/debug/back`、`api/debug/inspect` 在非调试态返回 `not_in_debug`，调试态保持既有的占位回执。
 - `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint` 仍按缺项返回 `missing_service`。
-- 单章事件、检查点机关回档、警报与无线电仍待接入。
+- 无线电仍为预留接口。机关、警报和检查点已在独立副本分段验证，仍需从开章到结案的完整人工试玩。
 
 ## 验证
 

@@ -1,5 +1,6 @@
 # 退出、结案或停用后，仅撤销本章发放的饱和。停用时也要处理重新上线的玩家。
 execute as @a[tag=gosh.ch.saturation] unless data storage gosh_chapter:state {enabled:1b,debug:0b,run:{started:1b,settled:0b}} run function gosh_chapter:internal/saturation/clear
+execute if data storage gosh_chapter:runtime drive run function gosh_chapter:internal/travel/tick
 execute unless data storage gosh_chapter:runtime {info:{state:"active"}} run return 0
 execute unless data storage gosh_chapter:state {enabled:1b} run return 0
 execute if score #cleanup_wait gosh.ch.tmp matches 1.. run function gosh_chapter:internal/jump/post_cleanup

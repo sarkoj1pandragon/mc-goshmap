@@ -1,0 +1,2 @@
+execute unless entity @e[type=minecraft:interaction,tag=gosh.it.ledger,distance=..0.15] run summon minecraft:interaction ~ ~ ~ {Tags:["gosh.it.s2","gosh.it.ledger"],width:1.4f,height:0.8f,response:1b,Invulnerable:1b}
+execute unless entity @e[type=minecraft:text_display,tag=gosh.it.ledger,distance=..3] run summon minecraft:text_display ~ ~0.93 ~ {Tags:["gosh.it.s2","gosh.it.ledger"],alignment:"center",billboard:"center",shadow:1b,view_range:0.22f,text:'{"text":"右键 · 加密账本","color":"aqua"}'}

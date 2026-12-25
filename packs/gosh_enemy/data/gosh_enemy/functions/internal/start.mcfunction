@@ -1,4 +1,14 @@
 scoreboard objectives add gosh.en.tmp dummy
+scoreboard objectives add gosh.en.route dummy
+scoreboard objectives add gosh.en.leg dummy
+scoreboard objectives add gosh.en.rest dummy
+scoreboard objectives add gosh.en.lap dummy
+scoreboard objectives add gosh.en.order dummy
+scoreboard objectives add gosh.en.destX dummy
+scoreboard objectives add gosh.en.destZ dummy
+scoreboard objectives add gosh.en.lane dummy
+scoreboard objectives add gosh.en.eyeTick dummy
+scoreboard objectives add gosh.en.eye dummy
 scoreboard objectives add gosh.en.rev dummy
 scoreboard objectives add gosh.en.kind dummy
 scoreboard objectives add gosh.en.react dummy

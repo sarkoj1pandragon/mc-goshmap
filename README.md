@@ -2,7 +2,7 @@
 
 《GOSH》是一张单人枪战地图。第一章《红沙账本》从荒漠公路旁的小屋开始。你要去 204 室选枪，开车到加油站，再从北院车库下到地下。
 
-**目前主线能玩到北院车库。** 地下已经有敌人，后面的取卡、去货仓和结案还没接上。想提前看看货仓，可以在存档副本里[跳关](packs/gosh_chapter/README.md#真实跳关与调试面板)。
+**第一章已接通到皮卡撤离。** 车库下楼后击杀怀特，在交易厅长桌领卡，走单向出口回肌肉车。到货仓刷卡进门，破门击杀屠夫，带账本撤离。详见[机关流程与重试](packs/gosh_interact/README.md)和[警报规则](packs/gosh_alarm/README.md)。完整的手动通关体验仍待验证。
 
 ## 第一次玩
 
@@ -33,7 +33,7 @@
 
 ## 选择数据包
 
-只测小屋和 204 室，装表中前四个包就够了。想单独试刷敌人，再装 Enemy。要跟着第一章打，还需要 Chapter、Spawn 和 Checkpoint。Sample 只用来测试。
+只测小屋和 204 室可以装前四个包。第一章游玩还需 Enemy、Chapter、Spawn、Checkpoint、Alarm 和 Interact。Sample 用于测试。
 
 | 数据包 | 用途 | 必需依赖 | 可选依赖 |
 |---|---|---|---|
@@ -46,8 +46,10 @@
 | [gosh_chapter](packs/gosh_chapter/README.md) · 0.3 **未检验** | 开始任务、出车、保存进度、切换战斗区域和重试 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
 | [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 决定敌人在哪里、什么时候出现 | Core、Enemy | Chapter |
 | [gosh_checkpoint](packs/gosh_checkpoint/README.md) · 0.1 | 发急救包、记录补给箱领取次数、重试时补齐物资 | Core、Loadout | Chapter、Safehouse |
+| [gosh_alarm](packs/gosh_alarm/README.md) · 0.1 | 目击、枪声和剧情警报，向当前片区请求增援 | Core、Spawn、Enemy、Chapter | 无 |
+| [gosh_interact](packs/gosh_interact/README.md) · 0.1 | 门禁卡、供电、C4、账本与关卡车辆 | Core、Chapter | 无 |
 
-表里的「必需依赖」指数据包启动时必须装的包。比如 Spawn 配上 Core 和 Enemy 就能检查刷怪点，实际出兵还得等 Chapter 选好战斗区域。Chapter 和 Spawn 的完整流程仍标为「未检验」。警报、机关和无线电尚未实现，表中相关项是预留接口。
+「必需依赖」表示包注册时的启动条件。正式出兵还需要 Chapter 授权，完整剧情需要同时加载机关与警报包。Chapter 和 Spawn 已分段联调，整章自然通关仍标为未检验。Radio 是预留接口。
 
 ## 模组补丁、脚本与可选资源
 

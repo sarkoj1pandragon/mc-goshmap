@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{gosh_interact:\"intel_briefcase\",display:{Name:'{\"text\":\"加密账本\",\"color\":\"aqua\",\"italic\":false}',Lore:['{\"text\":\"带到账本室后方的接应皮卡\",\"color\":\"gray\",\"italic\":false}']}}"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "source": {
+                "type": "minecraft:storage",
+                "source": "gosh_interact:work"
+              },
+              "ops": [
+                {
+                  "source": "issue",
+                  "target": "gosh_ticket",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

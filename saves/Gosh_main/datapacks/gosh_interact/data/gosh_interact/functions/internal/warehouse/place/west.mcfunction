@@ -1,0 +1,2 @@
+execute unless entity @e[type=minecraft:interaction,tag=gosh.it.west,distance=..0.15] run summon minecraft:interaction ~ ~ ~ {Tags:["gosh.it.s2","gosh.it.west"],width:0.8f,height:1.4f,response:1b,Invulnerable:1b}
+execute unless entity @e[type=minecraft:text_display,tag=gosh.it.west,distance=..3] run summon minecraft:text_display ~ ~1.53 ~ {Tags:["gosh.it.s2","gosh.it.west"],alignment:"center",billboard:"center",shadow:1b,view_range:0.22f,text:'{"text":"刷卡 · 西门","color":"aqua"}'}

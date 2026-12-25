@@ -1,5 +1,7 @@
 scoreboard players set #ok gosh.en.tmp 0
 data modify storage gosh_enemy:work fail set value "blocked_entrance"
+# 仅正式增援跳过近身入口。普通点额外成员和白盒仍沿用原规则。
+execute if score #scene gosh.en.tmp matches 3 if data storage gosh_enemy:work member{source:"wave"} if entity @a[distance=..12] run return 0
 execute if score #ok gosh.en.tmp matches 0 positioned ~ ~ ~ if loaded ~ ~ ~ if block ~ ~ ~ #minecraft:replaceable if block ~ ~1 ~ #minecraft:replaceable unless block ~ ~-1 ~ #minecraft:replaceable unless block ~ ~ ~ minecraft:water unless block ~ ~ ~ minecraft:lava unless entity @e[type=tacznpcs:npc,distance=..0.95] run function gosh_enemy:internal/wave/land
 execute if score #ok gosh.en.tmp matches 0 positioned ~1 ~ ~ if loaded ~ ~ ~ if block ~ ~ ~ #minecraft:replaceable if block ~ ~1 ~ #minecraft:replaceable unless block ~ ~-1 ~ #minecraft:replaceable unless block ~ ~ ~ minecraft:water unless block ~ ~ ~ minecraft:lava unless entity @e[type=tacznpcs:npc,distance=..0.95] run function gosh_enemy:internal/wave/land
 execute if score #ok gosh.en.tmp matches 0 positioned ~-1 ~ ~ if loaded ~ ~ ~ if block ~ ~ ~ #minecraft:replaceable if block ~ ~1 ~ #minecraft:replaceable unless block ~ ~-1 ~ #minecraft:replaceable unless block ~ ~ ~ minecraft:water unless block ~ ~ ~ minecraft:lava unless entity @e[type=tacznpcs:npc,distance=..0.95] run function gosh_enemy:internal/wave/land

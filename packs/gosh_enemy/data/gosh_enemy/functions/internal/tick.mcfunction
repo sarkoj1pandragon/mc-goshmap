@@ -1,5 +1,6 @@
 # 停用时不接新业务，仍收尾已有成员的死亡和过期清理。
 execute unless data storage gosh_enemy:runtime {info:{state:"active"}} unless data storage gosh_enemy:runtime {info:{state:"standby"}} run return 0
+execute store result score #eyeNow gosh.en.tmp run time query gametime
 execute as @e[type=tacznpcs:npc,tag=gosh.en.owned] at @s run function gosh_enemy:internal/entity/watch
 execute as @e[type=minecraft:marker,tag=gosh.en.watch] run function gosh_enemy:internal/entity/witness
 execute unless data storage gosh_enemy:runtime {info:{state:"active"}} run return 0

@@ -19,3 +19,5 @@ execute if data storage gosh_chapter:state pending{step:"countdown"} run data re
 data remove storage gosh_chapter:runtime restart
 data remove storage gosh_chapter:work authorization
 scoreboard players set #scan gosh.ch.tmp 0
+scoreboard objectives add gosh.ch.leave minecraft.custom:minecraft.leave_game
+execute if data storage gosh_chapter:runtime drive run function gosh_chapter:internal/travel/clear

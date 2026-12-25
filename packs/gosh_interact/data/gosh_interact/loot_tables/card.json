@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{gosh_interact:\"keycard_warehouse\",display:{Name:'{\"text\":\"货仓门禁卡\",\"color\":\"aqua\",\"italic\":false}',Lore:['{\"text\":\"西侧逃生井 · 返回公路肌肉车\",\"color\":\"gray\",\"italic\":false}']}}"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "source": {
+                "type": "minecraft:storage",
+                "source": "gosh_interact:work"
+              },
+              "ops": [
+                {
+                  "source": "issue",
+                  "target": "gosh_ticket",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

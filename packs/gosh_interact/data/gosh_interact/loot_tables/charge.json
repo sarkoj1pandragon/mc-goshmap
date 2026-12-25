@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_star",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{gosh_interact:\"c4_charge\",display:{Name:'{\"text\":\"C4 炸药包\",\"color\":\"gold\",\"italic\":false}',Lore:['{\"text\":\"右键防爆门安装 · 五秒后爆破\",\"color\":\"gray\",\"italic\":false}']}}"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "source": {
+                "type": "minecraft:storage",
+                "source": "gosh_interact:work"
+              },
+              "ops": [
+                {
+                  "source": "issue",
+                  "target": "gosh_ticket",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

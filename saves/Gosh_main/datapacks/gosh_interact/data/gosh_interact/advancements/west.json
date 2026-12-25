@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:interaction",
+          "nbt": "{Tags:[\"gosh.it.west\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "gosh_interact:internal/warehouse/click/west"
+  }
+}

@@ -43,6 +43,8 @@ data remove storage gosh_chapter:state run.facts
 data remove storage gosh_chapter:state run.respawn
 data remove storage gosh_chapter:state run.ration_wait
 data modify storage gosh_chapter:state run merge from storage gosh_chapter:work target
+execute if data storage gosh_chapter:work jump{mode:"debug",stage:30,test_warehouse:1b} run data modify storage gosh_chapter:state run.facts merge value {warehouse_test:1b,card_verified:1b,card_eligible:1b}
+execute if data storage gosh_chapter:state run.facts{warehouse_test:1b} if data storage gosh_chapter:work jump{mode:"debug",stage:30} run data modify storage gosh_chapter:state run.facts.card_source set from storage gosh_chapter:work visit.op
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:15} run data modify storage gosh_chapter:state run.closed_15 set value 1b
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:40} run data modify storage gosh_chapter:state run.closed_40 set value 1b
 execute if data storage gosh_chapter:work target{scene:"s1"} run data modify storage gosh_chapter:state run.visits.s1 set from storage gosh_chapter:work visit
