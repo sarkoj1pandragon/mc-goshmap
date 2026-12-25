@@ -12,6 +12,11 @@ data modify storage gosh_protocol:call result set value {ok:0b}
 execute unless data storage gosh_alarm:work actual{ok:1b} run return 0
 execute store success score #stale gosh.al.tmp run data modify storage gosh_alarm:work actual.context set from storage gosh_alarm:work forced.context
 execute if score #stale gosh.al.tmp matches 1 run return 0
+# 只拦主仓最后警报。确认已处理，让 Chapter 撤销待办，不写 fired 也不占增援名额。
+execute if data storage gosh_alarm:work forced{reason:"final"} run function gosh_alarm:internal/warehouse
+data modify storage gosh_protocol:call result set value {ok:0b}
+execute if data storage gosh_alarm:work forced{reason:"final"} if data storage gosh_alarm:work chapter.suppressed run data modify storage gosh_protocol:call result set value {ok:1b,suppressed:1b}
+execute if data storage gosh_protocol:call result{suppressed:1b} run return 0
 data modify storage gosh_alarm:work compare set value {}
 data modify storage gosh_alarm:work compare set from storage gosh_alarm:state fired
 execute store success score #new gosh.al.tmp run data modify storage gosh_alarm:work compare set from storage gosh_alarm:work forced

@@ -11,4 +11,5 @@ data remove storage gosh_chapter:state run.facts.warehouse.front_threshold
 data remove storage gosh_chapter:state run.facts.warehouse.west_threshold
 function gosh_chapter:internal/warehouse/grid
 title @s actionbar {"text":"CP-40 · 已进入主仓","color":"green"}
-tellraw @s {"text":"前往北侧防爆门。可以先上二楼解决监控员。","color":"aqua"}
+execute if data storage gosh_chapter:state run.facts{power_cut:1b} run tellraw @s {"text":"主仓已断电，守卫仍会还击。前往北侧防爆门。","color":"aqua"}
+execute unless data storage gosh_chapter:state run.facts{power_cut:1b} run tellraw @s {"text":"前往北侧防爆门。可以先上二楼解决监控员。","color":"aqua"}

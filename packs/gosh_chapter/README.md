@@ -48,6 +48,8 @@
 
 `/function gosh_chapter:api/live/test_warehouse` 与 `/goshchapter goto 30` 走同一流程。普通跳关只补缺少的急救包与所选配装的备弹，保留当前生命、枪、弹匣和多余物资。没选配装时只补急救包。配给装不下会先停刷，腾出位置后继续。任务物品另由[机关包](../gosh_interact/README.md#任务物品遗失处理)核验，首次没装下会在背包变化后重试。
 
+**调试重打会单独重置对应的补给箱。** `goto 10` 或 `goto 15` 重置车库箱，`goto 30` 或 `goto 40` 重置主仓箱。成功跳关后解除该箱的重试关闭标记，并通知[检查点包](../gosh_checkpoint/README.md#玩法)清掉本局该箱的领取记录。仍要到达 CP-15 或 CP-40 才能领取。其他箱子、彩蛋、普通重试和失败的跳关不受影响。
+
 装好[快捷命令脚本](../../kubejs/server_scripts/gosh_chapter.js)并重启游戏，用 `/goshchapter` 或 `/goshchapter status` 打开面板。没装脚本也能用 `/function gosh_chapter:api/panel`。需要有命令权限，活着的时候用。
 
 | 想测什么 | 输入什么 |
@@ -77,7 +79,7 @@
 
 - `api/query_task` 向机关和警报包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
 - `api/on_event` 接收来源为 `interact` 的玩家操作。按阶段、位置和本轮凭据复核。货仓还要匹配访问号。物品、门体和重试规则见[机关包](../gosh_interact/README.md)。
-- Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求开闸或最后警报。见[警报包](../gosh_alarm/README.md)。
+- Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求正门开闸或主仓最后警报。断电时只保留正门的外围强制警报。主仓收到 `suppressed:1b` 后撤销待办，复电也不补响。见[货仓断电](../gosh_alarm/README.md#货仓断电)。
 
 正式出车和车库切区由 Chapter 发起。每个游戏刻只选一名在线玩家推进共享流程，每 5 tick 请求一次当前片区。此处仍按单人流程处理，未实现多人同步。调试、停用、玩家离线和未开章时停止调度。Spawn 通过 `api/authorize_spawn` 同步核对本次指令，过期请求无效。关卡点位、楼梯底检测、调参和失败重试见 [Spawn](../gosh_spawn/README.md)。
 
@@ -202,12 +204,12 @@
 
 - `gosh_safehouse`：`api/tp`、`api/close_sessions`；`tp` 没有抵达回执，章节自行核验落点
 - `gosh_loadout`：`api/check_ready`、`api/lock_difficulty`、`api/unlock_difficulty`、`api/close_session`
-- `gosh_checkpoint` 经 `api/restore` 结算初始、重试、跳关及抵达货仓时的物资，补给箱通过 `api/query_stage` 核对进度。
+- `gosh_checkpoint` 经 `api/restore` 结算初始、重试、跳关及抵达货仓时的物资，补给箱通过 `api/query_stage` 核对进度。调试跳关在提交后通过 [`#gosh_chapter:call/checkpoint/reset_box`](data/gosh_chapter/tags/functions/call/checkpoint/reset_box.json) 通知检查点包重置对应箱。
 - `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Spawn 管理敌人调度。Chapter 另向 Enemy 传递货仓供电与片区上下文。
 
 章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
 
-`api/query_stage` 在章节未激活或 `enabled` 不为 `1b` 时返回 `inactive`，未开始时返回 `not_started`，转场中或等待配给时返回 `busy`。正常回执包含 `ok:1b`、`stage`、`run_id` 和 `checkpoint`，当前检查点重试关箱或结案时另有 `box_closed:1b`。本局 `run.closed_15`、`run.closed_40` 与 `run.ration_wait` 会随存档保留。未在大厅正式开章（`run.started:0b`）时保持 `not_started`；204 室在 `not_started` 和正式阶段 0 都能整备。
+`api/query_stage` 在章节未激活或 `enabled` 不为 `1b` 时返回 `inactive`，未开始时返回 `not_started`，转场中或等待配给时返回 `busy`。正常回执包含 `ok:1b`、`stage`、`run_id` 和 `checkpoint`，当前检查点重试关箱或结案时另有 `box_closed:1b`。本局 `run.closed_15`、`run.closed_40` 与 `run.ration_wait` 会随存档保留。旧版调试进仓后若有残留的 `closed_40`，加载时仅在货仓测试的发卡号与本次访问号一致时解除，保留实际领取记录。未在大厅正式开章（`run.started:0b`）时保持 `not_started`；204 室在 `not_started` 和正式阶段 0 都能整备。
 
 ## 已知边界
 

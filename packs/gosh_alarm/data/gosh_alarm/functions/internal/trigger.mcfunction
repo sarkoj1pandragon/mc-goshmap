@@ -20,8 +20,8 @@ data modify storage gosh_alarm:state last.source set value "sight"
 execute if score #shot gosh.al.tmp matches 1 run data modify storage gosh_alarm:state last.source set value "gun"
 execute if score #shot gosh.al.tmp matches 1 run title @s actionbar {"text":"枪声暴露了你的位置","color":"red"}
 execute if score #shot gosh.al.tmp matches 0 unless score #forced gosh.al.tmp matches 1 run title @s actionbar {"text":"敌人已发出警报","color":"red"}
-# 触发时轻响一次。持续警戒只显示进度和灯光。
-execute unless score #ring gosh.al.tmp matches 1.. run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.22 1.15
+# 首声立即播放。警报续时沿用原有间隔，避免连响两声。
+execute unless score #ring gosh.al.tmp matches 1.. run function gosh_alarm:internal/lamps/sound
 scoreboard players set #ring gosh.al.tmp 400
 scoreboard players set #latched gosh.al.tmp 1
 scoreboard players set #pct gosh.al.tmp 100

@@ -4,6 +4,8 @@ function gosh_spawn:api/observe_zone
 data modify storage gosh_alarm:work zone set from storage gosh_protocol:call result
 data remove storage gosh_protocol:call result
 execute if data storage gosh_alarm:work zone.context{scene:"s2",zone:"2b"} run function gosh_alarm:internal/warehouse
+# 在采样、延迟倒计时和派兵之前走 idle，清除上个片区的暴露、红条和灯光。
+execute if data storage gosh_alarm:work zone.context{scene:"s2",zone:"2b"} if data storage gosh_alarm:work chapter.suppressed run data modify storage gosh_alarm:work zone.ok set value 0b
 execute unless data storage gosh_alarm:work zone{ok:1b} run function gosh_alarm:internal/idle
 execute unless data storage gosh_alarm:work zone{ok:1b} run return 0
 execute store success score #changed gosh.al.tmp run data modify storage gosh_alarm:runtime context set from storage gosh_alarm:work zone.context

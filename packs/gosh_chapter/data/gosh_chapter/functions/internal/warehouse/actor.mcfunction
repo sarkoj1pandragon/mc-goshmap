@@ -25,4 +25,4 @@ execute if data storage gosh_chapter:state run{chapter_stage:40} if data storage
 execute if data storage gosh_chapter:state run{chapter_stage:40} if data storage gosh_enemy:event packet{zone:"2b",point_id:"s2b_butcher",actor_id:"RS-15",event:"half_hp"} run data modify storage gosh_chapter:state run.facts.warehouse.final_alarm set value 1b
 execute if data storage gosh_chapter:state run{chapter_stage:40} if data storage gosh_enemy:event packet{zone:"2b",point_id:"s2b_butcher",actor_id:"RS-15",event:"death"} run data modify storage gosh_chapter:state run.facts.warehouse.butcher_dead set value 1b
 execute if data storage gosh_chapter:state run.facts.warehouse{sparky_dead:1b} run data remove storage gosh_chapter:state run.facts.warehouse.reset
-execute if data storage gosh_enemy:event packet{event:"death",actor_id:"RS-13"} run tellraw @a {"text":"监控员已死。主仓普通警报延后 5 秒。","color":"aqua"}
+execute unless data storage gosh_chapter:state run.facts{power_cut:1b} if data storage gosh_enemy:event packet{event:"death",actor_id:"RS-13"} run tellraw @a {"text":"监控员已死。主仓普通警报延后 5 秒。","color":"aqua"}

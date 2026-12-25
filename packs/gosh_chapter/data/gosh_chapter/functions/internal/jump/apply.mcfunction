@@ -44,6 +44,7 @@ data remove storage gosh_chapter:state run.facts
 data remove storage gosh_chapter:state run.respawn
 data remove storage gosh_chapter:state run.ration_wait
 data modify storage gosh_chapter:state run merge from storage gosh_chapter:work target
+execute if data storage gosh_chapter:work jump{mode:"debug"} unless data storage gosh_chapter:work jump{fresh:1b} run function gosh_chapter:internal/jump/reset_box
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:15} run data modify storage gosh_chapter:state run.closed_15 set value 1b
 execute if data storage gosh_chapter:work jump{mode:"retry",stage:40} run data modify storage gosh_chapter:state run.closed_40 set value 1b
 execute if data storage gosh_chapter:work target{scene:"s1"} run data modify storage gosh_chapter:state run.visits.s1 set from storage gosh_chapter:work visit

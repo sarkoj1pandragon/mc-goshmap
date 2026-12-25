@@ -16,6 +16,15 @@ execute if data storage gosh_chapter:state run{started:1b} unless data storage g
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.settled run data modify storage gosh_chapter:state run.settled set value 0b
 execute if data storage gosh_chapter:state pending{step:"countdown"} run data remove storage gosh_chapter:state pending
 
+# 旧版 goto 30/40 会沿用上一次重试的关闭标记。调试发卡号等于本次访问号才可解锁。
+# 真正重试会换访问号并保留原发卡号。这里只修旧标记，不重置已领取记录。
+data remove storage gosh_chapter:work box_source
+scoreboard players set #old_box gosh.ch.tmp 1
+execute if data storage gosh_chapter:state run{started:1b,settled:0b,scene:"s2",closed_40:1b,facts:{warehouse_test:1b}} if data storage gosh_chapter:state run.facts.card_source if data storage gosh_chapter:state run.visits.s2.op run data modify storage gosh_chapter:work box_source set from storage gosh_chapter:state run.facts.card_source
+execute if data storage gosh_chapter:work box_source store success score #old_box gosh.ch.tmp run data modify storage gosh_chapter:work box_source set from storage gosh_chapter:state run.visits.s2.op
+execute if score #old_box gosh.ch.tmp matches 0 run data remove storage gosh_chapter:state run.closed_40
+data remove storage gosh_chapter:work box_source
+
 data remove storage gosh_chapter:runtime restart
 data remove storage gosh_chapter:work authorization
 scoreboard players set #scan gosh.ch.tmp 0

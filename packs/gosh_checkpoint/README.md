@@ -24,7 +24,11 @@
 
 **重试检查点后**，你会满血复活，保留选好的枪和配件，弹匣装满，备弹和急救包按难度补齐。反复重试不会多拿物资。当前检查点的箱子会关闭，即使之前没用过。另一处的箱子不受影响。重新开始任务后，两处都能再用。
 
+**调试跳关例外。** 成功执行 `/goshchapter goto 10` 或 `15` 可重新使用车库箱，`30` 或 `40` 可重新使用主仓入口箱。只重置对应箱的关闭和领取记录。比如跳到 30 后仍要刷卡进仓，保存 CP-40 后才能右键补给。重载不会刷新已领取次数。
+
 刚开章、返回 204 室或重新开始任务时，也会按已选装备和难度重新发物资。货仓能在哪里换枪，见[货仓整备说明](../gosh_chapter/README.md#真实跳关与调试面板)。
+
+在独立副本验收时，先领取主仓箱，再重试 CP-40，确认箱子关闭。执行 `/goshchapter goto 30` 后从任一门进入主仓，带伤领一次，第二次应显示已领取。车库箱的记录应保持原样。
 
 ## 安装
 
@@ -53,6 +57,7 @@
 | 入口 | 约定 |
 |---|---|
 | `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命，`mode:"medkits"` 只补急救包差额。`mode:"jump"` 调用 `resupply` 补备弹并补急救包，带 `no_loadout:1b` 时跳过备弹。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
+| [`api/reset_box`](data/gosh_checkpoint/functions/api/reset_box.mcfunction) | Chapter 通过 `#gosh_chapter:call/checkpoint/reset_box` 传入 `from:"gosh_chapter"`、`run_id` 和 `box`（`garage` 或 `warehouse`）。仅删除局号相同的指定箱领取记录，不发物资。有效请求返回 `{ok:1b}`，无同局记录时不改动。无效请求返回 `invalid_request`。 |
 | `api/safehouse_medkit` | 订阅 `#gosh_safehouse:checkpoint_safehouse_medkit`，由补给桌传入 `{from:"motel_204"}`。独立补足急救包 |
 | `api/claim` | 补给箱交互触发。检查主世界、距离、章节、局号、检查点及限领记录。成功返回 `{ok:1b,medkits:数量}`，触发治疗时附带 `healed:1b`。失败返回 `ok:0b` 和 `reason` |
 

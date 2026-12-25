@@ -14,4 +14,4 @@ execute unless data storage gosh_chapter:work applied{ok:1b} run return 0
 data remove storage gosh_chapter:state run.facts.warehouse.reset
 data modify storage gosh_chapter:state run.facts.power_cut set value 0b
 function gosh_chapter:internal/warehouse/grid
-tellraw @s {"text":"电工已合闸，货仓照明恢复。","color":"gold"}
+tellraw @s {"text":"电工已合闸，货仓照明和主仓警报系统已恢复。","color":"gold"}
