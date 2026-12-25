@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+[[mods]]
+modId="gosh_wheel_faces"
+version="1.0.0"
+displayName="GOSH Wheel Faces"
+description="Keep road and body panels visible around the County wheel model."
+displayTest="IGNORE_ALL_VERSION"
+[[dependencies.gosh_wheel_faces]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="CLIENT"
