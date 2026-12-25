@@ -8,6 +8,7 @@ execute if data storage gosh_chapter:state run{chapter_stage:30,safe:1b} run fun
 execute if data storage gosh_chapter:state run{chapter_stage:30,safe:1b} run return 0
 execute if data storage gosh_chapter:state run{scene:"s2",settled:0b} run function gosh_chapter:internal/warehouse/tick
 execute unless score #scan gosh.ch.tmp matches 0 run return 0
+execute if data storage gosh_chapter:state run{scene:"s1",settled:0b} unless data storage gosh_chapter:state run.s1_cache_filled if loaded 33 2 -445 run function gosh_chapter:internal/scene/s1/refill_cache
 data remove storage gosh_chapter:work zone
 execute if data storage gosh_chapter:state run{scene:"s1",chapter_stage:10} run data modify storage gosh_chapter:work zone set value "1a"
 execute if data storage gosh_chapter:state run{scene:"s1",chapter_stage:15} run data modify storage gosh_chapter:work zone set value "1b"

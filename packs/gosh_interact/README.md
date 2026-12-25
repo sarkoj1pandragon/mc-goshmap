@@ -26,6 +26,12 @@
 
 ## 重试与遗失物品
 
+### 手册重开时收回任务物品
+
+通过[行动手册确认重开](../gosh_chapter/README.md#重开与个人重生点)并成功回到起始小屋时，机关包收回玩家背包和副手里带任务标记的**货仓门禁卡、C4 炸药包、加密账本**，同时清除签发凭据、货仓会话和待补发记录。刚从地下长桌领卡、还没进货仓时也会收回门禁卡。
+
+普通纸、烟火之星、书、悬赏档案、急救包和常规装备保留。彩蛋枪和金弹药盒由[章节包另行收回](../gosh_chapter/README.md#彩蛋装备)。箱内物品不变。丢在地上的物品遵循章节包的掉落物清理规则。
+
 ### 检查点重试规则
 - 在 **CP-30** 重试会重置门体、灯光与本轮断电机会。正常出车或使用下方货仓测试入口均可获得有效任务物品。
 - 在 **CP-40** 重试会回到西侧过渡间，保留入仓时的入口与供电状态。取消未完成的爆破、重新封门并恢复所需 C4。
@@ -55,6 +61,7 @@
 
 | 方向 | 接口 | 输入与返回 |
 |---|---|---|
+| 被 Chapter 调用 | [`gosh_interact:api/end_run`](data/gosh_interact/functions/api/end_run.mcfunction) | 通过 `#gosh_chapter:call/interact/end_run` 接收 `from:"gosh_chapter"` 和 `run_id`。在重开收尾时核对局号，无需货仓会话。收回物品后返回 `{ok:1b}`。请求无效返回 `invalid_request`，局号缺失、不符或任务仍可游玩时返回 `invalid_run`。 |
 | 被 Chapter 调用 | [`gosh_interact:api/verify`](data/gosh_interact/functions/api/verify.mcfunction) | `packet` 传 `run_id`、`card_source`。校验玩家背包内的门禁卡与本轮凭据，成功返回 `{ok:1b}`（若逃生通道区块已加载且确认开放，另带 `passage_open:1b`）。包未激活、玩家无效或凭据不符返回 `{ok:0b, reason:"invalid_card"}` |
 | 被 Chapter 调用 | [`gosh_interact:api/warehouse`](data/gosh_interact/functions/api/warehouse.mcfunction) | `packet` 传 `run_id`、`visit`、`action`（`cut` / `restore` / `plant` / `blast` / `ledger` / `evac`）。核对玩家 UUID 与当前会话一致后执行方块/物品操作，通过 `result.ok` 告知 Chapter 能否提交剧情 |
 | 调用 Chapter | `gosh_chapter:api/query_task` | 读取当前场景、阶段、任务凭据与货仓状态，用于交互点摆放与状态核验 |

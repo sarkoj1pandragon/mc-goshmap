@@ -26,6 +26,14 @@
 
 重试、跳关和重开会尝试[修复被子弹打碎的玻璃](../../kubejs/README.md#玻璃记录与恢复)。**已经加载的地方，地上掉的东西会清掉，包括你自己扔的。** 清理地面掉落物不会影响背包、箱子或经验球。门体与任务道具会按已确认的节点恢复，见[机关包的重试规则](../gosh_interact/README.md#重试与遗失物品)。
 
+### 彩蛋装备
+
+**场景一的彩蛋箱每局只补一次。** 首次进入场景一，等[彩蛋箱所在区块](../../docs/scene1-points.md#彩蛋箱)加载后，[章节包](data/gosh_chapter/functions/internal/scene/s1/refill_cache.mcfunction)用模板箱的物品覆盖玩家箱的全部内容。别把要保留的东西存进玩家箱。补货后记录 `run.s1_cache_filled`，即使没拿走物品也算本局已补。死亡后选「重试检查点」、同局跳关、重登或 `/reload` 都不会补第二次。开新局后，再进入场景一就能重新补货。
+
+**重开收回彩蛋枪和金弹药盒，重试检查点保留。** 手册确认重开并成功回到小屋时收回。死亡菜单的「重新开始任务」和「返回安全屋」也会开新局，在新局生效时收回。取消确认、同局跳关、重登或 `/reload` 不会收回。
+
+只有从领取箱发出的两件装备带 `gosh_s1_cache:1b` 标记。清理时同时检查[物品类型](data/gosh_chapter/tags/items/s1_cache_equipment.json)和标记，覆盖背包、快捷栏与副手。更换配件或用掉子弹不影响识别。同型号普通装备和更新前未标记的物品会保留。不会搜索其他容器。
+
 ## 真实跳关与调试面板
 
 **只在测试副本里跳关。** 跳关会改写当前进度、检查点、重生点和剧情记录。已经开局就沿用这局和计时，没开局就新建一局。非零节点为目标场景准备新一轮。机关包按这次访问核验任务道具，旧局物品不能冒用。
@@ -166,6 +174,8 @@
 
 [行动手册](../gosh_spawn/README.md#用行动手册重新开始) 使用 `gosh_restart` 触发器。值 1 请求重开，2 确认，3 补领。开章、重载和死亡重生时检查背包，用 `goshRestart:1b` 识别本包的成书。已有手册时不重复发放。背包满时允许腾出位置后点击补领，也可直接从聊天栏重开。
 
+**确认重开并成功回到小屋后，行动手册、[本局任务物品](../gosh_interact/README.md#手册重开时收回任务物品)和[彩蛋装备](#彩蛋装备)会一起收回。** 只打开确认提示、等到确认过期或重开中途失败，都不会执行这一步。死亡菜单的「重试检查点」仍按检查点恢复物品。
+
 | 时机 | 个人重生点 |
 |---|---|
 | 从小屋终端开章，核验抵达 204 室 | 安全屋出生标记所在方块，当前为 `0 0 -1` |
@@ -178,8 +188,9 @@
 
 1. 检查小屋、安全屋、整备、Spawn、Enemy 服务与小屋门前落点。沿用当前局号与轮次发送 `zone:"off"`。停刷后记录 `pending{kind:"restart",step:"stopped"}`，暂停旧局扫描和计时。阶段 0 尚未出车，跳过停刷。
 2. 传送至起始小屋门前，核验抵达并设置个人重生点。关闭会话后记录 `step:"closed"`。调用 `api/unlock_difficulty` 解除难度锁，保留难度值与配装。
-3. 解锁成功后，[重开收尾函数](data/gosh_chapter/functions/internal/restart/finish.mcfunction) 先调用 [玻璃恢复函数](data/gosh_chapter/functions/internal/restart/restore_glass.mcfunction) 执行 `goshrestore restore`，再执行 `kill @e[type=minecraft:item]`。清理范围包括所有已加载维度的掉落物，不区分来源，玩家扔在地上的物品也会消失。背包、容器和经验球不在该选择器范围内。未加载区块里的掉落物不会被清理。
-4. 清空本局进度和历史，收回行动手册，返回 `{ok:1b,started:0b,arrival:"hub"}`。阶段查询恢复 `not_started`。下一次在小屋开章才分配新局号，下一次出车才开启新轮次。
+3. 解锁成功后，[重开收尾函数](data/gosh_chapter/functions/internal/restart/finish.mcfunction) 在旧局号仍有效时通过 [`#gosh_chapter:call/interact/end_run`](data/gosh_chapter/tags/functions/call/interact/end_run.json) 通知机关包收回任务物品。机关包是可选依赖，未安装时仍可回小屋。
+4. 调用[玻璃恢复函数](data/gosh_chapter/functions/internal/restart/restore_glass.mcfunction) 执行 `goshrestore restore`，再执行 `kill @e[type=minecraft:item]`。清理范围包括所有已加载维度的掉落物，不区分来源，玩家扔在地上的物品也会消失。背包、容器和经验球不在该选择器范围内。未加载区块里的掉落物不会被清理。
+5. 清空本局进度和历史，收回行动手册和彩蛋装备，返回 `{ok:1b,started:0b,arrival:"hub"}`。阶段查询恢复 `not_started`。下一次在小屋开章才分配新局号，下一次出车才开启新轮次。
 
 玻璃恢复需要 [KubeJS 玻璃脚本](../../kubejs/README.md#玻璃记录与恢复)。命令独立放在子函数中，未注册时该子函数可能加载失败，重开主流程仍继续清理掉落物并结束本局。脚本在区块加载后自动补回本次请求中延后的玻璃，期间不会再次清理掉落物。重开成功只确认章节状态已重置，不保证每处玻璃都恢复。未选择死亡恢复选项的普通死亡和取消确认不会执行这两项清理。
 

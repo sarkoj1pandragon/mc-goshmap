@@ -1,3 +1,5 @@
+# 开新局时收回旧局彩蛋。死亡重试和同局跳关不经过这里。
+clear @s #gosh_chapter:s1_cache_equipment{gosh_s1_cache:1b}
 data remove storage gosh_chapter:state pending
 data modify storage gosh_chapter:state run.id set from storage gosh_chapter:state next_run
 execute unless data storage gosh_chapter:state run.id run data modify storage gosh_chapter:state run.id set value 1

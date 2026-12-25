@@ -22,7 +22,13 @@ function gosh_chapter:internal/call/loadout/unlock_difficulty
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"unlock_failed"}
 execute unless data storage gosh_chapter:work res{ok:1b,locked:0b} run return 0
 
-# 所有可能中断重开的检查都已通过。只清理掉落物，不动背包和容器。
+# 所有可能中断重开的检查都已通过。旧局号仍可核对，先让机关包收回任务物品。
+data modify storage gosh_protocol:call packet set value {from:"gosh_chapter"}
+data modify storage gosh_protocol:call packet.run_id set from storage gosh_chapter:state run.id
+function #gosh_chapter:call/interact/end_run
+data remove storage gosh_protocol:call packet
+data remove storage gosh_protocol:call result
+
 function gosh_chapter:internal/restart/restore_glass
 kill @e[type=minecraft:item]
 
@@ -35,5 +41,6 @@ data remove storage gosh_chapter:state owner
 data remove storage gosh_chapter:runtime book_checked
 scoreboard players reset @s gosh_restart
 clear @s minecraft:written_book{goshRestart:1b}
+clear @s #gosh_chapter:s1_cache_equipment{gosh_s1_cache:1b}
 data modify storage gosh_protocol:call result set value {ok:1b,started:0b,arrival:"hub"}
-tellraw @s {"text":"已回到起始小屋门前，重生点已更新。装备和难度已保留，可在屋内终端重新开始第一章。","color":"green"}
+tellraw @s {"text":"已回到起始小屋门前，重生点已更新。普通装备和难度已保留，可在屋内终端重新开始第一章。","color":"green"}

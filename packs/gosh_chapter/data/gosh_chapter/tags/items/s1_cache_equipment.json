@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "tacz:modern_kinetic_gun", "required": false},
+    {"id": "tacz:ammo_box", "required": false}
+  ]
+}
