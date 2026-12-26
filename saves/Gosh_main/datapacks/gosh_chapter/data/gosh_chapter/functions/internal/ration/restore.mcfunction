@@ -2,7 +2,7 @@
 execute if data storage gosh_chapter:work jump{stage:0,fresh:1b} run return 0
 execute if data storage gosh_chapter:work jump{stage:0,mode:"retry"} run return 0
 execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_checkpoint",state:"active"}] run return 0
-execute if data storage gosh_chapter:work jump{mode:"debug"} unless data storage gosh_chapter:work jump{fresh:1b} run data modify storage gosh_chapter:work jump_supply set value 1b
+execute if data storage gosh_chapter:work jump{mode:"debug"} unless data storage gosh_chapter:work jump{fresh:1b} run data modify storage gosh_chapter:work top_up set value "jump"
 # 仅同局重试保留搜刮的备弹。死亡菜单从 CP-10 重开是新局，仍按标准重新发放。
 execute if data storage gosh_chapter:work jump{mode:"retry"} run data modify storage gosh_chapter:work retry_supply set value 1b
 function gosh_chapter:internal/ration/request

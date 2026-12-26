@@ -16,7 +16,7 @@
 |---|---|
 | [204 室](../gosh_safehouse/README.md#204-室玩法)东南角的补给桌 | 补足急救包和[备弹](../gosh_loadout/README.md#玩家流程)，可以再来 |
 | [车库](../../docs/scene1-points.md)和[主仓入口](../../docs/scene2-points.md)的箱子 | 先回满血，再补足急救包和备弹。不会消耗手里的包，也不会给黄心或刷新黄心时间。枪和弹匣保持原样 |
-| 坐车抵达货仓 CP-30 | 只补齐战地急救包。保留当前血量、弹匣和备弹，不消耗补给箱次数。放不下时先暂停刷敌，腾出空位后自动补发 |
+| 坐车抵达货仓 CP-30 | 按当前难度补齐一次急救包和已选配装的备弹。各弹种只补不足，保留超额子弹和其他口径。没有配装时只补急救包。保留血量、枪和弹匣，不消耗补给箱次数。放不下时暂停刷敌，整理背包后自动补发 |
 | `/goshchapter goto` 跳关 | 补足急救包和已选配装的备弹。保留生命值、现有武器、弹匣与超额物资，没选配装就只补急救包 |
 | 走进车库或主仓入口 | 自动存进度。想回血或领物资，右键对应的补给箱 |
 
@@ -45,7 +45,7 @@
 1. 从小屋选困难，进 204 室选枪，拿好一个包和全额备弹。出车后带伤走进车库，确认只存进度，没自动回血。
 2. 右键箱子，确认红心回满、没有多出黄心、包还在。用掉包再点一次，应该领不到。执行 `/reload` 后也一样。
 3. 死后选「重试检查点」，确认满血、物资齐全，车库箱子已经关闭。
-4. 在加油站用掉急救包，带伤坐车进货仓。确认 CP-30 自动补齐急救包，血量和备弹不变。再用一个，换枪、重载或折返都不会多发。背包满时腾出空位，确认只补发一次。
+4. 在加油站消耗急救包和一种备弹，另一种备弹留到超过额度。带伤、弹匣未满时坐车到 CP-30。确认只补不足的弹种和急救包，血量、弹匣和多捡的子弹保持原样。满包时腾出空位后只补一次。再消耗物资，换枪、重载或折返均不会再次触发到站配给。
 5. 在独立副本带伤、用掉部分备弹后执行 `/goshchapter goto 30`。检查备弹、急救包和[阶段道具](../gosh_chapter/README.md#真实跳关与调试面板)，确认不回血、不补枪、不换弹。背包满时腾出空间，核对仍只补差额。再重试 CP-30，应恢复完整配给。
 
 ## 接口和存储
@@ -56,7 +56,7 @@
 
 | 入口 | 约定 |
 |---|---|
-| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命。同局重试传 `keep_surplus:1b`，本包将该参数转交 `restore_loadout`，仍为急救包预留空间。重新开始任务时省略该参数。`mode:"medkits"` 只补急救包差额。`mode:"jump"` 调用 `resupply` 补备弹并补急救包，带 `no_loadout:1b` 时跳过备弹。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
+| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命。同局重试的 `keep_surplus:1b` 转交 `restore_loadout`，新局省略。`mode:"warehouse"`（坐车到站）与 `mode:"jump"`（调试跳关）都调用 `resupply` 按弹种补差，并为急救包预留空间。带 `no_loadout:1b` 时与 `mode:"medkits"` 一样只补急救包。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
 | [`api/reset_box`](data/gosh_checkpoint/functions/api/reset_box.mcfunction) | Chapter 通过 `#gosh_chapter:call/checkpoint/reset_box` 传入 `from:"gosh_chapter"`、`run_id` 和 `box`（`garage` 或 `warehouse`）。仅删除局号相同的指定箱领取记录，不发物资。有效请求返回 `{ok:1b}`，无同局记录时不改动。无效请求返回 `invalid_request`。 |
 | `api/safehouse_medkit` | 订阅 `#gosh_safehouse:checkpoint_safehouse_medkit`，由补给桌传入 `{from:"motel_204"}`。独立补足急救包 |
 | `api/claim` | 补给箱交互触发。检查主世界、距离、章节、局号、检查点及限领记录。成功返回 `{ok:1b,medkits:数量}`，触发治疗时附带 `healed:1b`。失败返回 `ok:0b` 和 `reason` |
