@@ -29,6 +29,20 @@ execute unless score #v gosh.en.tmp matches 1..128 run return 0
 execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
 execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.patrol_sight
 execute if score #different gosh.en.tmp matches 1 run return 0
+data modify storage gosh_enemy:config issue.field set value "alert_sight"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.alert_sight 1
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 1..128 run return 0
+execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
+execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.alert_sight
+execute if score #different gosh.en.tmp matches 1 run return 0
+data modify storage gosh_enemy:config issue.field set value "ambush_sight"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.ambush_sight 1
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 1..128 run return 0
+execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
+execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.ambush_sight
+execute if score #different gosh.en.tmp matches 1 run return 0
 
 # 距离和倍率按百分位处理。多读一位再四舍五入，避免浮点数向下取整少一个单位。
 data modify storage gosh_enemy:config issue.field set value "follow_normal"
@@ -59,6 +73,48 @@ execute unless score #speedMul gosh.en.tmp matches 10..10000 run return 0
 scoreboard players add #speedMul gosh.en.tmp 5
 scoreboard players operation #speedMul gosh.en.tmp /= #ten gosh.en.tmp
 execute store result storage gosh_enemy:config draft.global.speed_multiplier double 0.01 run scoreboard players get #speedMul gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_easy_hp"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_easy_hp 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_easy_hp double 0.01 run scoreboard players get #v gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_easy_speed"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_easy_speed 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_easy_speed double 0.01 run scoreboard players get #v gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_normal_hp"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_normal_hp 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_normal_hp double 0.01 run scoreboard players get #v gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_normal_speed"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_normal_speed 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_normal_speed double 0.01 run scoreboard players get #v gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_hard_hp"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_hard_hp 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_hard_hp double 0.01 run scoreboard players get #v gosh.en.tmp
+data modify storage gosh_enemy:config issue.field set value "difficulty_hard_speed"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.difficulty_hard_speed 1000
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 10..10000 run return 0
+scoreboard players add #v gosh.en.tmp 5
+scoreboard players operation #v gosh.en.tmp /= #ten gosh.en.tmp
+execute store result storage gosh_enemy:config draft.global.difficulty_hard_speed double 0.01 run scoreboard players get #v gosh.en.tmp
 
 function gosh_enemy:internal/config/combat_global
 execute if data storage gosh_enemy:config issue.field run return 0

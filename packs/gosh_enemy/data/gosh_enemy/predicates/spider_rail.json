@@ -1,0 +1,22 @@
+[
+  {
+    "condition": "minecraft:location_check",
+    "predicate": {
+      "dimension": "minecraft:overworld",
+      "position": {
+        "x": { "min": 6, "max": 15 },
+        "y": { "min": 14.75, "max": 15 },
+        "z": { "min": -376, "max": -375.5626 }
+      },
+      "block": {
+        "tag": "gosh_enemy:spider_rail",
+        "state": { "east": "true", "west": "true", "north": "false", "south": "false" }
+      }
+    }
+  },
+  {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": { "nbt": "{Tags:[\"gosh.en.spider\"]}" }
+  }
+]

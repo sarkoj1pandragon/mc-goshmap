@@ -4,9 +4,6 @@ scoreboard objectives add gosh.en.leg dummy
 scoreboard objectives add gosh.en.rest dummy
 scoreboard objectives add gosh.en.lap dummy
 scoreboard objectives add gosh.en.order dummy
-scoreboard objectives add gosh.en.destX dummy
-scoreboard objectives add gosh.en.destZ dummy
-scoreboard objectives add gosh.en.lane dummy
 scoreboard objectives add gosh.en.eyeTick dummy
 scoreboard objectives add gosh.en.eye dummy
 scoreboard objectives add gosh.en.rev dummy
@@ -92,6 +89,9 @@ execute if data storage gosh_enemy:state scenes.test_b.zones.lower unless data s
 # 代号 3 是唯一由外部调度的现场。旧存档只迁移进度，不再启动旧触发器。
 execute unless data storage gosh_enemy:state field if data storage gosh_enemy:state scenes.s1.active_round run function gosh_enemy:internal/field/migrate
 execute unless data storage gosh_enemy:state field run data modify storage gosh_enemy:state field set value {code:3,active_round:0,clear_epoch:0,stopped:1b,context:{zone_epoch:5},members:[],consumed:[],must:0,reinforced_round:-1}
+# 旧存档的永久警戒只转换一次。以后重载沿用当前阶段和剩余刻数。
+execute if data storage gosh_enemy:state field{stopped:0b,alerted:1b} unless data storage gosh_enemy:state field.alert run function gosh_enemy:internal/alert/combat
+data remove storage gosh_enemy:state field.alerted
 function gosh_enemy:internal/config/load
 execute unless data storage gosh_enemy:config active run return 0
 # 初始缓存普通难度，之后每 5 tick 按 loadout 当前档位刷新；只影响新生成的正式敌人。

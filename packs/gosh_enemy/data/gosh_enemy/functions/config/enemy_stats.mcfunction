@@ -4,7 +4,7 @@
 # ammo 为弹匣初始计数（整数 0～1024，按枪械实际容量设置），chamber 为膛内有弹（1b 是，0b 否）。
 # follow 为该角色普通点与增援共用的追踪距离（整数 1～2048 格），0 表示继承对应来源的距离。
 # RS-05 与 RS-06 的特殊点位优先级为 follow > route_follow > 全局普通点距离。
-# reaction_ticks 为连续发现后等待的游戏刻（整数 0～200，20 刻约 1 秒）。0 为立即，受击和片区警戒跳过等待。
+# reaction_ticks 为连续发现后等待的游戏刻（整数 0～200，20 刻约 1 秒）。0 为立即。受击和战斗警戒跳过等待，搜索时减半并向上取整。
 # 已生成敌人更新视野、反应时间和枪械参数，不重置血量、移速、追踪或弹药。枪械参数需配套新版 TacZ: NPCs 补丁。
 #
 # ── 各兵种的枪械参数 ──
@@ -22,10 +22,13 @@ data modify storage gosh_enemy:config draft.global.cap_normal set value 50
 data modify storage gosh_enemy:config draft.global.cap_alarm set value 70
 # 普通点 / 增援追踪距离（1～2048 格，最多两位小数）
 data modify storage gosh_enemy:config draft.global.follow_normal set value 28d
-data modify storage gosh_enemy:config draft.global.follow_reinforce set value 64d
-# 固定哨兵 / 普通巡逻点主动发现距离（整数 1～128 格），不改变武器射程
-data modify storage gosh_enemy:config draft.global.sight set value 8
-data modify storage gosh_enemy:config draft.global.patrol_sight set value 8
+data modify storage gosh_enemy:config draft.global.follow_reinforce set value 128d
+# 常态固定哨 / 常态巡逻 / 战斗和搜索共用视距（整数 1～128 格），不改变追踪距离或武器射程
+data modify storage gosh_enemy:config draft.global.sight set value 16
+data modify storage gosh_enemy:config draft.global.patrol_sight set value 16
+data modify storage gosh_enemy:config draft.global.alert_sight set value 24
+# 26 号暗哨各阶段均用专属视距，断电后再按 7/8 折算。无线电手和广告牌哨兵见角色配置。
+data modify storage gosh_enemy:config draft.global.ambush_sight set value 8
 # 生命 / 移速倍率（0.01～10，最多两位小数，乘后仍须在对应属性范围内）
 data modify storage gosh_enemy:config draft.global.hp_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.global.speed_multiplier set value 1.0d
@@ -141,11 +144,11 @@ data modify storage gosh_enemy:config draft.actors.RS-06.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-06.follow set value 0
 data modify storage gosh_enemy:config draft.actors.RS-06.reaction_ticks set value 16
 # 带 watch_z 的广告牌哨兵视野（1～128 格）
-data modify storage gosh_enemy:config draft.actors.RS-06.sight set value 64
-# 未过线时的近身发现范围（整数 0～128 格，0 关闭，仍受 sight 和遮挡限制）。
+data modify storage gosh_enemy:config draft.actors.RS-06.sight set value 128
+# 常态且未过线时的近身发现范围（整数 0～128 格，0 关闭）。战斗和搜索时临时用完整 sight，仍检查遮挡。
 data modify storage gosh_enemy:config draft.actors.RS-06.close_sight set value 8
 # 上述特殊点位的追踪距离（整数 1～2048 格，0 继承全局普通点距离）
-data modify storage gosh_enemy:config draft.actors.RS-06.route_follow set value 64
+data modify storage gosh_enemy:config draft.actors.RS-06.route_follow set value 128
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-06.damage_multiplier set value 0.8d
 data modify storage gosh_enemy:config draft.actors.RS-06.shot_interval set value 0

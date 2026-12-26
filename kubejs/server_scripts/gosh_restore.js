@@ -19,6 +19,13 @@ function goshGlassKeys(data) {
   return keys
 }
 
+// A painting is a hanging entity, not a block. Cancel only its direct TaCZ bullet hit
+// before the game removes it. Manual removal and item frames keep their own behavior.
+TimelessGunEvents.entityHurtByGunPre(function(event) {
+  var hit = event.getHurtEntity()
+  if (hit && String(hit.type) === 'minecraft:painting') event.cancel()
+})
+
 TimelessGunEvents.ammoHitBlock(function(event) {
   var level = event.getLevel()
   var pos = event.getHitResult().getBlockPos()

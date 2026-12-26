@@ -2,10 +2,12 @@
 // Use vanilla selectors so a NoAI NPC can patrol even if movement_speed is zero.
 const rs06Area = '@e[type=tacznpcs:npc,x=0,y=-4,z=-385,dx=22,dy=29,dz=22,limit=1,tag='
 const rs06Real = rs06Area + 'gosh.en.spider,tag=gosh.en.owned]'
+// Stay behind the thin east-west rail, at the same depth while patrolling and aiming.
+const rs06Lane = ' 14 -374.9'
 let rs06Track = null
 let rs06Sleep = 0
 // Keep the previous radius while the shared call channel is in use.
-let rs06Radius = 64
+let rs06Radius = 128
 
 // TacZ uses NearestAttackableTargetGoal<LivingEntity>, whose vertical search
 // expands the mob box only by 4. Keep the actual aiming/firing in TacZ.
@@ -64,7 +66,7 @@ function rs06Tick(server) {
   var patrol = run('execute if data entity ' + who + ' {NoAI:1b}') > 0
   if (!patrol) {
     // Stay on the solid deck, close enough to aim over the one-block rail.
-    var lane = s.x/100 + ' 14 -374.8'
+    var lane = s.x/100 + rs06Lane
     run('execute as ' + who + ' positioned ' + lane + ' unless entity @s[distance=..0.18] if block ~ ~-1 ~ #gosh_enemy:patrol_floor if block ~ ~ ~ #gosh_enemy:patrol_clear if block ~ ~1 ~ #gosh_enemy:patrol_clear run tp @s ~ ~ ~')
     s.combat = (s.combat || 0) + 1
     if (s.combat === 1 || s.combat % 4 === 0) s.sight = rs06Acquire(server, who, false)
@@ -81,12 +83,11 @@ function rs06Tick(server) {
   s.combat = 0
   var walk = patrol && s.pause === 0
   var next = walk ? Math.max(650, Math.min(1450, s.x + 10*s.dir)) : s.x
-  var yaw = walk ? (s.dir > 0 ? -90 : 90) : 180
-  var dest = next/100 + ' 14 -374.5'
+  // Strafe facing the station (-Z) in both directions, including pauses.
+  var dest = next/100 + rs06Lane
   // Check support and both clearance blocks before every step. Never chase over the rail.
   var moved = run('execute as ' + who + ' positioned ' + dest +
-    ' if block ~ ~-1 ~ #gosh_enemy:patrol_floor if block ~ ~ ~ #gosh_enemy:patrol_clear if block ~ ~1 ~ #gosh_enemy:patrol_clear run tp @s ~ ~ ~' +
-    (patrol ? ' ' + yaw + ' 0' : ''))
+    ' if block ~ ~-1 ~ #gosh_enemy:patrol_floor if block ~ ~ ~ #gosh_enemy:patrol_clear if block ~ ~1 ~ #gosh_enemy:patrol_clear run tp @s ~ ~ ~ 180 0')
   if (!moved) {
     if (!s.blocked) console.warn('[RS06] unsafe or unavailable destination ' + dest)
     s.blocked = true

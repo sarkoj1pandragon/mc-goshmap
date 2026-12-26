@@ -22,7 +22,7 @@
 
 **两个箱子各能用一次。** 只缺血也能开箱，回满血就算用过了。血和物资都满时不扣次数。要是背包装不下，这次就不会治疗或扣次数，腾出位置再点就行。
 
-**重试检查点后**，你会满血复活，保留选好的枪和配件，弹匣装满，备弹和急救包按难度补齐。反复重试不会多拿物资。当前检查点的箱子会关闭，即使之前没用过。另一处的箱子不受影响。重新开始任务后，两处都能再用。
+**重试检查点后**，你会满血复活，保留选好的枪和配件，弹匣装满，急救包按难度补齐。[备弹按弹种分别补差](../gosh_loadout/README.md#游戏内备弹额度默认表支持在线调试)，捡到的超额子弹和当前用不上的口径都保留。反复重试不会叠加备弹。当前检查点的箱子会关闭，即使之前没用过。另一处的箱子不受影响。重新开始任务后，两处都能再用。
 
 **调试跳关例外。** 成功执行 `/goshchapter goto 10` 或 `15` 可重新使用车库箱，`30` 或 `40` 可重新使用主仓入口箱。只重置对应箱的关闭和领取记录。比如跳到 30 后仍要刷卡进仓，保存 CP-40 后才能右键补给。重载不会刷新已领取次数。
 
@@ -56,7 +56,7 @@
 
 | 入口 | 约定 |
 |---|---|
-| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命，`mode:"medkits"` 只补急救包差额。`mode:"jump"` 调用 `resupply` 补备弹并补急救包，带 `no_loadout:1b` 时跳过备弹。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
+| `api/restore` | Chapter 经 `#gosh_chapter:call/checkpoint/restore` 传入 `from:"gosh_chapter"`。`mode:"initial"` 发初始物资，`mode:"restore"` 恢复战斗配给和生命。同局重试传 `keep_surplus:1b`，本包将该参数转交 `restore_loadout`，仍为急救包预留空间。重新开始任务时省略该参数。`mode:"medkits"` 只补急救包差额。`mode:"jump"` 调用 `resupply` 补备弹并补急救包，带 `no_loadout:1b` 时跳过备弹。成功返回 `ok:1b` 和持有总数 `medkits`，背包不足返回 `ok:0b,reason:"no_space"` |
 | [`api/reset_box`](data/gosh_checkpoint/functions/api/reset_box.mcfunction) | Chapter 通过 `#gosh_chapter:call/checkpoint/reset_box` 传入 `from:"gosh_chapter"`、`run_id` 和 `box`（`garage` 或 `warehouse`）。仅删除局号相同的指定箱领取记录，不发物资。有效请求返回 `{ok:1b}`，无同局记录时不改动。无效请求返回 `invalid_request`。 |
 | `api/safehouse_medkit` | 订阅 `#gosh_safehouse:checkpoint_safehouse_medkit`，由补给桌传入 `{from:"motel_204"}`。独立补足急救包 |
 | `api/claim` | 补给箱交互触发。检查主世界、距离、章节、局号、检查点及限领记录。成功返回 `{ok:1b,medkits:数量}`，触发治疗时附带 `healed:1b`。失败返回 `ok:0b` 和 `reason` |
