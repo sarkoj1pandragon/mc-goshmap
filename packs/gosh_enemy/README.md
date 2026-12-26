@@ -36,7 +36,7 @@
 | 普通（tier 2） | `difficulty_normal_hp`，`1.0d` | `difficulty_normal_speed`，`1.0d` |
 | 困难（tier 3） | `difficulty_hard_hp`，`1.25d` | `difficulty_hard_speed`，`1.1d` |
 
-六个字段均为 0.01～10 的两位小数，在新生成正式敌人（点位成员和正式增援）时与基础 HP、移速相乘；白盒、已生成成员和其他战斗参数不受影响。`/function gosh_enemy:api/stats` 会显示当前缓存的难度档位和两个百分比。普通档下 T1 为 17 HP；困难档下为 21.25 HP，玩家不能再靠 M9A4（配 Wraith）或 AK47 一枪爆头击杀。
+六个字段均为 0.01～10 的两位小数，在新生成正式敌人（点位成员和正式增援）时与基础 HP、移速相乘；白盒、已生成成员和其他战斗参数不受影响。`/function gosh_enemy:api/stats` 会显示当前缓存的难度档位和两个百分比。普通档下 T1 为 17 HP；困难档下为 21.25 HP。按当前枪械数据，M9A4 配 Wraith 的首段爆头为 15，普通档也无法对 T1 一枪爆头；AK47 首段爆头为 18，普通档可一枪爆头，困难档不可。
 
 ### 枪械战斗参数
 
