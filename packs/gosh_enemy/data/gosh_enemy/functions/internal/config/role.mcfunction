@@ -22,6 +22,7 @@ scoreboard players add #v gosh.en.tmp 50
 scoreboard players operation #v gosh.en.tmp /= #hundred gosh.en.tmp
 execute unless score #v gosh.en.tmp matches 1..102400 run return 0
 execute store result storage gosh_enemy:config row.speed double 0.00001 run scoreboard players get #v gosh.en.tmp
+scoreboard players operation #fastest gosh.en.tmp > #v gosh.en.tmp
 
 data modify storage gosh_enemy:config issue.field set value "ammo"
 execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config row.ammo 1

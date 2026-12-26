@@ -15,6 +15,7 @@
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
 | [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
+| [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工穿过装卸口、藏入暗室，爆破后从侧后方追击 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。配合[红沙落日](../resourcepacks/gosh_sky/)，让日月随时间移动 |
 
 急救包还要在游戏里启用 [gosh_assets](../resourcepacks/gosh_assets/) 才能看到[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
@@ -64,6 +65,16 @@
 适用于 Minecraft Java 1.20.1、Forge 47.4.29。当前实例使用 KubeJS 2001.6.5-build.26、TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0。
 
 急救包的物品名是 `gosh:medkit_field`，原版金苹果不受影响。玻璃脚本只需要 TaCZ 和 KubeJS 就能单独使用。
+
+## 清洁工不移动时
+
+先看 `logs/kubejs/server.log` 是否加载 [gosh_bleach.js](server_scripts/gosh_bleach.js)。只复制地图会漏掉它。脚本负责按路段移动和追击，出场、移速、记录与门控见[清洁工伏击](../packs/gosh_enemy/README.md#清洁工伏击)。
+
+在测试副本用以下命令查路段。9 表示已藏好，C4 爆炸前应当静止。要看完整入场路线，从场景一坐车过去。直接跳到 30 或 40 会跳过赶路。卡在门口时请核对[两扇门的高度和伪装](../docs/scene2-points.md#清洁工入场和暗室)。
+
+```mcfunction
+/scoreboard players get @e[type=tacznpcs:npc,tag=gosh.en.owned,tag=gosh.en.bleach,limit=1] gosh.en.leg
+```
 
 ## 增援没有跟过来时
 

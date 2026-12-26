@@ -13,5 +13,6 @@ data remove storage gosh_protocol:call result
 execute unless data storage gosh_chapter:work applied{ok:1b} run return 0
 data remove storage gosh_chapter:state run.facts.warehouse.fuse
 data modify storage gosh_chapter:state run.facts.warehouse.breached set value 1b
+function gosh_chapter:internal/warehouse/bleach
 data modify storage gosh_chapter:state run.facts.warehouse.final_alarm set value 1b
 tellraw @s {"text":"防爆门已破。解决屠夫，再到长桌拿账本。","color":"gold"}

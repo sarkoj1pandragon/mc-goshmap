@@ -25,7 +25,7 @@
 | 准备地图 | 把 [Gosh_main](saves/Gosh_main/) 整个复制到游戏目录的 `saves/` 下。已有同名存档就给新副本换个文件夹名，别覆盖自己的进度。地图里已装好数据包，也已建好小屋和 204 室 |
 | 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
 | 替换击杀提示模组 | **用 `compat/taczcustomdeath/` 里的[修复版 JAR](compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 覆盖 `mods/` 中的同名原版。** 首次安装直接放入修复版即可 |
-| 装脚本 | 把 [startup_scripts](kubejs/startup_scripts/) 和 [server_scripts](kubejs/server_scripts/) 里的脚本分别放进游戏目录 `kubejs/` 下的同名文件夹。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
+| 装脚本 | 把 [startup_scripts](kubejs/startup_scripts/) 和 [server_scripts](kubejs/server_scripts/) 里的脚本（含清洁工用的 [gosh_bleach.js](kubejs/server_scripts/gosh_bleach.js)）分别放进游戏目录 `kubejs/` 下的同名文件夹。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
 | 装贴图 | 把 [gosh_assets](resourcepacks/gosh_assets/) 放进 `resourcepacks/`。启动游戏后，在「选项 → 资源包」里启用它，急救包和敌人才有对应贴图 |
 
 **第一次自己配客户端，还要找队友拿 NPC 配置。** 仓库没有附带 `config/tacznpc_loadouts.json` 和 `config/tacznpc_factions.json`。已有配套客户端的话，按[敌人安装说明](packs/gosh_enemy/README.md#安装和身份)核对这两个文件就行。
@@ -42,7 +42,7 @@
 | [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 起始小屋、难度选择、开章入口和调试终端 | Core | Loadout、Safehouse、Chapter |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 204 室、简报桌、展示墙、补给桌和车门 | Core | Enemy、Loadout、Chapter、Checkpoint |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.3 | 选枪、换配件、发放备弹 | Core | Chapter、Safehouse |
-| [gosh_enemy](packs/gosh_enemy/README.md) · 1.3 | 测试刷怪点、生成敌人、管理视野、战斗、难度倍率和增援 | Core | Chapter、Alarm、Radio、Loadout |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.3 | 测试刷怪点、生成敌人、管理视野、战斗、难度倍率、增援与[清洁工伏击](packs/gosh_enemy/README.md#清洁工伏击) | Core | Chapter、Alarm、Radio、Loadout |
 | [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 手动启用与双实例隔离测试 | Core | Radio |
 | [gosh_chapter](packs/gosh_chapter/README.md) · 0.3 **未检验** | 开始任务、出车、保存进度、切换战斗区域和重试 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
 | [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 决定敌人在哪里、什么时候出现 | Core、Enemy | Chapter |

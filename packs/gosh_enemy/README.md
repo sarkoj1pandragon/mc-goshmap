@@ -204,6 +204,25 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 - **适用对象**。[出发检查](data/gosh_enemy/functions/internal/wave/advance.mcfunction)只给本轮本区的可移动正式增援加 `gosh.en.pursue`。增援中的 `guard` 出发时解锁，`hold`、常驻守卫和白盒不参与。1A 第三人仍错开 18 刻出发。红条消失、常驻守卫解除警戒或经过 30 秒都不会结束追击，切区或重试按已有规则清退旧成员。
 - **部署和复测**。重载后已在场的增援保留原追踪属性。验证新距离时，请在独立测试副本重试检查点，重新引发警报，换掩体后观察增援是否改道。可用 `/function gosh_enemy:api/stats` 核对配置，用 `/function gosh_alarm:api/status` 区分未派兵和已派兵但无法接近。
 
+## 清洁工伏击
+
+**RS-09 独立行动。** 正常抵达货仓就出发，经过东装卸口，沿东侧过道绕到防爆前室，穿过伪装门后等候。C4 成功炸开防爆门才出击。提前击杀可以阻止伏击。出发和出击都不依赖供电或警报。实际开火交给 TacZ NPCs，实机效果待验收。
+
+- **身份与装备**。需登记 `rs_09_bleach`。使用普通生成流程核验模板、难度、血量、弹药、枪械参数和掉落。货仓专属成员的 M9A4 装 Wraith 消音器。独立成员号和死亡乘客只用于这一名清洁工，普通单点测试不启动剧情。
+- **速度**。[数值配置](data/gosh_enemy/functions/config/enemy_stats.mcfunction)通过校验时，取 15 个正式角色乘过全局倍率后的最高移速，生成时再乘本局难度倍率。测试角色不参与。赶路额外给迅捷 V，进入暗室就清除，出击时沿用最高基础移速。单点测试仍用 RS-09 自己的配置。
+- **路线与射击**。[服务端脚本](../../kubejs/server_scripts/gosh_bleach.js)读取实际移速，验明门已开才通过。赶路和潜伏期间关闭自主寻敌，仍可被击杀。出门后在 8 格内看见玩家才交战。玩家已走远时转为寻路追赶。详见[点位与门体](../../docs/scene2-points.md#清洁工入场和暗室)。
+- **现场归属**。`gosh.en.bleach` 标记剧情成员，使用独立场景编号 4。它不在 `field.members`、普通点、增援波次或目击统计里。换片区时保留，换访问号或结束任务时清理。赶路期间临时加载沿途区块，到达、死亡或清退时只释放本包申请成功的区块。 通道堵塞或漏装脚本时，约 30 秒后也会释放区块，不会把清洁工传送到终点。
+
+[api/bleach](data/gosh_enemy/functions/api/bleach.mcfunction) 接收 Chapter 经 `#gosh_chapter:call/enemy/bleach` 送来的 `gosh_protocol:call packet`。请求带 `from:"gosh_chapter"`。下表只列此角色专用字段。
+
+| 请求 | 处理和回执 |
+|---|---|
+| `action:"sync"` | 用 `key:{run_id,visit}` 识别同一次货仓访问，`stage` 为 30、40 或 50。`hidden` 表示直接潜伏，`start` 中的重试记录优先。`breached` 表示已爆破。返回 `doors.east`、`doors.secret`，仅明确为真时开门 |
+| 同步时附 `capture:1b` | 返回一次 `snapshot`，包含实际 `pos`、`rot` 和 `leg`，已提前阵亡时返回 `{dead:1b}`。重试规则见[章节包](../gosh_chapter/README.md#清洁工与检查点) |
+| `action:"stop"` | 清理本次访问的清洁工和临时加载记录 |
+
+私有记录在 `gosh_enemy:state bleach`，包括访问标识、成员号、起点、爆破与区块记录。脚本只驱动带 `gosh.en.owned` 和 `gosh.en.bleach` 的实体。公开路段分数 `gosh.en.leg` 的 1～8 是进场，9 是潜伏，10～12 是出门包抄，13 是交战追踪。排查见[清洁工不移动时](../../kubejs/README.md#清洁工不移动时)。
+
 ## 正式关卡接口
 
 `api/field/*` 面向调度、章节与警报包，共用 `storage gosh_protocol:call`。同一时刻只有一个正式工作片区。配置由调用方提供，Enemy 保留当前实体、活动中心、名额、已成功成员和派兵记录。以下名称均省略 `gosh_enemy:api/field/`。

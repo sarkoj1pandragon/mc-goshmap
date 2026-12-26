@@ -6,6 +6,7 @@ execute if data storage gosh_chapter:state run.facts.escaped run data modify sto
 execute if data storage gosh_chapter:state run.facts.passage_open run data modify storage gosh_chapter:work target.facts.passage_open set from storage gosh_chapter:state run.facts.passage_open
 execute if data storage gosh_chapter:state run.facts.warehouse_test run data modify storage gosh_chapter:work target.facts.warehouse_test set from storage gosh_chapter:state run.facts.warehouse_test
 execute if data storage gosh_chapter:work jump{stage:30} run return 0
+execute if data storage gosh_chapter:work jump{stage:40} if data storage gosh_chapter:state run.facts.bleach_start run data modify storage gosh_chapter:work target.facts.bleach_start set from storage gosh_chapter:state run.facts.bleach_start
 execute if data storage gosh_chapter:state run.facts.power_cut run data modify storage gosh_chapter:work target.facts.power_cut set from storage gosh_chapter:state run.facts.power_cut
 data modify storage gosh_chapter:work target.facts.warehouse set value {}
 execute if data storage gosh_chapter:state run.facts.warehouse.used run data modify storage gosh_chapter:work target.facts.warehouse.used set from storage gosh_chapter:state run.facts.warehouse.used

@@ -1,6 +1,10 @@
 data modify storage gosh_chapter:work zone set value "2b"
 function gosh_chapter:internal/spawn/dispatch
 execute unless data storage gosh_chapter:work accepted run return 0
+# 先确认换区成功，再截取同一名清洁工的精确位置和路段。重试不会重写这份快照。
+data modify storage gosh_chapter:work bleach_capture set value 1b
+function gosh_chapter:internal/warehouse/bleach
+data remove storage gosh_chapter:work bleach_capture
 data modify storage gosh_chapter:state run merge value {chapter_stage:40,checkpoint:40,respawn:"s2",safe:0b}
 spawnpoint @s 382 0 -24 -90
 data modify storage gosh_chapter:state run.facts.warehouse.entry set from storage gosh_chapter:work entry

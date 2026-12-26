@@ -128,6 +128,7 @@ execute if data storage gosh_enemy:work out.scene run data modify storage gosh_e
 execute unless data storage gosh_enemy:work out{ok:1b} run return 0
 
 # 1.20.1 不支持函数宏，逐个绑定身份，共用 role 进行属性换算与校验。
+scoreboard players set #fastest gosh.en.tmp 0
 data modify storage gosh_enemy:config issue set value {scope:"actors.RS-01",field:"记录缺失"}
 execute unless data storage gosh_enemy:config draft.actors.RS-01 run return 0
 data modify storage gosh_enemy:config row set from storage gosh_enemy:config draft.actors.RS-01
@@ -218,6 +219,8 @@ data modify storage gosh_enemy:config row set from storage gosh_enemy:config dra
 function gosh_enemy:internal/config/role
 execute if data storage gosh_enemy:config issue.field run return 0
 data modify storage gosh_enemy:config draft.actors.RS-15 set from storage gosh_enemy:config row
+# 只取已经乘过全局倍率的 15 个正式角色，测试角色不参与。保留整数精度，出场时再乘难度。
+execute store result storage gosh_enemy:config draft.fastest int 1 run scoreboard players get #fastest gosh.en.tmp
 data modify storage gosh_enemy:config issue set value {scope:"tests.sentry",field:"记录缺失"}
 execute unless data storage gosh_enemy:config draft.tests.sentry run return 0
 data modify storage gosh_enemy:config row set from storage gosh_enemy:config draft.tests.sentry

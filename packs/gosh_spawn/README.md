@@ -24,6 +24,8 @@
 
 ## 配置点位
 
+场景二的[清洁工](../gosh_enemy/README.md#清洁工伏击)由 Chapter 和 Enemy 单独管理。清退 2A 时保留他，两个片区的普通点数和增援编组均不变。不要把装卸口 #20 再加到 `points` 或 `wave`。
+
 [配置目录](data/gosh_spawn/functions/internal/config/)按片区分组。每区的 `load.mcfunction` 写入边界、触发方式、活动范围、增援入口与编组，并逐个加载普通点。坐标以[加油站](../../docs/scene1-points.md)与[货仓](../../docs/scene2-points.md)为准。
 
 - 每个普通点一个文件。1A 停用旧天线点，改用 [Static 西](data/gosh_spawn/functions/internal/config/1a/s1a_static_w.mcfunction)、[Static 东](data/gosh_spawn/functions/internal/config/1a/s1a_static_e.mcfunction) 和 [Spider 广告牌](data/gosh_spawn/functions/internal/config/1a/s1a_spider.mcfunction)，各一人。保留稳定 `id`，按需改 `actor_id`、`count`、`pos`、`rot`、`post`、`required`。文件调整后执行 `/reload`。任务必需身份由对应区的 `required.mcfunction` 校验。

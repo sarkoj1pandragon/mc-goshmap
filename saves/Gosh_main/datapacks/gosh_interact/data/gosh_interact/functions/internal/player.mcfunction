@@ -1,4 +1,7 @@
 function gosh_interact:internal/task
+# 退出货仓或换局后也收门。旧存档即使停在编辑状态，也可以就地校正装卸口高度。
+execute if loaded 428 0 -33 if loaded 428 0 -32 if block 429 0 -32 minecraft:deepslate_bricks if block 428 4 -32 minecraft:waxed_weathered_cut_copper run function gosh_interact:internal/warehouse/door/east
+execute if loaded 411 0 -83 if block 411 0 -83 framedblocks:framed_iron_door run function gosh_interact:internal/warehouse/door/secret
 execute if data storage gosh_interact:state session unless data storage gosh_interact:work task{scene:"s2"} run function gosh_interact:internal/warehouse/clear
 execute if data storage gosh_interact:work task{settled:1b} run kill @e[tag=gosh.it.s2]
 execute unless data storage gosh_interact:work task{playable:1b} run return 0

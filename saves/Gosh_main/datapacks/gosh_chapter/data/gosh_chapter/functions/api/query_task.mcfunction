@@ -16,3 +16,4 @@ execute if data storage gosh_chapter:state run{settled:1b} run data modify stora
 execute if data storage gosh_chapter:state run{safe:1b} run data modify storage gosh_protocol:call result.safe set value 1b
 execute if data storage gosh_chapter:state run.facts{power_cut:1b} run data modify storage gosh_protocol:call result.power_cut set value 1b
 execute if data storage gosh_chapter:state run.facts.warehouse run data modify storage gosh_protocol:call result.warehouse set from storage gosh_chapter:state run.facts.warehouse
+execute if data storage gosh_chapter:state run.facts.bleach_doors run data modify storage gosh_protocol:call result.bleach_doors set from storage gosh_chapter:state run.facts.bleach_doors
