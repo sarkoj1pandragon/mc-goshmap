@@ -1,6 +1,6 @@
 data modify storage gosh_enemy:state bleach set value {start:{leg:1,pos:[436.5d,0.0d,-31.5d],rot:[90.0f,0.0f]}}
 data modify storage gosh_enemy:state bleach.key set from storage gosh_enemy:work req.key
-# 跳关或没有快照的旧 CP-40 从暗室开始。正常重试优先恢复入口瞬间记录。
+# CP-30 始终从月台外出发。直达 CP-40 或没有快照的旧 CP-40 从暗室开始，重试记录优先。
 execute if data storage gosh_enemy:work req{hidden:1b} run data modify storage gosh_enemy:state bleach.start set value {leg:9,pos:[413.5d,0.0d,-82.5d],rot:[90.0f,0.0f]}
 execute if data storage gosh_enemy:work req{stage:40} run data modify storage gosh_enemy:state bleach.start set value {leg:9,pos:[413.5d,0.0d,-82.5d],rot:[90.0f,0.0f]}
 execute if data storage gosh_enemy:work req.start run data modify storage gosh_enemy:state bleach.start set from storage gosh_enemy:work req.start

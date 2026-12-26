@@ -15,7 +15,7 @@
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
 | [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
-| [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工穿过装卸口、藏入暗室，爆破后从侧后方追击 |
+| [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工入场、静默开关伪装门，爆破后从侧后方追击 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。让存档自带的[红沙落日](../docs/02-style-guide.md#天空盒红沙落日)按世界时间移动 |
 
 急救包由启动脚本注册，[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)随存档的 [resources.zip](../saves/Gosh_main/resources.zip) 自动加载。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
@@ -70,7 +70,7 @@
 
 先看 `logs/kubejs/server.log` 是否加载 [gosh_bleach.js](server_scripts/gosh_bleach.js)。只复制地图会漏掉它。脚本负责按路段移动和追击，出场、移速、记录与门控见[清洁工伏击](../packs/gosh_enemy/README.md#清洁工伏击)。
 
-在测试副本用以下命令查路段。9 表示已藏好，C4 爆炸前应当静止。要看完整入场路线，从场景一坐车过去。直接跳到 30 或 40 会跳过赶路。卡在门口时请核对[两扇门的高度和伪装](../docs/scene2-points.md#清洁工入场和暗室)。
+在测试副本执行 `/goshchapter goto 30` 就能重看完整入场路线。用以下命令查路段，1～8 表示正在赶路，9 表示已藏好，C4 爆炸前应当静止。直接跳到 40 时从路段 9 开始。爆破后，第 10 段就能还击，11～12 段绕出，13 段主动追击。脚本按 NPC 的 UUID 读取路段分数。入场使用含迅捷的实际移速，出门按恢复后的基础移速移动，扣除这一刻 AI 已经沿路线走过的距离。遇阻连续 40 刻会在 `logs/kubejs/server.log` 记录 `RS-09 blocked`、路段和坐标。卡在门口时请核对[两扇门的高度和伪装](../docs/scene2-points.md#清洁工入场和暗室)。
 
 ```mcfunction
 /scoreboard players get @e[type=tacznpcs:npc,tag=gosh.en.owned,tag=gosh.en.bleach,limit=1] gosh.en.leg

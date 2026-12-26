@@ -4,7 +4,9 @@ data modify storage gosh_enemy:work unit.pos set from storage gosh_enemy:state b
 data modify storage gosh_enemy:work unit.rot set from storage gosh_enemy:state bleach.start.rot
 function gosh_enemy:internal/identity/check
 execute if data storage gosh_enemy:work fail run return 0
-execute if data storage gosh_enemy:config active.fastest store result score #speed gosh.en.tmp run data get storage gosh_enemy:config active.fastest
+# 先记住本次生成时 RS-09 自己的速度（含全局倍率和临时调参）。只有赶路才借用最高移速。
+execute store result storage gosh_enemy:state bleach.base_speed int 1 run scoreboard players get #speed gosh.en.tmp
+execute unless data storage gosh_enemy:state bleach.start{leg:9} if data storage gosh_enemy:config active.fastest store result score #speed gosh.en.tmp run data get storage gosh_enemy:config active.fastest
 data modify storage gosh_enemy:work spec.gun.AttachmentMUZZLE set value {id:"tacz:attachment",Count:1b,tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}
 data modify storage gosh_enemy:work spec.follow set value 8
 data modify storage gosh_enemy:work req.scene set value "s2"

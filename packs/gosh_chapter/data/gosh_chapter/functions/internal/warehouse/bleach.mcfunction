@@ -5,7 +5,7 @@ data modify storage gosh_protocol:call packet set value {from:"gosh_chapter",act
 data modify storage gosh_protocol:call packet.key.run_id set from storage gosh_chapter:state run.id
 data modify storage gosh_protocol:call packet.key.visit set from storage gosh_chapter:state run.visits.s2.op
 data modify storage gosh_protocol:call packet.stage set from storage gosh_chapter:state run.chapter_stage
-execute if data storage gosh_chapter:state run.facts{warehouse_test:1b} run data modify storage gosh_protocol:call packet.hidden set value 1b
+# 由 Enemy 按阶段选起点。跳到 30 也跑入场路线，直接跳 40 才从暗室开始，重试优先用进仓记录。
 execute if data storage gosh_chapter:state run.facts.bleach_start run data modify storage gosh_protocol:call packet.start set from storage gosh_chapter:state run.facts.bleach_start
 execute if data storage gosh_chapter:state run.facts.warehouse{breached:1b} run data modify storage gosh_protocol:call packet.breached set value 1b
 execute if data storage gosh_chapter:work bleach_capture run data modify storage gosh_protocol:call packet.capture set value 1b

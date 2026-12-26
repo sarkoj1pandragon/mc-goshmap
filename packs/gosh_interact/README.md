@@ -18,7 +18,7 @@
 
 东装卸口没有刷卡器，只有清洁工经过时短暂打开。玩家仍须从西门或正门进入才能保存 CP-40。防爆前室的暗门会在清洁工进出时开启，离开门洞后关闭。C4 倒计时不会提前放人，成功爆破才出击。
 
-机关包按 `api/query_task` 返回的 `bleach_doors.east` 和 `bleach_doors.secret` 控制两扇门。东门门槛与月台等高。暗门由门下方块短暂供电，收门时恢复磨制深板岩，始终保留 FramedBlocks 的两半门和伪装数据。断电不锁住清洁工。详见[清洁工入场和暗室](../../docs/scene2-points.md#清洁工入场和暗室)。
+机关包按 `api/query_task` 返回的 `bleach_doors.east` 和 `bleach_doors.secret` 控制两扇门。东门门槛与月台等高。暗门需要[清洁工脚本](../../kubejs/server_scripts/gosh_bleach.js)。门体与目标状态不符时，机关包给玩家添加一次性标签 `gosh.it.secret_open` 或 `gosh.it.secret_shut`。脚本核对两半门后静默切换开合并移除标签，保留伪装。旧存档门下残留的红石块会还原为磨制深板岩。爆破声和其他门的声音保持原样。断电不锁住清洁工。详见[清洁工入场和暗室](../../docs/scene2-points.md#清洁工入场和暗室)。
 
 入口补给箱仍由 [Checkpoint](../gosh_checkpoint/README.md) 管理。场景一点位详见[场景一点位表](../../docs/scene1-points.md)。
 
