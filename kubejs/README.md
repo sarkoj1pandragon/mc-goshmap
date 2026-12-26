@@ -13,12 +13,25 @@
 | [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 保护挂画免受子弹直击，并在重试时恢复被子弹打碎的玻璃 |
 | [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制普通敌人和便利店内的巡逻路线，限制高台敌人的活动范围 |
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
+| [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。配合[红沙落日](../resourcepacks/gosh_sky/)，让日月随时间移动 |
 
 急救包还要在游戏里启用 [gosh_assets](../resourcepacks/gosh_assets/) 才能看到[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
 
 改了已有的服务端脚本，可以执行 `/reload`。加了新命令，退到主菜单再进存档。换了模组或急救包启动脚本，要彻底退出并重启游戏。服务端脚本有没有加载成功，看 `logs/kubejs/server.log`。
+
+## 俯瞰点侦察
+
+第一章在**加油站广告牌顶**和**货仓西南沙坡顶**可以侦察。登上平台后会自动拿到一支侦察望远镜。背包满了就腾出一格。已有普通望远镜可以直接用，离开时只收回借出的那支。
+
+**手持望远镜按住右键，连续瞄准同一名敌人 1 秒（20 个游戏刻）。** 快捷栏上方的进度条走满，出现「已标记敌人」后就能移向下一个目标。两名敌人重叠时只标记前面那名。
+
+松开右键、瞄偏、换目标、离开俯瞰点或视线被实墙挡住，进度都会清零。隔着普通玻璃、染色玻璃和玻璃板也能持续标记。
+
+收镜、离开高点或敌人走到墙后，发光轮廓都会保留，直到这名敌人死亡或本轮退场。重试检查点或重开后，新刷出的敌人需要重新标记。
+
+[侦察脚本](server_scripts/gosh_spyglass.js)通过 [Spawn](../packs/gosh_spawn/README.md) 的 `api/observe_zone` 核对当前片区，仅在 1A 和 2A 各自的俯瞰点生效。最远标记 160 格。玻璃判定仅用于望远镜，不改变[敌人视野](../packs/gosh_enemy/README.md#哨兵视野)。
 
 ## 挂画保护
 
