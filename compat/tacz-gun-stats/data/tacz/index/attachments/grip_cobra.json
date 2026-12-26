@@ -1,0 +1,8 @@
+{
+  // 配件：SI 三角斜角握把（grip_cobra）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_cobra.name",
+  "display": "tacz:grip_cobra_display",
+  "data": "tacz:grip_cobra_data",
+  "type": "grip",
+  "sort": 5
+}

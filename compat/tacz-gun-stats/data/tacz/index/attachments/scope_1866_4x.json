@@ -1,0 +1,8 @@
+{
+  // 配件：老式 温彻斯特神射手瞄具（scope_1866_4x）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_1866_4x.name",
+  "display": "tacz:scope_1866_4x_display",
+  "data": "tacz:scope_1866_4x_data",
+  "type": "scope",
+  "sort": 33
+}

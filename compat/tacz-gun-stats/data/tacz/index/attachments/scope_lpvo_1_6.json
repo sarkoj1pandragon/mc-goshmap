@@ -1,0 +1,8 @@
+{
+  // 配件：LPVO 1-6倍瞄具（scope_lpvo_1_6）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_lpvo_1_6.name",
+  "display": "tacz:scope_lpvo_1_6_display",
+  "data": "tacz:scope_lpvo_1_6_data",
+  "type": "scope",
+  "sort": 34
+}

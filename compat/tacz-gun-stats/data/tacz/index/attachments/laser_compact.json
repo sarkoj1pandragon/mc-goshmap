@@ -1,0 +1,8 @@
+{
+  // 配件：米利泰克 小型激光指示器（laser_compact）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_compact",
+  "display": "tacz:laser_compact_display",
+  "data": "tacz:laser_compact_data",
+  "type": "laser",
+  "sort": 1
+}

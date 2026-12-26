@@ -1,0 +1,10 @@
+{
+  // 配件：原厂护木片2（oem_grip_cover）｜槽位：握把（grip）
+  "name": "tacz.attachment.oem_grip_cover.name",
+  "builtin_attachment": true,
+  "display": "tacz:oem_grip_cover_display",
+  "data": "tacz:oem_grip_cover_data",
+  "type": "grip",
+  "sort": 1,
+  "hidden": true
+}

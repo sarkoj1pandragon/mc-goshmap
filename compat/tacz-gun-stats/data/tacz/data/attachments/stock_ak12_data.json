@@ -1,0 +1,18 @@
+{
+  // 配件：伊兹玛什 战术枪托（stock_ak12）｜槽位：枪托（stock）
+  "weight": 0.148,
+  "ads": {
+    "addend": 0.01
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.9
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.8
+    },
+    "yaw": {
+      "multiplier": 0.8
+    }
+  }
+}

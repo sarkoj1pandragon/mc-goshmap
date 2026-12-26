@@ -1,0 +1,8 @@
+{
+  // 配件：C79 重型光学瞄具（scope_c79）｜槽位：瞄具（scope）
+  "weight": 1.2,
+  "ads_addend": 0.1,
+  "aim_inaccuracy": {
+    "multiplier": 0.66
+  }
+}

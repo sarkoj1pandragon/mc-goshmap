@@ -1,0 +1,7 @@
+{
+  // 配件：FastFire 反射式瞄具（sight_fastfire_pistol）｜槽位：瞄具（scope）
+  "weight": 0.4,
+  "aim_inaccuracy": {
+    "multiplier": 0.95
+  }
+}

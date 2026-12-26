@@ -1,0 +1,8 @@
+{
+  // 配件：老式 温彻斯特神射手瞄具（scope_1866_4x）｜槽位：瞄具（scope）
+  "weight": 1,
+  "ads_addend": 0.13,
+  "aim_inaccuracy": {
+    "multiplier": 0.66
+  }
+}

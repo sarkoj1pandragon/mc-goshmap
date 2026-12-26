@@ -1,0 +1,13 @@
+{
+  // 配件：PEQ-15 激光指示器（无官方中文译名）（laser_peq15）｜槽位：激光指示器（laser）
+  "weight": 0.133,
+  "ads": {
+    "addend": -0.03
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.88
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.5
+  }
+}

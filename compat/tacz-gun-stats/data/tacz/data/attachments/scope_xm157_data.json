@@ -1,0 +1,10 @@
+{
+  // 配件：XM157 4-8x 火控瞄具（scope_xm157）｜槽位：瞄具（scope）
+  "weight": 0.85,
+  "ads": {
+    "addend": 0.13
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.66
+  }
+}

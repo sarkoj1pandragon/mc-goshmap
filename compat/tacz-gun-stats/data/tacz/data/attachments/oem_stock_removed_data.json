@@ -1,0 +1,18 @@
+{
+  // 配件：移除原厂枪托（oem_stock_removed）｜槽位：枪托（stock）
+  "weight": -0.5,
+  "ads": {
+    "addend": -0.1
+  },
+  "aim_inaccuracy": {
+    "multiplier": 1.1
+  },
+  "melee": {
+    "distance": 2,
+    "range_angle": 40,
+    "cooldown": 0.1,
+    "damage": 3,
+    "knockback": 0.4,
+    "prep": 0.1
+  }
+}

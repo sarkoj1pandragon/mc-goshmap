@@ -1,0 +1,8 @@
+{
+  // 配件：SBA3 枪托（stock_sba3）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_sba3.name",
+  "display": "tacz:stock_sba3_display",
+  "data": "tacz:stock_sba3_data",
+  "type": "stock",
+  "sort": 10
+}

@@ -1,0 +1,12 @@
+{
+  // 配件：SE-5 斜握把（grip_se_5）｜槽位：握把（grip）
+  "weight": 0.09,
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.93
+    },
+    "yaw": {
+      "multiplier": 0.92
+    }
+  }
+}

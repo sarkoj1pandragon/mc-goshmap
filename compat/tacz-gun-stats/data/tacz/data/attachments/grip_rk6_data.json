@@ -1,0 +1,15 @@
+{
+  // 配件：RK-6 轻型阻手（grip_rk6）｜槽位：握把（grip）
+  "weight": 0.1,
+  "ads": {
+    "multiplier": 0.8
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 1.2
+    }
+  },
+  "aim_inaccuracy": {
+    "multiplier": 1.2
+  }
+}

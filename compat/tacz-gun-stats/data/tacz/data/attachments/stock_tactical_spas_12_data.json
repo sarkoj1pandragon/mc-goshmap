@@ -1,0 +1,15 @@
+{
+  // 配件：弗兰基 战术枪托（stock_tactical_spas_12）｜槽位：枪托（stock）
+  "weight": 0.3,
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.8
+    },
+    "yaw": {
+      "multiplier": 0.8
+    }
+  },
+  "inaccuracy": {
+    "multiplier": 0.7
+  }
+}

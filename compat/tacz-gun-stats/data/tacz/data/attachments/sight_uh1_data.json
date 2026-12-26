@@ -1,0 +1,7 @@
+{
+  // 配件：UH-1 智能数显瞄具（sight_uh1）｜槽位：瞄具（scope）
+  "weight": 0.4,
+    "ads": {
+    "addend": 0.03
+  }
+}

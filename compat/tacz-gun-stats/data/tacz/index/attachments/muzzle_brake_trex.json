@@ -1,0 +1,8 @@
+{
+  // 配件：霸王龙 重型制退器（muzzle_brake_trex）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_brake_trex.name",
+  "display": "tacz:muzzle_brake_trex_display",
+  "data": "tacz:muzzle_brake_trex_data",
+  "type": "muzzle",
+  "sort": 15
+}

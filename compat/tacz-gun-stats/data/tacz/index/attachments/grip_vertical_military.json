@@ -1,0 +1,8 @@
+{
+  // 配件：名驹 军用制式握把（grip_vertical_military）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_vertical_military.name",
+  "display": "tacz:grip_vertical_military_display",
+  "data": "tacz:grip_vertical_military_data",
+  "type": "grip",
+  "sort": 11
+}

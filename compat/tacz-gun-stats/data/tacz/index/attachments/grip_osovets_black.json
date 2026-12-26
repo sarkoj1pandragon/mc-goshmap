@@ -1,0 +1,8 @@
+{
+  // 配件：P-2 战术垂直握把（grip_osovets_black）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_osovets_black.name",
+  "display": "tacz:grip_osovets_black_display",
+  "data": "tacz:grip_osovets_black_data",
+  "type": "grip",
+  "sort": 8
+}

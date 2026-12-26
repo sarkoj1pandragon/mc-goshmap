@@ -52,7 +52,13 @@ execute if data storage gosh_enemy:config issue{scope:"actors.RS-05"} run scoreb
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-06"} run scoreboard players set #reactRole gosh.en.tmp 1
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-07"} run scoreboard players set #reactRole gosh.en.tmp 1
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-08"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-09"} run scoreboard players set #reactRole gosh.en.tmp 1
 execute if data storage gosh_enemy:config issue{scope:"actors.RS-10"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-11"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-12"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-13"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-14"} run scoreboard players set #reactRole gosh.en.tmp 1
+execute if data storage gosh_enemy:config issue{scope:"actors.RS-15"} run scoreboard players set #reactRole gosh.en.tmp 1
 execute if score #reactRole gosh.en.tmp matches 1 run function gosh_enemy:internal/config/reaction
 execute if score #reactRole gosh.en.tmp matches 1 if data storage gosh_enemy:config issue.field run return 0
 execute if score #reactRole gosh.en.tmp matches 0 if data storage gosh_enemy:config row.reaction_ticks run data modify storage gosh_enemy:config issue.field set value "reaction_ticks"

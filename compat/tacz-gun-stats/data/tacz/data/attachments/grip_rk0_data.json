@@ -1,0 +1,9 @@
+{
+  // 配件：RK-0 垂直握把（grip_rk0）｜槽位：握把（grip）
+  "weight": 0.138,
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.8
+    }
+  }
+}

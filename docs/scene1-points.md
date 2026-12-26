@@ -94,7 +94,7 @@
 
 - `s1` 含 `1a` 和 `1b`。[Chapter](../packs/gosh_chapter/README.md#片区调度) 调用 [Spawn](../packs/gosh_spawn/README.md#调度接口) 的 `api/prepare_scene` 和 `api/set_zone_state`。Spawn 管理片区、点位消耗、触发与补刷队列，通过 [Enemy 正式关卡接口](../packs/gosh_enemy/README.md#正式关卡接口) 生成和清退成员。全局暂停用 Spawn 的 `api/set_paused`。
 - 正式点位以 [1A 加载清单](../packs/gosh_spawn/data/gosh_spawn/functions/internal/config/1a/load.mcfunction) 和 [1B 加载清单](../packs/gosh_spawn/data/gosh_spawn/functions/internal/config/1b/load.mcfunction) 为准。两区使用 `actor_id`。表中的白盒兵种只供独立测试参考，未登记正式模板会报 `missing_template`。Enemy 面板和 `api/validate_scene` 只处理白盒 A/B。
-- 两区同关同轮共用一次增援。默认配置下地上普通上限 24、含增援 27，地下为 12、15。详见 [Enemy 数值配置](../packs/gosh_enemy/README.md#统一调整敌人数值)。
+- 两区同关同轮共用一次增援。默认普通上限 50、含增援总上限 70；仅当沿用旧默认 12/15 时，地上 1A 临时扩为 24/27。详见 [Enemy 数值配置](../packs/gosh_enemy/README.md#统一调整敌人数值)。
 - **旧标牌编号映射（严禁截取数字猜测）**：
   - `RS-02 Coyote` → **`RS-03`**（巡逻仔 Coyote）
   - `RS-03 Rye` → **`RS-02`**（酒鬼 Rye）

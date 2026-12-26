@@ -1,0 +1,8 @@
+{
+  // 配件：军科 B5 战术枪托（stock_militech_b5）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_militech_b5.name",
+  "display": "tacz:stock_militech_b5_display",
+  "data": "tacz:stock_militech_b5_data",
+  "type": "stock",
+  "sort": 10
+}

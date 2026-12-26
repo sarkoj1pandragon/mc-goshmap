@@ -1,0 +1,9 @@
+{
+  // 配件：DeltaPoint 反射式瞄具（sight_deltapoint_pistol）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.sight_deltapoint_pistol.name",
+  "display": "tacz:sight_deltapoint_pistol_display",
+  "data": "tacz:sight_deltapoint_pistol_data",
+  "type": "scope",
+  "sort": 1
+}

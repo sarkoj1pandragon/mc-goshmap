@@ -94,6 +94,9 @@ execute unless data storage gosh_enemy:state field if data storage gosh_enemy:st
 execute unless data storage gosh_enemy:state field run data modify storage gosh_enemy:state field set value {code:3,active_round:0,clear_epoch:0,stopped:1b,context:{zone_epoch:5},members:[],consumed:[],must:0,reinforced_round:-1}
 function gosh_enemy:internal/config/load
 execute unless data storage gosh_enemy:config active run return 0
+# 初始缓存普通难度，之后每 5 tick 按 loadout 当前档位刷新；只影响新生成的正式敌人。
+data modify storage gosh_enemy:runtime difficulty set value {tier:2,difficulty:"normal",hp_pct:100,speed_pct:100}
+function gosh_enemy:internal/difficulty/pcts
 function gosh_enemy:internal/identity/catalog
 data modify storage gosh_enemy:runtime info.state set value "active"
 # 一次发布只更新已装载角色的枪械参数。未装载成员首次回到现场时补发。

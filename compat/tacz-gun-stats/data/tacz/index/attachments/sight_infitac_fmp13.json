@@ -1,0 +1,8 @@
+{
+  // 配件：FMP13 微型热成像瞄具（sight_infitac_fmp13）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.sight_infitac_fmp13.name",
+  "display": "tacz:sight_infitac_fmp13_display",
+  "data": "tacz:sight_rmr_dot_data",
+  "type": "scope",
+  "sort": 9
+}

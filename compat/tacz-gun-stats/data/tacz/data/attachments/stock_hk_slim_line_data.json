@@ -1,0 +1,15 @@
+{
+  // 配件：KS 战术枪托（stock_hk_slim_line）｜槽位：枪托（stock）
+  "weight": 0.695,
+  "ads": {
+    "addend": 0.01
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.75
+    },
+    "yaw": {
+      "multiplier": 0.72
+    }
+  }
+}

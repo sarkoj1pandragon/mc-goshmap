@@ -1,0 +1,8 @@
+{
+  // 配件：幽灵 手枪消音器（muzzle_silencer_wraith）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_silencer_wraith.name",
+  "display": "tacz:muzzle_silencer_wraith_display",
+  "data": "tacz:muzzle_silencer_wraith_data",
+  "type": "muzzle",
+  "sort": 3
+}

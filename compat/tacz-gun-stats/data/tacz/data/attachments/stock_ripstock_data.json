@@ -1,0 +1,10 @@
+{
+  // 配件：RS 超轻型枪托（stock_ripstock）｜槽位：枪托（stock）
+  "weight": 0.12,
+  "ads": {
+    "multiplier": 0.82
+  },
+  "aim_inaccuracy": {
+    "multiplier": 1.05
+  }
+}

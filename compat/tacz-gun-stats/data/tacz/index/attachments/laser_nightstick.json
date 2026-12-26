@@ -1,0 +1,8 @@
+{
+  // 配件：夜槌 便携式激光指示器（laser_nightstick）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_nightstick",
+  "display": "tacz:laser_nightstick_display",
+  "data": "tacz:laser_nightstick_data",
+  "type": "laser",
+  "sort": 1
+}

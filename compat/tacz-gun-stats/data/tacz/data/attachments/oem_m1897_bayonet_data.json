@@ -1,0 +1,14 @@
+{
+  // 配件：M1897 原厂刺刀（oem_m1897_bayonet）｜槽位：枪口（muzzle）
+  "weight": 0.34,
+  "ads": {
+    "addend": 0.03
+  },
+  "melee": {
+    "distance": 2.5,
+    "range_angle": 45,
+    "damage": 9,
+    "knockback": 0.4,
+    "prep": 0.1
+  }
+}

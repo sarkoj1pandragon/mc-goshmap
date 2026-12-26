@@ -1,0 +1,10 @@
+{
+  // 配件：EOTECH 552全息瞄具（sight_552）｜槽位：瞄具（scope）
+  "weight": 0.4,
+  "ads": {
+    "addend": 0.02
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.8
+  }
+}

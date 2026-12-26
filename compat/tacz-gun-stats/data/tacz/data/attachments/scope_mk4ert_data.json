@@ -1,0 +1,10 @@
+{
+  // 配件：Mark 4 ER/T 8x 光学瞄具（scope_mk4ert）｜槽位：瞄具（scope）
+  "weight": 0.9,
+  "ads": {
+    "addend": 0.06
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.8
+  }
+}

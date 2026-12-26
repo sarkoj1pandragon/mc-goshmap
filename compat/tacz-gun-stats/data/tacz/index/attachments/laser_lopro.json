@@ -1,0 +1,8 @@
+{
+  // 配件：低姿战术激光指示器（laser_lopro）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_lopro",
+  "display": "tacz:laser_lopro_display",
+  "data": "tacz:laser_lopro_data",
+  "type": "laser",
+  "sort": 10
+}

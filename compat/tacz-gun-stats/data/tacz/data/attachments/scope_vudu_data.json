@@ -1,0 +1,10 @@
+{
+  // 配件：巫毒 1-6x 组合式精确瞄具（scope_vudu）｜槽位：瞄具（scope）
+  "weight": 0.85,
+  "ads": {
+    "addend": 0.015
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.9
+  }
+}

@@ -1,0 +1,9 @@
+{
+  // 配件：PEQ-15 激光指示器（无官方中文译名）（laser_peq15）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_peq15",
+  "display": "tacz:laser_peq15_display",
+  "data": "tacz:laser_peq15_data",
+  "type": "laser",
+  "sort": 10,
+  "hidden": true
+}

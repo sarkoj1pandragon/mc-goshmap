@@ -1,0 +1,8 @@
+{
+  // 配件：埃尔坎 4x 光学瞄具（scope_elcan_4x）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_elcan_4x.name",
+  "display": "tacz:scope_elcan_4x_display",
+  "data": "tacz:scope_elcan_4x_data",
+  "type": "scope",
+  "sort": 29
+}

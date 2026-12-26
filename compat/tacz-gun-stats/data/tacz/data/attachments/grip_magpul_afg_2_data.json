@@ -1,0 +1,12 @@
+{
+  // 配件：塔伦 AFG2 斜角握把（grip_magpul_afg_2）｜槽位：握把（grip）
+  "weight": 0.15,
+  "ads": {
+    "addend": 0.01
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.75
+    }
+  }
+}

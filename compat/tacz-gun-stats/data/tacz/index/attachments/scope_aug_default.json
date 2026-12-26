@@ -1,0 +1,10 @@
+{
+  // 配件：AUG 内置瞄具（scope_aug_default）｜槽位：瞄具（scope）
+  "hidden": true,
+  "name": "tacz.attachment.scope_aug_default.name",
+  "builtin_attachment": true,
+  "display": "tacz:scope_aug_default_display",
+  "data": "tacz:scope_aug_default_data",
+  "type": "scope",
+  "sort": 31
+}

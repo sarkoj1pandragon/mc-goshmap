@@ -1,0 +1,25 @@
+{
+  // 配件：.357 黄金沙漠之鹰加长枪管（deagle_golden_long_barrel）｜槽位：枪口（muzzle）
+  "weight": 0.4,
+  "ads": {
+    // 加数（多个配件的数值相加，作为第一个乘区）
+    "addend": 0.04
+  },
+  "inaccuracy": {
+    "multiplier": 0.9
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.85
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.8
+    },
+    "yaw": {
+      "multiplier": 0.8
+    }
+  },
+  "effective_range": {
+    "addend": 5
+  }
+}

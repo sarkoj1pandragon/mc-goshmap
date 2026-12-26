@@ -35,11 +35,12 @@ execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:wor
 execute if data storage gosh_enemy:work member{source:"wave"} run data modify storage gosh_enemy:work follow set from storage gosh_enemy:state tuning.follow_reinforce
 # 角色追踪距离为 0 时沿用对应来源的全局设置。
 execute unless data storage gosh_enemy:work spec{follow:0} store result storage gosh_enemy:work follow double 1 run data get storage gosh_enemy:work spec.follow
-data modify entity @s Attributes[{Name:"minecraft:generic.max_health"}].Base set from storage gosh_enemy:work spec.hp
+execute if data storage gosh_enemy:work unit.actor_id run function gosh_enemy:internal/difficulty/apply
+execute store result entity @s Attributes[{Name:"minecraft:generic.max_health"}].Base double 0.001 run scoreboard players get #hp gosh.en.tmp
 data modify entity @s Attributes[{Name:"minecraft:generic.follow_range"}].Base set from storage gosh_enemy:work follow
 execute store result entity @s Health float 0.001 run scoreboard players get #hp gosh.en.tmp
 scoreboard players operation @s gosh.en.speed = #speed gosh.en.tmp
-execute if data storage gosh_enemy:work unit{post:"roam"} run data modify entity @s Attributes[{Name:"minecraft:generic.movement_speed"}].Base set from storage gosh_enemy:work spec.speed
+execute if data storage gosh_enemy:work unit{post:"roam"} store result entity @s Attributes[{Name:"minecraft:generic.movement_speed"}].Base double 0.00001 run scoreboard players get #speed gosh.en.tmp
 execute if data storage gosh_enemy:work unit{post:"guard"} run tag @s add gosh.en.guard
 execute if data storage gosh_enemy:work unit{post:"hold"} run tag @s add gosh.en.hold
 execute if data storage gosh_enemy:work unit{post:"roam"} run tag @s add gosh.en.roam

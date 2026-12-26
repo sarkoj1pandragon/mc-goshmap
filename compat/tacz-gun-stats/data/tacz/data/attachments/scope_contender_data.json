@@ -1,0 +1,8 @@
+{
+  // 配件：竞技者 4x 光学瞄具（scope_contender）｜槽位：瞄具（scope）
+  "weight": 1.6,
+  "ads_addend": 0.05,
+  "aim_inaccuracy": {
+    "multiplier": 0.85
+  }
+}

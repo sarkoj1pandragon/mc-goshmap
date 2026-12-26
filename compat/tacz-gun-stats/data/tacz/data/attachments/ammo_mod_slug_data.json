@@ -1,0 +1,17 @@
+{
+  // 配件：独头弹（ammo_mod_slug）｜槽位：扩容弹匣（extended_mag）
+  "weight": 0.6,
+  "inaccuracy": {
+    "multiplier": 0.6
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.1
+  },
+  "damage": {
+    "multiplier": 0.75
+  },
+  "ammo_speed": {
+    "multiplier": 1.1
+  },
+  "extended_mag_level": 3
+}

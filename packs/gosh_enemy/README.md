@@ -1,6 +1,6 @@
-# gosh_enemy · 1.2 敌人管理与白盒测试
+# gosh_enemy · 1.3 敌人管理与白盒测试
 
-单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm` 和 `gosh_radio`。代码待实机验收，场地由测试者搭建。只初始化白盒 A/B。正式关卡由 [Spawn](../gosh_spawn/README.md) 调用本包的通用接口。
+单人主世界，Minecraft Java 1.20.1、Forge 47.4.29、TaCZ 1.2.0-hotfix2（默认内容包）、TacZ: NPCs 2.1.0。安装前确认本目录包含 `pack.mcmeta` 和 `data/`。将 [gosh_core](../gosh_core/) 和完整的 `gosh_enemy` 目录放入独立测试存档的 `datapacks/`。注册时必需 `gosh_core`，可选依赖为 `gosh_chapter`（未检验）、`gosh_alarm`、`gosh_radio` 和 `gosh_loadout`。代码待实机验收，场地由测试者搭建。只初始化白盒 A/B。正式关卡由 [Spawn](../gosh_spawn/README.md) 调用本包的通用接口。
 
 ## 统一调整敌人数值
 
@@ -8,7 +8,7 @@
 
 1. 首次部署时把完整的 `gosh_enemy` 放入独立测试存档。场景一的 [gosh_patrol.js](../../kubejs/server_scripts/gosh_patrol.js) 和 [gosh_rs06.js](../../kubejs/server_scripts/gosh_rs06.js) 也要一并更新到实例的 `kubejs/server_scripts/`，旧脚本仍按固定距离索敌。
 2. 修改存档实际加载的配置文件并保存。如果编辑的是仓库源码，先把文件同步到测试副本的相同位置。保留原有的 `d`、`b` 后缀和命令路径。
-3. 执行 `/reload`，完成后用 `/function gosh_enemy:api/stats` 查看全局设置、各角色计算值和加载错误。该命令不刷怪，也不需要准备协议参数。它显示数据包计算的结果，无法判断游戏是否安装了配套 JAR。
+3. 执行 `/reload`，完成后用 `/function gosh_enemy:api/stats` 查看全局设置、当前缓存难度、各角色计算值和加载错误。该命令不刷怪，也不需要准备协议参数。它显示数据包计算的结果，无法判断游戏是否安装了配套 JAR。
 
 例如，将烟哨的 `hp` 行末尾改成 `12d`，将全局 `hp_multiplier` 改成 `1.5d`，新生成的烟哨就有 18 点生命。只想调整烟哨时，保持全局倍率为 `1.0d`。
 
@@ -18,17 +18,29 @@
 | `ammo`、`chamber` | 分别设置弹匣计数和膛内子弹。空枪需同时设置为 `0`、`0b`。数据包不读取枪械内容包容量，请按实际枪型填写 |
 | `follow`、`route_follow` | 非零 `follow` 对该身份的所有来源优先。为零时，RS-05 巡逻点与带 `watch_z` 的 RS-06 正式点优先取各自的 `route_follow`。其余普通点和增援分别继承 `follow_normal`、`follow_reinforce` |
 | `sight`、`patrol_sight` | 控制正式巡逻点和固定哨的[主动发现范围](#哨兵视野)。普通巡逻使用 patrol_sight，固定哨默认使用 sight，RS-05 和 RS-06 各用自己的 sight |
-| `reaction_ticks` | RS-01～08、RS-10 正式巡逻与哨兵连续发现玩家后等待 0～200 个游戏刻再进入战斗。20 刻约 1 秒，0 立即。失去目标或重载会清除等待进度，已在战斗中不重复等待。受击和片区警戒跳过等待。首枪仍受模组影响。增援、白盒不使用此机制 |
+| `reaction_ticks` | 全部 15 个正式编号在真实战场（scene 3）的正式点位成员连续发现玩家后等待 0～200 个游戏刻再进入战斗。20 刻约 1 秒，0 立即。失去目标或重载会清除等待进度，已在战斗中不重复等待。受击和片区警戒跳过等待。首枪仍受模组影响。增援、白盒和调试场景不使用此机制 |
 | `actors.RS-06.close_sight` | 广告牌未过线时的近身范围，整数 0～128 格，默认 8，0 关闭。实际范围不超过该角色视野，仍检查遮挡和反应时间 |
-| `cap_normal`、`cap_alarm` | 默认配置下，1A 正式地面单独使用 24 / 27。其他片区为 12 / 15。两项分别限制普通人数和含增援总人数，均计入预留。下次刷新判定生效，不移除已有成员 |
+| `cap_normal`、`cap_alarm` | 默认分别为 50 / 70，分别限制普通人数和含增援总人数，均计入预留。正式 1A 的两项仍恰好为旧默认 12 / 15 时，代码会临时将其扩为 24 / 27。下次刷新判定生效，不移除已有成员 |
 
 **重载不会给在场敌人回血、补弹或改写其移速与追踪属性。** 调试面板和 `api/tune/*` 临时调整最终值，不重复乘倍率。重载或重新启用时清除临时值，旧存档中的调参也会被文件设置替换。需要保留的旧调整请先写入文件。
 
 加载时整份配置一起生效。缺项、类型或数值错误、倍率换算后越界、人数上限与已有占用或预留冲突时，沿用上一次有效配置。首次加载失败且没有可用记录时保持待机。查看 `api/stats` 或 `api/status` 中的错误，修正后重新执行 `/reload`。若整个配置函数无法解析，请在游戏日志中查看具体行。包内私有存储 `gosh_enemy:config` 的 `active` 保存最近有效值，`issue` 保存当前错误。
 
+### 难度倍率
+
+难度档位来自 [Loadout](../gosh_loadout/README.md) 的当前选择。Enemy 每 5 tick 通过可选公开标签 `#gosh_enemy:call/loadout/set_difficulty` 调用 `gosh_loadout:api/set_difficulty` 的查询接口，并将结果缓存到运行时。未安装或未启用 Loadout、查询失败时按普通档处理。
+
+| 档位 | 生命字段与默认值 | 移速字段与默认值 |
+| :--- | :--- | :--- |
+| 简单（tier 1） | `difficulty_easy_hp`，`0.85d` | `difficulty_easy_speed`，`0.9d` |
+| 普通（tier 2） | `difficulty_normal_hp`，`1.0d` | `difficulty_normal_speed`，`1.0d` |
+| 困难（tier 3） | `difficulty_hard_hp`，`1.25d` | `difficulty_hard_speed`，`1.1d` |
+
+六个字段均为 0.01～10 的两位小数，在新生成正式敌人（点位成员和正式增援）时与基础 HP、移速相乘；白盒、已生成成员和其他战斗参数不受影响。`/function gosh_enemy:api/stats` 会显示当前缓存的难度档位和两个百分比。普通档下 T1 为 17 HP；困难档下为 21.25 HP，玩家不能再靠 M9A4（配 Wraith）或 AK47 一枪爆头击杀。
+
 ### 枪械战斗参数
 
-**首次部署需要同时更新敌人包和[枪械参数补丁](../../compat/tacznpcs-rs01/README.md)并重启游戏。** 从旧配置升级时，把自定义值填入新版文件，保留新增的全局参数及每个角色的七个枪械字段。之后只改配置并执行 `/reload` 即可。普通点、增援和白盒兵种按身份分别取值，同一枪型也可使用不同数值。
+**首次部署需要同时更新敌人包和[枪械参数补丁](../../compat/tacznpcs-rs01/README.md)并重启游戏。** 从旧配置升级时，把自定义值填入新版文件，保留新增的全局参数、六个难度字段及每个角色的七个枪械字段。之后只改配置并执行 `/reload` 即可。普通点、增援和白盒兵种按身份分别取值，同一枪型也可使用不同数值。
 
 | 角色字段 | 默认值与范围 | 作用 |
 |---|---|---|
@@ -40,7 +52,7 @@
 | `accuracy` | 默认 `-1`，整数 -1～100 | -1 保留模组原值并忽略全局加成。0～100 控制额外瞄准偏移，数值越高偏移越小。100 仍受枪械原生散布影响 |
 | `reload_speed` | 默认 `1.0d`，0.1～10 | 与全局 `reload_multiplier` 相乘。2 表示服务端以两倍速度推进换弹，客户端动画与声音可能不同步 |
 
-全局伤害、换弹和间隔倍率默认均为 `1.0d`。输入倍率保留两位小数，伤害与换弹的全局值、角色值和乘积都要在各自的范围内。全局 `interval_multiplier` 允许 0.1～10，作用于指定的单发间隔、指定的组间间隔和 AI 默认组间停顿。非零间隔四舍五入到整 tick，最小 1 tick。全局 `accuracy_bonus` 默认 0，允许整数 -100～100，叠加后限制到 0～100。额外偏移在俯仰和水平角组成的圆盘内随机选取，最大半径为 `(100 - 最终精准度) × 0.12°`。精准度没有固定命中率含义。
+全局伤害倍率默认 `0.5d`，换弹和间隔倍率默认均为 `1.0d`。输入倍率保留两位小数，伤害与换弹的全局值、角色值和乘积都要在各自的范围内。全局 `interval_multiplier` 允许 0.1～10，作用于指定的单发间隔、指定的组间间隔和 AI 默认组间停顿。非零间隔四舍五入到整 tick，最小 1 tick。全局 `accuracy_bonus` 默认 0，允许整数 -100～100，叠加后限制到 0～100。额外偏移在俯仰和水平角组成的圆盘内随机选取，最大半径为 `(100 - 最终精准度) × 0.12°`。精准度没有固定命中率含义。
 
 例如，给 RS-01 设 `shot_interval = 6`、`burst_count = 3`、`burst_delay = 20`，间隔倍率保持 1。在每秒 20 tick、持续可见且枪械允许的情况下，目标节奏是每组 3 发，组内至少间隔 0.3 秒，组间停顿 1 秒。实际编辑时只替换原命令末尾的数字。
 
@@ -111,7 +123,7 @@ RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets
 
 默认 `active`，缺总管为 `missing_core`。管理员可用 `api/disable`、`api/enable` 保存启停偏好。停用阻止新业务，保留已有 NPC 和账本，仍检查死亡与过期。若要撤走敌人，先清场。
 
-更新存档中的数据包后执行 `/reload`，等重载完成再执行 `/function gosh_enemy:api/debug`。确认新面板首行有「敌人 1.2 · 落点直生」，再按[单点试刷步骤](../../docs/09-敌人模块设计.md#2-聊天栏调试面板function-gosh_enemyapidebug)检查敌人首次出现的位置。
+更新存档中的数据包后执行 `/reload`，等重载完成再执行 `/function gosh_enemy:api/debug`。确认新面板首行有「敌人 1.3 · 落点直生」，再按[单点试刷步骤](../../docs/09-敌人模块设计.md#2-聊天栏调试面板function-gosh_enemyapidebug)检查敌人首次出现的位置。
 
 面板用 `/trigger gosh_en`。选 A 或 B 和片区。站在两角依次点「角一」「角二」，按整格取小端包含、大端排除，冲突仍保存并返回 `conflicts`。站在触发位置点「中心」。选点号、身份、必需性、岗位后点「录点」，另在可站立处录 west、east。为各槽选好身份和岗位，依次写槽，再点「应用编组」。清普通只删本轮未用点，清入口不动实体。调参影响后续生成。点「下轮停用 / 恢复刷怪」可单独停用或恢复所选普通点（`pause:1b` 预约下轮停用，`pause:2b` 生效停用）：生效后名额预留与 `validate_scene` 均跳过该点（必需岗被停用则报 `missing_required`），`spawn_point` 返回 `reason:"paused"`，重录该点会保留停用状态。
 
@@ -202,7 +214,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 | point/clear / point/wave | scene、zone。清点 kind 可取 points、entrances、all（默认）。编组如 `wave:[{test_role:"smg",post:"roam"},{test_role:"smg",post:"roam"},{test_role:"heavy",post:"guard"}]`，1 至 3 槽，优先于场景默认编组 |
 | stats | 玩家无参执行，直接在聊天栏显示[当前数值](#统一调整敌人数值)，不读写协议槽 |
 | route_sight | 供巡逻脚本无参同步查询。只在公共 `packet` 和 `result` 均空闲时调用。启用时返回 `result.patrol`、`result.radio`、`result.billboard`，读完立即清理 `result`。通道繁忙时脚本沿用缓存，初次读取前使用原版路线距离 |
-| tune/caps / tune/follow / tune/role | 分别传 `{cap_normal:12,cap_alarm:15}`、`{follow_normal:28d,follow_reinforce:64d}`、`{test_role:"lt",hp:14d,speed:0.26d}` 或 `{actor_id:"RS-07",hp:15d}` |
+| tune/caps / tune/follow / tune/role | 分别传 `{cap_normal:50,cap_alarm:70}`、`{follow_normal:28d,follow_reinforce:64d}`、`{test_role:"lt",hp:14d,speed:0.26d}` 或 `{actor_id:"RS-07",hp:52d}` |
 | test/load_full_preset / test/load_stress_preset | 无参，替换 A 配置，保留轮次与锁。已有占用或本轮已用点时拒绝，先到区外开下一轮。B 不变 |
 | test/enable_all_points | 无参，启用 A 场景 `p1~p12` 的完整测试点位，实际复用满编预设。会覆盖 A 的现有测试点位，已有占用或本轮已用点时拒绝 |
 | test/heavy | 无参，打开已选择重装兵的调试面板。点位仍通过面板手动选择和录入，不替换场景配置 |

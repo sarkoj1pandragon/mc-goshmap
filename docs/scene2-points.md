@@ -104,7 +104,7 @@
 
 ### 1. 静态分发与前置条件（Minecraft 1.20.1）
 
-- `s2` 包含 `2a` 与 `2b`，默认普通上限 12、含增援上限 15，两区同轮共享一次派兵。场景一走出单向门、持卡右键肌肉车后进入货仓。
+- `s2` 包含 `2a` 与 `2b`，默认普通上限 50、含增援上限 70，两区同轮共享一次派兵。场景一走出单向门、持卡右键肌肉车后进入货仓。
 - [Chapter](../packs/gosh_chapter/README.md#片区调度) 授权当前片区或 `off`，[Spawn](../packs/gosh_spawn/README.md#调度接口) 读取 [2A](../packs/gosh_spawn/data/gosh_spawn/functions/internal/config/2a/load.mcfunction) 和 [2B](../packs/gosh_spawn/data/gosh_spawn/functions/internal/config/2b/load.mcfunction) 的静态清单，管理空间触发和补刷，再经 [Enemy 正式关卡接口](../packs/gosh_enemy/README.md#正式关卡接口) 生成或清退 NPC。
 - **模板**。按实际安装范围重启并登记正式模板。`RS-09` 至 `RS-15` 均有身份配置，当前普通点只用 `RS-10` 至 `RS-15`。未登记的正式模板会报 `missing_template`。下文的白盒对照是手动测试建议，实际初始编组见[波次与预设](10-敌人调试面板使用教程.md#九波次与预设)。Enemy 面板和 `api/validate_scene` 只测试白盒 A/B。
 - **事件**。Chapter 订阅[角色事件](../packs/gosh_enemy/README.md#角色事件广播)。电工死亡会阻止复电，监控员死亡会延迟主仓普通警报，屠夫半血和破门共用最后警报。

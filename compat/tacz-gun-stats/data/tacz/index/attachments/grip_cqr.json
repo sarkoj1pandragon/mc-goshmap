@@ -1,0 +1,8 @@
+{
+  // 配件：CQR 战术握把（grip_cqr）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_cqr",
+  "display": "tacz:grip_cqr_display",
+  "data": "tacz:grip_cqr_data",
+  "type": "grip",
+  "hidden": true
+}

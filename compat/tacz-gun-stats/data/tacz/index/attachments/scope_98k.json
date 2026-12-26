@@ -1,0 +1,8 @@
+{
+  // 配件：毛瑟 4x 光学瞄具（scope_98k）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_98k.name",
+  "display": "tacz:scope_98k_display",
+  "data": "tacz:scope_98k_data",
+  "type": "scope",
+  "sort": 27
+}

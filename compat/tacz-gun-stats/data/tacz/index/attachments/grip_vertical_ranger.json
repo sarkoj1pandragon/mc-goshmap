@@ -1,0 +1,8 @@
+{
+  // 配件：科赫 游骑兵重型握把（grip_vertical_ranger）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_vertical_ranger.name",
+  "display": "tacz:grip_vertical_ranger_display",
+  "data": "tacz:grip_vertical_ranger_data",
+  "type": "grip",
+  "sort": 13
+}

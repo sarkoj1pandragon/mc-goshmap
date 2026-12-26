@@ -1,0 +1,19 @@
+{
+  // 配件：名驹 军用制式握把（grip_vertical_military）｜槽位：握把（grip）
+  "weight": 0.25,
+  "ads": {
+    // 加数（多个配件的数值相加，作为第一个乘区）
+    "multiplier": 1.02
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.85
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.8
+    },
+    "yaw": {
+      "multiplier": 0.8
+    }
+  }
+}

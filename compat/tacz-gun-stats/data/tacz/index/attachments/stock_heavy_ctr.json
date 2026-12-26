@@ -1,0 +1,8 @@
+{
+  // 配件：CTR重型枪托（stock_heavy_ctr）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_heavy_ctr.name",
+  "display": "tacz:stock_heavy_ctr_display",
+  "data": "tacz:stock_heavy_ctr_data",
+  "type": "stock",
+  "sort": 10
+}

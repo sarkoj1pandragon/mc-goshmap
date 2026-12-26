@@ -1,0 +1,10 @@
+{
+  // 配件：原厂护木片1（oem_side_cover）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.oem_side_cover.name",
+  "builtin_attachment": true,
+  "display": "tacz:oem_side_cover_display",
+  "data": "tacz:oem_side_cover_data",
+  "type": "laser",
+  "sort": 1,
+  "hidden": true
+}

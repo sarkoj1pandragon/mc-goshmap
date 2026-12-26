@@ -1,0 +1,8 @@
+{
+  // 配件：秃鹫.50口径消音器（muzzle_silencer_vulture）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_silencer_vulture.name",
+  "display": "tacz:muzzle_silencer_vulture_display",
+  "data": "tacz:muzzle_silencer_vulture_data",
+  "type": "muzzle",
+  "sort": 20
+}

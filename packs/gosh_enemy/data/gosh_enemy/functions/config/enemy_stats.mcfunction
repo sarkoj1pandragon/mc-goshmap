@@ -18,8 +18,8 @@
 
 # ── 全局 ──
 # 普通人数上限 / 含增援总上限（整数 0～1024，普通不能高于总数，也不能低于已占用和预留名额）
-data modify storage gosh_enemy:config draft.global.cap_normal set value 12
-data modify storage gosh_enemy:config draft.global.cap_alarm set value 15
+data modify storage gosh_enemy:config draft.global.cap_normal set value 50
+data modify storage gosh_enemy:config draft.global.cap_alarm set value 70
 # 普通点 / 增援追踪距离（1～2048 格，最多两位小数）
 data modify storage gosh_enemy:config draft.global.follow_normal set value 28d
 data modify storage gosh_enemy:config draft.global.follow_reinforce set value 64d
@@ -30,9 +30,17 @@ data modify storage gosh_enemy:config draft.global.patrol_sight set value 8
 data modify storage gosh_enemy:config draft.global.hp_multiplier set value 1.0d
 data modify storage gosh_enemy:config draft.global.speed_multiplier set value 1.0d
 
+# 难度倍率（生命 / 移速，0.01～10，最多两位小数）；仅作用于新生成的正式敌人，白盒不受影响
+data modify storage gosh_enemy:config draft.global.difficulty_easy_hp set value 0.85d
+data modify storage gosh_enemy:config draft.global.difficulty_easy_speed set value 0.9d
+data modify storage gosh_enemy:config draft.global.difficulty_normal_hp set value 1.0d
+data modify storage gosh_enemy:config draft.global.difficulty_normal_speed set value 1.0d
+data modify storage gosh_enemy:config draft.global.difficulty_hard_hp set value 1.25d
+data modify storage gosh_enemy:config draft.global.difficulty_hard_speed set value 1.1d
+
 # ── 全局枪械参数 ──
 # 伤害倍率（0～10）与换弹速度倍率（0.1～10）
-data modify storage gosh_enemy:config draft.global.damage_multiplier set value 1.0d
+data modify storage gosh_enemy:config draft.global.damage_multiplier set value 0.5d
 data modify storage gosh_enemy:config draft.global.reload_multiplier set value 1.0d
 # 间隔倍率（0.1～10，越大越慢），同时调整指定的单发间隔、组间间隔和 AI 默认组间停顿
 data modify storage gosh_enemy:config draft.global.interval_multiplier set value 1.0d
@@ -40,7 +48,7 @@ data modify storage gosh_enemy:config draft.global.interval_multiplier set value
 data modify storage gosh_enemy:config draft.global.accuracy_bonus set value 0
 
 # ── RS-01 烟哨 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-01.hp set value 9d
+data modify storage gosh_enemy:config draft.actors.RS-01.hp set value 17d
 data modify storage gosh_enemy:config draft.actors.RS-01.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-01.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-01.chamber set value 1b
@@ -50,31 +58,31 @@ data modify storage gosh_enemy:config draft.actors.RS-01.reaction_ticks set valu
 data modify storage gosh_enemy:config draft.actors.RS-01.sight set value 0
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-01.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-01.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-01.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-01.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-01.shot_interval set value 6
+data modify storage gosh_enemy:config draft.actors.RS-01.burst_count set value 3
+data modify storage gosh_enemy:config draft.actors.RS-01.burst_delay set value 20
 data modify storage gosh_enemy:config draft.actors.RS-01.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-01.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-01.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-01.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-01.reload_speed set value 0.9d
 
 # ── RS-02 酒鬼 · m870 ──
-data modify storage gosh_enemy:config draft.actors.RS-02.hp set value 9d
+data modify storage gosh_enemy:config draft.actors.RS-02.hp set value 17d
 data modify storage gosh_enemy:config draft.actors.RS-02.speed set value 0.21d
 data modify storage gosh_enemy:config draft.actors.RS-02.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-02.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-02.follow set value 0
-data modify storage gosh_enemy:config draft.actors.RS-02.reaction_ticks set value 30
+data modify storage gosh_enemy:config draft.actors.RS-02.reaction_ticks set value 20
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
-data modify storage gosh_enemy:config draft.actors.RS-02.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-02.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-02.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-02.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-02.damage_multiplier set value 0.8d
+data modify storage gosh_enemy:config draft.actors.RS-02.shot_interval set value 4
+data modify storage gosh_enemy:config draft.actors.RS-02.burst_count set value 1
+data modify storage gosh_enemy:config draft.actors.RS-02.burst_delay set value 24
 data modify storage gosh_enemy:config draft.actors.RS-02.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-02.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-02.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-02.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-02.reload_speed set value 0.85d
 
 # ── RS-03 巡逻仔 · hk_mp5a5 ──
-data modify storage gosh_enemy:config draft.actors.RS-03.hp set value 9d
+data modify storage gosh_enemy:config draft.actors.RS-03.hp set value 17d
 data modify storage gosh_enemy:config draft.actors.RS-03.speed set value 0.27d
 data modify storage gosh_enemy:config draft.actors.RS-03.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-03.chamber set value 1b
@@ -82,56 +90,56 @@ data modify storage gosh_enemy:config draft.actors.RS-03.follow set value 0
 data modify storage gosh_enemy:config draft.actors.RS-03.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-03.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-03.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-03.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-03.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-03.shot_interval set value 5
+data modify storage gosh_enemy:config draft.actors.RS-03.burst_count set value 4
+data modify storage gosh_enemy:config draft.actors.RS-03.burst_delay set value 16
 data modify storage gosh_enemy:config draft.actors.RS-03.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-03.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-03.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-03.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-03.reload_speed set value 0.9d
 
 # ── RS-04 双管 · m870 ──
-data modify storage gosh_enemy:config draft.actors.RS-04.hp set value 14d
+data modify storage gosh_enemy:config draft.actors.RS-04.hp set value 35d
 data modify storage gosh_enemy:config draft.actors.RS-04.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-04.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-04.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-04.follow set value 0
-data modify storage gosh_enemy:config draft.actors.RS-04.reaction_ticks set value 16
+data modify storage gosh_enemy:config draft.actors.RS-04.reaction_ticks set value 20
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
-data modify storage gosh_enemy:config draft.actors.RS-04.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-04.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-04.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-04.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-04.damage_multiplier set value 0.8d
+data modify storage gosh_enemy:config draft.actors.RS-04.shot_interval set value 4
+data modify storage gosh_enemy:config draft.actors.RS-04.burst_count set value 1
+data modify storage gosh_enemy:config draft.actors.RS-04.burst_delay set value 22
 data modify storage gosh_enemy:config draft.actors.RS-04.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-04.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-04.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-04.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-04.reload_speed set value 0.85d
 
 # ── RS-05 无线电手 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-05.hp set value 10d
+data modify storage gosh_enemy:config draft.actors.RS-05.hp set value 32d
 data modify storage gosh_enemy:config draft.actors.RS-05.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-05.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-05.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-05.follow set value 0
-data modify storage gosh_enemy:config draft.actors.RS-05.reaction_ticks set value 10
+data modify storage gosh_enemy:config draft.actors.RS-05.reaction_ticks set value 14
 # 无线电手巡逻路线视野（1～128 格）
 data modify storage gosh_enemy:config draft.actors.RS-05.sight set value 32
 # 上述特殊点位的追踪距离（整数 1～2048 格，0 继承全局普通点距离）
 data modify storage gosh_enemy:config draft.actors.RS-05.route_follow set value 32
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-05.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-05.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-05.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-05.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-05.shot_interval set value 6
+data modify storage gosh_enemy:config draft.actors.RS-05.burst_count set value 3
+data modify storage gosh_enemy:config draft.actors.RS-05.burst_delay set value 18
 data modify storage gosh_enemy:config draft.actors.RS-05.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-05.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-05.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-05.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-05.reload_speed set value 0.9d
 
 # ── RS-06 广告牌哨兵 · m700 ──
-data modify storage gosh_enemy:config draft.actors.RS-06.hp set value 12d
+data modify storage gosh_enemy:config draft.actors.RS-06.hp set value 32d
 data modify storage gosh_enemy:config draft.actors.RS-06.speed set value 0.27d
 data modify storage gosh_enemy:config draft.actors.RS-06.ammo set value 5
 data modify storage gosh_enemy:config draft.actors.RS-06.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-06.follow set value 0
-data modify storage gosh_enemy:config draft.actors.RS-06.reaction_ticks set value 8
+data modify storage gosh_enemy:config draft.actors.RS-06.reaction_ticks set value 16
 # 带 watch_z 的广告牌哨兵视野（1～128 格）
 data modify storage gosh_enemy:config draft.actors.RS-06.sight set value 64
 # 未过线时的近身发现范围（整数 0～128 格，0 关闭，仍受 sight 和遮挡限制）。
@@ -139,32 +147,32 @@ data modify storage gosh_enemy:config draft.actors.RS-06.close_sight set value 8
 # 上述特殊点位的追踪距离（整数 1～2048 格，0 继承全局普通点距离）
 data modify storage gosh_enemy:config draft.actors.RS-06.route_follow set value 64
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
-data modify storage gosh_enemy:config draft.actors.RS-06.damage_multiplier set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-06.damage_multiplier set value 0.8d
 data modify storage gosh_enemy:config draft.actors.RS-06.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-06.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-06.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-06.burst_count set value 1
+data modify storage gosh_enemy:config draft.actors.RS-06.burst_delay set value 30
 data modify storage gosh_enemy:config draft.actors.RS-06.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-06.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-06.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-06.accuracy set value 90
+data modify storage gosh_enemy:config draft.actors.RS-06.reload_speed set value 0.8d
 
 # ── RS-07 白领 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-07.hp set value 15d
+data modify storage gosh_enemy:config draft.actors.RS-07.hp set value 52d
 data modify storage gosh_enemy:config draft.actors.RS-07.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-07.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-07.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-07.follow set value 0
 data modify storage gosh_enemy:config draft.actors.RS-07.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
-data modify storage gosh_enemy:config draft.actors.RS-07.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-07.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-07.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-07.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-07.damage_multiplier set value 0.8d
+data modify storage gosh_enemy:config draft.actors.RS-07.shot_interval set value 8
+data modify storage gosh_enemy:config draft.actors.RS-07.burst_count set value 2
+data modify storage gosh_enemy:config draft.actors.RS-07.burst_delay set value 24
 data modify storage gosh_enemy:config draft.actors.RS-07.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-07.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-07.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-07.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-07.reload_speed set value 0.9d
 
 # ── RS-08 西装保镖 · hk_mp5a5 ──
-data modify storage gosh_enemy:config draft.actors.RS-08.hp set value 18d
+data modify storage gosh_enemy:config draft.actors.RS-08.hp set value 40d
 data modify storage gosh_enemy:config draft.actors.RS-08.speed set value 0.26d
 data modify storage gosh_enemy:config draft.actors.RS-08.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-08.chamber set value 1b
@@ -172,120 +180,126 @@ data modify storage gosh_enemy:config draft.actors.RS-08.follow set value 0
 data modify storage gosh_enemy:config draft.actors.RS-08.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-08.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-08.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-08.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-08.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-08.shot_interval set value 5
+data modify storage gosh_enemy:config draft.actors.RS-08.burst_count set value 4
+data modify storage gosh_enemy:config draft.actors.RS-08.burst_delay set value 16
 data modify storage gosh_enemy:config draft.actors.RS-08.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-08.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-08.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-08.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-08.reload_speed set value 0.9d
 
 # ── RS-09 清洁工 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-09.hp set value 20d
+data modify storage gosh_enemy:config draft.actors.RS-09.hp set value 55d
 data modify storage gosh_enemy:config draft.actors.RS-09.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-09.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-09.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-09.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-09.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-09.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-09.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-09.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-09.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-09.shot_interval set value 6
+data modify storage gosh_enemy:config draft.actors.RS-09.burst_count set value 3
+data modify storage gosh_enemy:config draft.actors.RS-09.burst_delay set value 18
 data modify storage gosh_enemy:config draft.actors.RS-09.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-09.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-09.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-09.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-09.reload_speed set value 0.9d
 
 # ── RS-10 门岗 · m870 ──
-data modify storage gosh_enemy:config draft.actors.RS-10.hp set value 14d
+data modify storage gosh_enemy:config draft.actors.RS-10.hp set value 35d
 data modify storage gosh_enemy:config draft.actors.RS-10.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-10.ammo set value 6
 data modify storage gosh_enemy:config draft.actors.RS-10.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-10.follow set value 0
-data modify storage gosh_enemy:config draft.actors.RS-10.reaction_ticks set value 16
+data modify storage gosh_enemy:config draft.actors.RS-10.reaction_ticks set value 20
 # 固定哨视野（1～128 格，0 继承全局 sight，带巡逻路线时改用 patrol_sight）
 data modify storage gosh_enemy:config draft.actors.RS-10.sight set value 0
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
-data modify storage gosh_enemy:config draft.actors.RS-10.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-10.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-10.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-10.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-10.damage_multiplier set value 0.8d
+data modify storage gosh_enemy:config draft.actors.RS-10.shot_interval set value 4
+data modify storage gosh_enemy:config draft.actors.RS-10.burst_count set value 1
+data modify storage gosh_enemy:config draft.actors.RS-10.burst_delay set value 22
 data modify storage gosh_enemy:config draft.actors.RS-10.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-10.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-10.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-10.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-10.reload_speed set value 0.85d
 
 # ── RS-11 巡线工 · hk_mp5a5 ──
-data modify storage gosh_enemy:config draft.actors.RS-11.hp set value 10d
+data modify storage gosh_enemy:config draft.actors.RS-11.hp set value 17d
 data modify storage gosh_enemy:config draft.actors.RS-11.speed set value 0.27d
 data modify storage gosh_enemy:config draft.actors.RS-11.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-11.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-11.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-11.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-11.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-11.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-11.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-11.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-11.shot_interval set value 5
+data modify storage gosh_enemy:config draft.actors.RS-11.burst_count set value 4
+data modify storage gosh_enemy:config draft.actors.RS-11.burst_delay set value 18
 data modify storage gosh_enemy:config draft.actors.RS-11.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-11.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-11.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-11.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-11.reload_speed set value 0.9d
 
 # ── RS-12 电工 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-12.hp set value 10d
+data modify storage gosh_enemy:config draft.actors.RS-12.hp set value 17d
 data modify storage gosh_enemy:config draft.actors.RS-12.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-12.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-12.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-12.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-12.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-12.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-12.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-12.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-12.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-12.shot_interval set value 6
+data modify storage gosh_enemy:config draft.actors.RS-12.burst_count set value 3
+data modify storage gosh_enemy:config draft.actors.RS-12.burst_delay set value 22
 data modify storage gosh_enemy:config draft.actors.RS-12.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-12.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-12.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-12.accuracy set value 60
+data modify storage gosh_enemy:config draft.actors.RS-12.reload_speed set value 0.9d
 
 # ── RS-13 监控员 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-13.hp set value 12d
+data modify storage gosh_enemy:config draft.actors.RS-13.hp set value 32d
 data modify storage gosh_enemy:config draft.actors.RS-13.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-13.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-13.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-13.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-13.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-13.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-13.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-13.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-13.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-13.shot_interval set value 6
+data modify storage gosh_enemy:config draft.actors.RS-13.burst_count set value 3
+data modify storage gosh_enemy:config draft.actors.RS-13.burst_delay set value 18
 data modify storage gosh_enemy:config draft.actors.RS-13.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-13.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-13.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-13.accuracy set value 65
+data modify storage gosh_enemy:config draft.actors.RS-13.reload_speed set value 0.9d
 
 # ── RS-14 铁壳 · ak47 ──
-data modify storage gosh_enemy:config draft.actors.RS-14.hp set value 20d
+data modify storage gosh_enemy:config draft.actors.RS-14.hp set value 60d
 data modify storage gosh_enemy:config draft.actors.RS-14.speed set value 0.21d
 data modify storage gosh_enemy:config draft.actors.RS-14.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-14.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-14.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-14.reaction_ticks set value 16
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-14.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-14.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-14.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-14.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-14.shot_interval set value 4
+data modify storage gosh_enemy:config draft.actors.RS-14.burst_count set value 4
+data modify storage gosh_enemy:config draft.actors.RS-14.burst_delay set value 18
 data modify storage gosh_enemy:config draft.actors.RS-14.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-14.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-14.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-14.accuracy set value 70
+data modify storage gosh_enemy:config draft.actors.RS-14.reload_speed set value 0.85d
 
 # ── RS-15 屠夫 · ak47 ──
-data modify storage gosh_enemy:config draft.actors.RS-15.hp set value 40d
+data modify storage gosh_enemy:config draft.actors.RS-15.hp set value 120d
 data modify storage gosh_enemy:config draft.actors.RS-15.speed set value 0.25d
 data modify storage gosh_enemy:config draft.actors.RS-15.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-15.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-15.follow set value 0
+data modify storage gosh_enemy:config draft.actors.RS-15.reaction_ticks set value 12
 # 枪械 · 伤害倍率 / 单发间隔 / 连射次数 / 组间间隔 / 换弹后等待 / 精准度 / 换弹速度
 data modify storage gosh_enemy:config draft.actors.RS-15.damage_multiplier set value 1.0d
-data modify storage gosh_enemy:config draft.actors.RS-15.shot_interval set value 0
-data modify storage gosh_enemy:config draft.actors.RS-15.burst_count set value 0
-data modify storage gosh_enemy:config draft.actors.RS-15.burst_delay set value 0
+data modify storage gosh_enemy:config draft.actors.RS-15.shot_interval set value 4
+data modify storage gosh_enemy:config draft.actors.RS-15.burst_count set value 4
+data modify storage gosh_enemy:config draft.actors.RS-15.burst_delay set value 14
 data modify storage gosh_enemy:config draft.actors.RS-15.post_reload_delay set value 5
-data modify storage gosh_enemy:config draft.actors.RS-15.accuracy set value -1
-data modify storage gosh_enemy:config draft.actors.RS-15.reload_speed set value 1.0d
+data modify storage gosh_enemy:config draft.actors.RS-15.accuracy set value 70
+data modify storage gosh_enemy:config draft.actors.RS-15.reload_speed set value 0.85d
 
 # ── 白盒测试兵种 ──
 

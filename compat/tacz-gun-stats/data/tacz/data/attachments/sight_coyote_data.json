@@ -1,0 +1,7 @@
+{
+  // 配件：Coyote 红点瞄准镜（sight_coyote）｜槽位：瞄具（scope）
+  "weight": 0.25,
+  "aim_inaccuracy": {
+    "multiplier": 0.9
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // 配件：CQR 战术握把（grip_cqr）｜槽位：握把（grip）
+  "weight": 0.167,
+  "ads": {
+    "multiplier": 0.85
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.92
+    },
+    "yaw": {
+      "multiplier": 0.92
+    }
+  }
+}

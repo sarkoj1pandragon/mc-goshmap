@@ -1,0 +1,10 @@
+{
+  // 配件：Mark 5 HD 5-25x 组合式光学瞄具（scope_mk5hd）｜槽位：瞄具（scope）
+  "weight": 0.85,
+  "ads": {
+    "addend": 0.13
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.66
+  }
+}

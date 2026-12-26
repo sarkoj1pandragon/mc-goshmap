@@ -1,0 +1,9 @@
+{
+  // 配件：独头弹（ammo_mod_slug）｜槽位：扩容弹匣（extended_mag）
+  "name": "tacz.attachment.ammo_mod_slug.name",
+  "display": "tacz:ammo_mod_slug_display",
+  "data": "tacz:ammo_mod_slug_data",
+  "tooltip": "tacz.attachment.ammo_mod_slug.desc",
+  "type": "extended_mag",
+  "sort": 1000
+}

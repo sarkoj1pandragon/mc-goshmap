@@ -1,0 +1,12 @@
+{
+  // 配件：MOE 轻型枪托（stock_moe）｜槽位：枪托（stock）
+  "weight": 0.15,
+  "ads": {
+    "addend": 0.02
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.85
+    }
+  }
+}

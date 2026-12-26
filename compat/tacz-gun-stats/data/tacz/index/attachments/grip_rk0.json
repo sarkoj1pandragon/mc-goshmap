@@ -1,0 +1,8 @@
+{
+  // 配件：RK-0 垂直握把（grip_rk0）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_rk0.name",
+  "display": "tacz:grip_rk0_display",
+  "data": "tacz:grip_rk0_data",
+  "type": "grip",
+  "sort": 10
+}

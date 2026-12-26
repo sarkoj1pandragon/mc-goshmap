@@ -1,0 +1,10 @@
+{
+  // 配件：TD 骷髅斜握把（grip_td）｜槽位：握把（grip）
+  "weight": 0.133,
+  "aim_inaccuracy": {
+    "multiplier": 0.88
+  },
+  "inaccuracy": {
+    "multiplier": 0.88
+  }
+}

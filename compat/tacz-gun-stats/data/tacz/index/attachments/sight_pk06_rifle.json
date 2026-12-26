@@ -1,0 +1,9 @@
+{
+  // 配件：PK06 增高 反射式瞄具（sight_pk06_rifle）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.sight_pk06_rifle.name",
+  "display": "tacz:sight_pk06_rifle_display",
+  "data": "tacz:sight_pk06_rifle_data",
+  "type": "scope",
+  "sort": 21
+}

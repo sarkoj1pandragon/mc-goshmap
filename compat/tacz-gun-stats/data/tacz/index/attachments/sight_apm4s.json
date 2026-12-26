@@ -1,0 +1,9 @@
+{
+  // 配件：APM4s 红点反射式瞄具（sight_apm4s）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.sight_apm4s.name",
+  "display": "tacz:sight_apm4s_display",
+  "data": "tacz:sight_apm4s_data",
+  "type": "scope",
+  "sort": 22
+}

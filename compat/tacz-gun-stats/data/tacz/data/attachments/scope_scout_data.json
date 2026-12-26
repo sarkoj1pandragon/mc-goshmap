@@ -1,0 +1,8 @@
+{
+  // 配件：Scout 侦察瞄具（无官方中文译名）（scope_scout）｜槽位：瞄具（scope）
+  "weight": 2.0,
+  "ads_addend": 0.09,
+  "aim_inaccuracy": {
+    "multiplier": 0.75
+  }
+}

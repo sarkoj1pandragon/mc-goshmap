@@ -1,0 +1,12 @@
+{
+  // 配件：P-2 战术垂直握把（grip_osovets_black）｜槽位：握把（grip）
+  "weight": 0.125,
+  "ads": {
+    "addend": 0.02
+  },
+  "recoil": {
+    "yaw": {
+      "multiplier": 0.6
+    }
+  }
+}

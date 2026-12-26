@@ -42,7 +42,7 @@
 | [gosh_hub](packs/gosh_hub/README.md) · 1.3 | 起始小屋、难度选择、开章入口和调试终端 | Core | Loadout、Safehouse、Chapter |
 | [gosh_safehouse](packs/gosh_safehouse/README.md) · 2.3 | 204 室、简报桌、展示墙、补给桌和车门 | Core | Enemy、Loadout、Chapter、Checkpoint |
 | [gosh_loadout](packs/gosh_loadout/README.md) · 1.3 | 选枪、换配件、发放备弹 | Core | Chapter、Safehouse |
-| [gosh_enemy](packs/gosh_enemy/README.md) · 1.2 | 测试刷怪点、生成敌人、管理视野、战斗和增援 | Core | Chapter、Alarm、Radio |
+| [gosh_enemy](packs/gosh_enemy/README.md) · 1.3 | 测试刷怪点、生成敌人、管理视野、战斗、难度倍率和增援 | Core | Chapter、Alarm、Radio、Loadout |
 | [gosh_sample](packs/gosh_sample/README.md) · 1.0 | 手动启用与双实例隔离测试 | Core | Radio |
 | [gosh_chapter](packs/gosh_chapter/README.md) · 0.3 **未检验** | 开始任务、出车、保存进度、切换战斗区域和重试 | Core | Hub、Safehouse、Loadout、Enemy、Spawn、Alarm、Checkpoint、Interact、Radio |
 | [gosh_spawn](packs/gosh_spawn/README.md) · 0.1 **未检验** | 决定敌人在哪里、什么时候出现 | Core、Enemy | Chapter |
@@ -88,11 +88,11 @@
 
 用最新的 `Gosh_main` 副本时，先检查 `gosh_enemy` 是否已启用。只在使用旧存档或单独更新敌人包时，才需要退出世界，用 [gosh_enemy](packs/gosh_enemy/) 整个替换副本里原来的同名目录。
 
-装好枪械补丁，按 [Enemy 安装说明](packs/gosh_enemy/README.md#安装和身份)核对 NPC 模板。重启后检查总管清单，`gosh_enemy` 1.2 应为 `active`。
+装好枪械补丁，按 [Enemy 安装说明](packs/gosh_enemy/README.md#安装和身份)核对 NPC 模板。重启后检查总管清单，`gosh_enemy` 1.3 应为 `active`。
 
 - **白盒测试**在独立超平坦副本中用 `/function gosh_enemy:api/debug` 录点，检查生成、首次开火、换弹续射和掉落物堆叠。白盒试刷不分配正式巡逻路线，也不使用正式点位的反应计时。
 - **正式点位联调**使用已迁入场景的独立存档副本，加装 Chapter、Spawn 和上述服务端脚本。按 [Spawn 安装与预检](packs/gosh_spawn/README.md#安装与预检)登记正式模板、检查场景，再从起始小屋开章，经 204 室出车。检查巡逻、发现玩家、交火和脱战恢复。
-- **调整敌人数值**修改测试存档实际加载的 [enemy_stats.mcfunction](packs/gosh_enemy/data/gosh_enemy/functions/config/enemy_stats.mcfunction)，执行 `/reload` 后用 `/function gosh_enemy:api/stats` 查看生效值和错误。视野、反应时间、RS-06 近身范围和枪械参数见 [Enemy 配置说明](packs/gosh_enemy/README.md#统一调整敌人数值)。面板无法确认配套 JAR 是否已加载。
+- **调整敌人数值**修改测试存档实际加载的 [enemy_stats.mcfunction](packs/gosh_enemy/data/gosh_enemy/functions/config/enemy_stats.mcfunction)，执行 `/reload` 后用 `/function gosh_enemy:api/stats` 查看生效值和错误。视野、反应时间、RS-06 近身范围、枪械参数和难度倍率见 [Enemy 配置说明](packs/gosh_enemy/README.md#统一调整敌人数值)。面板无法确认配套 JAR 是否已加载。
 
 ## 2. 选择一种场景准备方式
 

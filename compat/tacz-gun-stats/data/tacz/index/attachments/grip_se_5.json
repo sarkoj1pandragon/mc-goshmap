@@ -1,0 +1,8 @@
+{
+  // 配件：SE-5 斜握把（grip_se_5）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_se_5",
+  "display": "tacz:grip_se_5_display",
+  "data": "tacz:grip_se_5_data",
+  "type": "grip",
+  "sort": 4
+}

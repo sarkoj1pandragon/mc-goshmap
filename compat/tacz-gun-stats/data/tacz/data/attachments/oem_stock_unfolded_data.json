@@ -1,0 +1,9 @@
+{
+  // 配件：原厂展开枪托（oem_stock_unfolded）｜槽位：枪托（stock）
+  "ads": {
+    "addend": 0.01
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.6
+  }
+}

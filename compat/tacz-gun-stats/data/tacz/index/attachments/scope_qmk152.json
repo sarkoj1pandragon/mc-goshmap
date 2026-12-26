@@ -1,0 +1,8 @@
+{
+  // 配件：QMK-152 3x 白光瞄准镜（scope_qmk152）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_qmk152.name",
+  "display": "tacz:scope_qmk152_display",
+  "data": "tacz:scope_qmk152_data",
+  "type": "scope",
+  "sort": 24
+}

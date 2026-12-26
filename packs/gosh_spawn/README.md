@@ -1,6 +1,6 @@
 # gosh_spawn · 0.1 关卡刷新
 
-**未检验**。Minecraft Java 1.20.1、Forge 47.4.29、数据包格式 15。自动启用，必需 [Core](../gosh_core/) 和 [Enemy 1.2](../gosh_enemy/README.md)。[Chapter 0.3](../gosh_chapter/README.md) 是可选依赖，正式出兵需要它同步授权。缺少章节包时只能查配置和预检。
+**未检验**。Minecraft Java 1.20.1、Forge 47.4.29、数据包格式 15。自动启用，必需 [Core](../gosh_core/) 和 [Enemy 1.3](../gosh_enemy/README.md)。[Chapter 0.3](../gosh_chapter/README.md) 是可选依赖，正式出兵需要它同步授权。缺少章节包时只能查配置和预检。
 
 ## 安装与预检
 

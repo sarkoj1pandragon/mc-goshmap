@@ -1,0 +1,8 @@
+{
+  // 配件：轻型弹药扩容弹匣（light_extended_mag_3）｜槽位：扩容弹匣（extended_mag）
+  "name": "tacz.attachment.light_extended_mag_3.name",
+  "display": "tacz:light_extended_mag_3_display",
+  "data": "tacz:light_extended_mag_3_data",
+  "type": "extended_mag",
+  "sort": 5
+}

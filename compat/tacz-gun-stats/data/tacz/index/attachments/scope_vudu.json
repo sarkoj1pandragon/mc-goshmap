@@ -1,0 +1,9 @@
+{
+  // 配件：巫毒 1-6x 组合式精确瞄具（scope_vudu）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.scope_vudu.name",
+  "display": "tacz:scope_vudu_display",
+  "data": "tacz:scope_vudu_data",
+  "type": "scope",
+  "sort": 38
+}

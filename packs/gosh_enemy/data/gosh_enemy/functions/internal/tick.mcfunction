@@ -7,4 +7,5 @@ execute unless data storage gosh_enemy:runtime {info:{state:"active"}} run retur
 execute if data storage gosh_enemy:runtime ui as @a[scores={gosh_en=1..}] at @s run function gosh_enemy:internal/ui/click
 scoreboard players add #clock gosh.en.tmp 1
 execute if score #clock gosh.en.tmp matches 5.. run scoreboard players set #clock gosh.en.tmp 0
+execute if score #clock gosh.en.tmp matches 0 run function gosh_enemy:internal/difficulty/refresh
 execute if score #clock gosh.en.tmp matches 0 as @a at @s run function gosh_enemy:internal/spatial/edge

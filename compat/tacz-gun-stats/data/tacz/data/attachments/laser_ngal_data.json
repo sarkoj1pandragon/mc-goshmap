@@ -1,0 +1,16 @@
+{
+  // 配件：NGAL 激光指示器（laser_ngal）｜槽位：激光指示器（laser）
+  "weight": 0.2,
+  "ads": {
+    "addend": 0.05
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.65
+  },
+  "inaccuracy": {
+    "multiplier": 0.6
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.4
+  }
+}

@@ -1,0 +1,9 @@
+{
+  // 配件：HAMR 3x 组合式光学瞄具（scope_hamr）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.scope_hamr.name",
+  "display": "tacz:scope_hamr_display",
+  "data": "tacz:scope_hamr_data",
+  "type": "scope",
+  "sort": 25
+}

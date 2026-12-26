@@ -1,0 +1,13 @@
+{
+  // 配件：夜槌 便携式激光指示器（laser_nightstick）｜槽位：激光指示器（laser）
+  "weight": 0.2,
+  "ads": {
+    "addend": 0.06
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.75
+  },
+  "inaccuracy": {
+    "multiplier": 0.6
+  }
+}

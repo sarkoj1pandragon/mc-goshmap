@@ -1,0 +1,10 @@
+{
+  // 配件：EXP3全息瞄具（sight_exp3）｜槽位：瞄具（scope）
+  "weight": 0.35,
+  "ads": {
+    "addend": 0.02
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.9
+  }
+}

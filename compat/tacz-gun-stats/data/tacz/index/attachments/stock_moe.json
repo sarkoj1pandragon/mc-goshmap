@@ -1,0 +1,8 @@
+{
+  // 配件：MOE 轻型枪托（stock_moe）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_moe.name",
+  "display": "tacz:stock_moe_display",
+  "data": "tacz:stock_moe_data",
+  "type": "stock",
+  "sort": 10
+}

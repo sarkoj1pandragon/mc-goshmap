@@ -1,0 +1,9 @@
+{
+  // 配件：超压反冲弹（ammo_mod_overpressure_recoil）｜槽位：扩容弹匣（extended_mag）
+  "name": "tacz.attachment.ammo_mod_overpressure_recoil.name",
+  "display": "tacz:ammo_mod_overpressure_recoil_display",
+  "data": "tacz:ammo_mod_overpressure_recoil_data",
+  "tooltip": "tacz.attachment.ammo_mod_overpressure_recoil.desc",
+  "type": "extended_mag",
+  "sort": 1002
+}

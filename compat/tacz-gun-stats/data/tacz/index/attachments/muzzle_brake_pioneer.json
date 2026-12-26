@@ -1,0 +1,8 @@
+{
+  // 配件：先锋 A3 制退器（muzzle_brake_pioneer）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_brake_pioneer.name",
+  "display": "tacz:muzzle_brake_pioneer_display",
+  "data": "tacz:muzzle_brake_pioneer_data",
+  "type": "muzzle",
+  "sort": 9
+}

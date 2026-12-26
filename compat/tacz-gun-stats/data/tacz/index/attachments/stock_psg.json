@@ -1,0 +1,8 @@
+{
+  // 配件：PSG 神射手枪托（stock_psg）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_psg.name",
+  "display": "tacz:stock_psg_display",
+  "data": "tacz:stock_psg_data",
+  "type": "stock",
+  "sort": 11
+}

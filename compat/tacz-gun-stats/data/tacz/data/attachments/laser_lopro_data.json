@@ -1,0 +1,16 @@
+{
+  // 配件：低姿战术激光指示器（laser_lopro）｜槽位：激光指示器（laser）
+  "weight": 0.25,
+  "ads": {
+    "addend": 0.1
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.25
+  },
+  "inaccuracy": {
+    "multiplier": 0.75
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.2
+  }
+}

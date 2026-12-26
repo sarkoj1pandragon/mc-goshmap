@@ -44,7 +44,7 @@ flowchart LR
 - **当前分区**。每次只授权一个片区。进入已授权区域就尝试生成全区常驻敌人，1B 另须通过楼梯底，2B 须刷卡穿门。生成后仍按[哨兵视野](../packs/gosh_enemy/README.md#哨兵视野)判断是否发现玩家。增援仍需警报触发。
 - **区域警报**由 [Alarm](../packs/gosh_alarm/README.md) 管理。按守卫分别累计目击，检测未消音枪声。货仓正门开闸即使断电也会触发外围警报。断电时主仓停报，包括目击、枪声、C4 破门与屠夫半血。
 - **增援**由 [Spawn](../packs/gosh_spawn/README.md) 转交 Enemy 按同场景同轮一次的规则派发。警报期间显示红条，当前片区的警报灯闪烁并[间歇发声](../packs/gosh_alarm/README.md#报警后会发生什么)，声音随距离衰减。切区会停止旧片区的警报，保留已派记录。
-- **普通点按成员记账**。同一轮每个点的每个 `slot` 最多成功生成一次。未成功成员留待后续有效扫描。默认配置下，1A 的普通和总名额为 24、27，其他区为 12、15。1A 不提前预留地下名额，切到 1B 后才预留两个必需点。清退不恢复消耗或派兵记录。详见[敌人模块设计](09-敌人模块设计.md)。
+- **普通点按成员记账**。同一轮每个点的每个 `slot` 最多成功生成一次。未成功成员留待后续有效扫描。默认配置下各片区普通/总名额为 50/70；仅当正式 1A 沿用旧默认 12/15 时，临时使用 24/27。1A 不提前预留地下名额，切到 1B 后才预留两个必需点。清退不恢复消耗或派兵记录。详见[敌人模块设计](09-敌人模块设计.md)。
 
 ### 3. 回血、急救包与检查点系统
 - **脱战缓慢回血**：后续计划记录玩家的 `last_hurt_tick`；连续 **6 秒**未受伤害且当前血量低于 **50%** 时，缓慢回复至 50%（保证掩体喘息能力，但仍需依靠医疗道具回满）。
@@ -134,7 +134,7 @@ flowchart LR
 
 **图 1 · 整体架构与直接依赖**
 
-Core 通过函数标签调度其余十个包。Spawn 必需 Enemy，缺少可选的 Chapter 时只能查询和预检。Checkpoint 必需支持 `reserve_slot` 的 Loadout 和已注册的急救包物品。它订阅安全屋的补给桌请求。Chapter 出车前检查 Enemy，整章重开还要检查 Hub。安装时按[根目录清单](../README.md#选择数据包)核对所用版本的登记依赖。
+Core 通过函数标签调度其余十个包。Spawn 必需 Enemy，缺少可选的 Chapter 时只能查询和预检。Checkpoint 必需支持 `reserve_slot` 的 Loadout 和已注册的急救包物品。它订阅安全屋的补给桌请求。Chapter 出车前检查 Enemy，整章重开还要检查 Hub。Enemy 每 5 tick 经公开标签可选查询 Loadout 的当前难度，未装时按普通档。安装时按[根目录清单](../README.md#选择数据包)核对所用版本的登记依赖。
 
 ```mermaid
 flowchart TB
@@ -143,7 +143,7 @@ flowchart TB
     SH["已实现 · 安全屋<br/>gosh_safehouse · 2.3<br/>204 室场景与交互"]
     LO["已实现 · 整备包<br/>gosh_loadout · 1.3<br/>补给难度接口、备弹调试与背包结算"]
     SAMPLE["已实现 · 开发模板<br/>gosh_sample · 1.0<br/>双实例测试"]
-    EN["已实现 · 敌人管理<br/>gosh_enemy · 1.2"]
+    EN["已实现 · 敌人管理<br/>gosh_enemy · 1.3"]
     CH["未检验 · 章节管理<br/>gosh_chapter · 0.3"]
     SP["未检验 · 关卡刷新<br/>gosh_spawn · 0.1"]
     AL["已实现 · 警报<br/>gosh_alarm · 0.1"]
@@ -195,6 +195,7 @@ flowchart TB
     EN -->|角色事件| CH
     EN -.->|仅声明可选依赖| AL
     EN -.->|仅声明（预留）| RADIO
+    EN -->|查询当前难度（可选）| LO
     SAMPLE -.->|依赖示例| RADIO["未实现 · 无线电<br/>gosh_radio"]
 
     classDef core fill:#2563eb,stroke:#1d4ed8,color:#fff
@@ -261,7 +262,7 @@ flowchart LR
 
 **图 3 · 第一章关卡调用与规划**
 
-[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间和枪械参数由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理，巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)与手动重开已有代码，死亡界面已接入跳关，初始和重试物资由[检查点包](06-功能包架构.md#医疗与配给的版本要求)结算，门体、供电和任务物品由机关包按检查点恢复。
+[Chapter](../packs/gosh_chapter/README.md) 负责出车倒计时、复检配装和推进阶段。[Spawn](../packs/gosh_spawn/README.md) 管理正式点位与触发条件，获得授权后调用 [Enemy](../packs/gosh_enemy/README.md) 生成和管理 NPC。视野、反应时间、枪械参数与难度倍率由 [Enemy 配置](../packs/gosh_enemy/README.md#统一调整敌人数值)管理（难度档位可选查询 Loadout），巡逻与玻璃恢复由 [KubeJS 脚本](../kubejs/README.md)配合。[真实跳关面板](../packs/gosh_chapter/README.md#真实跳关与调试面板)与手动重开已有代码，死亡界面已接入跳关，初始和重试物资由[检查点包](06-功能包架构.md#医疗与配给的版本要求)结算，门体、供电和任务物品由机关包按检查点恢复。
 
 ```mermaid
 flowchart TB
@@ -274,7 +275,7 @@ flowchart TB
     CP["已实现 · 医疗与配给<br/>gosh_checkpoint · 0.1"]
     IT["已实现 · 机关与任务物品<br/>gosh_interact · 0.1"]
     AL["已实现 · 警报系统<br/>gosh_alarm · 0.1"]
-    EN["已实现 · 敌人系统<br/>gosh_enemy · 1.2"]
+    EN["已实现 · 敌人系统<br/>gosh_enemy · 1.3"]
     RA["未实现 · 无线电与剧情提示<br/>gosh_radio"]
 
     HUB -->|同步补给难度| LO
@@ -300,6 +301,7 @@ flowchart TB
     AL -->|查询片区、请求增援| SP
     AL -->|采样当前视线| EN
     EN -->|死亡与半血事件| CH
+    EN -->|查询当前难度（可选）| LO
     CH -.->|剧情提示| RA
     AL -.->|警报提示| RA
 

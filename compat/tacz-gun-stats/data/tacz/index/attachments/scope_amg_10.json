@@ -1,0 +1,8 @@
+{
+  // 配件：旋涡 AMG 10 组合式光学瞄具（scope_amg_10）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_amg_10.name",
+  "display": "tacz:scope_amg_10_display",
+  "data": "tacz:scope_amg_10_data",
+  "type": "scope",
+  "sort": 37
+}

@@ -1,0 +1,8 @@
+{
+  // 配件：克苏鲁 K7 制退器（muzzle_brake_cthulhu）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_brake_cthulhu.name",
+  "display": "tacz:muzzle_brake_cthulhu_display",
+  "data": "tacz:muzzle_brake_cthulhu_data",
+  "type": "muzzle",
+  "sort": 10
+}

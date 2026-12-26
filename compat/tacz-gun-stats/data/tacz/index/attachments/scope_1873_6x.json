@@ -1,0 +1,8 @@
+{
+  // 配件：老式 春田神射手瞄具（scope_1873_6x）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_1873_6x.name",
+  "display": "tacz:scope_1873_6x_display",
+  "data": "tacz:scope_1873_6x_data",
+  "type": "scope",
+  "sort": 33
+}

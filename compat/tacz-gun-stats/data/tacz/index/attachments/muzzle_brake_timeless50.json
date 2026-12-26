@@ -1,0 +1,8 @@
+{
+  // 配件：永恒 .50口径制退器（muzzle_brake_timeless50）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_brake_timeless50.name",
+  "display": "tacz:muzzle_brake_timeless50_display",
+  "data": "tacz:muzzle_brake_timeless50_data",
+  "type": "muzzle",
+  "sort": 19
+}

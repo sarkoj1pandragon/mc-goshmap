@@ -1,0 +1,10 @@
+{
+  // 配件：原厂轻型枪托（oem_stock_light）｜槽位：枪托（stock）
+  "name": "tacz.attachment.oem_stock_light.name",
+  "builtin_attachment": true,
+  "display": "tacz:oem_stock_light_display",
+  "data": "tacz:oem_stock_light_data",
+  "type": "stock",
+  "sort": 1,
+  "hidden": false
+}

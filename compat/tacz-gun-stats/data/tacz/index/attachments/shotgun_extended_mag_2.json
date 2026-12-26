@@ -1,0 +1,8 @@
+{
+  // 配件：霰弹弹药扩容弹匣（shotgun_extended_mag_2）｜槽位：扩容弹匣（extended_mag）
+  "name": "tacz.attachment.shotgun_extended_mag_2.name",
+  "display": "tacz:shotgun_extended_mag_2_display",
+  "data": "tacz:shotgun_extended_mag_2_data",
+  "type": "extended_mag",
+  "sort": 10
+}

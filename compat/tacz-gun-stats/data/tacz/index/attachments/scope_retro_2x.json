@@ -1,0 +1,8 @@
+{
+  // 配件：3x 光学瞄具"复古"（scope_retro_2x）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_retro_2x.name",
+  "display": "tacz:scope_retro_2x_display",
+  "data": "tacz:scope_retro_2x_data",
+  "type": "scope",
+  "sort": 23
+}

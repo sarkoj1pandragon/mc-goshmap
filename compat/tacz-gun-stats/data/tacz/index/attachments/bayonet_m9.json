@@ -1,0 +1,8 @@
+{
+  // 配件：M9 刺刀（bayonet_m9）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.bayonet_m9.name",
+  "display": "tacz:bayonet_m9_display",
+  "data": "tacz:bayonet_m9_data",
+  "type": "muzzle",
+  "sort": 6
+}

@@ -1,0 +1,9 @@
+{
+  // 配件：Mark 5 HD 5-25x 组合式光学瞄具（scope_mk5hd）｜槽位：瞄具（scope）
+  "hidden": false,
+  "name": "tacz.attachment.scope_mk5hd.name",
+  "display": "tacz:scope_mk5hd_display",
+  "data": "tacz:scope_mk5hd_data",
+  "type": "scope",
+  "sort": 41
+}

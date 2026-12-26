@@ -1,0 +1,8 @@
+{
+  // 配件：塔伦 AFG2 斜角握把（grip_magpul_afg_2）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_magpul_afg_2.name",
+  "display": "tacz:grip_magpul_afg_2_display",
+  "data": "tacz:grip_magpul_afg_2_data",
+  "type": "grip",
+  "sort": 3
+}

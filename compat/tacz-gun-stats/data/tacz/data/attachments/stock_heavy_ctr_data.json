@@ -1,0 +1,15 @@
+{
+  // 配件：CTR重型枪托（stock_heavy_ctr）｜槽位：枪托（stock）
+  "weight": 0.695,
+  "ads": {
+    "addend": 0.01
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.75
+    },
+    "yaw": {
+      "multiplier": 0.5
+    }
+  }
+}

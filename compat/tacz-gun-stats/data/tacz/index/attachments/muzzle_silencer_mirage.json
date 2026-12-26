@@ -1,0 +1,8 @@
+{
+  // 配件：幻象 手枪消音器（muzzle_silencer_mirage）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_silencer_mirage.name",
+  "display": "tacz:muzzle_silencer_mirage_display",
+  "data": "tacz:muzzle_silencer_mirage_data",
+  "type": "muzzle",
+  "sort": 1
+}

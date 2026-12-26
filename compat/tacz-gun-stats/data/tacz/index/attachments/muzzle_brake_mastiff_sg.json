@@ -1,0 +1,8 @@
+{
+  // 配件：獒犬 制退器（muzzle_brake_mastiff_sg）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_brake_mastiff_sg.name",
+  "display": "tacz:muzzle_brake_mastiff_sg_display",
+  "data": "tacz:muzzle_brake_mastiff_sg_data",
+  "type": "muzzle",
+  "sort": 16
+}

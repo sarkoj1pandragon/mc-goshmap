@@ -1,0 +1,8 @@
+{
+  // 配件：扼流器（muzzle_choke_sg）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_choke_sg.name",
+  "display": "tacz:muzzle_choke_sg_display",
+  "data": "tacz:muzzle_choke_sg_data",
+  "type": "muzzle",
+  "sort": 18
+}

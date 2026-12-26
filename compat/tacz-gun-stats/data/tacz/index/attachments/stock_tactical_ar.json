@@ -1,0 +1,8 @@
+{
+  // 配件：CTR战术枪托（stock_tactical_ar）｜槽位：枪托（stock）
+  "name": "tacz.attachment.stock_tactical_ar.name",
+  "display": "tacz:stock_tactical_ar_display",
+  "data": "tacz:stock_tactical_ar_data",
+  "type": "stock",
+  "sort": 10
+}

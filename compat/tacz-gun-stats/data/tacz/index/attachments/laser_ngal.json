@@ -1,0 +1,8 @@
+{
+  // 配件：NGAL 激光指示器（laser_ngal）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_ngal",
+  "display": "tacz:laser_ngal_display",
+  "data": "tacz:laser_ngal_data",
+  "type": "laser",
+  "sort": 10
+}

@@ -1,0 +1,8 @@
+{
+  // 配件：Magpul AFG 斜角握把（grip_magpul_afg）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_magpul_afg.name",
+  "display": "tacz:grip_magpul_afg_display",
+  "data": "tacz:grip_magpul_afg_data",
+  "type": "grip",
+  "sort": 2
+}

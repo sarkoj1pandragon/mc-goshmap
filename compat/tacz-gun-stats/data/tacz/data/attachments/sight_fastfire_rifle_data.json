@@ -1,0 +1,7 @@
+{
+  // 配件：FastFire 增高 射式瞄具（sight_fastfire_rifle）｜槽位：瞄具（scope）
+  "weight": 0.5,
+  "aim_inaccuracy": {
+    "multiplier": 0.95
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // 配件：PSG 神射手枪托（stock_psg）｜槽位：枪托（stock）
+  "weight": 0.85,
+  "ads": {
+    "addend": 0.03
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.68
+    },
+    "yaw": {
+      "multiplier": 0.55
+    }
+  }
+}

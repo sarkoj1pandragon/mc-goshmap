@@ -1,0 +1,8 @@
+{
+  // 配件：PEQ6 集成激光瞄准模块（laser_peq6）｜槽位：激光指示器（laser）
+  "name": "tacz.attachment.laser_peq6",
+  "display": "tacz:laser_peq6_display",
+  "data": "tacz:laser_peq6_data",
+  "type": "laser",
+  "sort": 1
+}

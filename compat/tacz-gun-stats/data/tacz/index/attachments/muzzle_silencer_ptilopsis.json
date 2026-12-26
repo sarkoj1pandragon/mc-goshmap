@@ -1,0 +1,8 @@
+{
+  // 配件：PO-2 "白面鸮" 手枪消音器（muzzle_silencer_ptilopsis）｜槽位：枪口（muzzle）
+  "name": "tacz.attachment.muzzle_silencer_ptilopsis.name",
+  "display": "tacz:muzzle_silencer_ptilopsis_display",
+  "data": "tacz:muzzle_silencer_ptilopsis_data",
+  "type": "muzzle",
+  "sort": 2
+}

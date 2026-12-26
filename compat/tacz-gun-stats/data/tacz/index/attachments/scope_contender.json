@@ -1,0 +1,8 @@
+{
+  // 配件：竞技者 4x 光学瞄具（scope_contender）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_contender.name",
+  "display": "tacz:scope_contender_display",
+  "data": "tacz:scope_contender_data",
+  "type": "scope",
+  "sort": 28
+}

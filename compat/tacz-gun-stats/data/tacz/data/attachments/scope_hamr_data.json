@@ -1,0 +1,10 @@
+{
+  // 配件：HAMR 3x 组合式光学瞄具（scope_hamr）｜槽位：瞄具（scope）
+  "weight": 0.85,
+  "ads": {
+    "addend": 0.015
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.85
+  }
+}

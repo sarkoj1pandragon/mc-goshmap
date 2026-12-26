@@ -1,0 +1,8 @@
+{
+  // 配件：C79 重型光学瞄具（scope_c79）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.scope_c79.name",
+  "display": "tacz:scope_c79_display",
+  "data": "tacz:scope_c79_data",
+  "type": "scope",
+  "sort": 26
+}

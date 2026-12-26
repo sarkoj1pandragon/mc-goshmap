@@ -1,0 +1,8 @@
+{
+  // 配件：塔伦 SG2 前握把（grip_vertical_talon）｜槽位：握把（grip）
+  "name": "tacz.attachment.grip_vertical_talon.name",
+  "display": "tacz:grip_vertical_talon_display",
+  "data": "tacz:grip_vertical_talon_data",
+  "type": "grip",
+  "sort": 9
+}

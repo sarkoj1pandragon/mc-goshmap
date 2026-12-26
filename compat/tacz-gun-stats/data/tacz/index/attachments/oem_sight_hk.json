@@ -1,0 +1,10 @@
+{
+  // 配件：原厂HK机瞄（oem_sight_hk）｜槽位：瞄具（scope）
+  "name": "tacz.attachment.oem_sight_hk.name",
+  "builtin_attachment": true,
+  "display": "tacz:oem_sight_hk_display",
+  "data": "tacz:oem_sight_hk_data",
+  "type": "scope",
+  "sort": 1,
+  "hidden": true
+}
