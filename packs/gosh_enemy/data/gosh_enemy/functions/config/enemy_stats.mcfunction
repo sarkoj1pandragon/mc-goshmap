@@ -159,8 +159,8 @@ data modify storage gosh_enemy:config draft.actors.RS-06.accuracy set value 90
 data modify storage gosh_enemy:config draft.actors.RS-06.reload_speed set value 0.8d
 
 # ── RS-07 白领 · m9a4 ──
-data modify storage gosh_enemy:config draft.actors.RS-07.hp set value 52d
-data modify storage gosh_enemy:config draft.actors.RS-07.speed set value 0.25d
+data modify storage gosh_enemy:config draft.actors.RS-07.hp set value 100d
+data modify storage gosh_enemy:config draft.actors.RS-07.speed set value 0.4d
 data modify storage gosh_enemy:config draft.actors.RS-07.ammo set value 15
 data modify storage gosh_enemy:config draft.actors.RS-07.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-07.follow set value 0
@@ -290,7 +290,7 @@ data modify storage gosh_enemy:config draft.actors.RS-14.reload_speed set value 
 
 # ── RS-15 屠夫 · ak47 ──
 data modify storage gosh_enemy:config draft.actors.RS-15.hp set value 120d
-data modify storage gosh_enemy:config draft.actors.RS-15.speed set value 0.25d
+data modify storage gosh_enemy:config draft.actors.RS-15.speed set value 0.5d
 data modify storage gosh_enemy:config draft.actors.RS-15.ammo set value 30
 data modify storage gosh_enemy:config draft.actors.RS-15.chamber set value 1b
 data modify storage gosh_enemy:config draft.actors.RS-15.follow set value 0
