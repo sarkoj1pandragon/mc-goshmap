@@ -16,7 +16,7 @@
 | 账本室 | 破门并击杀屠夫后，右键长桌领取加密账本 | 确认入包后保存 CP-50 并打开后门。停止新刷怪调度，场内残敌仍有威胁 |
 | CP-50 撤离谷 | 携带本轮账本，右键接应皮卡驾驶室旁提示 | 清退战场，显示第一章结案标题与用时 |
 
-东装卸口始终关闭，不能从此处刷卡入仓。入口补给箱仍由 [Checkpoint](../gosh_checkpoint/README.md) 管理。点位、门体与灯具坐标见[场景一点位](../../docs/scene1-points.md)和[场景二点位](../../docs/scene2-points.md)。
+东装卸口始终关闭，不能从此处刷卡入仓。入口补给箱仍由 [Checkpoint](../gosh_checkpoint/README.md) 管理。点位、门体与灯具坐标见[场景一点位](../../docs/第一章/scene1-points.md)和[场景二点位](../../docs/第一章/scene2-points.md)。
 
 ## 断电与警报
 

@@ -82,7 +82,7 @@
 | lt | ak47 | 762x39 |
 | boss | rhino357 | 空表，357mag 不在三种整备掉落内 |
 
-普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色基线见[第一章敌人大全](../../docs/08-第一章敌人大全.md)。包内注册表 `gosh_enemy:internal/identity/catalog` 保留身份、枪型、配件和掉落，数值由[统一配置](#统一调整敌人数值)提供。M9A4 和 M870 的正式初始计数与本地默认内容表有差异，正式接入时需复核。
+普通点与波次槽各选一个 `test_role` 或 `actor_id`。正式角色基线见[第一章敌人大全](../../docs/第一章/08-第一章敌人大全.md)。包内注册表 `gosh_enemy:internal/identity/catalog` 保留身份、枪型、配件和掉落，数值由[统一配置](#统一调整敌人数值)提供。M9A4 和 M870 的正式初始计数与本地默认内容表有差异，正式接入时需复核。
 
 `gosh_enemy:state installed_templates` 是管理员确认的名单，数据包无法读取客户端 JSON。默认只有五套白盒。未登记的模板返回 `missing_template`，编号错误返回 `invalid_actor`。确认实例已安装相应的正式模板并重启后再登记：仅 RS-01 用 `/function gosh_enemy:api/test/register_rs01`，RS-01～RS-05 用 `/function gosh_enemy:api/test/register_rs01_05`，RS-06～RS-15 用 `/function gosh_enemy:api/test/register_rs06_15`，全部 15 套已装齐时可用 `/function gosh_enemy:api/test/register_actors`。登记不能代替安装；模组实际缺模板时，刷怪可能返回 `init_failed`。
 
@@ -90,7 +90,7 @@
 
 ### RS-01～RS-15 正式角色入口
 
-面板可选 RS-01～RS-15。也可通过 `api/rs01function`～`api/rs15function` 打开指定角色的测试面板。以下举前五个入口为例，完整角色配置见[第一章敌人大全](../../docs/08-第一章敌人大全.md)。
+面板可选 RS-01～RS-15。也可通过 `api/rs01function`～`api/rs15function` 打开指定角色的测试面板。以下举前五个入口为例，完整角色配置见[第一章敌人大全](../../docs/第一章/08-第一章敌人大全.md)。
 
 | 入口 | 角色 | 模板 | 默认站位 | 主手 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 
 场景一原有路线继续使用 [KubeJS 脚本](../../kubejs/README.md)，广告牌哨兵单独处理。场景一编辑器新增的地上、地下路线（含 49 号环线和 50 号往返线）及货仓路线由[路线调度](data/gosh_enemy/functions/internal/route/tick.mcfunction)按 `gosh.path.<点位 id>` 分配，每刻前进约 0.1 格，转角和端点短暂停留。地面、脚部或头部通行检查失败时停步。
 
-[电工](data/gosh_enemy/functions/internal/entity/switch.mcfunction)在 2A 断电时改走北门，经变压器旁的通道到配电箱外侧。进出时会检查[北门右扇](data/gosh_enemy/functions/internal/entity/switch_door.mcfunction)，遇到关门就一起打开上下两半。左扇保持原状，门洞被其他方块堵住时停步。交战时暂停，合闸后原路回屋。站位见[货仓点位表](../../docs/scene2-points.md)。
+[电工](data/gosh_enemy/functions/internal/entity/switch.mcfunction)在 2A 断电时改走北门，经变压器旁的通道到配电箱外侧。进出时会检查[北门右扇](data/gosh_enemy/functions/internal/entity/switch_door.mcfunction)，遇到关门就一起打开上下两半。左扇保持原状，门洞被其他方块堵住时停步。交战时暂停，合闸后原路回屋。站位见[货仓点位表](../../docs/第一章/scene2-points.md)。
 
 防爆闸室的 26 号暗哨使用 `hold`，留在掩体内透过窄缝观察 C4 点。片区警报不会解除他的移动限制。C4 中心距他约 6.42 格，[断电视距](data/gosh_enemy/functions/internal/sight/dark.mcfunction)仅对 `gosh.en.ambush` 按原值的 7/8 向下取整（默认 8 格降至 7 格），其他主仓敌人按 3/4 计算，常态默认由 16 格降到 12 格。目视仍须通过朝向、距离和遮挡检查。
 
