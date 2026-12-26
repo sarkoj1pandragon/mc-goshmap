@@ -1,1 +1,10 @@
-tellraw @s [{"text":"[gosh_enemy] "},{"nbt":"info","storage":"gosh_enemy:runtime"}]
+# 只读查询。停刷表示没有活动片区，不能据此认定敌人包未启用。
+execute unless data storage gosh_enemy:runtime info{state:"active"} run tellraw @s [{"text":"[gosh_enemy] 未启用 ","color":"yellow"},{"nbt":"info","storage":"gosh_enemy:runtime"}]
+execute unless data storage gosh_enemy:runtime info{state:"active"} run return 0
+tellraw @s [{"text":""},{"text":"[gosh_enemy] 已启用（active）","color":"green","hoverEvent":{"action":"show_text","contents":{"nbt":"info","storage":"gosh_enemy:runtime"}}}]
+execute if data storage gosh_enemy:runtime info.config_error run tellraw @s [{"text":"新配置未生效，沿用上次有效值。","color":"red"},{"nbt":"info.config_error","storage":"gosh_enemy:runtime","color":"yellow"}]
+tellraw @s [{"text":"普通基础视距（格）","color":"gray"},{"text":" 巡逻 "},{"nbt":"tuning.patrol_sight","storage":"gosh_enemy:state","color":"white"},{"text":"  固定哨 "},{"nbt":"tuning.sight","storage":"gosh_enemy:state","color":"white"},{"text":"  战斗 "},{"nbt":"tuning.alert_sight","storage":"gosh_enemy:state","color":"white"},{"text":"  搜索 "},{"nbt":"tuning.alert_sight","storage":"gosh_enemy:state","color":"white"}]
+execute unless data storage gosh_enemy:state field{stopped:0b} run tellraw @s [{"text":"当前无活动片区。","color":"yellow"},{"text":"进入战斗片区后可查看警戒阶段。","color":"gray"}]
+execute if data storage gosh_enemy:state field{stopped:0b} unless data storage gosh_enemy:state field.alert run tellraw @s [{"text":"[敌人] ","color":"gold"},{"nbt":"field.context.zone","storage":"gosh_enemy:state"},{"text":"  常态","color":"green"}]
+execute if data storage gosh_enemy:state field{stopped:0b} if data storage gosh_enemy:state field.alert{phase:"combat"} run tellraw @s [{"text":"[敌人] ","color":"gold"},{"nbt":"field.context.zone","storage":"gosh_enemy:state"},{"text":"  战斗警戒  ","color":"red"},{"nbt":"field.alert.remaining","storage":"gosh_enemy:state"},{"text":" 刻后转搜索（确认目击会续时）"}]
+execute if data storage gosh_enemy:state field{stopped:0b} if data storage gosh_enemy:state field.alert{phase:"search"} run tellraw @s [{"text":"[敌人] ","color":"gold"},{"nbt":"field.context.zone","storage":"gosh_enemy:state"},{"text":"  搜索  ","color":"yellow"},{"nbt":"field.alert.remaining","storage":"gosh_enemy:state"},{"text":" 刻后恢复常态"}]

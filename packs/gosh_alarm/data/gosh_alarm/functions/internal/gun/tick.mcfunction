@@ -7,8 +7,8 @@ execute unless data storage gosh_alarm:runtime gun.held{id:"tacz:modern_kinetic_
 execute unless data storage gosh_alarm:runtime gun.held.tag.GunCurrentAmmoCount run return 0
 execute unless data storage gosh_alarm:runtime gun.held.tag.HasBulletInBarrel run return 0
 
-# 只接收第一章五枪。配件读手中实物，不依赖配装包私有存储。
-execute unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m700"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m9a4"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:hk_mp5a5"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m870"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:ak47"} run return 0
+# 接收第一章五把配装枪和场景一彩蛋 SPAS-12。配件读手中实物，不依赖配装包私有存储。
+execute unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m700"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m9a4"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:hk_mp5a5"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:m870"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:ak47"} unless data storage gosh_alarm:runtime gun.held.tag{GunId:"tacz:spas_12"} run return 0
 execute if data storage gosh_alarm:runtime gun.held.tag.AttachmentMUZZLE run function gosh_alarm:internal/gun/muzzle
 execute if data storage gosh_alarm:runtime gun.held{quiet:1b} run return 0
 

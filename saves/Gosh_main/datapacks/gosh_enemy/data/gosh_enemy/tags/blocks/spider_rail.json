@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "framedblocks:framed_bars", "required": false }
+  ]
+}

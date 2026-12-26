@@ -106,7 +106,7 @@ data modify storage gosh_enemy:work member.post set from storage gosh_enemy:work
 data modify storage gosh_enemy:work member.actor_id set from storage gosh_enemy:work unit.actor_id
 data modify storage gosh_enemy:work member.test_role set from storage gosh_enemy:work unit.test_role
 execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work member{source:"point"} run function gosh_enemy:internal/sight/assign
-# 警戒已发生时，新入场的站岗者也要执行在场守卫的解锁逻辑。定点岗保持锁速。
-execute if data storage gosh_enemy:work s{code:3,alerted:1b} if entity @s[tag=gosh.en.guard] run function gosh_enemy:internal/entity/unlock
+# 战斗或搜索期间入场的站岗者同样解锁。定点岗保持锁速。
+execute if data storage gosh_enemy:work s{code:3} if data storage gosh_enemy:work s.alert if entity @s[tag=gosh.en.guard] run function gosh_enemy:internal/entity/unlock
 tag @s remove gosh.en.init
 data remove storage gosh_enemy:work fail

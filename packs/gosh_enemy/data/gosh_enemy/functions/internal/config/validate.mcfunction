@@ -29,6 +29,20 @@ execute unless score #v gosh.en.tmp matches 1..128 run return 0
 execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
 execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.patrol_sight
 execute if score #different gosh.en.tmp matches 1 run return 0
+data modify storage gosh_enemy:config issue.field set value "alert_sight"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.alert_sight 1
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 1..128 run return 0
+execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
+execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.alert_sight
+execute if score #different gosh.en.tmp matches 1 run return 0
+data modify storage gosh_enemy:config issue.field set value "ambush_sight"
+execute store success score #numeric gosh.en.tmp store result score #v gosh.en.tmp run data get storage gosh_enemy:config draft.global.ambush_sight 1
+execute unless score #numeric gosh.en.tmp matches 1 run return 0
+execute unless score #v gosh.en.tmp matches 1..128 run return 0
+execute store result storage gosh_enemy:config cmp int 1 run scoreboard players get #v gosh.en.tmp
+execute store success score #different gosh.en.tmp run data modify storage gosh_enemy:config cmp set from storage gosh_enemy:config draft.global.ambush_sight
+execute if score #different gosh.en.tmp matches 1 run return 0
 
 # 距离和倍率按百分位处理。多读一位再四舍五入，避免浮点数向下取整少一个单位。
 data modify storage gosh_enemy:config issue.field set value "follow_normal"

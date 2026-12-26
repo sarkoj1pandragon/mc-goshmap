@@ -1,6 +1,6 @@
-# 1A 增援沿车道前进，其余波次保留原来的入场方式。
-execute if data storage gosh_enemy:work s.context{scene:"s1",zone:"1a"} run function gosh_enemy:internal/wave/dispatch
-execute if score @s gosh.en.order matches 1.. run return 0
+# 正式增援通过初始化校验后再寻路。白盒仍然只在入场时引导一步。
+execute if data storage gosh_enemy:work s{code:3} run function gosh_enemy:internal/wave/dispatch
+execute if data storage gosh_enemy:work s{code:3} run return 0
 tp @s ~ ~ ~ facing entity @p[distance=..128] feet
 execute unless data storage gosh_enemy:work unit{post:"roam"} run return 0
 execute store result score #origin0 gosh.en.tmp run data get entity @s Pos[0] 64

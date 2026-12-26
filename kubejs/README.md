@@ -1,6 +1,6 @@
 # GOSH 启动脚本与服务端脚本
 
-急救包、敌人巡逻、跳关和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
+急救包、巡逻、增援追击、跳关、挂画保护和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
 
 ## 安装
 
@@ -10,14 +10,34 @@
 |---|---|---|
 | [gosh_medkit.js](startup_scripts/gosh_medkit.js) | `startup_scripts/` | 加入[战地急救包](../packs/gosh_checkpoint/README.md#玩法)，用法和吃金苹果一样 |
 | [gosh_chapter.js](server_scripts/gosh_chapter.js) | `server_scripts/` | 提供 [`/goshchapter` 跳关和重试命令](../packs/gosh_chapter/README.md#真实跳关与调试面板) |
-| [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 记下被子弹打碎的玻璃，重试时补回去 |
+| [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 保护挂画免受子弹直击，并在重试时恢复被子弹打碎的玻璃 |
 | [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制普通敌人和便利店内的巡逻路线，限制高台敌人的活动范围 |
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
+| [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
+| [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。配合[红沙落日](../resourcepacks/gosh_sky/)，让日月随时间移动 |
 
 急救包还要在游戏里启用 [gosh_assets](../resourcepacks/gosh_assets/) 才能看到[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
 
 改了已有的服务端脚本，可以执行 `/reload`。加了新命令，退到主菜单再进存档。换了模组或急救包启动脚本，要彻底退出并重启游戏。服务端脚本有没有加载成功，看 `logs/kubejs/server.log`。
+
+## 俯瞰点侦察
+
+第一章在**加油站广告牌顶**和**货仓西南沙坡顶**可以侦察。登上平台后会自动拿到一支侦察望远镜。背包满了就腾出一格。已有普通望远镜可以直接用，离开时只收回借出的那支。
+
+**手持望远镜按住右键，连续瞄准同一名敌人 1 秒（20 个游戏刻）。** 快捷栏上方的进度条走满，出现「已标记敌人」后就能移向下一个目标。两名敌人重叠时只标记前面那名。
+
+松开右键、瞄偏、换目标、离开俯瞰点或视线被实墙挡住，进度都会清零。隔着普通玻璃、染色玻璃和玻璃板也能持续标记。
+
+收镜、离开高点或敌人走到墙后，发光轮廓都会保留，直到这名敌人死亡或本轮退场。重试检查点或重开后，新刷出的敌人需要重新标记。
+
+[侦察脚本](server_scripts/gosh_spyglass.js)通过 [Spawn](../packs/gosh_spawn/README.md) 的 `api/observe_zone` 核对当前片区，仅在 1A 和 2A 各自的俯瞰点生效。最远标记 160 格。玻璃判定仅用于望远镜，不改变[敌人视野](../packs/gosh_enemy/README.md#哨兵视野)。
+
+## 挂画保护
+
+[场景保护脚本](server_scripts/gosh_restore.js)在 TaCZ 子弹直接命中 `minecraft:painting` 时取消这次伤害。玩家和 NPC 开枪都适用，资源包替换过图案的画也受保护。所有使用这套脚本的存档都会生效。
+
+玩家仍可手动拆画。物品展示框、发光物品展示框和其他实体照常受击。爆炸或支撑方块被拆仍可能使画掉落，安装前已经丢失的画不会自动补回。
 
 ## 玻璃记录与恢复
 
@@ -45,13 +65,19 @@
 
 急救包的物品名是 `gosh:medkit_field`，原版金苹果不受影响。玻璃脚本只需要 TaCZ 和 KubeJS 就能单独使用。
 
+## 增援没有跟过来时
+
+先用 `/function gosh_alarm:api/status` 看最近的派兵回执。若确认已经派出增援，检查实例的 `kubejs/server_scripts/gosh_reinforce.js` 是否与仓库一致，并在 `logs/kubejs/server.log` 中搜索文件名或 `Reinforcement navigation failed`。只复制存档会漏掉这份脚本。脚本使用 NPC 自带的寻路，门锁住或没有通路时可能无法抵达。距离配置与复测步骤见[增援追击](../packs/gosh_enemy/README.md#增援追击)。
+
 ## 调整巡逻视野和反应时间
 
 在目标存档的 `datapacks/gosh_enemy/data/gosh_enemy/functions/config/enemy_stats.mcfunction` 中修改数值。保存后执行 `/reload`，再用 `/function gosh_enemy:api/stats` 查看生效值和加载错误。字段范围见 [Enemy 数值配置](../packs/gosh_enemy/README.md#统一调整敌人数值)。
 
-两个巡逻脚本通过 `gosh_enemy:api/route_sight` 读取视野。普通巡逻点共用 `global.patrol_sight`，包括带路线的 RS-01。RS-05 和 RS-06 分别使用各自的 `sight`。路线数组不含警戒半径，当前脚本不提供 `/goshsight` 指令。
+两个巡逻脚本通过 `gosh_enemy:api/route_sight` 读取视野。普通巡逻点（包括带路线的 RS-01）从 `result.patrol` 读取[当前阶段视距](../packs/gosh_enemy/README.md#片区警戒阶段)。常态取 `global.patrol_sight`，战斗和搜索取 `global.alert_sight`。脚本跨路线共用最多每 4 刻一次的查询，协议槽忙时沿用缓存。RS-05 和 RS-06 分别使用各自的 `sight`。广告牌脚本从 `result.billboard` 读取[专属视距](../packs/gosh_enemy/README.md#正式巡逻点)，首次读取前使用该哨兵的默认视距。路线数组不含警戒半径，当前脚本不提供 `/goshsight` 指令。
 
-Enemy 数据包按兵种的 `reaction_ticks` 控制从发现玩家到允许战斗的等待时间。普通巡逻脚本用 `gosh.en.visible` 补充视线判定，按 `gosh.en.walk` 切换巡逻状态。广告牌脚本读取 `NoAI`，进入战斗后才选取目标。RS-06 未过线时的近身发现范围由 `actors.RS-06.close_sight` 控制，近身接敌不会记为过线。
+Enemy 数据包控制视角、遮挡与反应等待。常态按兵种的 `reaction_ticks` 等待，战斗警戒立即反应，搜索时等待减半。普通巡逻脚本按 `gosh.en.walk` 切换巡逻状态。`gosh.en.visible` 是脚本的视线缓存，片区续时只认数据包本刻确认的目击。
+
+[广告牌哨兵](server_scripts/gosh_rs06.js)在北侧栏杆内沿横移，往返和停留时都面向加油站。脚本读取 `NoAI`，获准接战后才按原生视线选取目标并交给模组瞄准。请同时部署 Enemy 与这份脚本，[过线和警戒规则](../packs/gosh_enemy/README.md#正式巡逻点)以及栏杆上沿的遮挡判定由 Enemy 处理。
 
 ## 新增巡逻路线
 

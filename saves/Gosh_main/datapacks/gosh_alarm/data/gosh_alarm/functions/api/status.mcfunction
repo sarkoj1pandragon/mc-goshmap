@@ -1,2 +1,2 @@
-tellraw @s [{"text":"[警报] ","color":"gold"},{"nbt":"info.state","storage":"gosh_alarm:runtime"},{"text":"  片区 "},{"nbt":"context.zone","storage":"gosh_alarm:runtime"},{"text":"  暴露 "},{"score":{"name":"#pct","objective":"gosh.al.tmp"}},{"text":"%  警报剩余刻 "},{"score":{"name":"#ring","objective":"gosh.al.tmp"}}]
+tellraw @s [{"text":"[警报] ","color":"gold"},{"nbt":"info.state","storage":"gosh_alarm:runtime"},{"text":"  片区 "},{"nbt":"context.zone","storage":"gosh_alarm:runtime"},{"text":"  暴露 "},{"score":{"name":"#pct","objective":"gosh.al.tmp"}},{"text":"%  声光警报剩余刻 "},{"score":{"name":"#ring","objective":"gosh.al.tmp"}}]
 execute if data storage gosh_alarm:state last run tellraw @s [{"text":"上一次报警  ","color":"gold"},{"nbt":"last","storage":"gosh_alarm:state"}]
