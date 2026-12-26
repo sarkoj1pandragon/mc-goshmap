@@ -6,6 +6,9 @@
   var range = 160
   var hints = {}
   var focus = {}
+  var samples = {}
+  var trailTicks = 5
+  var maxTrail = 0.5
   var ticks = 0
   var holdTicks = 20
   var bar = '||||||||||||||||||||'
@@ -28,6 +31,7 @@
     var id = String(event.player.uuid)
     delete hints[id]
     delete focus[id]
+    delete samples[id]
   })
 
   // Use the player's feet. Include the parapets and a jump, exclude the ladder and road.
@@ -61,6 +65,7 @@
   function withdraw(player) {
     interrupt(player)
     delete hints[String(player.uuid)]
+    delete samples[String(player.uuid)]
     if (player.inventory.find(loan) >= 0) player.inventory.clear(loan)
     if (loan.test(player.getMouseItem())) player.setMouseItem(Item.empty)
   }
@@ -81,31 +86,72 @@
     }, function () { return null }) == null
   }
 
+  // Patrol moves NPCs by teleport, so their velocity may be zero. Measure the
+  // actual step and allow a small lag only along the path they just walked.
+  function trackingBox(box, center, previous, following) {
+    var pad = following ? 0.24 : 0.08
+    var result = box.inflate(pad, following ? 0.16 : 0.08, pad)
+    if (!previous) return result
+    var back = previous.subtract(center)
+    var step = Math.sqrt(back.lengthSqr())
+    if (step < 0.001 || step > maxTrail) return result
+    return result.expandTowards(back.scale(Math.min(trailTicks, maxTrail / step)))
+  }
+
   function mark(player, run) {
+    var id = String(player.uuid), lock = focus[id]
+    var last = samples[id]
+    var prior = last && last.tick === ticks - 1 ? last.centers : {}
+    var centers = {}
+    samples[id] = {tick: ticks, centers: centers}
     var level = player.level
     var eye = player.getEyePosition()
-    var ray = player.getLookAngle().scale(range)
+    var look = player.getLookAngle()
+    var ray = look.scale(range)
     var end = eye.add(ray)
-    var bounds = player.getBoundingBox().expandTowards(ray)
-    var target = null, hit = null, nearest = range * range
+    var bounds = player.getBoundingBox().expandTowards(ray).inflate(1)
+    var target = null, nearest = range * range
+    var assist = null, bestOffset = Infinity
     level.getEntitiesWithin(bounds).forEach(function (npc) {
       var tags = npc.getTags()
       if (!tags.contains('gosh.en.owned') || !tags.contains('gosh.enemy') || !npc.isAlive()) return
-      var point = npc.getBoundingBox().clip(eye, end)
-      if (!point.isPresent()) return
-      var distance = eye.distanceToSqr(point.get())
-      if (distance >= nearest) return
-      nearest = distance
-      target = npc
-      hit = point.get()
+      var key = String(npc.uuid), box = npc.getBoundingBox()
+      var center = box.getCenter()
+      centers[key] = center
+      var point = box.clip(eye, end)
+      if (point.isPresent()) {
+        var distance = eye.distanceToSqr(point.get())
+        if (distance < nearest && unobstructed(level, eye, point.get())) {
+          nearest = distance
+          target = npc
+        }
+        return
+      }
+      if (target) return
+      var following = lock && lock.enemy === key
+      if (!trackingBox(box, center, prior[key], following).clip(eye, end).isPresent()) return
+      var depth = center.subtract(eye).dot(look)
+      if (depth <= 0 || depth > range) return
+      var aim = eye.add(look.scale(depth))
+      var edge = box.clip(aim, center)
+      if (!edge.isPresent() || eye.distanceToSqr(edge.get()) > range * range) return
+      var offset = aim.distanceToSqr(edge.get())
+      // Check the crosshair and the real body separately at a window frame.
+      if ((!assist || (following && !assist.following) ||
+          (!!following === assist.following && offset < bestOffset)) &&
+          unobstructed(level, eye, aim) && unobstructed(level, eye, edge.get())) {
+        assist = {npc: npc, following: !!following}
+        bestOffset = offset
+      }
     })
+    // Only a visible direct hit can override tracking.
+    if (!target && assist) target = assist.npc
     // Even a previously marked guard blocks a second mark directly behind it.
-    if (!target || target.potionEffects.isActive('minecraft:glowing') || !unobstructed(level, eye, hit)) {
+    if (!target || target.potionEffects.isActive('minecraft:glowing')) {
       return interrupt(player)
     }
-    // Count elapsed game ticks from first contact. Only keep UUIDs across ticks.
-    var id = String(player.uuid), enemy = String(target.uuid)
-    var lock = focus[id]
+    // Count elapsed game ticks from first contact with the same UUID.
+    var enemy = String(target.uuid)
     if (!lock || lock.enemy !== enemy) {
       lock = {enemy: enemy, start: ticks}
       focus[id] = lock
@@ -150,6 +196,7 @@
     ticks++
     event.server.getPlayerList().getPlayers().forEach(function (player) {
       if (player.isScoping()) return update(event.server, player)
+      delete samples[String(player.uuid)]
       interrupt(player)
       if (ticks % 4 === 0) update(event.server, player)
     })

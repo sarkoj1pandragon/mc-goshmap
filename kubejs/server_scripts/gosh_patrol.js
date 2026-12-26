@@ -130,7 +130,9 @@ function goshRouteStep(server, r, index, npc) {
   var z = Math.round((r[3]+r[5]*step/len)*10)/10
   var y = r[2] + (id.indexOf('trade_') === 0 ? 0.0625 : 0)
   var yaw = moving ? (r[4] ? (r[4]*st.dir>0 ? -90 : 90) : (r[5]*st.dir>0 ? 0 : 180)) : 0
-  var pos = x+' '+y+' '+z
+  // "positioned" centers integer X/Z on the block. Keep the decimal even at
+  // whole coordinates so a 0.1-block step never jumps ahead by half a block.
+  var pos = x.toFixed(1)+' '+y+' '+z.toFixed(1)
   var ok = server.runCommandSilent('execute as '+who+' positioned '+pos+
     (fighting ? ' unless entity @s[distance=..0.2]' : '')+
     ' if block ~ ~-1 ~ #gosh_enemy:patrol_floor unless block ~ ~-1 ~ minecraft:iron_trapdoor[open=true]'+
