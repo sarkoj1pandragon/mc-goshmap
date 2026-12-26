@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/bamboo_mosaic_slab"},"type=double":{"model":"minecraft:block/bamboo_mosaic"},"type=top,waterlogged=true":{"model":"minecraft:block/bamboo_mosaic_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/rear_north","y":0}}}

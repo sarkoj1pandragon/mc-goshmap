@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/bamboo_slab"},"type=double":{"model":"minecraft:block/bamboo_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/bamboo_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/semi_south","y":180}}}

@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/oxidized_cut_copper_slab"},"type=double":{"model":"minecraft:block/oxidized_cut_copper"},"type=top,waterlogged=true":{"model":"minecraft:block/oxidized_cut_copper_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/cab_rust","y":0}}}

@@ -48,20 +48,38 @@
 
 ## 三、第一章自制资产清单（轻量资源包）
 
-项目拆分为两个职责独立的轻量资源包，保持总资产量小而精：
-- **[resourcepacks/gosh_sky/](../resourcepacks/gosh_sky/)（已入库，可选）**：纯视觉天空盒资源包「红沙落日」，不放皮肤、物品或音频。
-- **[resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)（持续补齐）** 已收录 15 张敌人皮肤，[医疗开发版本](06-功能包架构.md#医疗与配给的版本要求)另含 1 张战地急救包贴图。其余 3 张物品贴图、音效和 BGM 为未实现设计。
+单人地图只有一份资源包。美术源码统一放在 [resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)，发布文件是 [saves/Gosh_main/resources.zip](../saves/Gosh_main/resources.zip)。玩家进入世界时自动加载，[升级旧存档](../saves/README.md#更新地图资源)只需替换这个 ZIP。
 
-### 可选天空盒「红沙落日」
+| 源码子目录 | 用途 |
+|---|---|
+| [assets/gosh/entity/enemy/](../resourcepacks/gosh_assets/assets/gosh/entity/enemy/) | 15 张敌人皮肤 |
+| [assets/gosh/textures/item/](../resourcepacks/gosh_assets/assets/gosh/textures/item/) | 战地急救包。其余任务道具的专用贴图仍待制作 |
+| [assets/minecraft/textures/painting/](../resourcepacks/gosh_assets/assets/minecraft/textures/painting/) | 8 幅 64× 德州公路海报，替换原版挂画。16× 版使用相同路径，不再叠装 |
+| [assets/minecraft/shaders/core/](../resourcepacks/gosh_assets/assets/minecraft/shaders/core/) 和 [textures/environment/](../resourcepacks/gosh_assets/assets/minecraft/textures/environment/) | 「红沙落日」核心着色器与日月、云层贴图 |
+| [assets/minecraft/blockstates/](../resourcepacks/gosh_assets/assets/minecraft/blockstates/) 和 [assets/mclean/models/block/](../resourcepacks/gosh_assets/assets/mclean/models/block/) | 204 室、废车场和货仓的车辆。保留主存档的轮胎、车灯和车门踏板，不再用深色橡木按钮替换车门装饰 |
+| [assets/gosh/sounds/music/](../resourcepacks/gosh_assets/assets/gosh/sounds/music/) 和 [sounds.json](../resourcepacks/gosh_assets/assets/gosh/sounds.json) | 预留 BGM 目录和声音事件表，接入方式见下文 |
 
-[gosh_sky](../resourcepacks/gosh_sky/) 用德州公路的红砂岩、沙尘暮光和霓虹路牌表现第一章的地点，保留《Sift Heads》的硬边剪影和红色点缀。西面是落日与水塔，西北是牧场风车，东北有抽油机，东面是工业区，东南公路上能看到汽车尾灯和 MOTEL 灯牌。地平线以下延伸为荒漠冲沟。远景固定在天空上，车和路牌只作背景，不提供交互或任务指引。
+### 打包与更新
 
-把 `gosh_sky` 文件夹放进客户端实例的 `resourcepacks/`，在「选项 → 资源包」中启用。适配 Java 1.20.1，使用原版核心着色器，无需额外光影或模组。启用后会影响该客户端的所有主世界，避免与其他覆盖 `position`、`position_color` 或日月云层的包叠用。
+在仓库根目录运行 [打包脚本](../resourcepacks/build.py)，需要 Python 3.8 或更高版本。玩家直接使用随存档提供的 ZIP 即可。
+
+```powershell
+python resourcepacks/build.py
+python resourcepacks/build.py --check
+```
+
+第一条命令读取 `gosh_assets/` 中的 `pack.mcmeta`、`pack.png` 和 `assets/`，核对内容后替换仓库主存档的 `resources.zip`。第二条只检查 ZIP 内的文件名和内容是否与源码一致。脚本不改客户端。退出世界后，将打包产物复制到目标存档根目录，和美术源码一起提交仓库版 ZIP。勿直接改 ZIP 内的文件，下次打包会覆盖这些改动。
+
+### 天空盒「红沙落日」
+
+「红沙落日」用德州公路的红砂岩、沙尘暮光和霓虹路牌表现第一章的地点，保留《Sift Heads》的硬边剪影和红色点缀。西面是落日与水塔，西北是牧场风车，东北有抽油机，东面是工业区，东南公路上能看到汽车尾灯和 MOTEL 灯牌。地平线以下延伸为荒漠冲沟。远景固定在天空上，车和路牌只作背景，不提供交互或任务指引。
+
+天空随存档自动加载，使用 Java 1.20.1 原版核心着色器，无需额外光影。若天空异常，检查其他资源包或光影是否也覆盖 `position`、`position_color`、日月或云层。
 
 整合包使用已有的 KubeJS。将 [gosh_sky.js](../kubejs/client_scripts/gosh_sky.js) 放进实例的 `kubejs/client_scripts/`，重启客户端并进入世界后日月随世界时间移动，锁时则停在对应位置。晴天向西看 `12500` 和 `12700` 的落日，向东看 `14000` 的月升，午夜 `18000` 的月亮在北方高空。脚本不修改时间或天气。仅安装资源包时按天空亮度估计位置，清晨复用暮色，深夜月亮固定。
 
 ### 1. NPC 像素皮肤清单（64×64 标准皮肤）
-- 敌人皮肤统一按[第一章敌人大全 · 皮肤规范](08-第一章敌人大全.md#六皮肤规范与统一资源包)的 `rs_XX_代号.png` 命名，全部放进唯一敌人皮肤资源包 `resourcepacks/gosh_assets/` 的 `assets/gosh/entity/enemy/`；RS-01～RS-15 共 15 张已全部入包。实例模板绑定和游戏内外观另行验收。
+- 敌人皮肤按[敌人皮肤规范](08-第一章敌人大全.md#六皮肤规范与统一资源包)命名。RS-01～RS-15 均已入包，实例模板绑定和游戏内外观另行验收。
 - [ ] **主角参考外观（1 张）**：黑西装 + 墨镜 / 暗色风衣风格（致敬 *Sift Heads* 的 Vinnie 辨识度，供玩家自定义外观时参考）。
 - [ ] **线人 / 汽车旅馆老板（0~2 张）**：可选的非战斗背景人物，主线通过简报与无线电推进。
 
@@ -71,7 +89,7 @@
 
 - [ ] `keycard_warehouse`：**货仓门禁卡**（带红/蓝磁条的白色门禁卡片）
 - [ ] `c4_charge`：**C4 炸药包**（军绿/深灰方块体带红灯计时器）
-- [x] `gosh:medkit_field`　**战地急救包**。医疗开发版本已提供 16×16 贴图 `resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png`，对应 `gosh:item/medkit_field`。见[注册与安装](06-功能包架构.md#医疗与配给的版本要求)和[使用条件](03-gdd.md#3-回血急救包与检查点系统)。
+- [x] `gosh:medkit_field`　**战地急救包**。随存档提供 16×16 贴图 `resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png`，对应 `gosh:item/medkit_field`。见[注册与安装](06-功能包架构.md#医疗与配给的版本要求)和[使用条件](03-gdd.md#3-回血急救包与检查点系统)。
 - [ ] `intel_briefcase`：**加密账本 / 情报公文包**（黑色金属手提箱或加密文件夹）
 
 ### 3. 自定义音效清单（6~8 个 `.ogg`，优先采用 CC0 / 免版权音效库如 Freesound）
@@ -83,7 +101,15 @@
 - [ ] `target_down.ogg`：冷酷低沉的目标击杀 / 任务更新提示音
 - [ ] `keycard_ok.ogg`：电子门禁刷卡「滴——解锁」音效
 
-### 4. 免版权 BGM 清单（2~3 首 `.ogg`，循环播放）
+### 4. BGM 接入预留
+
+当前只预留目录与空事件表。音乐工程在 [music/](../music/)，不会自动进入主存档。接入时沿用音乐包的相对路径，保留统一包自己的 `pack.mcmeta` 和 `pack.png`。
+
+1. 将准备好的 OGG 文件放入 `assets/gosh/sounds/music/`。用于 Git 跟踪空目录的 `.gitkeep` 不会打进 ZIP。
+2. 把对应事件合并到 `assets/gosh/sounds.json` 的顶层，保留其他音效。以 `bgm_underground.ogg` 为例，事件键写 `bgm_underground`，声音的 `name` 写 `gosh:music/bgm_underground`，设置 `"stream": true`。不要登记缺少文件的声音。
+3. 按[打包与更新](#打包与更新)同步后，再由玩法逻辑决定何时播放、切换和停止。预留目录本身不会触发音乐。
+
+以下为原始配乐设计，勾选表示已接入地图。
 - [ ] `bgm_safehouse_stealth.ogg`：**安全屋 / 潜行状态**——冷峻、低沉的美西荒漠电吉他或极简合成器悬疑氛围曲。
 - [ ] `bgm_combat_alert.ogg`：**警报 / 火拼状态**——节奏紧凑的硬核枪战摇滚或暗黑电子鼓点，警报触发时无缝切入。
 - [ ] `bgm_chapter_clear.ogg`（可选）：**章节撤离结算**——15~30 秒冷酷收尾旋律，营造美剧/漫画单集完结感。

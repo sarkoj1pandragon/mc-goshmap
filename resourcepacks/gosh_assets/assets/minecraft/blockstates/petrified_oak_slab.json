@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/petrified_oak_slab"},"type=double":{"model":"minecraft:block/oak_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/petrified_oak_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/rear_east","y":90}}}

@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/purpur_slab"},"type=double":{"model":"minecraft:block/purpur_block"},"type=top,waterlogged=true":{"model":"minecraft:block/purpur_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/nose_west","y":270}}}

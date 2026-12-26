@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/acacia_slab"},"type=double":{"model":"minecraft:block/acacia_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/acacia_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/mast_south","y":180}}}

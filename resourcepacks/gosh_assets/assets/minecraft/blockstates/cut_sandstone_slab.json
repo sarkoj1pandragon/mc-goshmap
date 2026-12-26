@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/cut_sandstone_slab"},"type=double":{"model":"minecraft:block/cut_sandstone"},"type=top,waterlogged=true":{"model":"minecraft:block/cut_sandstone_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_ice_z","y":90}}}

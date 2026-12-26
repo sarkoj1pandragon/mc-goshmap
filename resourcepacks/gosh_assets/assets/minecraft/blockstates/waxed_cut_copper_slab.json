@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/cut_copper_slab"},"type=double":{"model":"minecraft:block/cut_copper"},"type=top,waterlogged=true":{"model":"minecraft:block/cut_copper_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_forest_z","y":90}}}

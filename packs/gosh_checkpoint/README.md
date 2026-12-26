@@ -37,7 +37,7 @@
 用的是仓库里的 [Gosh_main](../../saves/Gosh_main/) 副本，存档里已经有这个数据包。先按[首页](../../README.md#从仓库安装)装好游戏。缺急救包或死亡按钮时，分开检查这几处。
 
 1. **找不到急救包**，检查游戏目录的 `kubejs/startup_scripts/` 里有没有 [gosh_medkit.js](../../kubejs/startup_scripts/gosh_medkit.js)。装好后完全退出并重启游戏。
-2. **有物品但贴图不对**，在资源包里启用 [gosh_assets](../../resourcepacks/gosh_assets/)，里面有[急救包贴图](../../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。
+2. **有物品但贴图不对**，检查存档根目录的 `resources.zip` 是否与 `level.dat` 同级，并核对 ZIP 中是否有 `assets/gosh/textures/item/medkit_field.png`。可按[升级说明](../../saves/README.md#更新地图资源)单独更新资源。
 3. **死后没有三个按钮**，检查 `mods/` 里的[死亡菜单模组](../../compat/gosh-checkpoint/README.md#安装)。要开启死亡不掉落（`keepInventory true`），关闭立即重生（`doImmediateRespawn false`）。
 
 单独测试时，把本包、[Core](../gosh_core/) 和 [Loadout 1.3](../gosh_loadout/README.md) 放进测试存档的 `datapacks/`。整备包要支持 `reserve_slot`。执行 `/function gosh_checkpoint:api/status`，看到 `active` 就是已启用。看到 `blocked` 就按 `missing` 里列出的缺项检查整备包和物品脚本。跑完整流程还要装 [Chapter](../gosh_chapter/README.md)、安全屋、Spawn、Enemy、Hub 和配套模组，见[功能包清单](../../README.md#选择数据包)。

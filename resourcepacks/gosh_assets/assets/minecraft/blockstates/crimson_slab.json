@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/crimson_slab"},"type=double":{"model":"minecraft:block/crimson_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/crimson_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_blue_x","y":0}}}

@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/warped_slab"},"type=double":{"model":"minecraft:block/warped_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/warped_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_black_x","y":0}}}

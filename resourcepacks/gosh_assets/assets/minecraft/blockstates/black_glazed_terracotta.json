@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"mclean:block/county_wheel","y":0},"facing=east":{"model":"mclean:block/county_wheel","y":90},"facing=south":{"model":"mclean:block/county_wheel","y":180},"facing=west":{"model":"mclean:block/county_wheel","y":270}}}

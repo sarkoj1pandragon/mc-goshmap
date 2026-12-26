@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/jungle_slab"},"type=double":{"model":"minecraft:block/jungle_planks"},"type=top,waterlogged=true":{"model":"minecraft:block/jungle_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/short_tin_z","y":90}}}

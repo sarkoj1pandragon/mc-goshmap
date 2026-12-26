@@ -26,7 +26,9 @@
 | 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
 | 替换击杀提示模组 | **用 `compat/taczcustomdeath/` 里的[修复版 JAR](compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 覆盖 `mods/` 中的同名原版。** 首次安装直接放入修复版即可 |
 | 装脚本 | 把 [startup_scripts](kubejs/startup_scripts/) 和 [server_scripts](kubejs/server_scripts/) 里的脚本（含清洁工用的 [gosh_bleach.js](kubejs/server_scripts/gosh_bleach.js)）分别放进游戏目录 `kubejs/` 下的同名文件夹。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
-| 装贴图 | 把 [gosh_assets](resourcepacks/gosh_assets/) 放进 `resourcepacks/`。启动游戏后，在「选项 → 资源包」里启用它，急救包和敌人才有对应贴图 |
+| 地图资源 | 单人进入地图会自动加载存档根目录的 [resources.zip](saves/Gosh_main/resources.zip)，包含敌人皮肤、急救包贴图、车辆、高清海报和「红沙落日」。无需在客户端手动勾选 GOSH 资源包 |
+
+**从旧版升级时**，退出游戏，移走客户端 `resourcepacks/` 里的旧 GOSH 包。只更新美术时，用仓库的 `resources.zip` 替换对应存档的同名文件即可，保留自己的进度。[升级说明](saves/README.md#更新地图资源)列出了旧包名称。
 
 **第一次自己配客户端，还要找队友拿 NPC 配置。** 仓库没有附带 `config/tacznpc_loadouts.json` 和 `config/tacznpc_factions.json`。已有配套客户端的话，按[敌人安装说明](packs/gosh_enemy/README.md#安装和身份)核对这两个文件就行。
 
@@ -58,8 +60,8 @@
 - [敌人补丁](compat/tacznpcs-rs01/README.md)适配 TaCZ 1.2.0-hotfix2 和 TacZ: NPCs 2.1.0，已经包含计时修复。换过 JAR 后要重启游戏。
 - 击杀提示补丁修复了反复读取枪械图标造成的内存泄漏。它与原版同名同版本，详见[文件校验和 NPC 击杀提示设置](docs/modlist.md#击杀提示模组)。
 - [场景脚本](kubejs/README.md)负责巡逻、广告牌哨兵、玻璃恢复和跳关命令。同一游戏目录下的所有存档共用这些脚本。
-- 想看「红沙落日」，可以选装 [gosh_sky](resourcepacks/gosh_sky/)。想让日月跟着时间移动，再装[客户端脚本](kubejs/client_scripts/gosh_sky.js)。详见[天空盒说明](docs/02-style-guide.md#可选天空盒红沙落日)。
-- [gosh_assets](resourcepacks/gosh_assets/) 还包含第一章 RS-01～RS-15 的 15 张皮肤。替换皮肤时查[皮肤编号](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)和[模板设置](packs/gosh_enemy/README.md#安装和身份)。
+- 「红沙落日」随地图加载。要让日月按世界时间移动，可另装[客户端脚本](kubejs/client_scripts/gosh_sky.js)。[车轮渲染补丁](compat/README.md)仍放在 `mods/`。
+- 美术维护只改 [gosh_assets](resourcepacks/gosh_assets/)。[资源打包说明](docs/02-style-guide.md#打包与更新)列出生成和核对命令。替换皮肤时查[皮肤编号](docs/08-第一章敌人大全.md#六皮肤规范与统一资源包)和[模板设置](packs/gosh_enemy/README.md#安装和身份)。
 
 ## 本地安装包与验收记录（`dist/`）
 
@@ -72,7 +74,7 @@
 
 **已经复制完整地图的玩家可以跳过这一步。** 如果只想测单个功能，请另开允许使用命令的单人世界，或复制一份现有世界。选枪、补给会改动背包。测试时使用 Java 17、Forge 47.4.29、TaCZ 1.2.0-hotfix2 和默认内容包 `tacz_default_gun`。
 
-退出世界，将表中前四个包分别复制到测试存档的 `datapacks/`。每个包可选用 `packs/` 下的目录或 `dist/` 下对应版本的 ZIP，同一个包只保留一份。使用目录时，检查路径形如 `datapacks/gosh_core/pack.mcmeta`。更新仓库后，需另行替换存档中已安装的副本。
+退出世界，将表中前四个包分别复制到测试存档的 `datapacks/`。每个包可选用 `packs/` 下的目录或 `dist/` 下对应版本的 ZIP，同一个包只保留一份。使用目录时，检查路径形如 `datapacks/gosh_core/pack.mcmeta`。空白测试世界如需地图外观，再把 [resources.zip](saves/Gosh_main/resources.zip) 放在该世界的 `level.dat` 旁。更新仓库后，需另行替换存档中已安装的副本。
 
 进入世界，在聊天栏逐行执行。等重载完成再查状态。
 

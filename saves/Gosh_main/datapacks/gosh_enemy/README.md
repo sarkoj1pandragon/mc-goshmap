@@ -102,11 +102,11 @@
 
 这些入口默认使用 `test_a/main/p1`，待应用的增援三槽均为当前角色，可在面板中改选站位。角色选择、生成和剧情行为分别验收，特殊行为的接入见[敌人模块设计](../../../../docs/09-敌人模块设计.md)。
 
-RS-01～RS-15 的 15 张皮肤已收入唯一资源包 `gosh_assets` 的 `assets/gosh/entity/enemy/`，文件与正式模板同名，皮肤 ID 为 `gosh:entity/enemy/<模板名>.png`。在客户端启用 `file/gosh_assets`；实例 `config/tacznpc_loadouts.json` 的对应模板须将 `skin[0].id` 指向该 ID，设置 `slim:false`，修改配置后重启客户端。
+RS-01～RS-15 的皮肤由存档根目录的 `resources.zip` 自动加载。皮肤 ID 为 `gosh:entity/enemy/<模板名>.png`。实例 `config/tacznpc_loadouts.json` 的对应模板须将 `skin[0].id` 指向该 ID，设置 `slim:false`。修改模板配置后重启客户端。
 
 #### 正式角色验收步骤
 
-1. 关闭游戏，将包含 15 张皮肤的 `resourcepacks/gosh_assets/` 同步到实例，核对待测模板与同名皮肤的绑定。重启后确认 `gosh_assets` 已启用。
+1. 确认测试副本的 `resources.zip` 与 `level.dat` 同级。若只复制了数据包，按[升级说明](../../../README.md#更新地图资源)补上地图资源。核对待测模板与同名皮肤的绑定。
 2. 将更新后的 `gosh_enemy` 数据包同步到实际测试存档，进入后执行 `/reload`；确认无加载错误，`/function gosh_enemy:api/status` 返回 active。
 3. 用本节对应的登记函数登记已安装的模板。用 `/data get storage gosh_enemy:state installed_templates` 核对名单，重复登记不得产生重复条目。
 4. 用面板的 RS 按钮或 `api/rs01function`～`api/rs15function` 选角色，录点后点「单点」。检查新 NPC 的皮肤、名称、HP、枪械和录点时选择的站位。已生成的旧 NPC 不会随数据包重载重新创建。

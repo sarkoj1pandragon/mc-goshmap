@@ -16,9 +16,9 @@
 | [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
 | [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工穿过装卸口、藏入暗室，爆破后从侧后方追击 |
-| [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。配合[红沙落日](../resourcepacks/gosh_sky/)，让日月随时间移动 |
+| [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。让存档自带的[红沙落日](../docs/02-style-guide.md#天空盒红沙落日)按世界时间移动 |
 
-急救包还要在游戏里启用 [gosh_assets](../resourcepacks/gosh_assets/) 才能看到[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
+急救包由启动脚本注册，[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)随存档的 [resources.zip](../saves/Gosh_main/resources.zip) 自动加载。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
 
 改了已有的服务端脚本，可以执行 `/reload`。加了新命令，退到主菜单再进存档。换了模组或急救包启动脚本，要彻底退出并重启游戏。服务端脚本有没有加载成功，看 `logs/kubejs/server.log`。
 

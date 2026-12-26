@@ -1,0 +1,2 @@
+# Keep resource bytes stable across checkouts. Some source shaders use CRLF.
+gosh_assets/** -text whitespace=cr-at-eol

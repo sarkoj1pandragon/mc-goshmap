@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/diorite_slab"},"type=double":{"model":"minecraft:block/diorite"},"type=top,waterlogged=true":{"model":"minecraft:block/diorite_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/nose_north","y":0}}}

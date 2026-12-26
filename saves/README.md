@@ -2,6 +2,16 @@
 
 使用 Minecraft Java 1.20.1、Forge 47.4.29 和项目的[模组配置](../docs/modlist.md)。退出世界后，将整个 `Gosh_main` 文件夹复制到实例的 `saves/` 下。若已有同名存档，请先另存，避免混合两个版本的区块。
 
+## 更新地图资源
+
+完整复制主存档时，请保留和 `level.dat` 同级的 [resources.zip](Gosh_main/resources.zip)。进入单人世界会自动加载。想在旧存档或测试副本中单独更新美术时，按下面的步骤操作。
+
+1. 退出游戏，备份目标存档原有的 `resources.zip`。只替换这个文件，无需解压，也不用替换区块、玩家数据或 `datapacks/`。
+2. 如果以前手动安装过 GOSH 包，从游戏目录的 `resourcepacks/` 移走 `gosh_assets/`、`gosh_sky/`、`gosh_assets.rar`、`GOSH_County_Wheels.zip`、`GOSH_Muscle_Trim.zip` 和 `GOSH_Panhandle_Posters_16x.zip`、`GOSH_Panhandle_Posters_64x.zip`。如有自改贴图先另存。保留其他资源包。
+3. 重新进入世界，检查敌人皮肤、急救包、海报、车辆和天空。缺图时，先确认 ZIP 顶层能看到 `pack.mcmeta` 和 `assets/`，再核对[实例脚本](../kubejs/README.md)和 [NPC 模板](../packs/gosh_enemy/README.md#安装和身份)。
+
+维护源码和添加音乐见[打包与更新](../docs/02-style-guide.md#打包与更新)。
+
 ## 主世界坐标
 
 坐标按 X、Y、Z 排列。起始小屋和安全屋优先使用包内传送命令。两个场景的原点用于定位建筑，标记羊毛位于站立面下一格。
@@ -24,4 +34,4 @@
 
 场景 1 的本地 Z 减 400，场景 2 的本地 X 加 400。点位表中的主地图坐标已经换算，可直接使用。
 
-存档自带 `gosh_core`、`gosh_hub`、`gosh_loadout`、`gosh_safehouse` 和 `gosh_enemy`。起始小屋、204 室和公路已建成，无需再次安装或重建。五个包以 [packs/](../packs/) 下的同名源码为准，源码更新后需另行同步存档副本。实机测试请使用独立存档副本。
+存档已建好起始小屋、204 室和公路，并自带[项目数据包](../README.md#选择数据包)。功能源码在 [packs/](../packs/)，更新 `resources.zip` 只会改变资源。若要更新玩法，还需同步对应的 `datapacks/` 和[实例脚本](../kubejs/README.md)。实机测试请使用独立存档副本。

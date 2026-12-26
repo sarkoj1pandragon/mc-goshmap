@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/granite_slab"},"type=double":{"model":"minecraft:block/granite"},"type=top,waterlogged=true":{"model":"minecraft:block/granite_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_ice_x","y":0}}}

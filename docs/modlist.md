@@ -1,6 +1,6 @@
 # 模组台账（Mod List）
 
-> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-25）
+> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-26）
 > 配套文档：[项目宪法](01-constitution.md) · [风格清单](02-style-guide.md) · [GDD](03-gdd.md) · [行动清单](05-action-plan.md)
 >
 > **红线统计**：当前开发环境共 **24 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **20 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
@@ -31,7 +31,7 @@ TacZ: NPCs 使用[枪械参数与首次开火补丁](../compat/tacznpcs-rs01/REA
 | NPC AI 前置 | SmartBrainLib（`smartbrainlib`） | `SmartBrainLib-forge-1.20.1-1.15.jar` | `1.15` | CurseForge / Modrinth | 无 |
 | 单人任务失败界面 | GOSH Checkpoint（`gosh_checkpoint`） | [gosh_checkpoint-0.1.0.jar](../compat/gosh-checkpoint/gosh_checkpoint-0.1.0.jar) | `0.1.0` | [本地构建脚本](../compat/gosh-checkpoint/build.py) | [Chapter 死亡接口](../packs/gosh_chapter/README.md#单人任务失败界面) |
 | 击杀信息横幅（客户端+服务端） | TACZ Advanced DeathInfo (Kill Banners)（`taczcustomdeath`） | `taczcustomdeath-1.0.2c.jar` | `1.0.2c` 修复版 | [下载修复版](../compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) · [覆盖与校验](#击杀提示模组) | `tacz` |
-| 物品注册、事件转接、巡逻、场景恢复、章节命令与天空盒 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
+| 物品注册、事件转接、巡逻、场景恢复、章节命令与日月时间联动 | KubeJS（`kubejs`） | `kubejs-forge-2001.6.5-build.26.jar` | `2001.6.5-build.26` | CurseForge / Modrinth | `rhino`、`architectury` |
 | KubeJS 前置 | Rhino（`rhino`） | `rhino-forge-2001.2.3-build.10.jar` | `2001.2.3-build.10` | CurseForge / Modrinth | 无 |
 | KubeJS 前置 | Architectury（`architectury`） | `architectury-9.2.14-forge.jar` | `9.2.14` | CurseForge / Modrinth | 无 |
 | 异形建筑 / 静态车 | FramedBlocks（`framedblocks`） | `[框架方块] FramedBlocks-9.4.3.jar` | `9.4.3` | https://www.curseforge.com/minecraft/mc-mods/framedblocks | 无 |
@@ -45,7 +45,7 @@ TacZ: NPCs 使用[枪械参数与首次开火补丁](../compat/tacznpcs-rs01/REA
 | 输入法修复（客户端） | IMBlocker（`imblocker`） | `[输入法冲突修复] IMBlocker-5.6.3-forge-1.17-1.20.4.jar` | `5.6.3` | https://github.com/reserveword/IMBlocker | 无 |
 
 
-**配套文件**　[GOSH Checkpoint 模组](../compat/gosh-checkpoint/README.md)提供死亡菜单，同名[功能包](06-功能包架构.md#医疗与配给的版本要求)负责医疗与配给。安装功能包时还需注册急救包物品。数据包、[KubeJS 脚本](../kubejs/README.md)和资源包均不计入 JAR 数量。
+**配套文件**　[GOSH Checkpoint 模组](../compat/gosh-checkpoint/README.md)提供死亡菜单，同名[功能包](06-功能包架构.md#医疗与配给的版本要求)负责医疗与配给。安装功能包时还需注册急救包物品。数据包、[KubeJS 脚本](../kubejs/README.md)和[存档内置资源包](../saves/README.md#更新地图资源)均不计入 JAR 数量。车辆模型随存档加载，[车轮渲染补丁](../compat/README.md)仍需单独放在客户端 `mods/`。
 
 
 ## 二、仅开发期 / 暂缓项（发布打包前移出，4 个）

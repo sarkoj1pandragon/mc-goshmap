@@ -1,0 +1,1 @@
+{"variants":{"type=bottom":{"model":"minecraft:block/mossy_cobblestone_slab"},"type=double":{"model":"minecraft:block/mossy_cobblestone"},"type=top,waterlogged=true":{"model":"minecraft:block/mossy_cobblestone_slab_top"},"type=top,waterlogged=false":{"model":"mclean:block/fleet/side_slate_z","y":90}}}
