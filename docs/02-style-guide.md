@@ -111,6 +111,8 @@ python resourcepacks/build.py --check
 | `gosh:car_start_drive` | `car_start_drive.ogg` | 2.4 秒 | 确认到达加油站或货仓后，加速声从近处远去 |
 | `gosh:pickup_escape` | `pickup_escape.ogg` | 3 秒 | 账本撤离成功时，皮卡发动并驶过碎石路 |
 
+[皮卡转场](../packs/gosh_chapter/README.md#皮卡撤离与旅馆结算)使用专用字体 [gosh:evac](../resourcepacks/gosh_assets/assets/gosh/font/evac.json)。标题把原版白色混凝土贴图染成黑色，覆盖画面后再淡出。更新时请一起打包这份字形定义，保留默认字体。
+
 <a id="4-bgm-接入预留"></a>
 
 ### 4. 第一章配乐

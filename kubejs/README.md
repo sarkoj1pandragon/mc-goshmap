@@ -17,7 +17,7 @@
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
 | [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工入场、静默开关伪装门，爆破后从侧后方追击 |
 | [服务端 gosh_radio.js](server_scripts/gosh_radio.js) | `server_scripts/` | 在安装并启用[无线电包](../packs/gosh_radio/README.md)的世界采样，发送字幕和目标曲目 |
-| [客户端 gosh_radio.js](client_scripts/gosh_radio.js) | `client_scripts/` | 用 KubeJS Painter 绘制字幕、管理非定位配乐。此文件与上一行同名，必须分别复制 |
+| [客户端 gosh_radio.js](client_scripts/gosh_radio.js) | `client_scripts/` | 绘制无线电和电视字幕，按台词时长播放[开场和片尾](../packs/gosh_radio/README.md#开场新闻与片尾通讯)，管理非定位配乐。此文件与上一行同名，必须分别复制 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。让存档自带的[红沙落日](../docs/02-style-guide.md#天空盒红沙落日)按世界时间移动 |
 
 急救包由启动脚本注册，[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)随存档的 [resources.zip](../saves/Gosh_main/resources.zip) 自动加载。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。

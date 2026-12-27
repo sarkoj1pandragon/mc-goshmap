@@ -7,6 +7,10 @@
   var Simple = Java.loadClass('net.minecraft.client.resources.sounds.SimpleSoundInstance')
   var names = ['线人', '响尾蛇', '南方联合', '铁锈环']
   var colors = [0xffbd58, 0xff7466, 0xc3a2ff, 0x74ceff]
+  // A local TV in room 204, separate from the four radio frequencies.
+  var tvBadge = [6,1,2,2,8,3,2,2,10,5,3,2,13,3,2,2,15,1,2,2,
+    1,7,22,2,1,9,2,10,21,9,2,10,1,19,22,2,5,21,3,2,16,21,3,2,
+    16,9,1,10,18,11,2,2,18,15,2,2,5,11,5,1,5,12,1,3]
   // The four 24x24 prototype badges, each stored as solid x,y,width,height runs.
   var badges = [
     [18,0,2,2,5,1,2,9,20,1,1,3,14,2,2,2,19,2,1,1,21,2,1,7,16,3,1,4,15,4,1,1,17,4,1,3,22,4,1,5,4,6,1,17,7,6,1,4,11,6,3,4,3,8,1,14,8,8,3,2,14,8,2,14,1,10,1,4,7,11,4,2,5,14,9,2,5,16,1,7,13,16,1,7,6,17,7,2,6,20,7,3,14,22,1,1],
@@ -94,10 +98,10 @@
     if (!queue.length) return
     current = queue.shift()
     age = 0
-    click(true)
+    if (!current.tv) click(true)
   }
 
-  function enqueue(channel, text, priority) {
+  function enqueue(channel, text, priority, line, limit) {
     if (channel < 0 || channel > 3 || !text) return
     if (current && current.text === text) return
     var i
@@ -107,10 +111,12 @@
       queue = queue.filter(function (line) { return line.priority >= priority })
       if (current && (priority > current.priority || (priority === 3 && current.priority === 3))) current = null
     }
-    var msg = {channel:channel, text:text, priority:priority, rows:null}
+    var ticks = line ? Number(line.getInt('ticks')) : 0
+    var msg = {channel:channel, text:text, priority:priority, rows:null,
+      tv:!!line && line.getBoolean('tv'), ticks:ticks >= 20 && ticks <= 200 ? ticks : 86}
     for (i = 0; i < queue.length && queue[i].priority >= priority; i++) {}
     queue.splice(i, 0, msg)
-    if (queue.length > 2) queue.pop()
+    if (queue.length > (limit || 2)) queue.pop()
     if (!current) next()
   }
 
@@ -139,9 +145,12 @@
     // Real story lines take precedence and are never replayed for this check.
     if (reconnect && track !== 4 && list.isEmpty()) enqueue(0, '通讯恢复，四个频道已接通。', 0)
     reconnect = false
+    // One line is already on screen. Allow the rest of the scripted sequence
+    // to wait even while a book is open, without growing the combat queue.
+    var limit = track === 4 ? 3 : (frame.getInt('stage') === 0 ? 5 : 2)
     for (var i = 0; i < list.size(); i++) {
       var item = list.getCompound(i)
-      enqueue(Number(item.getInt('channel')), String(item.getString('text')), Number(item.getInt('priority')))
+      enqueue(Number(item.getInt('channel')), String(item.getString('text')), Number(item.getInt('priority')), item, limit)
     }
   })
 
@@ -162,7 +171,7 @@
     playTrack(mc)
     // Painter does not draw while a book or another GUI is open.
     if (mc.screen || !current) return
-    if (++age >= 86) {
+    if (++age >= current.ticks) {
       current = null
       if (queue.length) next()
       else click(false)
@@ -183,9 +192,9 @@
   }
 
   function draw(e, msg, t) {
-    var a = Math.min(1, t / 4, (86 - t) / 6)
+    var a = Math.min(1, t / 4, (msg.ticks - t) / 6)
     if (a < 0.045) return
-    var ink = colors[msg.channel], g = e.graphics
+    var ink = msg.tv ? 0x81e4cc : colors[msg.channel], g = e.graphics
     var color = function (rgb, opacity) { return (Math.round(a * opacity * 255) << 24) | rgb }
     var accent = color(ink, 1)
     var box = function (x, y, w, h, argb) { g.fill(x, y, x + w, y + h, argb) }
@@ -193,8 +202,10 @@
     // directly is ambiguous in this Rhino build even for a MutableComponent.
     if (msg.rows === null) {
       msg.rows = rows(e.font, msg.text)
-      msg.name = Text.of(names[msg.channel])
-      msg.kind = Text.of(msg.channel ? '截获通讯' : '通讯接入')
+      var name = msg.tv ? '电视新闻' : names[msg.channel]
+      msg.name = Text.of(name)
+      msg.nameWidth = e.font.width(name)
+      msg.kind = Text.of(msg.tv ? '204 室' : (msg.channel ? '截获通讯' : '通讯接入'))
       msg.lines = []
     }
     var h = msg.rows.length === 1 ? 45 : 56
@@ -215,8 +226,8 @@
       box(0, 0, 2, h, accent)
       box(38, 5, 1, h - 10, color(ink, 0.34))
       box(2, h - 1, 212, 1, color(0xffffff, 0.13))
-      box(2, h - 1, Math.round(212 * (86 - t) / 86), 1, accent)
-      var icon = badges[msg.channel]
+      box(2, h - 1, Math.round(212 * (msg.ticks - t) / msg.ticks), 1, accent)
+      var icon = msg.tv ? tvBadge : badges[msg.channel]
       for (i = 0; i < icon.length; i += 4) {
         box(8 + icon[i], Math.floor((h - 24) / 2) + icon[i+1], icon[i+2], icon[i+3], accent)
       }
@@ -225,7 +236,7 @@
         box(171 + 2 * i, 13 - Math.floor(bar / 2), 1, bar, accent)
       }
       e.text(msg.name, 46, 9, accent, true)
-      var split = 52 + e.font.width(names[msg.channel])
+      var split = 52 + msg.nameWidth
       box(split, 9, 1, 8, color(0xffffff, 0.38))
       e.push()
       try {

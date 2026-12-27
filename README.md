@@ -2,13 +2,13 @@
 
 《GOSH》是一张单人枪战地图。第一章《红沙账本》从荒漠公路旁的小屋开始。你要去 204 室选枪，开车到加油站，再从北院车库下到地下。
 
-**第一章已接通到皮卡撤离。** 车库下楼后击杀怀特，在交易厅长桌领卡，走单向出口回肌肉车。到货仓刷卡进门，破门击杀屠夫，带账本撤离。详见[机关流程与重试](packs/gosh_interact/README.md)和[警报规则](packs/gosh_alarm/README.md)。完整的手动通关体验仍待验证。
+**第一章已接通到旅馆结算室。** 车库下楼后击杀怀特，在交易厅长桌领卡，走单向出口回肌肉车。到货仓刷卡进门，破门击杀屠夫，带账本上皮卡。车声结束后回到[麦克莱恩镇汽车旅馆的夜班后室](packs/gosh_chapter/README.md#皮卡撤离与旅馆结算)，在柜台前查看战绩。详见[机关流程与重试](packs/gosh_interact/README.md)和[警报规则](packs/gosh_alarm/README.md)。完整的手动通关体验仍待验证。
 
 ## 第一次玩
 
 已经装好配套客户端和地图的话，从起始小屋开始就行。
 
-1. 右键北侧的「难度与说明」选难度，再去东侧点「开始第一章」，在聊天栏确认进入 204 室。
+1. 右键北侧的「难度与说明」选难度，再去东侧点「开始第一章」，在聊天栏确认进入 204 室。 电视新闻和线人接话会显示在左下角，可以边看边整备。
 2. 右键东墙上的枪选装备。想省事就点一个预设。出门前去东南角的补给桌拿备弹和急救包。
 3. 右键门口的黑色肌肉车，在车门旁等 3 秒。到加油站后，进北院车库就会自动存点。
 
@@ -51,7 +51,7 @@
 | [gosh_checkpoint](packs/gosh_checkpoint/README.md) · 0.1 | 发急救包、记录补给箱领取次数、重试时补齐物资 | Core、Loadout | Chapter、Safehouse |
 | [gosh_alarm](packs/gosh_alarm/README.md) · 0.1 | 目击、枪声和剧情警报，向当前片区请求增援 | Core、Spawn、Enemy、Chapter | 无 |
 | [gosh_interact](packs/gosh_interact/README.md) · 0.1 | 门禁卡、供电、C4、账本与关卡车辆 | Core、Chapter | 无 |
-| [gosh_radio](packs/gosh_radio/README.md) · 0.1 **未检验** | 四频道无线电 HUD、剧情提示与 V2 配乐切换 | Core、Chapter | Alarm、Enemy |
+| [gosh_radio](packs/gosh_radio/README.md) · 0.1 **未检验** | 四频道无线电 HUD、[开场新闻与片尾通讯](packs/gosh_radio/README.md#开场新闻与片尾通讯)、V2 配乐切换 | Core、Chapter | Alarm、Enemy |
 
 「必需依赖」表示包注册时的启动条件。正式出兵还需要 Chapter 授权，完整剧情需要同时加载机关与警报包。Chapter 和 Spawn 已分段联调，整章自然通关仍标为未检验。Radio 读取章节、警报和敌人状态，缺少它仍可推进剧情。
 

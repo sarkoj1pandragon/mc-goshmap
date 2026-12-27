@@ -13,6 +13,10 @@
 
 **旧档升级无线电和自动配乐**还需退出世界，备份后更新 `datapacks/` 中的 `gosh_radio`、`gosh_chapter`、`gosh_safehouse`、`gosh_alarm` 和 `gosh_enemy`，并按[安装步骤](../packs/gosh_radio/README.md#安装)放好服务端和客户端两份同名脚本。只换 ZIP 能更新曲目，无法启用自动切歌。
 
+**升级章末转场**时，保留本局进度的融合档需同步更新 `datapacks/gosh_chapter/`、`datapacks/gosh_radio/` 和 `resources.zip`。车声结束后，玩家会回到[旅馆结算室](../docs/第一章/scene2-points.md#旅馆结算室)。旧地图缺少这间屋子时仍可在皮卡旁完成结算。想体验完整场景，请使用含麦克莱恩镇的主存档。
+
+**升级开场新闻和片尾通讯**时，同步替换存档的 `datapacks/gosh_radio/` 和实例的 [kubejs/client_scripts/gosh_radio.js](../kubejs/client_scripts/gosh_radio.js)。旧客户端最多容纳三句，会漏掉后续台词。保留现有服务端桥接脚本。详见[播放规则](../packs/gosh_radio/README.md#开场新闻与片尾通讯)。
+
 维护源码和添加音乐见[打包与更新](../docs/02-style-guide.md#打包与更新)。
 
 ## 主世界坐标

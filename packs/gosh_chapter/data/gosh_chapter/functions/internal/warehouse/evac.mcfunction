@@ -9,10 +9,13 @@ execute if data storage gosh_chapter:state run.spawn.zone unless data storage go
 function gosh_chapter:internal/stats/summary
 data modify storage gosh_chapter:state last_completion set from storage gosh_chapter:work stats
 data modify storage gosh_chapter:state run.settled set value 1b
+# 战绩在上车时封存。只记录这次成功撤离，已经结算的旧档不会自动转场。
+data modify storage gosh_chapter:state pending set value {kind:"epilogue",step:"pickup",elapsed:0,ticket:0b}
+data modify storage gosh_chapter:state pending.run_id set from storage gosh_chapter:state run.id
+execute in minecraft:overworld store success storage gosh_chapter:state pending.ticket byte 1 run forceload add 45 -15
 execute at @s run playsound gosh:pickup_escape block @s ~ ~ ~ 0.9 1
-effect give @s minecraft:blindness 3 0 true
-title @s times 10 80 20
-title @s subtitle {"text":"账本已送达 · 成功撤离","color":"aqua"}
-title @s title {"text":"第一章 红沙账本 · 完","color":"gold","bold":true}
-function gosh_chapter:internal/stats/show
+effect give @s minecraft:blindness 4 0 true
+title @s clear
+title @s times 10 58 12
+title @s title {"text":"■","font":"gosh:evac","color":"black"}
 data modify storage gosh_protocol:call result set value {ok:1b}

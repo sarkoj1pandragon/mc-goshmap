@@ -4,14 +4,15 @@ data modify storage gosh_radio:work out.key set value {visit:0}
 data modify storage gosh_radio:work out.key.run_id set from storage gosh_radio:work frame.run_id
 data modify storage gosh_radio:work out.key.stage set from storage gosh_radio:work frame.stage
 execute if data storage gosh_radio:work frame.visit run data modify storage gosh_radio:work out.key.visit set from storage gosh_radio:work frame.visit
-execute if data storage gosh_radio:work frame.settled run data modify storage gosh_radio:work out.key.finished set value 1b
+# 过场保留 CP-50 会话，输出静音。揭幕时才切换 finished，触发一次片尾通讯和配乐。
+execute if data storage gosh_radio:work frame.settled unless data storage gosh_radio:work frame.epilogue run data modify storage gosh_radio:work out.key.finished set value 1b
 data modify storage gosh_radio:work previous set value {}
 execute if data storage gosh_radio:state last.key run data modify storage gosh_radio:work previous set from storage gosh_radio:state last.key
 execute store success score #new gosh.ra.tmp run data modify storage gosh_radio:work previous set from storage gosh_radio:work out.key
 execute if score #new gosh.ra.tmp matches 1 run function gosh_radio:internal/enter
 execute unless data storage gosh_radio:work frame.settled if data storage gosh_radio:work frame.radio_context.zone_epoch unless data storage gosh_radio:work frame.radio_context{zone:"off"} run function gosh_radio:internal/signals
-function gosh_radio:internal/music
-function gosh_radio:internal/story
+execute unless data storage gosh_radio:work frame.epilogue run function gosh_radio:internal/music
+execute unless data storage gosh_radio:work frame.epilogue run function gosh_radio:internal/story
 # 只持久化用于边沿判断的值，不保存仓库机关和整段会话。
 data modify storage gosh_radio:state last set value {}
 data modify storage gosh_radio:state last.key set from storage gosh_radio:work out.key

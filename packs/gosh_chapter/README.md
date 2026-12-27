@@ -1,6 +1,6 @@
 # gosh_chapter
 
-**现在能打到哪儿？** 从起始小屋开始第一章，去 [204 室](../gosh_safehouse/README.md#204-室玩法)选枪，坐黑车到加油站，再进北院车库。进车库会自动存点，走到楼梯底下才会刷地下的敌人。击杀怀特后去长桌领卡，走出单向门保存 CP-20，回肌肉车去货仓。刷卡穿门保存 CP-40，破门击杀屠夫并拿到加密账本保存 CP-50，最后上皮卡结案。
+**现在能打到哪儿？** 从起始小屋开始第一章，去 [204 室](../gosh_safehouse/README.md#204-室玩法)选枪，坐黑车到加油站，再进北院车库。进车库会自动存点，走到楼梯底下才会刷地下的敌人。击杀怀特后去长桌领卡，走出单向门保存 CP-20，回肌肉车去货仓。刷卡穿门保存 CP-40，破门击杀屠夫并拿到加密账本保存 CP-50，最后上皮卡，回到[旅馆结算室](#皮卡撤离与旅馆结算)。
 
 《红沙账本》章节包 `0.3`，适用 Minecraft Java 1.20.1、Forge 47.4.29、`pack_format: 15`。完整流程仍标为**未检验**，需要在独立存档副本里跑完。
 
@@ -26,7 +26,7 @@
 1. 在独立副本选好难度，从 204 室出车。输入 `/trigger gosh_stats`，核对难度、计时和未开枪提示。
 2. 用会消耗子弹的单发枪朝空处开一枪，再打中正式守卫一枪。应显示命中率 `50.0%（1/2）`、耗弹 2 发。换弹后数字不变。再用霰弹枪近距离命中一次，应显示 `66.7%（2/3）`、耗弹 3 发。击杀只在目标死亡时增加。
 3. 阵亡一次后重试检查点，阵亡应为 1。再手动重试一次，仍为 1。核对击杀、枪械统计和时间延续。重登后到货仓再查看，确认沿用同一局。
-4. 乘皮卡撤离，核对结算和手册显示一致。回小屋开新局，确认时间与计数归零。
+4. 乘皮卡撤离，确认引擎声结束后才回到旅馆。核对聊天栏、柜台和手册里的战绩一致。回小屋开新局，确认时间与计数归零。
 
 ### 统计接口
 
@@ -35,6 +35,22 @@
 [枪械接口](data/gosh_chapter/functions/api/gun_stats.mcfunction)经 `gosh_protocol:call` 收发数据。玩家发 `{event:"ready"}` 报到，成功开火后发 `{event:"shot",ammo:1}`，未耗弹时传 `ammo:0`。收到 `ok:1b`、`run_id` 和 `visit` 后，以受击者身份发 `{event:"hit",run_id:…,visit:…}`。只接受本局本次访问的有效敌人。同发去重由模组负责。
 
 开局后 [api/status](data/gosh_chapter/functions/api/status.mcfunction) 返回 [统计摘要](data/gosh_chapter/functions/internal/stats/summary.mcfunction)，包括 `elapsed`（游戏刻）、`kills`、`deaths`、`tier`、`shots`、`hits`、`ammo_used`、`gun_stats`（枪械统计是否接入）和 `accuracy_permille`（命中率千分数，无射击时为 -1）。[撤离结算](data/gosh_chapter/functions/internal/warehouse/evac.mcfunction)把摘要和局号写入 `gosh_chapter:state last_completion`。
+
+## 皮卡撤离与旅馆结算
+
+在 CP-50 带着本轮加密账本右键皮卡。章节包复核账本并确认战场清退成功后，立即停表，把本局战绩写入 `last_completion`。保留阶段 50 和 `settled:1b`，车程不计入行动用时。未满足条件时不会播放车声或传送。
+
+| 时机 | 玩家看到和听到的内容 |
+|---|---|
+| 上车 | 画面渐黑，皮卡关门、发动，驶过碎石路。无线电暂停配乐和字幕。 |
+| 第 60 刻 | [检查旅馆落点](data/gosh_chapter/functions/internal/epilogue/land.mcfunction)，在黑屏中移到夜班后室的红地毯上，面朝回执。 |
+| 第 80 刻 | 画面恢复，显示「第一章 红沙账本 · 完」和六项战绩。[无线电](../gosh_radio/README.md#自动切歌)接入[线人的四句片尾通讯](../gosh_radio/README.md#开场新闻与片尾通讯)和《尾灯向西》。 |
+
+讲台上的《红沙账本 · 悬赏回执》可以翻页。柜台的「查看战绩」和行动手册共用 `/trigger gosh_stats`。要重开，仍在手册中选择重新开始并确认。
+
+[转场进度](data/gosh_chapter/functions/internal/epilogue/tick.mcfunction)保存在 `pending`，`kind` 为 `epilogue`。`run_id` 绑定本局，`elapsed` 按在线游戏刻推进。`step` 从 `pickup` 变成 `office` 或 `onsite`。重登或重载后从剩余步骤继续，不重复上车、传送或结算。已结束的旧局不会补传。结束或停用时只释放本次申请成功的区块票。
+
+[结算室](../../docs/第一章/scene2-points.md#旅馆结算室)未加载、标志方块缺失、落点被堵或传送失败时，玩家留在原地，仍会收到战绩和提示。安装方法见[主存档](../../saves/README.md#更新地图资源)。
 
 ## 单人任务失败界面
 
@@ -105,7 +121,7 @@
 | 20 | 地面出口，停刷。持有效卡右键肌肉车前往货仓，确认 CP-30 后回满生命并补齐急救包和备弹 |
 | 30 | 到站时清洁工开始行动。离开整备区启用 2A。刷卡开门，实际穿过授权门洞才切到 2B |
 | 40 | 进入 2B 就尝试生成全区常驻敌人。防爆门破开、屠夫死亡且账本入包后保存 50 |
-| 50 或任务完成 | 取得账本后停刷，残敌保留到上车。重试或直接跳转 50 不重新出兵。皮卡撤离后清退战场。章节标题和聊天栏战绩都显示「第一章 红沙账本 · 完」 |
+| 50 或任务完成 | 取得账本后停刷，残敌保留到上车。重试或直接跳转 50 不重新出兵。成功撤离后清退战场，进入[旅馆结算](#皮卡撤离与旅馆结算) |
 
 ### 清洁工与检查点
 
@@ -121,7 +137,7 @@
 
 ### 任务事件与恢复
 
-- `api/query_task` 向机关、警报和[无线电](../gosh_radio/README.md)包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。无线电带 `{from:"gosh_radio"}` 查询时，额外返回当前片区凭据 `radio_context`（存在时）。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
+- `api/query_task` 向机关、警报和[无线电](../gosh_radio/README.md)包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。无线电带 `{from:"gosh_radio"}` 查询时，附带可用的片区凭据 `radio_context`。皮卡转场期间还会返回 `epilogue:1b`，此时战绩已冻结。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
 - `api/on_event` 接收来源为 `interact` 的玩家操作。按阶段、位置和本轮凭据复核。货仓还要匹配访问号。物品、门体和重试规则见[机关包](../gosh_interact/README.md)。
 - Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求正门开闸或主仓最后警报。断电时只保留正门的外围强制警报。主仓收到 `suppressed:1b` 后撤销待办，复电也不补响。见[货仓断电](../gosh_alarm/README.md#货仓断电)。
 
@@ -179,7 +195,7 @@
 
 在 204 室出发去加油站、从公路出发去货仓，都使用同一辆黑色肌肉车的[过场音效](../../docs/02-style-guide.md#车辆过场音效)。受理出车后，关门、点火和怠速声伴随 60 tick 倒计时。离车取消、死亡或重载会停止点火声。确认抵达加油站或成功保存 CP-30 后，才在玩家的新位置播放加速驶离声。重复请求、装备检查失败或门禁卡无效都不会再次点火。
 
-结尾的皮卡只在[撤离结算](data/gosh_chapter/functions/internal/warehouse/evac.mcfunction)成功后播放一次。车门、发动机和碎石声与 3 秒失明效果同时开始。未拿到账本或结算被拒绝时保持安静。
+结尾皮卡的音效和转场由[撤离结算](#皮卡撤离与旅馆结算)控制。
 
 肌肉车按钮经 `gosh_safehouse:chapter_depart_request` 调用 `gosh_chapter:api/depart_request`，请求来源必须为 `motel_204`。初检失败会直接返回原因并留在 204 室；全部条件满足后才建立 60 tick 倒计时，连续点击不会延长。倒计时结束时复检，确认抵达加油站后提交阶段 10。
 
@@ -255,7 +271,7 @@
 - `gosh_checkpoint` 经 `api/restore` 结算初始、重试、跳关及抵达货仓时的物资，补给箱通过 `api/query_stage` 核对进度。调试跳关在提交后通过 [`#gosh_chapter:call/checkpoint/reset_box`](data/gosh_chapter/tags/functions/call/checkpoint/reset_box.json) 通知检查点包重置对应箱。
 - `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Spawn 管理敌人调度。Chapter 另向 Enemy 传递货仓供电与片区上下文。
 
-章节状态保存在 `gosh_chapter:state`，包括 `enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,kills,deaths,tier,shots,hits,ammo_used,visits,facts}`、[结算记录](#统计接口)与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,tier,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
+章节状态保存在 `gosh_chapter:state`，包括 `enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,kills,deaths,tier,shots,hits,ammo_used,visits,facts}`、[结算记录](#统计接口)与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,tier,loadout_used,receipts,warned,ticket}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
 
 `api/query_stage` 在章节未激活或 `enabled` 不为 `1b` 时返回 `inactive`，未开始时返回 `not_started`，转场中或等待配给时返回 `busy`。正常回执包含 `ok:1b`、`stage`、`run_id` 和 `checkpoint`，当前检查点重试关箱或结案时另有 `box_closed:1b`。本局 `run.closed_15`、`run.closed_40` 与 `run.ration_wait` 会随存档保留。旧版调试进仓后若有残留的 `closed_40`，加载时仅在货仓测试的发卡号与本次访问号一致时解除，保留实际领取记录。未在大厅正式开章（`run.started:0b`）时保持 `not_started`；204 室在 `not_started` 和正式阶段 0 都能整备。
 

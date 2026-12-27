@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "minecraft:block/white_concrete.png",
+      "height": 2048,
+      "ascent": 1034,
+      "chars": ["■"]
+    }
+  ]
+}

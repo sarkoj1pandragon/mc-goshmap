@@ -2,6 +2,7 @@ data modify storage gosh_protocol:call result set value {ok:1b,stage:0,card_elig
 data modify storage gosh_protocol:call result.stage set from storage gosh_chapter:state run.chapter_stage
 # 仅向无线电提供当前片区的完整凭据，供两个只读查询排除退场中的上一轮。
 execute if data storage gosh_protocol:call packet{from:"gosh_radio"} if data storage gosh_chapter:state run.spawn.zone_epoch run data modify storage gosh_protocol:call result.radio_context set from storage gosh_chapter:state run.spawn
+execute if data storage gosh_protocol:call packet{from:"gosh_radio"} if data storage gosh_chapter:state pending{kind:"epilogue"} run data modify storage gosh_protocol:call result.epilogue set value 1b
 data remove storage gosh_protocol:call packet
 data modify storage gosh_protocol:call result.run_id set from storage gosh_chapter:state run.id
 data modify storage gosh_protocol:call result.card_source set from storage gosh_chapter:state run.facts.card_source

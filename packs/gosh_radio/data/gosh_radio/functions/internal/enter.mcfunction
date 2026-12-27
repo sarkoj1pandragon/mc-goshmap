@@ -1,7 +1,7 @@
 function gosh_radio:internal/idle
 scoreboard players set #ambient gosh.ra.tmp 0
 execute if data storage gosh_radio:work frame.settled run return 0
-execute if data storage gosh_radio:work frame{stage:0} run data modify storage gosh_radio:work out.lines append value {channel:0,priority:1,text:"桌上有份急单。先看悬赏档案。"}
+execute if data storage gosh_radio:work frame{stage:0} run function gosh_radio:internal/opening
 execute if data storage gosh_radio:work frame{stage:10} run data modify storage gosh_radio:work out.lines append value {channel:0,priority:1,text:"当心，广告牌上有狙击手。"}
 execute if data storage gosh_radio:work frame{stage:15} unless data storage gosh_radio:work frame{card_eligible:1b} run data modify storage gosh_radio:work out.lines append value {channel:0,priority:1,text:"先补给。车库西北角有暗门，下楼穿过酒窖。"}
 execute if data storage gosh_radio:work frame{stage:20} run data modify storage gosh_radio:work out.lines append value {channel:0,priority:1,text:"往南回到公路。车在加油站外等你。"}
