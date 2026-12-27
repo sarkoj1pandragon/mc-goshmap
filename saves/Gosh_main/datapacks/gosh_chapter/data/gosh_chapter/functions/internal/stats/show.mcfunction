@@ -1,7 +1,7 @@
 execute unless data storage gosh_chapter:state run{started:1b} run return 0
 function gosh_chapter:internal/stats/summary
 execute unless data storage gosh_chapter:state run{settled:1b} run tellraw @s {"text":"第一章 · 本局统计","color":"gold","bold":true}
-execute if data storage gosh_chapter:state run{settled:1b} run tellraw @s {"text":"第一章已结案 · 红沙账本","color":"gold","bold":true}
+execute if data storage gosh_chapter:state run{settled:1b} run tellraw @s {"text":"第一章 红沙账本 · 完","color":"gold","bold":true}
 data modify storage gosh_chapter:work tier_name set value "未确认"
 execute if data storage gosh_chapter:work stats{tier:1} run data modify storage gosh_chapter:work tier_name set value "简单"
 execute if data storage gosh_chapter:work stats{tier:2} run data modify storage gosh_chapter:work tier_name set value "普通"

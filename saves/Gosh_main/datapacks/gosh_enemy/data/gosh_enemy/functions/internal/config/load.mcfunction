@@ -14,8 +14,10 @@ execute unless data storage gosh_enemy:config active run return 0
 
 # 重新启用或重载时清除临时调参，不修改成员、点位、场景进度或模板登记。
 data modify storage gosh_enemy:state tuning set from storage gosh_enemy:config active.global
-# 升级时若新配置被拒，旧快照没有这两个字段。只给运行值补缺，不改最后一次有效配置。
+# 升级时若新配置被拒，只给运行值补缺，不改最后一次有效配置。
 execute unless data storage gosh_enemy:state tuning.alert_sight run data modify storage gosh_enemy:state tuning.alert_sight set value 24
+execute unless data storage gosh_enemy:state tuning.high_sight run data modify storage gosh_enemy:state tuning.high_sight set value 24
+execute unless data storage gosh_enemy:state tuning.high_alert_sight run data modify storage gosh_enemy:state tuning.high_alert_sight set value 32
 execute unless data storage gosh_enemy:state tuning.ambush_sight run data modify storage gosh_enemy:state tuning.ambush_sight set value 8
 data modify storage gosh_enemy:state tuning.test_roles set value {}
 data modify storage gosh_enemy:state tuning.actor_overrides set value {}

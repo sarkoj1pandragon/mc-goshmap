@@ -20,18 +20,87 @@ var goshRoutes = [
 var goshRouteState = {}
 var goshRouteClock = 0
 var goshRouteErrors = {}
+
+// The NPC keeps ticking its TaCZ melee timer during the death animation.
+// Drop the target as well so it cannot start another swing while dying.
+EntityEvents.death('tacznpcs:npc', function (event) {
+  var npc = event.entity
+  if (!npc.getTags().contains('gosh.en.owned')) return
+  npc.setTarget(null)
+  npc.getDataHolder().meleePrepTickCount = -1
+})
+
+// Store only numbers while a guard is present. Never retain an NPC or a player.
+var goshGlances = {}
+function goshGlanceDelay() { return 60 + Math.floor(Math.random() * 61) }
+function goshGlanceAngle() { return (Math.random() < 0.5 ? -1 : 1) * (35 + Math.floor(Math.random() * 21)) }
+
+function goshWatchPost(npc, tags, ctx, route) {
+  if (!tags.contains('gosh.en.sentry')) return
+  var id = String(npc.uuid)
+  if (!npc.isNoAi()) {
+    // Vanilla target search only expands the NPC box by four blocks vertically.
+    // Enemy must have confirmed sight and released the AI before hand-off.
+    var p = ctx.player
+    if (p && tags.contains('gosh.en.high') && !npc.getTarget() && npc.getY() - p.getY() >= 2 &&
+        ctx.eye && Number(ctx.board.getOrCreatePlayerScore(id, ctx.eye).getScore()) === 1 &&
+        npc.hasLineOfSight(p)) npc.setTarget(p)
+    return
+  }
+  if (tags.contains('gosh.en.ambush') || tags.contains('gosh.en.spider') ||
+      tags.contains('gosh.en.bleach') || tags.contains('gosh.path.s2b_lens')) return
+  var s = goshGlances[id]
+  if (tags.contains('gosh.en.patrol')) {
+    if (!tags.contains('gosh.en.walk')) return
+    // Only full endpoint pauses (25+ ticks), never the initial stagger,
+    // a short corner, a blocked step or a repair stop.
+    var rest = route ? (route.atEnd ? route.wait : 0) :
+      (ctx.rest ? Number(ctx.board.getOrCreatePlayerScore(id, ctx.rest).getScore()) : 0)
+    if (rest < 1) return
+    if (!s || rest > s.left) {
+      if (rest < 25) return
+      s = {base:npc.getYRot(), duration:rest, angle:goshGlanceAngle()}
+    }
+    s.left = rest
+  } else {
+    if (!tags.contains('gosh.en.hold')) return
+    if (!s) {
+      var data = npc.persistentData
+      if (!data.contains('gosh_post_yaw')) data.putFloat('gosh_post_yaw', npc.getYRot())
+      s = {base:data.getFloat('gosh_post_yaw'), delay:goshGlanceDelay(), duration:32, left:0}
+      npc.setYRot(s.base)
+      npc.setYHeadRot(s.base)
+    }
+    if (s.left <= 0) {
+      if (--s.delay > 0) { ctx.next[id] = s; return }
+      s.left = s.duration
+      s.angle = goshGlanceAngle()
+      s.delay = goshGlanceDelay()
+    }
+  }
+  var u = (s.duration - s.left) / (s.duration - 1)
+  var ramp = Math.min(1, 3 * u, 3 * (1 - u))
+  var yaw = s.base + s.angle * (1 - Math.cos(Math.PI * ramp)) / 2
+  // Enemy reads body yaw for its sight cone. Keep the rendered head in sync.
+  npc.setYRot(yaw)
+  npc.setYHeadRot(yaw)
+  if (!tags.contains('gosh.en.patrol')) s.left--
+  ctx.next[id] = s
+}
 // Compatibility defaults for worlds with the older Enemy pack. Share a single
 // synchronous query across routes and leave other callers' packets untouched.
-var goshRouteSight = {patrol:8, radio:32, next:0}
+var goshRouteSight = {patrol:16, high:24, radio:32, next:0}
 function goshRefreshRouteSight(server) {
   if (goshRouteClock < goshRouteSight.next) return
   goshRouteSight.next = goshRouteClock + 4
   if (!(server.runCommandSilent('execute unless data storage gosh_protocol:call packet unless data storage gosh_protocol:call result run function gosh_enemy:api/route_sight') > 0)) return
   try {
     var patrol = server.runCommandSilent('data get storage gosh_protocol:call result.patrol')
+    var high = server.runCommandSilent('data get storage gosh_protocol:call result.high')
     var radio = server.runCommandSilent('data get storage gosh_protocol:call result.radio')
     if (patrol > 0 && radio > 0) {
       goshRouteSight.patrol = patrol
+      goshRouteSight.high = high > 0 ? high : patrol
       goshRouteSight.radio = radio
     }
   } finally {
@@ -96,7 +165,8 @@ function goshRouteStep(server, r, index, npc) {
     // Enemy opens the AI gate for sight, retaliation or alert. Handle height gaps here.
     var best = null
     goshRefreshRouteSight(server)
-    var radius = tags.contains('gosh.en.static') ? goshRouteSight.radio : goshRouteSight.patrol
+    var radius = tags.contains('gosh.en.static') ? goshRouteSight.radio :
+      (tags.contains('gosh.en.high') ? goshRouteSight.high : goshRouteSight.patrol)
     var limit = radius * radius
     server.overworld().getPlayers().forEach(function(player) {
       if (!player.isAlive() || player.isCreative() || player.isSpectator()) return
@@ -123,13 +193,23 @@ function goshRouteStep(server, r, index, npc) {
   }
   if (!fighting && st.fighting && npc.getTarget()) npc.setTarget(null)
   st.fighting = fighting
+  if (fighting) st.atEnd = false
   if (fighting && !elevated) return
+  if (st.atEnd && st.wait > 0) { st.wait--; return }
+  st.atEnd = false
   var moving = !fighting && st.wait === 0
   var step = st.step + (moving ? st.dir : 0)
   var x = Math.round((r[1]+r[4]*step/len)*10)/10
   var z = Math.round((r[3]+r[5]*step/len)*10)/10
   var y = r[2] + (id.indexOf('trade_') === 0 ? 0.0625 : 0)
   var yaw = moving ? (r[4] ? (r[4]*st.dir>0 ? -90 : 90) : (r[5]*st.dir>0 ? 0 : 180)) : 0
+  var pitch = 0
+  if (id === 's1b_sort_catwalk') {
+    // Ease from the spawn marker to the east edge. Keep facing the sorting floor.
+    x = Math.round(Math.min(-11.1, npc.getX() + (fighting ? 0 : 0.1)) * 10) / 10
+    yaw = st.dir > 0 ? -50 : -130
+    pitch = 18
+  }
   // "positioned" centers integer X/Z on the block. Keep the decimal even at
   // whole coordinates so a 0.1-block step never jumps ahead by half a block.
   var pos = x.toFixed(1)+' '+y+' '+z.toFixed(1)
@@ -137,7 +217,7 @@ function goshRouteStep(server, r, index, npc) {
     (fighting ? ' unless entity @s[distance=..0.2]' : '')+
     ' if block ~ ~-1 ~ #gosh_enemy:patrol_floor unless block ~ ~-1 ~ minecraft:iron_trapdoor[open=true]'+
     ' if block ~ ~ ~ #gosh_enemy:patrol_clear if block ~ ~1 ~ #gosh_enemy:patrol_clear run tp @s ~ ~ ~'+
-    (fighting ? '' : ' '+yaw+' 0'))
+    (fighting ? '' : ' '+yaw+' '+pitch))
   if (fighting) return
   if (!ok) {
     if (!st.blocked) console.warn('[GOSH] blocked '+id+' at '+pos)
@@ -151,6 +231,7 @@ function goshRouteStep(server, r, index, npc) {
   if (moving && (step===0 || step===len)) {
     st.dir *= -1
     st.wait = 25 + (index*7 + (step===0 ? 11 : 0))%30
+    st.atEnd = !loop
     if (loop && step===len) {
       st.segment=(segment+1)%goshShopLoop.length
       st.step=0
@@ -167,21 +248,33 @@ function goshRouteStep(server, r, index, npc) {
 ServerEvents.tick(function(event) {
   goshRouteClock++
   var server = event.server
-  var nearby = server.overworld().getEntitiesWithin(AABB.of(-73,-16,-531,74,30,-354))
-  nearby.forEach(function(npc) {
-    var tags = npc.getTags()
-    if (!tags.contains('gosh.en.patrol') || !tags.contains('gosh.en.owned') || tags.contains('gosh.en.spider') || !npc.isAlive()) return
-    for (var i=0; i<goshRoutes.length; i++) {
-      if (tags.contains('gosh.path.' + goshRoutes[i][0])) {
-        var route = goshRoutes[i]
-        try {
-          goshRouteStep(server,route,i,npc)
-        } catch (err) {
-          if (!goshRouteErrors[route[0]]) console.error('[GOSH] '+route[0]+' '+err)
-          goshRouteErrors[route[0]] = true
-        }
-        return
-      }
-    }
+  var level = server.overworld()
+  var board = level.getScoreboard()
+  var ctx = {board:board, eye:board.getObjective('gosh.en.eye'), rest:board.getObjective('gosh.en.rest'), next:{}}
+  level.getPlayers().forEach(function(p) {
+    if (p.isAlive() && !p.isCreative() && !p.isSpectator()) ctx.player = p
   })
+  function visit(npc) {
+    var tags = npc.getTags()
+    if (!tags.contains('gosh.en.owned') || !tags.contains('gosh.en.actor') || !npc.isAlive() || tags.contains('gosh.en.spider')) return
+    var route = null
+    try {
+      if (tags.contains('gosh.en.patrol') && npc.getX() < 100) {
+        for (var i=0; i<goshRoutes.length; i++) {
+          if (!tags.contains('gosh.path.' + goshRoutes[i][0])) continue
+          route = goshRoutes[i]
+          goshRouteStep(server,route,i,npc)
+          break
+        }
+      }
+      goshWatchPost(npc, tags, ctx, route ? goshRouteState[route[0]] : null)
+    } catch (err) {
+      var name = route ? route[0] : 'watch'
+      if (!goshRouteErrors[name]) console.error('[GOSH] '+name+' '+err)
+      goshRouteErrors[name] = true
+    }
+  }
+  level.getEntitiesWithin(AABB.of(-73,-16,-531,74,30,-354)).forEach(visit)
+  level.getEntitiesWithin(AABB.of(343,-4,-137,451,22,45)).forEach(visit)
+  goshGlances = ctx.next
 })

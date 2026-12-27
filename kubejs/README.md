@@ -11,7 +11,7 @@
 | [gosh_medkit.js](startup_scripts/gosh_medkit.js) | `startup_scripts/` | 加入[战地急救包](../packs/gosh_checkpoint/README.md#玩法)，用法和吃金苹果一样 |
 | [gosh_chapter.js](server_scripts/gosh_chapter.js) | `server_scripts/` | 提供 [`/goshchapter` 跳关和重试命令](../packs/gosh_chapter/README.md#真实跳关与调试面板) |
 | [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 保护挂画免受子弹直击，并在重试时恢复被子弹打碎的玻璃 |
-| [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制普通敌人和便利店内的巡逻路线，限制高台敌人的活动范围 |
+| [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制场景一原有巡逻路线、两场景的[站岗与高点](#站岗与高点)，取消死亡敌人未结算的肘击 |
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |
 | [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
@@ -90,7 +90,13 @@
 
 在目标存档的 `datapacks/gosh_enemy/data/gosh_enemy/functions/config/enemy_stats.mcfunction` 中修改数值。保存后执行 `/reload`，再用 `/function gosh_enemy:api/stats` 查看生效值和加载错误。字段范围见 [Enemy 数值配置](../packs/gosh_enemy/README.md#统一调整敌人数值)。
 
-两个巡逻脚本通过 `gosh_enemy:api/route_sight` 读取视野。普通巡逻点（包括带路线的 RS-01）从 `result.patrol` 读取[当前阶段视距](../packs/gosh_enemy/README.md#片区警戒阶段)。常态取 `global.patrol_sight`，战斗和搜索取 `global.alert_sight`。脚本跨路线共用最多每 4 刻一次的查询，协议槽忙时沿用缓存。RS-05 和 RS-06 分别使用各自的 `sight`。广告牌脚本从 `result.billboard` 读取[专属视距](../packs/gosh_enemy/README.md#正式巡逻点)，首次读取前使用该哨兵的默认视距。路线数组不含警戒半径，当前脚本不提供 `/goshsight` 指令。
+两个巡逻脚本通过 `gosh_enemy:api/route_sight` 读取视野。普通高点读 `result.high`，地面普通巡逻点（包括带路线的 RS-01）从 `result.patrol` 读取[当前阶段视距](../packs/gosh_enemy/README.md#片区警戒阶段)。常态取 `global.patrol_sight`，战斗和搜索取 `global.alert_sight`。脚本跨路线共用最多每 4 刻一次的查询，协议槽忙时沿用缓存。RS-05 和 RS-06 分别使用各自的 `sight`。广告牌脚本从 `result.billboard` 读取[专属视距](../packs/gosh_enemy/README.md#正式巡逻点)，首次读取前使用该哨兵的默认视距。路线数组不含警戒半径，当前脚本不提供 `/goshsight` 指令。
+
+### 站岗与高点
+
+普通固定哨每隔 3～6 秒往左或右缓慢看 35°～55°，短暂停留后回正。巡逻兵利用端点原有的长停留时间转头。短拐角、出生错峰和受阻停步不触发。广告牌狙击手、监控员、26 号暗哨和清洁工沿用专属行为。接敌后停止扫视，交给模组瞄准。
+
+高点守卫通过敌人包的目击与反应判定后，脚本再核对真实视线，补足原版搜敌对楼下目标的高度限制。带 `gosh.en.owned` 标签的 NPC 死亡时立即清除目标和待结算的近战前摇。
 
 Enemy 数据包控制视角、遮挡与反应等待。常态按兵种的 `reaction_ticks` 等待，战斗警戒立即反应，搜索时等待减半。普通巡逻脚本按 `gosh.en.walk` 切换巡逻状态。`gosh.en.visible` 是脚本的视线缓存，片区续时只认数据包本刻确认的目击。
 

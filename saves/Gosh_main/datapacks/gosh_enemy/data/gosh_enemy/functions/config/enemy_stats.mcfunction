@@ -27,6 +27,9 @@ data modify storage gosh_enemy:config draft.global.follow_reinforce set value 12
 data modify storage gosh_enemy:config draft.global.sight set value 16
 data modify storage gosh_enemy:config draft.global.patrol_sight set value 16
 data modify storage gosh_enemy:config draft.global.alert_sight set value 24
+# 普通高点常态 / 战斗和搜索。广告牌和无线电手继续读取角色专属数值。
+data modify storage gosh_enemy:config draft.global.high_sight set value 24
+data modify storage gosh_enemy:config draft.global.high_alert_sight set value 32
 # 26 号暗哨各阶段均用专属视距，断电后再按 7/8 折算。无线电手和广告牌哨兵见角色配置。
 data modify storage gosh_enemy:config draft.global.ambush_sight set value 8
 # 生命 / 移速倍率（0.01～10，最多两位小数，乘后仍须在对应属性范围内）

@@ -4,6 +4,8 @@ execute if entity @s[tag=gosh.en.gate] if data storage gosh_enemy:state tuning.a
 execute if entity @s[tag=gosh.en.patrol] store result score #radius gosh.en.tmp run data get storage gosh_enemy:config active.global.patrol_sight
 # 先算普通警戒范围，再覆盖专属点位，最后处理过线和断电。
 execute if data storage gosh_enemy:state field.alert store result score #radius gosh.en.tmp run data get storage gosh_enemy:state tuning.alert_sight
+execute if entity @s[tag=gosh.en.high] unless data storage gosh_enemy:state field.alert store result score #radius gosh.en.tmp run data get storage gosh_enemy:state tuning.high_sight
+execute if entity @s[tag=gosh.en.high] if data storage gosh_enemy:state field.alert store result score #radius gosh.en.tmp run data get storage gosh_enemy:state tuning.high_alert_sight
 execute if entity @s[tag=gosh.en.ambush] store result score #radius gosh.en.tmp run data get storage gosh_enemy:state tuning.ambush_sight
 execute if entity @s[tag=gosh.en.static] store result score #radius gosh.en.tmp run data get storage gosh_enemy:config active.actors.RS-05.sight
 execute if entity @s[tag=gosh.en.spider] store result score #radius gosh.en.tmp run data get storage gosh_enemy:config active.actors.RS-06.sight

@@ -1,5 +1,6 @@
 # 不用 /data modify entity 重读整只 NPC 的 NBT，避免重置换弹或弹匣。
 scoreboard players operation @s gosh.en.rev = #combat gosh.en.rev
+execute if entity @s[tag=gosh.en.sentry] run function gosh_enemy:internal/sight/high
 execute unless score @s gosh.en.kind matches 1..20 run function gosh_enemy:internal/combat/recover
 data remove storage gosh_enemy:config weapon
 execute if score @s gosh.en.kind matches 1 run data modify storage gosh_enemy:config weapon set from storage gosh_enemy:config active.actors.RS-01

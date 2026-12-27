@@ -1,4 +1,4 @@
-# 只复用场景预检和轮次分配，正常抵达不走调试跳关、回血或清理全图掉落物。
+# 只在传送及存点都成功后治疗一次。背包满时，补发物资不重复治疗。
 execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_spawn",state:"active"}] run return 0
 execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_loadout",state:"active"}] run return 0
 execute unless block -17 1 -377 minecraft:black_stained_glass run return 0
@@ -21,6 +21,7 @@ execute unless score #arrived gosh.ch.tmp matches 1 run return 0
 data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapter:work visit
 data remove storage gosh_chapter:state run.spawn
 data modify storage gosh_chapter:state run merge value {chapter_stage:30,checkpoint:30,scene:"s2",safe:1b,respawn:"s2"}
+effect give @s minecraft:instant_health 1 10 true
 function gosh_chapter:internal/kills/context
 title @s actionbar {"text":"CP-30 · 货仓入口已保存","color":"green"}
 execute at @s run function gosh_chapter:internal/ration/warehouse

@@ -24,6 +24,8 @@
 
 ## 配置点位
 
+[主仓 47 号巡线工](../../docs/第一章/scene2-points.md)从箱顶朝西南俯看入口。刷新时设置站位和初始朝向，转头、接敌和[高点视距](../gosh_enemy/README.md#哨兵视野)由敌人包和巡逻脚本处理。
+
 场景二的[清洁工](../gosh_enemy/README.md#清洁工伏击)由 Chapter 和 Enemy 单独管理。清退 2A 时保留他，两个片区的普通点数和增援编组均不变。不要把装卸口 #20 再加到 `points` 或 `wave`。
 
 [配置目录](data/gosh_spawn/functions/internal/config/)按片区分组。每区的 `load.mcfunction` 写入边界、触发方式、活动范围、增援入口与编组，并逐个加载普通点。坐标以[加油站](../../docs/第一章/scene1-points.md)与[货仓](../../docs/第一章/scene2-points.md)为准。

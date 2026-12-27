@@ -17,7 +17,7 @@
 | `hp`、`speed` | 分别乘以 `hp_multiplier`、`speed_multiplier`，生命保留三位小数，移速保留五位。倍率和全局追踪距离保留两位。锁速岗位仍遵守岗位规则 |
 | `ammo`、`chamber` | 分别设置弹匣计数和膛内子弹。空枪需同时设置为 `0`、`0b`。数据包不读取枪械内容包容量，请按实际枪型填写 |
 | `follow`、`route_follow` | 非零 `follow` 对该身份的所有来源优先。为零时，RS-05 巡逻点与带 `watch_z` 的 RS-06 正式点优先取各自的 `route_follow`。其余普通点和增援分别继承 `follow_normal`、`follow_reinforce` |
-| `sight`、`patrol_sight`、`alert_sight`、`ambush_sight` | 整数 1～128 格。分别控制常态固定哨、常态巡逻、普通成员战斗和搜索、26 号暗哨的[主动发现范围](#哨兵视野)。RS-05 和 RS-06 的专属点位另读角色配置 |
+| `sight`、`patrol_sight`、`alert_sight`、`high_sight`、`high_alert_sight`、`ambush_sight` | 整数 1～128 格。分别控制常态固定哨、常态巡逻、普通成员战斗和搜索、普通高点常态、高点战斗和搜索、26 号暗哨的[主动发现范围](#哨兵视野)。RS-05 和 RS-06 的专属点位另读角色配置 |
 | `reaction_ticks` | 全部 15 个正式编号在真实战场（scene 3）的正式点位成员连续发现玩家后等待 0～200 个游戏刻再进入战斗。20 刻约 1 秒，0 立即。失去目标或重载会清除等待进度，已在战斗中不重复等待。受击和战斗警戒跳过等待，搜索时减半并向上取整。首枪仍受模组影响。增援、白盒和调试场景不使用此机制 |
 | `actors.RS-06.close_sight` | 广告牌常态且未过线时的近身范围，整数 0～128 格，默认 8，0 关闭。实际范围不超过该角色视野，仍检查遮挡和反应时间 |
 | `cap_normal`、`cap_alarm` | 默认普通人数上限为 50，含增援总上限为 70，均计入预留。仅当正式 1A 沿用旧值 12 / 15 时才临时扩为 24 / 27。重载校验和生成使用[同一套上限](data/gosh_enemy/functions/internal/capacity.mcfunction)。自定义上限仍按实际值检查，不移除已有成员 |
@@ -142,7 +142,7 @@ RS-01～RS-15 的皮肤由存档根目录的 `resources.zip` 自动加载。皮�
 
 ### 片区警戒阶段
 
-普通巡逻和普通固定哨共用下表。距离按三维直线计算，水平视角为左右合计。20 游戏刻约为 1 秒。
+地面普通巡逻和普通固定哨共用下表。高点沿用相同的视角和反应时间，距离见[哨兵视野](#哨兵视野)。距离按三维直线计算，水平视角为左右合计。20 游戏刻约为 1 秒。
 
 | 阶段 | 默认视距 | 水平视角 | 首次确认目标 | 何时切换 |
 |---|---|---|---|---|
@@ -150,11 +150,11 @@ RS-01～RS-15 的皮肤由存档根目录的 `resources.zip` 自动加载。皮�
 | 战斗警戒 | 24 格 | 180° | 立即 | 每次确认目击都重置为 400 刻。连续 20 秒无人确认目击后转为搜索 |
 | 搜索 | 24 格 | 150° | 等待原时长的一半，奇数向上取整 | 确认目击或再次报警即回到战斗警戒。300 刻（15 秒）内一直没有确认目击或新警报则恢复常态 |
 
-**躲开所有守卫的视线约 35 秒后，普通成员恢复 16 格视距。** 从最后一次确认目击或有效报警算起。只要本区有一名常驻敌人通过视角、距离、遮挡检查并获准接战，就能刷新战斗计时。隔墙追击、单纯受击和巡逻暂挂都不能代替目击。增援不参与续时。搜索时未接敌的巡逻员继续走原路线，固定哨按岗位行动，守卫不会自动获得玩家坐标。
+**躲开所有守卫的视线约 35 秒后，普通地面成员恢复 16 格视距，高点恢复 24 格。** 从最后一次确认目击或有效报警算起。只要本区有一名常驻敌人通过视角、距离、遮挡检查并获准接战，就能刷新战斗计时。隔墙追击、单纯受击和巡逻暂挂都不能代替目击。增援不参与续时。搜索时未接敌的巡逻员继续走原路线，固定哨按岗位行动，守卫不会自动获得玩家坐标。
 
 [片区计时](data/gosh_enemy/functions/internal/alert/tick.mcfunction)与[声光警报](../gosh_alarm/README.md#报警后会发生什么)分别运行。续时本身不会延长红条、重放警报声或额外派兵。切换片区会清掉旧计时。`/reload` 保留当前阶段和剩余刻数，旧版永久警戒首次加载时转为一轮战斗警戒。
 
-- `/function gosh_enemy:api/status` 在敌人包启用后显示普通巡逻、固定哨、战斗和搜索的基础视距。身处起始小屋等尚未激活战斗片区的地方时，会提示「当前无活动片区」。激活后显示片区和警戒阶段，战斗与搜索期间另显示剩余游戏刻。鼠标悬停在「已启用」上可查看完整登记信息。
+- `/function gosh_enemy:api/status` 在敌人包启用后分行显示地面和高点的常态、战斗与搜索基础视距，均为断电折算前的值。身处起始小屋等尚未激活战斗片区的地方时，会提示「当前无活动片区」。激活后显示片区和警戒阶段，战斗与搜索期间另显示剩余游戏刻。鼠标悬停在「已启用」上可查看完整登记信息。
 - `/function gosh_enemy:api/stats` 显示配置视距。`/function gosh_alarm:api/status` 显示声光警报还剩多久。
 
 ### 正式巡逻点
@@ -165,6 +165,7 @@ RS-01～RS-15 的皮肤由存档根目录的 `resources.zip` 自动加载。皮�
 |---|---|---|
 | 普通巡逻点 | 常态 `global.patrol_sight`，战斗和搜索 `global.alert_sight` | 包括带路线的 RS-01 |
 | 普通固定哨 | 常态 `global.sight`，战斗和搜索 `global.alert_sight` | 常态可有角色覆盖值 |
+| [普通高点](data/gosh_enemy/functions/internal/sight/high.mcfunction) | 常态 `global.high_sight`，战斗和搜索 `global.high_alert_sight` | 默认 24 / 32 / 32 格。主仓断电时为 18 / 24 / 24 格。原生追踪距离至少 32 格 |
 | RS-05 无线电手 | `actors.RS-05.sight` | 东西屋顶两个点各阶段均为 32 格 |
 | RS-06 广告牌哨兵 | `actors.RS-06.sight` | 常态未越线时只在 8 格内主动发现玩家。越过 `watch_z` 后视距为 128 格，退回公路仍保留。战斗和搜索期间即使没越线也临时使用 128 格 |
 | 26 号暗哨 | `global.ambush_sight` | 各阶段 8 格，断电后 7 格，仍要透过窄缝目视 |
@@ -174,13 +175,15 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 - [过线记录](data/gosh_enemy/functions/internal/sight/crossing.mcfunction)只在玩家实际越线时写入，警报和受击都不会写入。若玩家一直没越线，搜索结束就恢复近身限制。角色被攻击仍可反击。[Alarm](../gosh_alarm/README.md) 另行累计目击暴露值。
 - [栏杆判定](data/gosh_enemy/predicates/spider_rail.json)仅对 `gosh.en.spider` 和本岗前方的东西向[框架栏杆](data/gosh_enemy/tags/blocks/spider_rail.json)生效。视线越过栏杆上沿后，继续检查栏杆外侧的其他方块。栏杆本体、墙面和其他哨位的遮挡照常生效。
 
+分拣猫道、主仓西高廊和天桥的守卫会靠栏俯视，铁栏本体、墙面、玻璃仍能挡住视线。普通固定哨间歇转头，巡逻兵在端点停留时扫视。实际目击按转动后的方向判定。死亡时取消尚未打出的近战，已发射的子弹保持原判定。详见[巡逻脚本](../../kubejs/README.md#站岗与高点)。
+
 `guard` 和 `hold` 限制模组原生移动。非战斗时脚本可沿路线分步移动，接敌时交给 TaCZ NPC。战斗警戒期间未接敌的巡逻员继续移动。丢失目标 20 刻后，数据包巡逻员会从当前位置走向上次未到达的路点。原有 KubeJS 巡逻员如果离脱队位置超过 2 格，会先保留模组 AI，每 10 刻再检查一次。
 
 场景一原有路线继续使用 [KubeJS 脚本](../../kubejs/README.md)，广告牌哨兵单独处理。场景一编辑器新增的地上、地下路线（含 49 号环线和 50 号往返线）及货仓路线由[路线调度](data/gosh_enemy/functions/internal/route/tick.mcfunction)按 `gosh.path.<点位 id>` 分配，每刻前进约 0.1 格，转角和端点短暂停留。地面、脚部或头部通行检查失败时停步。
 
 [电工](data/gosh_enemy/functions/internal/entity/switch.mcfunction)在 2A 断电时改走北门，经变压器旁的通道到配电箱外侧。进出时会检查[北门右扇](data/gosh_enemy/functions/internal/entity/switch_door.mcfunction)，遇到关门就一起打开上下两半。左扇保持原状，门洞被其他方块堵住时停步。交战时暂停，合闸后原路回屋。站位见[货仓点位表](../../docs/第一章/scene2-points.md)。
 
-防爆闸室的 26 号暗哨使用 `hold`，留在掩体内透过窄缝观察 C4 点。片区警报不会解除他的移动限制。C4 中心距他约 6.42 格，[断电视距](data/gosh_enemy/functions/internal/sight/dark.mcfunction)仅对 `gosh.en.ambush` 按原值的 7/8 向下取整（默认 8 格降至 7 格），其他主仓敌人按 3/4 计算，常态默认由 16 格降到 12 格。目视仍须通过朝向、距离和遮挡检查。
+防爆闸室的 26 号暗哨使用 `hold`，留在掩体内透过窄缝观察 C4 点。片区警报不会解除他的移动限制。C4 中心距他约 6.42 格，[断电视距](data/gosh_enemy/functions/internal/sight/dark.mcfunction)仅对 `gosh.en.ambush` 按原值的 7/8 向下取整（默认 8 格降至 7 格），其他主仓敌人按 3/4 计算，地面常态默认由 16 格降到 12 格，高点常态由 24 格降到 18 格。目视仍须通过朝向、距离和遮挡检查。
 
 ### 视野调参范围
 
@@ -195,7 +198,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 /data remove storage gosh_protocol:call result
 ```
 
-所有正式普通点共用[目击判定](data/gosh_enemy/functions/internal/sight/sample.mcfunction)。玩家需处于[当前阶段的视角](data/gosh_enemy/functions/internal/sight/cone.mcfunction)内，距离不超过 2.5 格时也可以从背后被发现。两种情况都要满足发现距离和视线要求。视线从敌人眼睛向玩家眼睛每 1/4 格检查一次，除广告牌哨兵面前的局部空隙外，[可穿过的方块](data/gosh_enemy/tags/blocks/sight_clear.json)按整格判定。
+所有正式普通点共用[目击判定](data/gosh_enemy/functions/internal/sight/sample.mcfunction)。玩家需处于[当前阶段的视角](data/gosh_enemy/functions/internal/sight/cone.mcfunction)内，距离不超过 2.5 格时也可以从背后被发现。两种情况都要满足发现距离和视线要求。视线从敌人眼睛向玩家眼睛每 1/4 格检查一次，除广告牌哨兵和[高廊指定栏杆内侧的空隙](data/gosh_enemy/predicates/catwalk_rail.json)外，[可穿过的方块](data/gosh_enemy/tags/blocks/sight_clear.json)按整格判定。
 
 受击反击和已有战斗目标可以保持 AI 开启，目击计时仍按实际视线计算。白盒和增援由模组管理。枪声识别见[警报包](../gosh_alarm/README.md#枪声怎么识别)。
 
@@ -267,7 +270,7 @@ RS-06 使用带 MK5HD 瞄具的 M700，旧模板手持 MP5 时由生成流程替
 | point/record / point/entrance | scene、zone、id。普通点另填身份，可带 post、required:1b、special_drop（已存在的战利品表 ID，覆盖默认表） |
 | point/clear / point/wave | scene、zone。清点 kind 可取 points、entrances、all（默认）。编组如 `wave:[{test_role:"smg",post:"roam"},{test_role:"smg",post:"roam"},{test_role:"heavy",post:"guard"}]`，1 至 3 槽，优先于场景默认编组 |
 | stats | 玩家无参执行，直接在聊天栏显示[当前数值](#统一调整敌人数值)，不读写协议槽 |
-| route_sight | 供巡逻脚本无参同步查询。只在公共 `packet` 和 `result` 均空闲时调用。`result.patrol` 随当前阶段返回普通巡逻视距，`result.radio` 和 `result.billboard` 返回各自专属值。读完立即清理 `result`。通道繁忙时脚本沿用缓存，初次读取前使用原版路线距离 |
+| route_sight | 供巡逻脚本无参同步查询。只在公共 `packet` 和 `result` 均空闲时调用。`result.patrol` 和 `result.high` 随当前阶段返回普通巡逻和普通高点视距，`result.radio` 和 `result.billboard` 返回各自专属值。读完立即清理 `result`。通道繁忙时脚本沿用缓存，初次读取前使用原版路线距离 |
 | tune/caps / tune/follow / tune/role | 分别传 `{cap_normal:50,cap_alarm:70}`、`{follow_normal:28d,follow_reinforce:128d}`、`{test_role:"lt",hp:14d,speed:0.26d}` 或 `{actor_id:"RS-07",hp:52d}` |
 | test/load_full_preset / test/load_stress_preset | 无参，替换 A 配置，保留轮次与锁。已有占用或本轮已用点时拒绝，先到区外开下一轮。B 不变 |
 | test/enable_all_points | 无参，启用 A 场景 `p1~p12` 的完整测试点位，实际复用满编预设。会覆盖 A 的现有测试点位，已有占用或本轮已用点时拒绝 |

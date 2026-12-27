@@ -13,3 +13,4 @@ execute if data storage gosh_enemy:work unit{id:"s2b_vestibule",actor_id:"RS-10"
 execute if entity @s[tag=gosh.en.patrol] run tag @s add gosh.en.walk
 data merge entity @s {NoAI:1b}
 execute if entity @s[tag=gosh.en.patrol] run function gosh_enemy:internal/route/assign
+function gosh_enemy:internal/sight/high

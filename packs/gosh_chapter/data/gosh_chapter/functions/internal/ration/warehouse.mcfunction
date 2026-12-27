@@ -1,4 +1,4 @@
-# 只在坐车到站并确认 CP-30 后补差，不补枪、装弹或回血。
+# 到站时由 travel/finish 回满生命。这里只补物资，不补枪或装弹。
 execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_checkpoint",state:"active"}] run return 0
 data modify storage gosh_chapter:work top_up set value "warehouse"
 function gosh_chapter:internal/ration/request
