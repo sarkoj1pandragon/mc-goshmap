@@ -19,7 +19,7 @@
 - **拒绝冗长对话**：不写大段背景说明文；保持早期 *Sift Heads* 干练、克制、略带冷幽默的赏金猎人腔调。
 - **双渠道信息传达**：
   - **出击前（成书 / 悬赏档案）**：只给关键情报——目标代号、外貌特征（例如「穿奶油色西装、打酒红领带的接头人」）、地点、特殊提示（例如「外围有配电箱」）。
-  - **任务中（无线电设计，待接入）**：统一前缀格式，例如 `[无线电 | 线人] 暗门在北院车库，拿到门禁卡就撤。`，单句控制在 25 字以内，配无线电按键音效。现有领档案提示由安全屋直接发送。
+  - **任务中**使用[无线电 HUD](../packs/gosh_radio/README.md#看到和听到什么)区分线人接入和敌方截听。单句控制在 25 字以内，左下角像素图标、波形和字幕随消息显示。实机效果待验收。
 
 ---
 
@@ -48,7 +48,7 @@
 
 ## 三、第一章自制资产清单（轻量资源包）
 
-单人地图只有一份资源包。美术源码统一放在 [resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)，发布文件是 [saves/Gosh_main/resources.zip](../saves/Gosh_main/resources.zip)。玩家进入世界时自动加载，[升级旧存档](../saves/README.md#更新地图资源)只需替换这个 ZIP。
+单人地图只有一份资源包。贴图、模型和游戏用音频统一放在 [resourcepacks/gosh_assets/](../resourcepacks/gosh_assets/)，发布文件是 [saves/Gosh_main/resources.zip](../saves/Gosh_main/resources.zip)。玩家进入世界时自动加载，[升级旧存档](../saves/README.md#更新地图资源)只需替换这个 ZIP。
 
 | 源码子目录 | 用途 |
 |---|---|
@@ -57,7 +57,7 @@
 | [assets/minecraft/textures/painting/](../resourcepacks/gosh_assets/assets/minecraft/textures/painting/) | 8 幅 64× 德州公路海报，替换原版挂画。16× 版使用相同路径，不再叠装 |
 | [assets/minecraft/shaders/core/](../resourcepacks/gosh_assets/assets/minecraft/shaders/core/) 和 [textures/environment/](../resourcepacks/gosh_assets/assets/minecraft/textures/environment/) | 「红沙落日」核心着色器与日月、云层贴图 |
 | [assets/minecraft/blockstates/](../resourcepacks/gosh_assets/assets/minecraft/blockstates/) 和 [assets/mclean/models/block/](../resourcepacks/gosh_assets/assets/mclean/models/block/) | 204 室、废车场和货仓的车辆。保留主存档的轮胎、车灯和车门踏板，不再用深色橡木按钮替换车门装饰 |
-| [assets/gosh/sounds/music/](../resourcepacks/gosh_assets/assets/gosh/sounds/music/) 和 [sounds.json](../resourcepacks/gosh_assets/assets/gosh/sounds.json) | 预留 BGM 目录和声音事件表，接入方式见下文 |
+| [assets/gosh/sounds/music/](../resourcepacks/gosh_assets/assets/gosh/sounds/music/) 和 [sounds.json](../resourcepacks/gosh_assets/assets/gosh/sounds.json) | [第一章配乐](#4-第一章配乐)的四首 V2 音轨与声音事件 |
 
 ### 打包与更新
 
@@ -93,7 +93,7 @@ python resourcepacks/build.py --check
 - [ ] `intel_briefcase`：**加密账本 / 情报公文包**（黑色金属手提箱或加密文件夹）
 
 ### 3. 自定义音效清单（6~8 个 `.ogg`，优先采用 CC0 / 免版权音效库如 Freesound）
-- [ ] `radio_beep.ogg`：对讲机按下/松开的滋啦短促蜂鸣（伴随无线电字幕触发）
+- [ ] `radio_beep.ogg` 专用对讲机音效仍待制作，当前开麦和收尾复用两种音高的原版 `ui.button.click`。
 - [ ] `car_start_drive.ogg`：车门关上 + 美式肌肉车点火轰鸣驶离（切关黑屏时播放）
 - [ ] `alarm_siren.ogg`：货仓/加油站区域警报拉响蜂鸣（轻潜行暴露时触发）
 - [ ] `c4_beep.ogg`：C4 倒计时急促「嘀嘀」声
@@ -101,18 +101,27 @@ python resourcepacks/build.py --check
 - [ ] `target_down.ogg`：冷酷低沉的目标击杀 / 任务更新提示音
 - [ ] `keycard_ok.ogg`：电子门禁刷卡「滴——解锁」音效
 
-### 4. BGM 接入预留
+<a id="4-bgm-接入预留"></a>
 
-当前只预留目录与空事件表。音乐工程在 [music/](../music/)，不会自动进入主存档。接入时沿用音乐包的相对路径，保留统一包自己的 `pack.mcmeta` 和 `pack.png`。
+### 4. 第一章配乐
 
-1. 将准备好的 OGG 文件放入 `assets/gosh/sounds/music/`。用于 Git 跟踪空目录的 `.gitkeep` 不会打进 ZIP。
-2. 把对应事件合并到 `assets/gosh/sounds.json` 的顶层，保留其他音效。以 `bgm_underground.ogg` 为例，事件键写 `bgm_underground`，声音的 `name` 写 `gosh:music/bgm_underground`，设置 `"stream": true`。不要登记缺少文件的声音。
-3. 按[打包与更新](#打包与更新)同步后，再由玩法逻辑决定何时播放、切换和停止。预留目录本身不会触发音乐。
+统一资源包已收录[《红沙账本》完整 V2](../music/红沙账本-V2/OGG/) 的四首 OGG。[无线电包](../packs/gosh_radio/README.md#自动切歌)和两端脚本已接入自动播放、循环和切歌，实机效果待验收。声音事件仍可单独点播。
 
-以下为原始配乐设计，勾选表示已接入地图。
-- [ ] `bgm_safehouse_stealth.ogg`：**安全屋 / 潜行状态**——冷峻、低沉的美西荒漠电吉他或极简合成器悬疑氛围曲。
-- [ ] `bgm_combat_alert.ogg`：**警报 / 火拼状态**——节奏紧凑的硬核枪战摇滚或暗黑电子鼓点，警报触发时无缝切入。
-- [ ] `bgm_chapter_clear.ogg`（可选）：**章节撤离结算**——15~30 秒冷酷收尾旋律，营造美剧/漫画单集完结感。
+| 曲名 | 用途 | 声音事件 |
+|---|---|---|
+| 《204 室·只收现金》 | 安全屋、潜行 | `gosh:bgm_safehouse_stealth` |
+| 《北院暗门》 | 车库至地下交易室、货仓内场（2B）的常态配乐 | `gosh:bgm_underground` |
+| 《铁锈环》 | 警报、交火 | `gosh:bgm_combat_alert` |
+| 《尾灯向西》 | 撤离、章节结算 | `gosh:bgm_chapter_clear` |
+
+**试听**　在允许命令的独立测试存档中，若自动配乐已开启，可先执行 `/function gosh_radio:api/disable`，试听完执行 `/function gosh_radio:api/enable`。调高「音乐」音量，执行第一条命令播放《铁锈环》，第二条只停止这首。试听其他曲目时，两条命令都换用表中的对应事件。
+
+```mcfunction
+/playsound gosh:bgm_combat_alert music @s
+/stopsound @s music gosh:bgm_combat_alert
+```
+
+**换曲**　将游戏用 OGG 放进 `assets/gosh/sounds/music/`。沿用事件名时，直接替换同名音轨。新增事件时，合并到 `assets/gosh/sounds.json` 顶层，保留其他音效。例如 `bgm_underground.ogg` 对应键 `bgm_underground`，声音的 `name` 为 `gosh:music/bgm_underground`，设置 `"stream": true`。保留统一包的 `pack.mcmeta` 和 `pack.png`，按[打包与更新](#打包与更新)同步。只改音乐工程不会更新存档。
 
 ---
 

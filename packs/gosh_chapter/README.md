@@ -121,7 +121,7 @@
 
 ### 任务事件与恢复
 
-- `api/query_task` 向机关和警报包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
+- `api/query_task` 向机关、警报和[无线电](../gosh_radio/README.md)包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。无线电带 `{from:"gosh_radio"}` 查询时，额外返回当前片区凭据 `radio_context`（存在时）。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
 - `api/on_event` 接收来源为 `interact` 的玩家操作。按阶段、位置和本轮凭据复核。货仓还要匹配访问号。物品、门体和重试规则见[机关包](../gosh_interact/README.md)。
 - Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求正门开闸或主仓最后警报。断电时只保留正门的外围强制警报。主仓收到 `suppressed:1b` 后撤销待办，复电也不补响。见[货仓断电](../gosh_alarm/README.md#货仓断电)。
 
@@ -260,7 +260,7 @@
 - `api/reset_level` 是预留接口，仍返回 `not_implemented`。
 - `api/goto_*`（含 `api/debug/goto_*`）、`api/debug/event`、`api/debug/fail_next` 在非调试态返回 `{ok:0b,reason:"not_in_debug"}`，在调试态返回 `{ok:0b,reason:"not_implemented"}`，不再改写 `sandbox.stage` 或记录调试失败注入；`api/debug/back`、`api/debug/inspect` 在非调试态返回 `not_in_debug`，调试态保持既有的占位回执。
 - `internal/reset/*` 与 `internal/debug/{inject,snapshot,restore}` 保留为安全的 `not_implemented` 单行骨架；`api/retry_checkpoint` 仍按缺项返回 `missing_service`。
-- 无线电仍为预留接口。机关、警报和检查点已在独立副本分段验证，仍需从开章到结案的完整人工试玩。
+- [无线电包](../gosh_radio/README.md)通过 `#gosh_radio:call/chapter` 查询任务快照，对比实际发生的剧情变化。Chapter 不等待 HUD 或配乐播放完成。机关、警报和检查点已在独立副本分段验证，仍需从开章到结案的完整人工试玩。
 
 ## 验证
 

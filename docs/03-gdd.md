@@ -2,7 +2,7 @@
 
 > 本文档详细描述 **mc-goshmap 第一章** 的核心玩法循环、枪战与敌人机制、单人回档、战术互动机关、3 大场景关卡结构以及 1.20.1 Forge 技术实现方案。
 >
-> **实现进度**。第一章已接通车库、交易厅领卡、逃生、货仓断电和门禁、破门取账本及皮卡结案。独立副本已分段验证，整章连续手动通关尚待验收。无线电仍为规划。
+> **实现进度**。第一章已接通车库、交易厅领卡、逃生、货仓断电和门禁、破门取账本及皮卡结案。独立副本已分段验证，整章连续手动通关尚待验收。[四频道无线电和动态配乐](../packs/gosh_radio/README.md)已接线，尚待实机验收。
 >
 > **适用版本**。医疗与配给按 [Chapter 0.3、Loadout 1.3 和 Checkpoint 0.1 的开发配置](06-功能包架构.md#医疗与配给的版本要求)说明。只有死亡菜单和章节跳转的旧版不会发放这套配给。
 
@@ -134,7 +134,7 @@ flowchart LR
 
 **图 1 · 整体架构与直接依赖**
 
-Core 通过函数标签调度其余十个包。Spawn 必需 Enemy，缺少可选的 Chapter 时只能查询和预检。Checkpoint 必需支持 `reserve_slot` 的 Loadout 和已注册的急救包物品。它订阅安全屋的补给桌请求。Chapter 出车前检查 Enemy，整章重开还要检查 Hub。Enemy 每 5 tick 经公开标签可选查询 Loadout 的当前难度，未装时按普通档。安装时按[根目录清单](../README.md#选择数据包)核对所用版本的登记依赖。
+Core 通过函数标签调度各包。Spawn 必需 Enemy，缺少可选的 Chapter 时只能查询和预检。Checkpoint 必需支持 `reserve_slot` 的 Loadout 和已注册的急救包物品。它订阅安全屋的补给桌请求。Chapter 出车前检查 Enemy，整章重开还要检查 Hub。Enemy 每 5 tick 经公开标签可选查询 Loadout 的当前难度，未装时按普通档。安装时按[根目录清单](../README.md#选择数据包)核对所用版本的登记依赖。
 
 ```mermaid
 flowchart TB
@@ -184,7 +184,13 @@ flowchart TB
     CH -->|重开前检查状态| HUB
     CH -->|强制警报| AL
     CH -->|验证凭据与操作机关| IT
-    CH -.->|预留| RADIO
+    CORE --> RADIO["未检验 · 无线电与配乐<br/>gosh_radio · 0.1"]
+    SH -->|领取档案后请求通讯| RADIO
+    RADIO -->|查询任务与片区| CH
+    RADIO -->|查询声光警报| AL
+    RADIO -->|查询战斗警戒和目击| EN
+    RADIO -->|HUD 与自动切歌| AUDIO["KubeJS 两端脚本及统一资源包"]
+    CH -.->|仅声明可选依赖| RADIO
     CORE --> CP["已实现 · 医疗与配给<br/>gosh_checkpoint · 0.1"]
     SH -->|医疗补给| CP
     CH -->|初始、重试、跳关与抵达货仓配给| CP
@@ -196,7 +202,7 @@ flowchart TB
     EN -.->|仅声明可选依赖| AL
     EN -.->|仅声明（预留）| RADIO
     EN -->|查询当前难度（可选）| LO
-    SAMPLE -.->|依赖示例| RADIO["未实现 · 无线电<br/>gosh_radio"]
+    SAMPLE -.->|依赖示例| RADIO
 
     classDef core fill:#2563eb,stroke:#1d4ed8,color:#fff
     classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -207,7 +213,8 @@ flowchart TB
     class CORE core
     class HUB,SH,LO,EN,CP,AL,IT active
     class CH,SP reserved
-    class RADIO future
+    class RADIO reserved
+    class AUDIO external
     class TACZ,TACZNPC,MED external
     class SAMPLE sample
 ```
@@ -276,7 +283,7 @@ flowchart TB
     IT["已实现 · 机关与任务物品<br/>gosh_interact · 0.1"]
     AL["已实现 · 警报系统<br/>gosh_alarm · 0.1"]
     EN["已实现 · 敌人系统<br/>gosh_enemy · 1.3"]
-    RA["未实现 · 无线电与剧情提示<br/>gosh_radio"]
+    RA["未检验 · 无线电与配乐<br/>gosh_radio · 0.1"]
 
     HUB -->|同步补给难度| LO
     HUB -->|章节未激活时入室| SH
@@ -302,15 +309,17 @@ flowchart TB
     AL -->|采样当前视线| EN
     EN -->|死亡与半血事件| CH
     EN -->|查询当前难度（可选）| LO
-    CH -.->|剧情提示| RA
-    AL -.->|警报提示| RA
+    SH -->|简报请求| RA
+    RA -->|查询阶段与事实| CH
+    RA -->|查询警报| AL
+    RA -->|查询交战状态| EN
 
     classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef future fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
     classDef reserved fill:#fff7ed,stroke:#ea580c,color:#9a3412,stroke-dasharray:5 5
     class HUB,SH,LO,EN,CP,IT,AL active
     class CH,SP reserved
-    class RA future
+    class RA reserved
 
 ```
 
@@ -325,11 +334,11 @@ flowchart TB
 
 [医疗开发版本](06-功能包架构.md#医疗与配给的版本要求)已接入配给、急救包和补给箱，可用 `gosh_checkpoint:api/status` 核对状态。脱战回血仍待实现。
 
-已接入第一章的警报和机关包与预留的无线电接口列在下表。
+第一章的警报、机关与无线电包接口列在下表。
 
 | 包 | 独立管理的内容 | 接口示例 |
 |---|---|---|
-| `gosh_radio`（预留接口） | 无线电字幕和音效 | `gosh_radio:api/say`（规划） |
+| [gosh_radio](../packs/gosh_radio/README.md) · 0.1 未检验 | 四频道字幕、剧情通讯和动态配乐 | `gosh_radio:api/say` 接收简报事件，`gosh_radio:api/poll` 供服务端脚本采样 |
 | [gosh_alarm](../packs/gosh_alarm/README.md) · 0.1 | 片区暴露、枪声和强制警报，请求增援。必需 Core、Spawn、Enemy、Chapter | `gosh_alarm:api/status`、`gosh_alarm:api/force` |
 | [gosh_interact](../packs/gosh_interact/README.md) · 0.1 | 任务物品核验、门体和灯光、关卡车辆。必需 Core、Chapter | `gosh_interact:api/verify`、`gosh_interact:api/warehouse` |
 

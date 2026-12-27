@@ -29,6 +29,7 @@
 | `gosh_loadout` | 展示五件装备，提供双槽整备、备弹和出车实物检查 | 展示五件原版占位物，交互提示整备不可用，出车跳过整备检查 |
 | `gosh_chapter` | 查询阶段，接收出车请求并负责倒计时和切关 | 可在安全屋整备。车门只提示暂不出车，补给难度保持原状态 |
 | [gosh_checkpoint](../gosh_checkpoint/README.md) | 补给桌按整备难度补足急救包，保留超额 | 提示医疗模块未激活，备弹独立结算 |
+| [gosh_radio](../gosh_radio/README.md) | 领档案后在独立 HUD 接入线人 | 仍发书，在聊天栏提示选枪出发 |
 | `gosh_enemy` | 预留接口，安全屋不会刷敌人 | 不影响 204 室 |
 
 总管发布阶段用 `current.ready` 识别可选缺失。运行时按 `current.status` 的 `active` 状态调用。用本包的 `api/status` 可查看 `optional_missing` 和 `optional_inactive`。
@@ -64,6 +65,7 @@ Minecraft Java 1.20.1 · `pack_format: 15` · v2.3
 - `#gosh_safehouse:loadout_open`、`loadout_resupply`、`loadout_check_ready`、`loadout_provide_rack`、`loadout_close_session` 由整备包实现。返回结构见[整备接口](../gosh_loadout/README.md)。
 - 章节包订阅的 `#gosh_safehouse:chapter_query_stage`（由补给桌调用）、`#gosh_safehouse:chapter_depart_request`，以及整备包转发的 `#gosh_loadout:query_stage`（由东墙武器架调用），由仓库内未检验的章节草稿挂载实现。章节包 `active` 时查询阶段：`{ok:0b,reason:"not_started"}` 与 `{ok:1b,stage:0}` 均按阶段 0 放行；其他阶段或无有效回执时不开整备和补给；章节未启用时保留独立整备。
 - 通过初检后，`#gosh_safehouse:chapter_depart_request` 接收 `{from:"motel_204"}`。章节包负责去重、3 秒倒计时、切关前复检及成功后调用 `gosh_loadout:api/lock_difficulty` 和 `gosh_safehouse:api/close_sessions`。本包不会自行切关或锁档。
+- `#gosh_safehouse:call/radio/say` 可选调用 `gosh_radio:api/say`。仅在领档案时发送简报事件，收到成功响应后省略同一句聊天提示。缺少服务端桥接或未在 204 室时保留原提示。
 - `#gosh_safehouse:checkpoint_safehouse_medkit` 由 [检查点包](../gosh_checkpoint/README.md)的 `api/safehouse_medkit` 订阅，接收 `{from:"motel_204"}`。补给桌分别请求备弹和急救包，整备面板只请求备弹。
 - `tp` 不返回抵达回执。`close_sessions` 的 `{ok:1b}` 不验证整备包的下游回执。车门当前冷却 40 tick，章节未激活时只提示，激活后发请求但不消费受理回执。
 

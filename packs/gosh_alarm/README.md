@@ -4,6 +4,10 @@
 
 **先看屏幕顶部的暴露条。** 敌人发现玩家后会按自身反应时间开火，目击报警另行计时。及时躲到掩体后能降低暴露值。正门开闸等剧情动作会直接触发警报。
 
+## 无线电查询
+
+[api/query_radio](data/gosh_alarm/functions/api/query_radio.mcfunction) 接收 `packet.context`。仅在包已激活且完整片区凭据吻合时返回 `ok:1b`。声光警报计时大于零时另有 `ringing:1b` 和最近报警来源 `source`。[无线电包](../gosh_radio/README.md)通过 `#gosh_radio:call/alarm` 读取，不触碰暴露计时、灯光和增援。战斗曲本身不表示已报警。
+
 ## 货仓断电
 
 [清洁工](../gosh_enemy/README.md#清洁工伏击)由章节调度。断电后听见暗门、遇到清洁工，仍可能是整场无警报。他不参与目击上报，出击不触发警报，也不消耗派兵次数。

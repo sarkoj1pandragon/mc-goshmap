@@ -1,1 +1,38 @@
-{}
+{
+  "bgm_safehouse_stealth": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "gosh:music/bgm_safehouse_stealth",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_underground": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "gosh:music/bgm_underground",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_combat_alert": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "gosh:music/bgm_combat_alert",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_chapter_clear": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "gosh:music/bgm_chapter_clear",
+        "stream": true
+      }
+    ]
+  }
+}

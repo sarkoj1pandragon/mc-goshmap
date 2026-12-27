@@ -1,6 +1,6 @@
-# GOSH 启动脚本与服务端脚本
+# GOSH 启动、服务端与客户端脚本
 
-急救包、巡逻、增援追击、跳关、挂画保护和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
+无线电 HUD、自动配乐、急救包、巡逻、增援追击、跳关、挂画保护和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
 
 ## 安装
 
@@ -16,9 +16,15 @@
 | [gosh_spyglass.js](server_scripts/gosh_spyglass.js) | `server_scripts/` | 在两处俯瞰点借出望远镜，给准星对准的敌人加上发光轮廓 |
 | [gosh_reinforce.js](server_scripts/gosh_reinforce.js) | `server_scripts/` | 让两个场景的[增援追踪玩家](../packs/gosh_enemy/README.md#增援追击)，玩家移动后重新寻路 |
 | [gosh_bleach.js](server_scripts/gosh_bleach.js) | `server_scripts/` | 驱动清洁工入场、静默开关伪装门，爆破后从侧后方追击 |
+| [服务端 gosh_radio.js](server_scripts/gosh_radio.js) | `server_scripts/` | 在安装并启用[无线电包](../packs/gosh_radio/README.md)的世界采样，发送字幕和目标曲目 |
+| [客户端 gosh_radio.js](client_scripts/gosh_radio.js) | `client_scripts/` | 用 KubeJS Painter 绘制字幕、管理非定位配乐。此文件与上一行同名，必须分别复制 |
 | [gosh_sky.js](client_scripts/gosh_sky.js) | `client_scripts/` | 可选。让存档自带的[红沙落日](../docs/02-style-guide.md#天空盒红沙落日)按世界时间移动 |
 
 急救包由启动脚本注册，[贴图](../resourcepacks/gosh_assets/assets/gosh/textures/item/medkit_field.png)随存档的 [resources.zip](../saves/Gosh_main/resources.zip) 自动加载。巡逻需要 [Enemy](../packs/gosh_enemy/README.md#哨兵视野)、[Spawn](../packs/gosh_spawn/README.md#配置点位)、NPC 模板和[枪械补丁](../compat/tacznpcs-rs01/README.md)。
+
+首次安装无线电时，两端脚本都要加载，建议在启动游戏前放好。客户端日志见 `logs/kubejs/client.log`，切歌和字幕排查见[无线电包](../packs/gosh_radio/README.md#接口与排查)。
+
+只更新无线电客户端脚本时，在进行中的章节里执行 `/kubejs reload client_scripts`，关掉聊天栏并保持 HUD 可见。收到下一次同步后，左下角会显示「通讯恢复，四个频道已接通。」或当下的剧情通讯。正常进档和结案时不额外提示，重载也不会重播旧消息。
 
 改了已有的服务端脚本，可以执行 `/reload`。加了新命令，退到主菜单再进存档。换了模组或急救包启动脚本，要彻底退出并重启游戏。服务端脚本有没有加载成功，看 `logs/kubejs/server.log`。
 

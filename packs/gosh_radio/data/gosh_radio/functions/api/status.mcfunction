@@ -1,0 +1,1 @@
+tellraw @s [{"text":"[无线电] ","color":"gold"},{"nbt":"info","storage":"gosh_radio:runtime"},{"text":"  当前场次 "},{"nbt":"last.key","storage":"gosh_radio:state"},{"text":"  配乐 "},{"nbt":"last.music","storage":"gosh_radio:state"},{"text":"  桥接采样刻 "},{"score":{"name":"#poll","objective":"gosh.ra.tmp"}}]

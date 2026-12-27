@@ -4,11 +4,14 @@
 
 ## 更新地图资源
 
-完整复制主存档时，请保留和 `level.dat` 同级的 [resources.zip](Gosh_main/resources.zip)。进入单人世界会自动加载。想在旧存档或测试副本中单独更新美术时，按下面的步骤操作。
+完整复制主存档时，请保留和 `level.dat` 同级的 [resources.zip](Gosh_main/resources.zip)。进入单人世界会自动加载贴图和《红沙账本》V2 四首配乐。旧存档或测试副本也可以单独更新这些资源。
 
 1. 退出游戏，备份目标存档原有的 `resources.zip`。只替换这个文件，无需解压，也不用替换区块、玩家数据或 `datapacks/`。
 2. 如果以前手动安装过 GOSH 包，从游戏目录的 `resourcepacks/` 移走 `gosh_assets/`、`gosh_sky/`、`gosh_assets.rar`、`GOSH_County_Wheels.zip`、`GOSH_Muscle_Trim.zip` 和 `GOSH_Panhandle_Posters_16x.zip`、`GOSH_Panhandle_Posters_64x.zip`。如有自改贴图先另存。保留其他资源包。
-3. 重新进入世界，检查敌人皮肤、急救包、海报、车辆和天空。缺图时，先确认 ZIP 顶层能看到 `pack.mcmeta` 和 `assets/`，再核对[实例脚本](../kubejs/README.md)和 [NPC 模板](../packs/gosh_enemy/README.md#安装和身份)。
+3. 如果单独装过第一章音乐包，也移走 `GOSH-第一章音乐资源包.zip` 或 `GOSH-第一章音乐资源包-V2.zip`，避免多份包定义同名声音。无需把 `music/` 复制到游戏目录。
+4. 重新进入世界，检查敌人皮肤、急救包、海报、车辆和天空。缺图时，先确认 ZIP 顶层能看到 `pack.mcmeta` 和 `assets/`，再核对[实例脚本](../kubejs/README.md)和 [NPC 模板](../packs/gosh_enemy/README.md#安装和身份)。需要单独检查音乐资源时，在测试副本里用[试听命令](../docs/02-style-guide.md#4-第一章配乐)。
+
+**旧档升级无线电和自动配乐**还需退出世界，备份后更新 `datapacks/` 中的 `gosh_radio`、`gosh_chapter`、`gosh_safehouse`、`gosh_alarm` 和 `gosh_enemy`，并按[安装步骤](../packs/gosh_radio/README.md#安装)放好服务端和客户端两份同名脚本。只换 ZIP 能更新曲目，无法启用自动切歌。
 
 维护源码和添加音乐见[打包与更新](../docs/02-style-guide.md#打包与更新)。
 

@@ -136,6 +136,10 @@ RS-01～RS-15 的皮肤由存档根目录的 `resources.zip` 自动加载。皮�
 
 ## 哨兵视野
 
+### 供无线电读取的交战状态
+
+[api/query_radio](data/gosh_enemy/functions/api/query_radio.mcfunction) 接收 `packet.context`。激活且当前战区凭据吻合时返回 `ok:1b`，仅在条件成立时附带 `combat`（战斗警戒）、`contact`（本刻已确认目击）、`guards`（有常驻岗哨）和 `cleaner`（清洁工存活）。[无线电包](../gosh_radio/README.md)通过 `#gosh_radio:call/enemy` 读取。查询不会修改 NPC、刷新警戒或触发增援。
+
 ### 片区警戒阶段
 
 普通巡逻和普通固定哨共用下表。距离按三维直线计算，水平视角为左右合计。20 游戏刻约为 1 秒。
