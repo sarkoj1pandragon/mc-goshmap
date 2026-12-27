@@ -14,15 +14,15 @@
 
 ## 2. 五项唯一事实源（SSOT）
 
-除未检验的 Chapter 草稿外，已实现功能的当前行为以 `packs/` 正式源码为准。发现实现与说明不一致时，按源码校正文档。Chapter 的开发目标以[章节实施方案](docs/11-章节模块设计与实施方案.md)为准，草稿不能作为验收依据。
+除未检验的 Chapter 草稿外，已实现功能的当前行为以 `packs/` 正式源码为准。发现实现与说明不一致时，按源码校正文档。Chapter 的开发目标以[章节实施方案](docs/第一章/11-章节模块设计与实施方案.md)为准，草稿不能作为验收依据。
 
 严禁在多个文档间重复手抄易漂移的细节；非主源文档只写职责边界并链接回主源：
 
 | 事实域 | 唯一事实源（SSOT） |
 |---|---|
 | 已实现功能包的版本、公开 API、函数标签、存储键与默认参数 | 对应包 `packs/<pack>/README.md`（总管 `gosh_core` 见 [docs/06-功能包架构.md](docs/06-功能包架构.md)） |
-| 场景 1/2 的坐标、门体、灯光、触发区与敌位点位清单 | [docs/scene1-points.md](docs/scene1-points.md)、[docs/scene2-points.md](docs/scene2-points.md) |
-| 正式敌人编号、武器、血量与机制基线 | [docs/08-第一章敌人大全.md](docs/08-第一章敌人大全.md) 总表（与 `packs/gosh_enemy/data/gosh_enemy/functions/internal/identity/catalog.mcfunction` 一一对应） |
+| 场景 1/2 的坐标、门体、灯光、触发区与敌位点位清单 | [docs/第一章/scene1-points.md](docs/第一章/scene1-points.md)、[docs/第一章/scene2-points.md](docs/第一章/scene2-points.md) |
+| 正式敌人编号、武器、血量与机制基线 | [docs/第一章/08-第一章敌人大全.md](docs/第一章/08-第一章敌人大全.md) 总表（与 `packs/gosh_enemy/data/gosh_enemy/functions/internal/identity/catalog.mcfunction` 一一对应） |
 | 模块实现状态与跨模块依赖关系 | 根 [README.md](README.md) 功能包清单 + [docs/03-gdd.md#模块关系图](docs/03-gdd.md#模块关系图) |
 | 模组版本与美术/音效/自定义物品清单 | [docs/modlist.md](docs/modlist.md)、[docs/02-style-guide.md](docs/02-style-guide.md) |
 

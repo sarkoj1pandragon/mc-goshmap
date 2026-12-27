@@ -70,7 +70,7 @@
 
 先看 `logs/kubejs/server.log` 是否加载 [gosh_bleach.js](server_scripts/gosh_bleach.js)。只复制地图会漏掉它。脚本负责按路段移动和追击，出场、移速、记录与门控见[清洁工伏击](../packs/gosh_enemy/README.md#清洁工伏击)。
 
-在测试副本执行 `/goshchapter goto 30` 就能重看完整入场路线。用以下命令查路段，1～8 表示正在赶路，9 表示已藏好，C4 爆炸前应当静止。直接跳到 40 时从路段 9 开始。爆破后，第 10 段就能还击，11～12 段绕出，13 段主动追击。脚本按 NPC 的 UUID 读取路段分数。入场使用含迅捷的实际移速，出门按恢复后的基础移速移动，扣除这一刻 AI 已经沿路线走过的距离。遇阻连续 40 刻会在 `logs/kubejs/server.log` 记录 `RS-09 blocked`、路段和坐标。卡在门口时请核对[两扇门的高度和伪装](../docs/scene2-points.md#清洁工入场和暗室)。
+在测试副本执行 `/goshchapter goto 30` 就能重看完整入场路线。用以下命令查路段，1～8 表示正在赶路，9 表示已藏好，C4 爆炸前应当静止。直接跳到 40 时从路段 9 开始。爆破后，第 10 段就能还击，11～12 段绕出，13 段主动追击。脚本按 NPC 的 UUID 读取路段分数。入场使用含迅捷的实际移速，出门按恢复后的基础移速移动，扣除这一刻 AI 已经沿路线走过的距离。遇阻连续 40 刻会在 `logs/kubejs/server.log` 记录 `RS-09 blocked`、路段和坐标。卡在门口时请核对[两扇门的高度和伪装](../docs/第一章/scene2-points.md#清洁工入场和暗室)。
 
 ```mcfunction
 /scoreboard players get @e[type=tacznpcs:npc,tag=gosh.en.owned,tag=gosh.en.bleach,limit=1] gosh.en.leg
