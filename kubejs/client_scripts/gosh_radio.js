@@ -211,10 +211,11 @@
     var h = msg.rows.length === 1 ? 45 : 56
     var scale = Math.min(e.width / 600, e.height / 245)
     var x = e.width * 0.026 - 9 * scale * Math.pow(1 - Math.min(t / 4, 1), 2)
-    var bottom = e.height - Math.max(45, e.height * 0.177)
+    // Keep the header fixed above chat and below the alarm bar, even on small GUIs.
+    var top = Math.max(28, e.height * 0.08)
     e.push()
     try {
-      e.translate(Math.round(x), Math.round(bottom - scale * h), 0)
+      e.translate(Math.round(x), Math.round(top), 0)
       e.scale(scale, scale, 1)
       var bg = color(0x101215, 0.84)
       box(0, 6, 214, h - 6, bg)
