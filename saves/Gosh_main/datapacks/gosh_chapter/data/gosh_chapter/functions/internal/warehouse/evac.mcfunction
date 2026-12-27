@@ -9,7 +9,7 @@ execute if data storage gosh_chapter:state run.spawn.zone unless data storage go
 function gosh_chapter:internal/stats/summary
 data modify storage gosh_chapter:state last_completion set from storage gosh_chapter:work stats
 data modify storage gosh_chapter:state run.settled set value 1b
-playsound minecraft:block.piston.extend block @s ~ ~ ~ 0.5 0.6
+execute at @s run playsound gosh:pickup_escape block @s ~ ~ ~ 0.9 1
 effect give @s minecraft:blindness 3 0 true
 title @s times 10 80 20
 title @s subtitle {"text":"账本已送达 · 成功撤离","color":"aqua"}

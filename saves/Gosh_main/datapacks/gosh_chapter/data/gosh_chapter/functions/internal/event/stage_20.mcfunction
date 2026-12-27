@@ -18,5 +18,6 @@ data modify storage gosh_chapter:runtime drive set value {ticket:0b}
 data modify storage gosh_chapter:runtime drive.owner set from entity @s UUID
 execute in minecraft:overworld store success storage gosh_chapter:runtime drive.ticket byte 1 run forceload add 382 36
 scoreboard players set #drive gosh.ch.tmp 60
+execute at @s run playsound gosh:car_start block @s ~ ~ ~ 0.92 1
 title @s actionbar {"text":"前往货仓 · 3    离开车旁可取消","color":"gold"}
 data modify storage gosh_protocol:call result set value {ok:1b,pending:1b}

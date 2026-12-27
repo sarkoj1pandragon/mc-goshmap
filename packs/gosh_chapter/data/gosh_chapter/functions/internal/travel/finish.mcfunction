@@ -24,5 +24,6 @@ data modify storage gosh_chapter:state run merge value {chapter_stage:30,checkpo
 effect give @s minecraft:instant_health 1 10 true
 function gosh_chapter:internal/kills/context
 title @s actionbar {"text":"CP-30 · 货仓入口已保存","color":"green"}
+execute at @s run playsound gosh:car_start_drive block @s ~ ~ ~ 0.92 1
 execute at @s run function gosh_chapter:internal/ration/warehouse
 execute unless data storage gosh_chapter:state run.ration_wait run function gosh_chapter:internal/jump/notice

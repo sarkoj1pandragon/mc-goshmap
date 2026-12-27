@@ -34,5 +34,17 @@
         "stream": true
       }
     ]
+  },
+  "car_start": {
+    "replace": true,
+    "sounds": ["gosh:vehicles/car_start"]
+  },
+  "car_start_drive": {
+    "replace": true,
+    "sounds": ["gosh:vehicles/car_start_drive"]
+  },
+  "pickup_escape": {
+    "replace": true,
+    "sounds": ["gosh:vehicles/pickup_escape"]
   }
 }

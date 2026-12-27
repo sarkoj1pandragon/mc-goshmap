@@ -26,7 +26,7 @@ execute if data storage gosh_chapter:state run{started:1b} unless data storage g
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.ammo_used run data modify storage gosh_chapter:state run.ammo_used set value 0
 function gosh_chapter:internal/kills/context
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.settled run data modify storage gosh_chapter:state run.settled set value 0b
-execute if data storage gosh_chapter:state pending{step:"countdown"} run data remove storage gosh_chapter:state pending
+execute if data storage gosh_chapter:state pending{step:"countdown"} run function gosh_chapter:internal/transition/cancel_countdown
 
 # 旧版 goto 30/40 会沿用上一次重试的关闭标记。调试发卡号等于本次访问号才可解锁。
 # 真正重试会换访问号并保留原发卡号。这里只修旧标记，不重置已领取记录。

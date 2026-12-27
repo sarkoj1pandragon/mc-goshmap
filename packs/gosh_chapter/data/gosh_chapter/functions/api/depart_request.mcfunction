@@ -37,5 +37,6 @@ execute store result storage gosh_chapter:state pending.death int 1 run scoreboa
 execute store result score #op gosh.ch.tmp run data get storage gosh_chapter:state next_op
 scoreboard players add #op gosh.ch.tmp 1
 execute store result storage gosh_chapter:state next_op int 1 run scoreboard players get #op gosh.ch.tmp
+execute at @s run playsound gosh:car_start block @s ~ ~ ~ 0.92 1
 tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"出车已受理，3 秒后出发。","color":"gray"}]
 data modify storage gosh_protocol:call result set value {ok:1b,accepted:1b,stage:0,seconds:3}

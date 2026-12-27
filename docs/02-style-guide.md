@@ -42,7 +42,7 @@
 | Macaw's Roofs | 旅馆与货仓屋顶 |
 | Macaw's Fences and Walls | 货仓外围围栏与公路护栏 |
 
-车辆用原版方块或 FramedBlocks 手拼，也可以用 Blockbench 制作低分辨率静态模型。204 室车门已接入章节出车。其余车辆转场与撤离仍属未实现设计。
+车辆用原版方块或 FramedBlocks 手拼，也可以用 Blockbench 制作低分辨率静态模型。204 室和公路上的黑色肌肉车负责切换场景，货仓后门的皮卡用于撤离。三处共用[车辆过场音效](#车辆过场音效)中的两套录音。
 
 ---
 
@@ -94,12 +94,22 @@ python resourcepacks/build.py --check
 
 ### 3. 自定义音效清单（6~8 个 `.ogg`，优先采用 CC0 / 免版权音效库如 Freesound）
 - [ ] `radio_beep.ogg` 专用对讲机音效仍待制作，当前开麦和收尾复用两种音高的原版 `ui.button.click`。
-- [ ] `car_start_drive.ogg`：车门关上 + 美式肌肉车点火轰鸣驶离（切关黑屏时播放）
+- [x] [车辆过场音效](#车辆过场音效)已接入两次肌肉车出发和结尾皮卡撤离。
 - [ ] `alarm_siren.ogg`：货仓/加油站区域警报拉响蜂鸣（轻潜行暴露时触发）
 - [ ] `c4_beep.ogg`：C4 倒计时急促「嘀嘀」声
 - [ ] `c4_explode.ogg`：震撼但不刺耳的定向爆破声
 - [ ] `target_down.ogg`：冷酷低沉的目标击杀 / 任务更新提示音
 - [ ] `keycard_ok.ogg`：电子门禁刷卡「滴——解锁」音效
+
+#### 车辆过场音效
+
+[车辆音频目录](../resourcepacks/gosh_assets/assets/gosh/sounds/vehicles/)中的三个 OGG 由 [sounds.json](../resourcepacks/gosh_assets/assets/gosh/sounds.json) 注册。车声走「方块」音量，配乐走「音乐」音量。游戏只加载存档内置资源包，完整试听文件放在 [music/过场音效](../music/过场音效/)。
+
+| 声音事件 | 文件 | 时长 | 播放时机 |
+|---|---|---|---|
+| `gosh:car_start` | `car_start.ogg` | 3 秒 | 确认出车后关门、点火、怠速。取消倒计时会停声 |
+| `gosh:car_start_drive` | `car_start_drive.ogg` | 2.4 秒 | 确认到达加油站或货仓后，加速声从近处远去 |
+| `gosh:pickup_escape` | `pickup_escape.ogg` | 3 秒 | 账本撤离成功时，皮卡发动并驶过碎石路 |
 
 <a id="4-bgm-接入预留"></a>
 

@@ -14,7 +14,7 @@ scoreboard players add @s gosh.ch.death 0
 execute store result score #death gosh.ch.tmp run scoreboard players get @s gosh.ch.death
 execute store result score #death_base gosh.ch.tmp run data get storage gosh_chapter:state pending.death
 execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run tellraw @s [{"text":"[章节] ","color":"aqua"},{"text":"出车已取消。","color":"gray"}]
-execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run data remove storage gosh_chapter:state pending
+execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run function gosh_chapter:internal/transition/cancel_countdown
 execute if data storage gosh_chapter:state pending{step:"countdown"} if score #death gosh.ch.tmp > #death_base gosh.ch.tmp run return 0
 execute if data storage gosh_chapter:state pending{step:"countdown"} run function gosh_chapter:internal/transition/countdown
 execute if data storage gosh_chapter:state pending{step:"teleport_sent"} run function gosh_chapter:internal/transition/arrive
