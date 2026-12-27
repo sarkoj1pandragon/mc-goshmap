@@ -9,7 +9,7 @@ execute unless data storage gosh_interact:work task{scene:"s2",playable:1b,stage
 function gosh_interact:internal/warehouse/session
 scoreboard players set #refill gosh.it.tmp 0
 function gosh_interact:internal/warehouse/item/ledger
-execute unless score #valid gosh.it.tmp matches 1 run tellraw @s {"text":"缺少有效账本，请回账本室长桌补领。","color":"yellow"}
+execute unless score #valid gosh.it.tmp matches 1 run tellraw @s {"text":"得带上这次的账本。回账本室右键长桌补领。","color":"yellow"}
 execute unless score #valid gosh.it.tmp matches 1 run return 0
 execute if score #refill gosh.it.tmp matches 1 run return 0
 data modify storage gosh_protocol:call packet set value {source:"interact",event:"evac"}

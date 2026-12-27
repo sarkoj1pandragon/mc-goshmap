@@ -12,7 +12,7 @@ execute unless data storage gosh_interact:work task.warehouse{butcher_dead:1b} r
 execute unless data storage gosh_interact:work task.warehouse{butcher_dead:1b} run return 0
 function gosh_interact:internal/warehouse/item/give_ledger
 execute unless score #valid gosh.it.tmp matches 1 run return 0
-execute if data storage gosh_interact:work task{ledger_verified:1b} run tellraw @s {"text":"账本在手，回到后门的皮卡撤离。","color":"green"}
+execute if data storage gosh_interact:work task{ledger_verified:1b} run tellraw @s {"text":"账本带好了。去后门右键皮卡撤离。","color":"green"}
 execute if data storage gosh_interact:work task{ledger_verified:1b} run return 0
 execute if score #refill gosh.it.tmp matches 1 run return 0
 data modify storage gosh_protocol:call packet set value {source:"interact",event:"ledger"}

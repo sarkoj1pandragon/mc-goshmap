@@ -7,4 +7,4 @@ data modify storage gosh_chapter:state run merge value {chapter_stage:20,checkpo
 data modify storage gosh_chapter:state run.facts.escaped set value 1b
 data remove storage gosh_chapter:state run.facts.exit_armed
 title @s actionbar {"text":"CP-20 · 逃生出口已保存","color":"green"}
-tellraw @s [{"text":"[CP-20] ","color":"green"},{"text":"沿西侧往南回到公路，右键肌肉车的车窗前往货仓。","color":"aqua"}]
+tellraw @s [{"text":"[CP-20] ","color":"green"},{"text":"沿西侧往南走到公路。右键黑色肌肉车的车窗前往货仓。","color":"aqua"}]

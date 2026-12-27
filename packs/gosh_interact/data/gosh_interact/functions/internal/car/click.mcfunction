@@ -13,6 +13,6 @@ scoreboard players set #replaced gosh.it.tmp 0
 execute unless score #card gosh.it.tmp matches 1 run return 0
 data modify storage gosh_protocol:call packet set value {source:"interact",event:"depart"}
 function gosh_chapter:api/on_event
-execute unless data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"暂时无法出发，请检查门禁卡和货仓状态。","color":"yellow"}
+execute unless data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"暂时去不了货仓。带上门禁卡，再右键车窗。","color":"yellow"}
 data remove storage gosh_protocol:call result
 data remove storage gosh_protocol:call packet

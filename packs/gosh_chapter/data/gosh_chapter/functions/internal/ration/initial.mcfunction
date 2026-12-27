@@ -3,4 +3,4 @@ execute unless data storage gosh_protocol:catalog current.status[{id:"gosh_check
 data modify storage gosh_chapter:work initial_supply set value 1b
 function gosh_chapter:internal/ration/request
 data remove storage gosh_chapter:work initial_supply
-execute unless data storage gosh_chapter:work ration{ok:1b} run tellraw @s {"text":"[配给] 物资未发齐，请整理背包后使用 204 室补给桌。","color":"yellow"}
+execute unless data storage gosh_chapter:work ration{ok:1b} run tellraw @s {"text":"[配给] 补给没拿齐。腾出空位后，右键 204 室的补给桌。","color":"yellow"}

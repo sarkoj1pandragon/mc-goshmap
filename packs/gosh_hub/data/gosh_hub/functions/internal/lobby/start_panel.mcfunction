@@ -1,4 +1,5 @@
 tellraw @s [{"text":"▍GOSH  ","color":"aqua","bold":true},{"text":"第一章 · 红沙账本","color":"white"}]
+function gosh_hub:internal/lobby/background
 execute if score #gosh gosh.cfg.diff matches 1 run tellraw @s [{"text":"当前难度  ","color":"gray"},{"text":"简单 · 充裕备弹","color":"green"}]
 execute if score #gosh gosh.cfg.diff matches 2 run tellraw @s [{"text":"当前难度  ","color":"gray"},{"text":"普通 · 标准备弹","color":"green"}]
 execute if score #gosh gosh.cfg.diff matches 3 run tellraw @s [{"text":"当前难度  ","color":"gray"},{"text":"困难 · 紧凑备弹","color":"green"}]

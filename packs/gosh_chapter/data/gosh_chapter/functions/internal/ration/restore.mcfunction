@@ -14,4 +14,4 @@ data modify storage gosh_chapter:work target.ration_wait set value 1b
 execute if data storage gosh_chapter:work jump{mode:"retry"} run data modify storage gosh_chapter:work target.facts.retry_supply_pending set value 1b
 execute if data storage gosh_chapter:work jump{mode:"debug"} unless data storage gosh_chapter:work jump{fresh:1b} run data modify storage gosh_chapter:work target.facts.jump_supply_pending set value 1b
 data modify storage gosh_chapter:runtime previous_inv set from entity @s Inventory
-tellraw @s {"text":"[配给] 暂停刷敌。请整理背包，腾出空位后自动补发。","color":"yellow"}
+tellraw @s {"text":"[配给] 补给没装下。腾出背包空位后自动补齐，期间暂停刷敌。","color":"yellow"}

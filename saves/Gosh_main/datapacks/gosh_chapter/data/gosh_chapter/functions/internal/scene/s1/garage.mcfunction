@@ -9,4 +9,4 @@ data modify storage gosh_chapter:work zone set value "1b"
 function gosh_chapter:internal/spawn/dispatch
 execute unless data storage gosh_chapter:work accepted run return 0
 data modify storage gosh_chapter:state run merge value {chapter_stage:15,checkpoint:15}
-tellraw @s {"text":"[章节] 已进入车库，切换到地下片区。","color":"aqua"}
+tellraw @s {"text":"[章节] 已到北院车库。右键补给箱可补满生命和备弹。","color":"aqua"}

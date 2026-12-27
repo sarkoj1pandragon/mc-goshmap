@@ -14,5 +14,5 @@ execute if score #drive gosh.ch.tmp matches 20 run title @s actionbar {"text":"�
 execute if score #drive gosh.ch.tmp matches 1.. run return 0
 scoreboard players set #arrived gosh.ch.tmp 0
 function gosh_chapter:internal/travel/finish
-execute if score #arrived gosh.ch.tmp matches 0 run tellraw @s {"text":"货仓落点或服务尚未就绪。已保留 CP-20，请稍后再试。","color":"yellow"}
+execute if score #arrived gosh.ch.tmp matches 0 run tellraw @s {"text":"暂时去不了货仓。已保留 CP-20，稍后再点车窗。","color":"yellow"}
 function gosh_chapter:internal/travel/clear

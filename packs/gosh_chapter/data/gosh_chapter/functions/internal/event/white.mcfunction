@@ -24,4 +24,4 @@ execute unless score #event gosh.ch.tmp = #present gosh.ch.tmp run return 0
 data modify storage gosh_chapter:state run.facts.white_member set from storage gosh_enemy:event packet.member_id
 data modify storage gosh_chapter:state run.facts.card_source set from storage gosh_chapter:state run.spawn.op
 data modify storage gosh_chapter:state run.facts.card_eligible set value 1b
-tellraw @a [{"text":"怀特已死。","color":"gold"},{"text":"去交易厅中央长桌，右键拿货仓门禁卡。","color":"aqua"}]
+tellraw @a [{"text":"怀特已死。","color":"gold"},{"text":"右键交易厅中央的长桌，拿走货仓门禁卡。","color":"aqua"}]

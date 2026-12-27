@@ -18,4 +18,4 @@ execute if data storage gosh_checkpoint:work {mode:"resupply"} run return 0
 execute if data storage gosh_checkpoint:work {mode:"medkits"} run tellraw @s [{"text":"[货仓整备] ","color":"gold"},{"text":"战地急救包 × ","color":"green"},{"score":{"name":"#held","objective":"gosh.cp.tmp"},"color":"white"}]
 execute if data storage gosh_checkpoint:work {mode:"medkits"} run return 0
 execute if data storage gosh_checkpoint:work {mode:"restore"} run effect give @s minecraft:instant_health 1 10 true
-tellraw @s [{"text":"[配给] ","color":"gold"},{"text":"配装和备弹已结算，急救包 × ","color":"green"},{"score":{"name":"#target","objective":"gosh.cp.tmp"},"color":"white"}]
+tellraw @s [{"text":"[配给] ","color":"gold"},{"text":"补给完毕。战地急救包 × ","color":"green"},{"score":{"name":"#target","objective":"gosh.cp.tmp"},"color":"white"}]

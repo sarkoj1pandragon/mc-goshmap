@@ -13,8 +13,8 @@ execute unless score #card gosh.it.tmp matches 1 run return 0
 function gosh_interact:internal/door/open
 data modify storage gosh_protocol:call packet set value {source:"interact",event:"table"}
 function gosh_chapter:api/on_event
-execute unless data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"暗门未确认开放，保留门禁卡，请再次右键长桌。","color":"yellow"}
+execute unless data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"卡还在，暗门没开。再右键一次长桌。","color":"yellow"}
 execute unless data storage gosh_protocol:call result{ok:1b} unless data storage gosh_interact:work task{passage_open:1b} run function gosh_interact:internal/door/lock
-execute if data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"已取得门禁卡。穿过交易厅西南角的双开木门，爬梯出井。","color":"green"}
+execute if data storage gosh_protocol:call result{ok:1b} run tellraw @s {"text":"门禁卡到手。走交易厅西南角的双开木门，爬梯出井。","color":"green"}
 data remove storage gosh_protocol:call result
 data remove storage gosh_protocol:call packet

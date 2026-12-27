@@ -22,7 +22,7 @@
 
 **两个箱子各能用一次。** 只缺血也能开箱，回满血就算用过了。血和物资都满时不扣次数。要是背包装不下，这次就不会治疗或扣次数，腾出位置再点就行。
 
-**重试检查点后**，你会满血复活，保留选好的枪和配件，弹匣装满，急救包按难度补齐。[备弹按弹种分别补差](../gosh_loadout/README.md#游戏内备弹额度默认表支持在线调试)，捡到的超额子弹和当前用不上的口径都保留。反复重试不会叠加备弹。当前检查点的箱子会关闭，即使之前没用过。另一处的箱子不受影响。重新开始任务后，两处都能再用。
+**重试检查点后**，你会满血复活，保留选好的枪和配件，弹匣装满，急救包按难度补齐。[备弹按弹种分别补差](../gosh_loadout/README.md#游戏内备弹额度默认表支持在线调试)，捡到的超额子弹和当前用不上的口径都保留。反复重试不会叠加备弹。当前检查点的箱子会关闭，即使之前没用过。再点会提示「重试后已补充物资，这箱不能再领了。」另一处的箱子不受影响。重新开始任务后，两处都能再用。
 
 **调试跳关例外。** 成功执行 `/goshchapter goto 10` 或 `15` 可重新使用车库箱，`30` 或 `40` 可重新使用主仓入口箱。只重置对应箱的关闭和领取记录。比如跳到 30 后仍要刷卡进仓，保存 CP-40 后才能右键补给。重载不会刷新已领取次数。
 
@@ -32,6 +32,14 @@
 
 在独立副本验收时，先领取主仓箱，再重试 CP-40，确认箱子关闭。执行 `/goshchapter goto 30` 后从任一门进入主仓，带伤领一次，第二次应显示已领取。车库箱的记录应保持原样。
 
+### 脱战回血
+
+**连续 6 秒没受伤，先回半颗红心，以后每秒再回半颗，最多回到生命上限的一半。** 满血十颗心时，剩两颗心就躲好，第 6 秒回到两颗半，第 11 秒回到五颗。已经超过一半的血量会保留。
+
+只看受伤时间。自己开枪、警报还在响、敌人仍在找你，都不会打断恢复。再挨一下就从头等 6 秒。回血只加红心，黄心不计入上限，也不消耗急救包或补给箱次数。
+
+[服务端脚本](../../kubejs/server_scripts/gosh_recovery.js)按游戏刻计时（等待 120 刻，之后每 20 刻恢复 1 点生命）。仅对单人主世界中正在进行第一章的生存或冒险玩家生效。Chapter 和 Checkpoint 都要启用。未开章、转场、等待补发配给和结算时不回血。死亡、换局、退出或重载脚本后重新计时。
+
 ## 安装
 
 用的是仓库里的 [Gosh_main](../../saves/Gosh_main/) 副本，存档里已经有这个数据包。先按[首页](../../README.md#从仓库安装)装好游戏。缺急救包或死亡按钮时，分开检查这几处。
@@ -39,12 +47,13 @@
 1. **找不到急救包**，检查游戏目录的 `kubejs/startup_scripts/` 里有没有 [gosh_medkit.js](../../kubejs/startup_scripts/gosh_medkit.js)。装好后完全退出并重启游戏。
 2. **有物品但贴图不对**，检查存档根目录的 `resources.zip` 是否与 `level.dat` 同级，并核对 ZIP 中是否有 `assets/gosh/textures/item/medkit_field.png`。可按[升级说明](../../saves/README.md#更新地图资源)单独更新资源。
 3. **死后没有三个按钮**，检查 `mods/` 里的[死亡菜单模组](../../compat/gosh-checkpoint/README.md#安装)。要开启死亡不掉落（`keepInventory true`），关闭立即重生（`doImmediateRespawn false`）。
+4. **半血以下一直不恢复**，核对游戏目录 `kubejs/server_scripts/` 下的 [gosh_recovery.js](../../kubejs/server_scripts/gosh_recovery.js) 和两个包的启用状态。只更新这份服务端脚本后执行 `/reload` 即可。
 
 单独测试时，把本包、[Core](../gosh_core/) 和 [Loadout 1.3](../gosh_loadout/README.md) 放进测试存档的 `datapacks/`。整备包要支持 `reserve_slot`。执行 `/function gosh_checkpoint:api/status`，看到 `active` 就是已启用。看到 `blocked` 就按 `missing` 里列出的缺项检查整备包和物品脚本。跑完整流程还要装 [Chapter](../gosh_chapter/README.md)、安全屋、Spawn、Enemy、Hub 和配套模组，见[功能包清单](../../README.md#选择数据包)。
 
 ## 独立副本验收
 
-1. 从小屋选困难，进 204 室选枪，拿好一个包和全额备弹。出车后带伤走进车库，确认只存进度，没自动回血。
+1. 从小屋选困难，进 204 室选枪，拿好一个包和全额备弹。出车后带伤走进车库，确认存点时不会立刻回满血。低于半血时躲 6 秒，检查第一跳和半血上限。中途再受伤应重新计时。
 2. 右键箱子，确认红心回满、没有多出黄心、包还在。用掉包再点一次，应该领不到。执行 `/reload` 后也一样。
 3. 死后选「重试检查点」，确认满血、物资齐全，车库箱子已经关闭。
 4. 在加油站消耗急救包和一种备弹，另一种备弹留到超过额度。带伤、弹匣未满时坐车到 CP-30。确认生命回满，只补不足的弹种和急救包，弹匣和多捡的子弹保持原样。满包时先回血，腾出空位后只补物资。再消耗物资，换枪、重载或折返均不会再次触发到站配给。
@@ -65,4 +74,4 @@
 
 通过 `#gosh_checkpoint:call/chapter/query_stage` 读取已提交的阶段。通过 `#gosh_checkpoint:call/loadout/` 下的 `set_difficulty`、`restore_loadout`、`resupply` 标签查询难度和结算背包。副手计入持有量，可直接补到副手的普通急救包堆。需要新增药品堆时先预留一格。重试时背包装不下，Chapter 暂停刷敌，整理背包后自动重试。只有核验通过才记账。
 
-`gosh_checkpoint:state` 保存 `enabled` 和 `boxes{run_id,garage,warehouse}`，重载不会清空。重试关闭状态由 Chapter 按局保存。停用本包或章节包后撤去补给箱的交互与展示，重新启用保留本局记录。`gosh_checkpoint:runtime` 保存运行状态，`gosh_checkpoint:work` 与 `gosh.cp.tmp` 用于单次结算。机关恢复和任务凭据由[机关包](../gosh_interact/README.md)与章节包管理。脱战回血仍为规划。
+`gosh_checkpoint:state` 保存 `enabled` 和 `boxes{run_id,garage,warehouse}`，重载不会清空。重试关闭状态由 Chapter 按局保存。停用本包或章节包后撤去补给箱的交互与展示，重新启用保留本局记录。`gosh_checkpoint:runtime` 保存运行状态，`gosh_checkpoint:work` 与 `gosh.cp.tmp` 用于单次结算。机关恢复和任务凭据由[机关包](../gosh_interact/README.md)与章节包管理。

@@ -1,6 +1,6 @@
 # GOSH 启动、服务端与客户端脚本
 
-无线电 HUD、自动配乐、急救包、巡逻、增援追击、跳关、挂画保护和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
+无线电 HUD、自动配乐、急救包、脱战回血、巡逻、增援追击、跳关、挂画保护和修玻璃都要用到这里的脚本。**脚本放在游戏目录里，同一个目录下的所有存档都会用到。**
 
 ## 安装
 
@@ -10,6 +10,7 @@
 |---|---|---|
 | [gosh_medkit.js](startup_scripts/gosh_medkit.js) | `startup_scripts/` | 加入[战地急救包](../packs/gosh_checkpoint/README.md#玩法)，用法和吃金苹果一样 |
 | [gosh_chapter.js](server_scripts/gosh_chapter.js) | `server_scripts/` | 提供 [`/goshchapter` 跳关和重试命令](../packs/gosh_chapter/README.md#真实跳关与调试面板) |
+| [gosh_recovery.js](server_scripts/gosh_recovery.js) | `server_scripts/` | [脱战回血](../packs/gosh_checkpoint/README.md#脱战回血)。核对 Chapter 和 Checkpoint 均已启用，经 `gosh_chapter:api/query_task` 确认当前局可玩。旧实例补装此文件后执行 `/reload` |
 | [gosh_restore.js](server_scripts/gosh_restore.js) | `server_scripts/` | 保护挂画免受子弹直击，并在重试时恢复被子弹打碎的玻璃 |
 | [gosh_patrol.js](server_scripts/gosh_patrol.js) | `server_scripts/` | 控制场景一原有巡逻路线、两场景的[站岗与高点](#站岗与高点)，取消死亡敌人未结算的肘击 |
 | [gosh_rs06.js](server_scripts/gosh_rs06.js) | `server_scripts/` | 让广告牌上的哨兵巡逻，开打后留在平台上 |

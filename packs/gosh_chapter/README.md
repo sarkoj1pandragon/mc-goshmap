@@ -66,7 +66,7 @@
 
 ## 重试与配给
 
-从小屋开始任务后，你可以一直冲刺，饥饿条满了也不会自然回血。重生后会自动补上饱和效果，包括在 204 室普通重生。想回血可以用[急救包或补给箱](../gosh_checkpoint/README.md#玩法)。
+开章后可以一直冲刺。重生时会补上饱和效果，包括在 204 室普通重生。饥饿条只管冲刺。低于半血时，躲好等一会儿就能[慢慢回到半血](../gosh_checkpoint/README.md#脱战回血)。想直接回满，可以用[急救包或补给箱](../gosh_checkpoint/README.md#玩法)。
 
 - **走进检查点**只存进度。坐车抵达 CP-30 并存点成功后立即回满生命，再按难度补齐一次急救包和已选配装的备弹。各弹种只补不足，保留超额子弹和弹匣。背包满时照常回血，整理背包后只补物资。车库和主仓入口的「治疗与补给」箱仍需右键领取。
 - **重试检查点**会回满血、装满弹匣，按难度补齐急救包。[备弹](../gosh_loadout/README.md#游戏内备弹额度默认表支持在线调试)按弹种单独补到标准，已有的超额备弹和其他口径都保留。这里的箱子会关上，没领过也一样，下一处仍能领。
@@ -137,7 +137,7 @@
 
 ### 任务事件与恢复
 
-- `api/query_task` 向机关、警报和[无线电](../gosh_radio/README.md)包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。无线电带 `{from:"gosh_radio"}` 查询时，附带可用的片区凭据 `radio_context`。皮卡转场期间还会返回 `epilogue:1b`，此时战绩已冻结。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
+- `api/query_task` 向机关、警报和[无线电](../gosh_radio/README.md)包返回 `stage`、`scene`、`run_id`、`visit`、`playable`、门禁卡资格和已确认的剧情事实。[脱战回血脚本](../../kubejs/server_scripts/gosh_recovery.js)只用此接口核对当前局号和可玩状态。无线电带 `{from:"gosh_radio"}` 查询时，附带可用的片区凭据 `radio_context`。皮卡转场期间还会返回 `epilogue:1b`，此时战绩已冻结。`api/query_power` 只提供当前断电结果。条件字段可能缺省，只有明确返回真才能放行。
 - `api/on_event` 接收来源为 `interact` 的玩家操作。按阶段、位置和本轮凭据复核。货仓还要匹配访问号。物品、门体和重试规则见[机关包](../gosh_interact/README.md)。
 - Chapter 在 `#gosh_enemy:on_actor_event` 同步广播时读取怀特、电工、监控员和屠夫的事件。只接受本轮对应点位和成员的事件。由 `gosh_enemy:api/field/power` 同步供电并核对电工到位情况，经 `gosh_alarm:api/force` 请求正门开闸或主仓最后警报。断电时只保留正门的外围强制警报。主仓收到 `suppressed:1b` 后撤销待办，复电也不补响。见[货仓断电](../gosh_alarm/README.md#货仓断电)。
 
@@ -166,7 +166,7 @@
 
 ### 重试时怎么恢复现场
 
-开章后玩家持续获得饱和 I，隐藏粒子，保留冲刺能力。死亡重生（含 204 室原版重生）、旧局续玩或效果被清除后会自动补发，背包已满也不受影响。大厅正式开章时关闭自然回血，饱和本身不治疗。回到起始小屋、结案或停用章节后，撤销带有 `gosh.ch.saturation` 标记的章节饱和，保留其他药水效果。
+开章后玩家持续获得饱和 I，隐藏粒子，保留冲刺能力。死亡重生（含 204 室原版重生）、旧局续玩或效果被清除后会自动补发，背包已满也不受影响。大厅正式开章时关闭原版自然回血，饱和本身不治疗。回到起始小屋、结案或停用章节后，撤销带有 `gosh.ch.saturation` 标记的章节饱和，保留其他药水效果。
 
 启用[检查点包](../gosh_checkpoint/README.md)后，Chapter 通过 `#gosh_chapter:call/checkpoint/restore` 发起四种配给。开章和从死亡菜单回到 204 室用 `initial`。重试和从 CP-10 重开用 `restore`，落地清场后恢复生命和物资。只有同局重试会带 `keep_surplus:1b`。背包满时，`run.facts.retry_supply_pending` 记录这次重试，腾出空间后仍按弹种补差，成功后清除标记。死亡菜单重新开始任务按新局配给结算。重试 CP-15 或 CP-40 还会关闭本局对应的补给箱。
 
@@ -226,15 +226,15 @@
 | 条件 | `result.reason` | 玩家提示 |
 |---|---|---|
 | 调用者或来源无效 | `invalid_source` | 无提示 |
-| 章节运行态不是 `active` 或 `enabled` 不是 `1b` | `inactive` | `章节模块未激活，暂不出车。` |
-| 第一章尚未开始 | `not_started` | `第一章尚未开始，请先在大厅开始。` |
-| 已开始但不在阶段 0 | `wrong_stage` | `当前章节阶段无法出车。` |
-| 已有在途 `pending` | `busy` | `出车准备中，请稍候。` |
-| 不在 204 室车门范围 | `not_at_door` | `请先回到 204 室车门旁。` |
-| 缺少正式服务 | `missing_service` | `暂不出车，缺少正式服务：`，随后逐行列出缺项；`result.missing` 保存 `gosh_enemy`、`gosh_spawn`、`safehouse`、`loadout` |
-| 整备未通过 | `not_ready` | 未选整备、配发装备不完整或整备未就绪；`result.detail` 保留整备原因。安全屋已先行做过一次整备初检，本条主要在倒计时复检或直调时触发 |
+| 章节运行态不是 `active` 或 `enabled` 不是 `1b` | `inactive` | `第一章未启用，暂时不能出发。` |
+| 第一章尚未开始 | `not_started` | `先回起始小屋，选「开始第一章」。` |
+| 已开始但不在阶段 0 | `wrong_stage` | `现在不能从旅馆出发。` |
+| 已有在途 `pending` | `busy` | `正在发车，别离开车门。` |
+| 不在 204 室车门范围 | `not_at_door` | `回到 204 室门口的黑车旁再试。` |
+| 缺少正式服务 | `missing_service` | `暂时不能出发。请检查以下功能包。` 随后逐行列出缺项。`result.missing` 保存 `gosh_enemy`、`gosh_spawn`、`safehouse`、`loadout` |
+| 整备未通过 | `not_ready` | 提示去东墙选枪、带上已选的枪或检查配装。`result.detail` 保留整备原因。安全屋已先行做过一次整备初检，本条主要在倒计时复检或直调时触发 |
 
-受理成功返回 `{ok:1b,accepted:1b,stage:0,seconds:3}`，并提示“出车已受理，3 秒后出发。”。倒计时取消、抵达提醒与步骤重试提示以代码中的 `tellraw` 为准。
+可以出发时，车门返回 `{ok:1b,accepted:1b,stage:0,seconds:3}`，聊天栏显示「发动机已启动，3 秒后出发。」离车太远会取消行程，并提醒玩家回到车门旁重新右键。
 
 ## 重开与个人重生点
 
@@ -305,4 +305,4 @@
 /function gosh_safehouse:api/tp
 ```
 
-`/reload` 后应能查到 `id` 为 `gosh_chapter` 的条目，首次安装为 `state:"active"`；执行 `api/disable` 后再 `/reload`，目录中仍为 `standby`，`api/query_stage` 返回 `{ok:0b,reason:"inactive"}`，再次 `api/enable` 恢复 `active`。第一章未开始（`run.started:0b`）时 `api/query_stage` 返回 `{ok:0b,reason:"not_started"}`。站在 204 室车门旁右键车辆时，应进入 `api/depart_request` 初检：条件满足则提示“出车已受理，3 秒后出发。”，缺项或未就绪时按上表提示并保持原阶段。若日志出现 `Failed to load function gosh_chapter:*`，说明函数解析失败或文件未完整同步；本包 `minecraft:load`/`minecraft:tick` 标签使用必选引用，标签失效时会同时阻断其他功能包的 tick/load 函数，需先修正函数或移除本包。缺失服务时返回 `missing_service` 或 `no_reply`，不会伪造进度。
+`/reload` 后应能查到 `id` 为 `gosh_chapter` 的条目，首次安装为 `state:"active"`；执行 `api/disable` 后再 `/reload`，目录中仍为 `standby`，`api/query_stage` 返回 `{ok:0b,reason:"inactive"}`，再次 `api/enable` 恢复 `active`。第一章未开始（`run.started:0b`）时 `api/query_stage` 返回 `{ok:0b,reason:"not_started"}`。站在 204 室车门旁右键车辆时，由 `api/depart_request` 检查能否出发。条件满足时确认看见发动机启动和 3 秒倒计时，缺项或未就绪时按上表提示并保持原阶段。若日志出现 `Failed to load function gosh_chapter:*`，说明函数解析失败或文件未完整同步；本包 `minecraft:load`/`minecraft:tick` 标签使用必选引用，标签失效时会同时阻断其他功能包的 tick/load 函数，需先修正函数或移除本包。缺失服务时返回 `missing_service` 或 `no_reply`，不会伪造进度。

@@ -20,4 +20,4 @@ data remove storage gosh_chapter:state run.facts.jump_supply_pending
 data remove storage gosh_chapter:state run.facts.retry_supply_pending
 data remove storage gosh_chapter:state run.ration_wait
 execute if data storage gosh_chapter:state run{safe:1b} run function gosh_chapter:internal/jump/notice
-tellraw @s {"text":"[配给] 物资已补发，恢复行动。","color":"green"}
+tellraw @s {"text":"[配给] 补给齐了，可以出发了。","color":"green"}

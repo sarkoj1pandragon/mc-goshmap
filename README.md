@@ -8,11 +8,11 @@
 
 已经装好配套客户端和地图的话，从起始小屋开始就行。
 
-1. 右键北侧的「难度与说明」选难度，再去东侧点「开始第一章」，在聊天栏确认进入 204 室。电视新闻和线人接话会显示在左上角，可以边看边整备。
+1. 右键北侧的「难度与说明」选难度，再去东侧点「开始第一章」。两边都能看到这次委托的来由。在聊天栏确认后进入 204 室。电视新闻和线人接话会显示在左上角，可以边看边整备。
 2. 右键东墙上的枪选装备。想省事就点一个预设。出门前去东南角的补给桌拿备弹和急救包。
 3. 右键门口的黑色肌肉车，在车门旁等 3 秒。到加油站后，进北院车库就会自动存点。
 
-**受伤后不会自然回血。** 路上可以按住右键用急救包。如果已经到了车库，先右键「治疗与补给」箱就能回满血，省下随身的包。每处箱子一局只能领一次。详见[急救包和补给箱](packs/gosh_checkpoint/README.md#玩法)。
+**连续 6 秒没受伤，每秒回半颗心，最多恢复到半血。** 想回满，可以按住右键用急救包，或右键车库、主仓入口的「治疗与补给」箱。每处箱子一局只能领一次。详见[回血和补给规则](packs/gosh_checkpoint/README.md#玩法)。
 
 死了想接着打，点「重试检查点」。想从加油站重新打，点「重新开始任务」。想回 204 室换枪，点「返回安全屋」。
 
@@ -25,7 +25,7 @@
 | 准备地图 | 把 [Gosh_main](saves/Gosh_main/) 整个复制到游戏目录的 `saves/` 下。已有同名存档就给新副本换个文件夹名，别覆盖自己的进度。地图里已装好数据包，也已建好小屋和 204 室 |
 | 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
 | 替换击杀提示模组 | **用 `compat/taczcustomdeath/` 里的[修复版 JAR](compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 覆盖 `mods/` 中的同名原版。** 首次安装直接放入修复版即可 |
-| 装脚本 | 将 [startup_scripts](kubejs/startup_scripts/)、[server_scripts](kubejs/server_scripts/) 和 [client_scripts](kubejs/client_scripts/) 分别放进游戏目录 `kubejs/` 下的同名文件夹。无线电的服务端和客户端各有一个 `gosh_radio.js`，两份都要装。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
+| 装脚本 | 将 [startup_scripts](kubejs/startup_scripts/)、[server_scripts](kubejs/server_scripts/) 和 [client_scripts](kubejs/client_scripts/) 分别放进游戏目录 `kubejs/` 下的同名文件夹。脱战回血需要服务端的 [gosh_recovery.js](kubejs/server_scripts/gosh_recovery.js)。无线电的服务端和客户端各有一个 `gosh_radio.js`，两份都要装。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
 | 地图资源 | 单人进入地图会自动加载存档根目录的 [resources.zip](saves/Gosh_main/resources.zip)，包含敌人皮肤、急救包贴图、车辆、高清海报、「红沙落日」和四首[《红沙账本》V2 配乐](docs/02-style-guide.md#4-第一章配乐)。无需手动勾选资源包。装好[无线电包](packs/gosh_radio/README.md)和两端脚本后会自动切歌，实机待验收 |
 
 **从旧版升级时**，退出游戏，移走客户端 `resourcepacks/` 里的旧 GOSH 包和单独安装的第一章音乐包。只更新贴图和音乐时，用仓库的 `resources.zip` 替换目标存档的同名文件即可保留进度。详见[升级说明](saves/README.md#更新地图资源)。
@@ -142,11 +142,11 @@
 
 | 检查点 | 操作 | 通过条件 |
 |---|---|---|
-| 简报 | 右键北侧简报桌 | 收到三页《悬赏档案 #01》，安全屋不再弹出补给难度按钮 |
+| 简报 | 右键北侧简报桌 | 收到三页[《悬赏档案 #01》](packs/gosh_safehouse/README.md#204-室玩法)。第三页列出三档急救包配给，和讲台上的书一致 |
 | 备弹调试与难度接口 | 执行 `/function gosh_loadout:api/debug_ammo` 与 `/function gosh_loadout:api/set_difficulty/hard` | 面板可按档位微调并重算备弹；难度接口可切换或查询档位，并已与起始小屋 1.3 联动 |
 | 展示墙 | 右键东墙展示位，选择两个不同选项，再选另一槽已有的选项 | 能打开面板，两槽互换且背包无重复发放 |
 | 补给 | 连续右键两次东南角补给桌 | 第一次补齐备弹和急救包，第二次不会越领越多。没装检查点包时仍能补备弹 |
-| 车门 | 完成整备后右键门口车辆 | 未装章节包时提示暂不出车，不切关 |
+| 车门 | 完成整备后右键门口车辆 | 若第一章未启用，车会留在原地并显示提示 |
 | 会话 | 打开面板，执行重载，再点击旧按钮 | 旧按钮失效，重新右键可打开，已保存选择保留 |
 
 可在选择前后分别执行以下命令。最后一行读取紧邻的检查结果，期间不要调用其他功能。

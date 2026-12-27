@@ -1,0 +1,10 @@
+{
+  "function": "minecraft:copy_nbt",
+  "source": {
+    "type": "minecraft:storage",
+    "source": "gosh_safehouse:runtime"
+  },
+  "ops": [
+    { "source": "briefing.tag.pages", "target": "pages", "op": "replace" }
+  ]
+}
