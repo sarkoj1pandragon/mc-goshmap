@@ -7,12 +7,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod("gosh_checkpoint")
@@ -23,16 +26,21 @@ public final class Checkpoint {
     static volatile Ticket current;
     private static final ResourceLocation CALL = new ResourceLocation("gosh_protocol","call");
 
+    public Checkpoint() {
+        // Keep all optional TaCZ types out of the death-menu subscribers.
+        if (ModList.get().isLoaded("tacz")) MinecraftForge.EVENT_BUS.register(GunStats.class);
+    }
+
     // Always run on the server thread. Preserve the caller's entire protocol envelope.
-    private static CompoundTag invoke(ServerPlayer player, String api, CompoundTag packet) {
-        var server = player.m_20194_();
+    static CompoundTag invoke(Entity actor, String api, CompoundTag packet) {
+        var server = actor.m_20194_();
         var storage = server.m_129897_();
         var prior = storage.m_78044_(CALL).m_6426_();
         var request = new CompoundTag();
         request.m_128365_("packet", packet);
         try {
             storage.m_78046_(CALL, request);
-            server.m_129892_().m_230957_(player.m_20203_().m_81325_(2).m_81324_(),
+            server.m_129892_().m_230957_(actor.m_20203_().m_81325_(2).m_81324_(),
                 "function gosh_chapter:api/" + api);
             return storage.m_78044_(CALL).m_128469_("result");
         } finally {

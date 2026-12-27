@@ -40,6 +40,8 @@ data remove storage gosh_chapter:state pending
 data remove storage gosh_chapter:state owner
 data remove storage gosh_chapter:runtime book_checked
 scoreboard players reset @s gosh_restart
+scoreboard players reset @s gosh_kills
+scoreboard players reset @s gosh_stats
 clear @s minecraft:written_book{goshRestart:1b}
 clear @s #gosh_chapter:s1_cache_equipment{gosh_s1_cache:1b}
 data modify storage gosh_protocol:call result set value {ok:1b,started:0b,arrival:"hub"}

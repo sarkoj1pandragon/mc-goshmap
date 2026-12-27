@@ -1,7 +1,13 @@
 scoreboard objectives add gosh.ch.tmp dummy
 scoreboard objectives add gosh.ch.death deathCount
+scoreboard objectives add gosh.ch.falls deathCount
+scoreboard objectives add gosh_stats trigger
+scoreboard players reset * gosh_stats
+data remove storage gosh_chapter:runtime gun_stats
 scoreboard objectives add gosh_restart trigger
 scoreboard players reset * gosh_restart
+scoreboard objectives add gosh_kills trigger
+scoreboard players reset * gosh_kills
 data remove storage gosh_chapter:runtime book_checked
 execute unless data storage gosh_chapter:state next_run run data modify storage gosh_chapter:state next_run set value 1
 execute unless data storage gosh_chapter:state enabled run data modify storage gosh_chapter:state enabled set value 1b
@@ -13,6 +19,12 @@ execute if data storage gosh_chapter:state run{started:1b} unless data storage g
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.visits.s2.visited run data modify storage gosh_chapter:state run.visits.s2.visited set value 0b
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.facts run data modify storage gosh_chapter:state run.facts set value {}
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.elapsed run data modify storage gosh_chapter:state run.elapsed set value 0
+execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.kills run data modify storage gosh_chapter:state run.kills set value 0
+execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.deaths run data modify storage gosh_chapter:state run.deaths set value 0
+execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.shots run data modify storage gosh_chapter:state run.shots set value 0
+execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.hits run data modify storage gosh_chapter:state run.hits set value 0
+execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.ammo_used run data modify storage gosh_chapter:state run.ammo_used set value 0
+function gosh_chapter:internal/kills/context
 execute if data storage gosh_chapter:state run{started:1b} unless data storage gosh_chapter:state run.settled run data modify storage gosh_chapter:state run.settled set value 0b
 execute if data storage gosh_chapter:state pending{step:"countdown"} run data remove storage gosh_chapter:state pending
 

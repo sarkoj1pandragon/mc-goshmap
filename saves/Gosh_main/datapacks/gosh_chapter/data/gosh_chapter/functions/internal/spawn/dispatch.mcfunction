@@ -9,4 +9,6 @@ execute if data storage gosh_chapter:state run{scene:"s2"} if data storage gosh_
 execute if data storage gosh_chapter:state run{scene:"s2"} if data storage gosh_chapter:state run.visits.s2{visited:1b} run data modify storage gosh_chapter:work order.clear_epoch set from storage gosh_chapter:state run.visits.s2.clear_epoch
 execute if data storage gosh_chapter:state run{scene:"s2"} if data storage gosh_chapter:state run.visits.s2{visited:1b} run data modify storage gosh_chapter:work order.op set from storage gosh_chapter:state run.visits.s2.op
 function gosh_chapter:internal/spawn/send
-execute if data storage gosh_chapter:work accepted run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
+execute unless data storage gosh_chapter:work accepted run return 0
+execute store success score #spawn_changed gosh.ch.tmp run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
+execute if score #spawn_changed gosh.ch.tmp matches 1 run function gosh_chapter:internal/kills/context

@@ -21,6 +21,7 @@ execute unless score #arrived gosh.ch.tmp matches 1 run return 0
 data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapter:work visit
 data remove storage gosh_chapter:state run.spawn
 data modify storage gosh_chapter:state run merge value {chapter_stage:30,checkpoint:30,scene:"s2",safe:1b,respawn:"s2"}
+function gosh_chapter:internal/kills/context
 title @s actionbar {"text":"CP-30 · 货仓入口已保存","color":"green"}
 execute at @s run function gosh_chapter:internal/ration/warehouse
 execute unless data storage gosh_chapter:state run.ration_wait run function gosh_chapter:internal/jump/notice

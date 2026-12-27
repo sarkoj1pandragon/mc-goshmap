@@ -1,0 +1,48 @@
+[
+  {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {"type": "tacznpcs:npc", "nbt": "{Tags:[\"gosh.en.owned\"]}"}
+  },
+  {
+    "condition": "minecraft:any_of",
+    "terms": [
+      {
+        "condition": "minecraft:entity_scores",
+        "entity": "this",
+        "scores": {
+          "gosh.en.scene": 3,
+          "gosh.en.member": {"min": 1},
+          "gosh.en.zone": {
+            "min": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_zone"}, "score": "gosh.ch.tmp"},
+            "max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_zone"}, "score": "gosh.ch.tmp"}
+          },
+          "gosh.en.round": {
+            "min": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_round"}, "score": "gosh.ch.tmp"},
+            "max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_round"}, "score": "gosh.ch.tmp"}
+          },
+          "gosh.en.epoch": {
+            "min": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_epoch"}, "score": "gosh.ch.tmp"},
+            "max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_epoch"}, "score": "gosh.ch.tmp"}
+          }
+        }
+      },
+      {
+        "condition": "minecraft:entity_scores",
+        "entity": "this",
+        "scores": {
+          "gosh.en.scene": 4,
+          "gosh.en.member": {"min": 1},
+          "gosh.en.round": {
+            "min": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_run"}, "score": "gosh.ch.tmp"},
+            "max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_run"}, "score": "gosh.ch.tmp"}
+          },
+          "gosh.en.epoch": {
+            "min": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_visit"}, "score": "gosh.ch.tmp"},
+            "max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#kill_visit"}, "score": "gosh.ch.tmp"}
+          }
+        }
+      }
+    ]
+  }
+]

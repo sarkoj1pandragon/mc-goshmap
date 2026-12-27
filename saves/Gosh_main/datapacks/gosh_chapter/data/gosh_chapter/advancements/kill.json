@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "enemy": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "killing_blow": {"source_entity": {"type": "minecraft:player"}},
+        "entity": [{"condition": "minecraft:reference", "name": "gosh_chapter:active_enemy"}]
+      }
+    }
+  },
+  "rewards": {"function": "gosh_chapter:internal/kills/add"}
+}

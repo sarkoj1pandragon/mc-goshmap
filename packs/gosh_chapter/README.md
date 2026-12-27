@@ -4,6 +4,38 @@
 
 《红沙账本》章节包 `0.3`，适用 Minecraft Java 1.20.1、Forge 47.4.29、`pack_format: 15`。完整流程仍标为**未检验**，需要在独立存档副本里跑完。
 
+## 本局统计
+
+打开《第一章 · 行动手册》，点「查看本局统计」，或直接输入 `/trigger gosh_stats`。旧版「查看本局击杀」按钮和 `/trigger gosh_kills` 也会显示六项统计。这些操作不需要管理员权限。调试面板 `/goshchapter status` 显示同一份结果。乘皮卡撤离后自动结算，本局数字就此固定。
+
+| 项目 | 怎么算 |
+|---|---|
+| 行动用时 | 抵达加油站后开始，按在线游戏刻累计到撤离。暂停游戏、离线和在 204 室整备的时间不计。 |
+| 击杀人数 | 致命伤能追溯到玩家时，守卫、增援、首领和清洁工每人计一次。近战、枪弹、箭和有玩家归属的爆炸都算。清场、敌人补刀、过期成员和无主环境伤害不算。 |
+| 阵亡次数 | 任务中每次原版死亡记一次。打开死亡菜单、重生、手动重试不增加次数。 |
+| 挑战难度 | 在 204 室显示当前选择，出车后以整备包锁定的简单、普通或困难档位为准。 |
+| 命中率 | 命中正式敌人并造成有效伤害的射击次数 ÷ 成功开火次数，显示一位小数。霰弹多颗命中、穿透多人、穿甲分段伤害都只计一次。没开枪显示「—」。 |
+| 弹药消耗 | 每次成功开火，弹匣和弹膛合计少一发才计一发。无限弹药射击参与命中率计算，耗弹为零。空枪、换弹、补给、丢弃弹药都不算开火或耗弹。 |
+
+**整章累计**。加油站、货仓和拿到账本后的撤离路段共用本局统计。重试检查点、同局实地跳关、重登和 `/reload` 保留累计，重试后新刷出的敌人可再次计入。模拟调试不计。开新局归零。旧局只给缺少的计数补 0，更新前的数据无法追溯。
+
+**命中率和耗弹需要新版 [GOSH Checkpoint](../../compat/gosh-checkpoint/README.md#枪械统计)**。旧版同名 JAR 只有死亡菜单。提示「未接入枪械统计」时，退出游戏替换 JAR 并重启。要测完整战绩，请从新局开始。
+
+### 六项统计验收
+
+1. 在独立副本选好难度，从 204 室出车。输入 `/trigger gosh_stats`，核对难度、计时和未开枪提示。
+2. 用会消耗子弹的单发枪朝空处开一枪，再打中正式守卫一枪。应显示命中率 `50.0%（1/2）`、耗弹 2 发。换弹后数字不变。再用霰弹枪近距离命中一次，应显示 `66.7%（2/3）`、耗弹 3 发。击杀只在目标死亡时增加。
+3. 阵亡一次后重试检查点，阵亡应为 1。再手动重试一次，仍为 1。核对击杀、枪械统计和时间延续。重登后到货仓再查看，确认沿用同一局。
+4. 乘皮卡撤离，核对结算和手册显示一致。回小屋开新局，确认时间与计数归零。
+
+### 统计接口
+
+[隐藏进度](data/gosh_chapter/advancements/kill.json)和[枪械命中](data/gosh_chapter/functions/internal/stats/hit.mcfunction)共用[现场敌人判定](data/gosh_chapter/predicates/active_enemy.json)。普通点和增援检查片区、轮次和清场代号，清洁工检查局号和货仓访问号。[阵亡统计](data/gosh_chapter/functions/internal/stats/death.mcfunction)单独消费 `gosh.ch.falls` 的死亡增量，不清除出车与手册使用的计分项。难度取锁档回执，204 室及缺少档位的旧局通过 [Loadout 查询](data/gosh_chapter/tags/functions/call/loadout/set_difficulty.json)读取。
+
+[枪械接口](data/gosh_chapter/functions/api/gun_stats.mcfunction)经 `gosh_protocol:call` 收发数据。玩家发 `{event:"ready"}` 报到，成功开火后发 `{event:"shot",ammo:1}`，未耗弹时传 `ammo:0`。收到 `ok:1b`、`run_id` 和 `visit` 后，以受击者身份发 `{event:"hit",run_id:…,visit:…}`。只接受本局本次访问的有效敌人。同发去重由模组负责。
+
+开局后 [api/status](data/gosh_chapter/functions/api/status.mcfunction) 返回 [统计摘要](data/gosh_chapter/functions/internal/stats/summary.mcfunction)，包括 `elapsed`（游戏刻）、`kills`、`deaths`、`tier`、`shots`、`hits`、`ammo_used`、`gun_stats`（枪械统计是否接入）和 `accuracy_permille`（命中率千分数，无射击时为 -1）。[撤离结算](data/gosh_chapter/functions/internal/warehouse/evac.mcfunction)把摘要和局号写入 `gosh_chapter:state last_completion`。
+
 ## 单人任务失败界面
 
 装好[死亡菜单模组](../../compat/gosh-checkpoint/README.md#安装)后，在战斗中死亡会有三个选择。按钮刚出现时要等一下才能点。
@@ -219,7 +251,7 @@
 - `gosh_checkpoint` 经 `api/restore` 结算初始、重试、跳关及抵达货仓时的物资，补给箱通过 `api/query_stage` 核对进度。调试跳关在提交后通过 [`#gosh_chapter:call/checkpoint/reset_box`](data/gosh_chapter/tags/functions/call/checkpoint/reset_box.json) 通知检查点包重置对应箱。
 - `gosh_spawn` 提供 `api/prepare_scene`、`api/set_zone_state`、`api/restart` 与 `api/restart_confirm`。Spawn 管理敌人调度。Chapter 另向 Enemy 传递货仓供电与片区上下文。
 
-章节状态保存在 `gosh_chapter:state`：`enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,visits,facts}` 与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
+章节状态保存在 `gosh_chapter:state`，包括 `enabled`、`next_run`、`next_op`、`debug`、`history`、`resets`、`sandbox`（调试局，`debug:1b` 时存在）、`run{id,started,chapter_stage,checkpoint,scene,settled,elapsed,kills,deaths,tier,shots,hits,ammo_used,visits,facts}`、[结算记录](#统计接口)与单笔 `pending{kind,from,to,scene,step,elapsed,death,op,run_id,base_round,target_round,clear_epoch,target,tier,loadout_used,receipts,warned}`。`gosh_chapter:runtime` 保存生命周期发布状态。计时只在阶段 10 提交后且 `run.settled:0b`、有玩家在线时累加，阶段 0 与已结案状态不计时。
 
 `api/query_stage` 在章节未激活或 `enabled` 不为 `1b` 时返回 `inactive`，未开始时返回 `not_started`，转场中或等待配给时返回 `busy`。正常回执包含 `ok:1b`、`stage`、`run_id` 和 `checkpoint`，当前检查点重试关箱或结案时另有 `box_closed:1b`。本局 `run.closed_15`、`run.closed_40` 与 `run.ration_wait` 会随存档保留。旧版调试进仓后若有残留的 `closed_40`，加载时仅在货仓测试的发卡号与本次访问号一致时解除，保留实际领取记录。未在大厅正式开章（`run.started:0b`）时保持 `not_started`；204 室在 `not_started` 和正式阶段 0 都能整备。
 

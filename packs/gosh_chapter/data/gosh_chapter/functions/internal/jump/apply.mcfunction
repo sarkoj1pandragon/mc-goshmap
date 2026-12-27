@@ -7,6 +7,7 @@ execute if data storage gosh_chapter:work jump{stage:0} run function gosh_chapte
 execute unless data storage gosh_chapter:work jump{stage:0} run function gosh_chapter:internal/call/loadout/lock_difficulty
 data modify storage gosh_protocol:call result set value {ok:0b,reason:"loadout_failed"}
 execute unless data storage gosh_chapter:work res{ok:1b} run return 0
+data modify storage gosh_chapter:work target.tier set from storage gosh_chapter:work res.tier
 # 只有非战斗目标才需单独停刷。战斗到战斗由 Spawn.select 原子切换。
 execute if data storage gosh_chapter:work {destination:"off"} if data storage gosh_chapter:state run.spawn.zone unless data storage gosh_chapter:state run.spawn{zone:"off"} run function gosh_chapter:internal/restart/stop_field
 execute if data storage gosh_chapter:work {destination:"off"} if data storage gosh_chapter:state run.spawn.zone unless data storage gosh_chapter:state run.spawn{zone:"off"} unless data storage gosh_chapter:work accepted run return 0
@@ -50,6 +51,7 @@ execute if data storage gosh_chapter:work jump{mode:"retry",stage:40} run data m
 execute if data storage gosh_chapter:work target{scene:"s1"} run data modify storage gosh_chapter:state run.visits.s1 set from storage gosh_chapter:work visit
 execute if data storage gosh_chapter:work target{scene:"s2"} run data modify storage gosh_chapter:state run.visits.s2 set from storage gosh_chapter:work visit
 execute unless data storage gosh_chapter:work target{ration_wait:1b} unless data storage gosh_chapter:work {destination:"off"} run data modify storage gosh_chapter:state run.spawn set from storage gosh_chapter:work res.context
+function gosh_chapter:internal/kills/context
 execute if data storage gosh_chapter:work jump{stage:0,fresh:1b} at @s run function gosh_chapter:internal/ration/initial
 execute if data storage gosh_chapter:work jump{stage:0,mode:"retry"} at @s run function gosh_chapter:internal/ration/initial
 execute at @s run spawnpoint @s ~ ~ ~
