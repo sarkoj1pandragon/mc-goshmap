@@ -34,12 +34,27 @@ NPC 换弹或上膛时可能尝试躲避并清除攻击目标。移动受限的 
 
 标签由[敌人初始化](../../packs/gosh_enemy/data/gosh_enemy/functions/internal/spawn/init.mcfunction)和[正式点位分配](../../packs/gosh_enemy/data/gosh_enemy/functions/internal/sight/assign.mcfunction)设置。[解除站岗限制](../../packs/gosh_enemy/data/gosh_enemy/functions/internal/entity/unlock.mcfunction)后，未带 `gosh.en.hold` 的成员恢复原有躲避逻辑。
 
+## 安装 NPC 配置
+
+完全退出游戏，打开启动器中当前版本的游戏目录。找到与 `mods/`、`saves/` 同级的 `config/` 文件夹，把[本目录下的两份配置](config/)直接复制进去。最终路径如下。
+
+| 仓库文件 | 游戏目录中的位置 | 用途 |
+|---|---|---|
+| [tacznpc_loadouts.json](config/tacznpc_loadouts.json) | `config/tacznpc_loadouts.json` | NPC 配装、皮肤和敌对关系，包含第一章 RS-01 至 RS-15 的全部模板 |
+| [tacznpc_factions.json](config/tacznpc_factions.json) | `config/tacznpc_factions.json` | 定义玩家、敌人、平民等阵营，供配装模板引用 |
+
+这两份配置由同一实例的存档共用。已有同名文件先备份，内容相同可以跳过。专用游戏实例可以直接替换这两个文件，保留 `config/` 中的其他文件。
+
+**与其他地图共用实例时**，若要保留自定义 NPC，按 JSON 顶层名称合并。将配装文件中的 `rs_*`、`gosh_*` 模板和阵营文件中的 `gosh_raiders`、`gosh_civilians` 加到原文件，核对 `players`、`villagers` 等共用阵营是否包含仓库列出的实体。遇到同名自定义模板先核对内容，每个名称只保留一个定义。若同名定义互相冲突，建议给地图单独建一个实例。
+
+安装后重启客户端。[仓库主存档](../../saves/Gosh_main/)已登记第一章的 15 套正式模板，正常游玩无需再运行登记命令。自行安装敌人包的测试世界见[安装和身份](../../packs/gosh_enemy/README.md#安装和身份)。
+
 ## 安装与回退
 
 1. 完全退出游戏。使用独立服务端时也要先停服。
 2. 将实例 `mods` 中现有的 `tacznpcs-2.1.0-1.20.1.jar` 备份到 `mods` 目录之外。
-3. 将本目录的同名 JAR 复制到实例 `mods`，确认没有其他 TacZ: NPCs 副本，并更新独立测试存档中的完整敌人包，再启动游戏。仅执行 `/reload` 无法加载新 JAR。
-4. 回退时先退出游戏，用备份替换该文件。换回[计时版 JAR](../tacznpcs-clock/tacznpcs-2.1.0-1.20.1.jar?raw=true)会撤销枪械调参、首次开火和受限 NPC 躲避改动。
+3. 将本目录的同名 JAR 复制到实例 `mods/`，只保留一份 TacZ: NPCs。[装好 NPC 配置](#安装-npc-配置)后再启动游戏。仅执行 `/reload` 无法加载新 JAR。
+4. 回退时先退出游戏，用备份还原 JAR 和改过的配置文件。换回[计时版 JAR](../tacznpcs-clock/tacznpcs-2.1.0-1.20.1.jar?raw=true)会撤销枪械调参、首次开火和受限 NPC 躲避改动。
 
 ## 构建与校验
 

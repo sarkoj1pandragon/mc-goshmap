@@ -64,6 +64,8 @@
 
 原有场景一巡逻需安装 [KubeJS 服务端脚本](../../kubejs/README.md)。新增地面点、地面增援和货仓巡逻已由数据包驱动。
 
+**NPC 配置随仓提供。** 退出游戏，将 [tacznpc_loadouts.json](../../compat/tacznpcs-rs01/config/tacznpc_loadouts.json) 和 [tacznpc_factions.json](../../compat/tacznpcs-rs01/config/tacznpc_factions.json) 放到当前实例的 `config/`。已有自定义配置时按[安装说明](../../compat/tacznpcs-rs01/README.md#安装-npc-配置)合并。装好配置和补丁后重启客户端。
+
 **枪械参数与首次开火（仓库补丁待实测）**。关闭游戏，把原 TacZ: NPCs 备份到 `mods/` 之外，再用[枪械参数版 JAR](../../compat/tacznpcs-rs01/tacznpcs-2.1.0-1.20.1.jar)替换同名文件并重启。该版本已包含首次开火、计时和固定烟哨换弹躲避修复，只安装一份。旧版文件名相同，请按[补丁说明](../../compat/tacznpcs-rs01/README.md)核对 SHA-256。
 
 本包生成的普通点敌人、增援和白盒测试敌人均带有 `gosh.en.owned` 标签。安装补丁后，已装弹的敌人首次遇敌可直接瞄准开火，打空后仍需换弹。
@@ -72,7 +74,7 @@
 
 在独立测试副本用 `/function gosh_enemy:api/rs01function` 录点后单点新刷，观察烟哨能否跳过首次换弹，以及打空后能否换弹续射。单点只验证枪械行为。验证主动发现时，请在未警戒的正式片区用生存模式进入无遮挡的视野范围，再退到范围外。两种普通点共用烟哨标签，只有正式点额外启用[哨兵视野](#哨兵视野)。
 
-先核对实例的 `config/tacznpc_loadouts.json` 和 `tacznpc_factions.json`，重启客户端。仓库不分发实例配置。白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。白盒的 `smg / heavy / lt / boss` 均复用已验证的 `gosh_raider_sentry` 模板（本地模板穿戴皮革头盔与胸甲，实测 TTK 时需留意护甲减伤）并在生成后改写装备与属性。保留本地伤害脚本。
+白盒五套均与 `gosh_raiders` 同阵营，敌对 `players`、`gosh_civilians`、`villagers`。白盒的 `smg / heavy / lt / boss` 均复用已验证的 `gosh_raider_sentry` 模板（随仓模板穿戴皮革头盔与胸甲，实测 TTK 时需留意护甲减伤）并在生成后改写装备与属性。保留本地伤害脚本。
 
 | test_role | 主手 | 普通掉落 |
 |---|---|---|

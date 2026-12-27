@@ -24,13 +24,12 @@
 |---|---|
 | 准备地图 | 把 [Gosh_main](saves/Gosh_main/) 整个复制到游戏目录的 `saves/` 下。已有同名存档就给新副本换个文件夹名，别覆盖自己的进度。地图里已装好数据包，也已建好小屋和 204 室 |
 | 装模组 | 按[模组清单](docs/modlist.md)装到 `mods/`，包括[死亡菜单](compat/gosh-checkpoint/README.md#安装)和[敌人开火补丁](compat/tacznpcs-rs01/README.md)。同一模组只留一份 |
+| 装 NPC 配置 | 将 [compat/tacznpcs-rs01/config/](compat/tacznpcs-rs01/config/) 里的 `tacznpc_loadouts.json` 和 `tacznpc_factions.json` 直接放到游戏目录的 `config/`。已有同名文件先备份，改过其他 NPC 的玩家请看[合并方法](compat/tacznpcs-rs01/README.md#安装-npc-配置) |
 | 替换击杀提示模组 | **用 `compat/taczcustomdeath/` 里的[修复版 JAR](compat/taczcustomdeath/taczcustomdeath-1.0.2c.jar) 覆盖 `mods/` 中的同名原版。** 首次安装直接放入修复版即可 |
 | 装脚本 | 将 [startup_scripts](kubejs/startup_scripts/)、[server_scripts](kubejs/server_scripts/) 和 [client_scripts](kubejs/client_scripts/) 分别放进游戏目录 `kubejs/` 下的同名文件夹。脱战回血需要服务端的 [gosh_recovery.js](kubejs/server_scripts/gosh_recovery.js)。无线电的服务端和客户端各有一个 `gosh_radio.js`，两份都要装。[脚本清单](kubejs/README.md#安装)里有每个文件的用途 |
 | 地图资源 | 单人进入地图会自动加载存档根目录的 [resources.zip](saves/Gosh_main/resources.zip)，包含敌人皮肤、急救包贴图、车辆、高清海报、「红沙落日」和四首[《红沙账本》V2 配乐](docs/02-style-guide.md#4-第一章配乐)。无需手动勾选资源包。装好[无线电包](packs/gosh_radio/README.md)和两端脚本后会自动切歌，实机待验收 |
 
 **从旧版升级时**，退出游戏，移走客户端 `resourcepacks/` 里的旧 GOSH 包和单独安装的第一章音乐包。只更新贴图和音乐时，用仓库的 `resources.zip` 替换目标存档的同名文件即可保留进度。详见[升级说明](saves/README.md#更新地图资源)。
-
-**第一次自己配客户端，还要找队友拿 NPC 配置。** 仓库没有附带 `config/tacznpc_loadouts.json` 和 `config/tacznpc_factions.json`。已有配套客户端的话，按[敌人安装说明](packs/gosh_enemy/README.md#安装和身份)核对这两个文件就行。
 
 装好后重新启动游戏，进「单人游戏」打开刚复制的世界。下面的命令留给单独测试功能包的人，正常玩可以跳过。
 

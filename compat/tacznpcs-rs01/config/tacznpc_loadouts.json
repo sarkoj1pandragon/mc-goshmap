@@ -1,0 +1,376 @@
+{
+  "default": {
+    "primary": "%tacz:glock_17",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/default.png"
+      }
+    ],
+    "opposed": [
+      "monsters"
+    ]
+  },
+  "gosh_raider_sentry": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:glock_17",
+    "helmet": "minecraft:leather_helmet",
+    "chestplate": "minecraft:leather_chestplate",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_heavy": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m870",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:iron_chestplate",
+    "leggings": "minecraft:iron_leggings",
+    "boots": "minecraft:iron_boots",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager2.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_lt": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:ak47",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:leather_chestplate",
+    "skin": [
+      {
+        "id": "tacznpcs:entity/illager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_raider_suit_boss": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:rhino357",
+    "helmet": "minecraft:leather_helmet",
+    "chestplate": "minecraft:leather_chestplate",
+    "leggings": "minecraft:leather_leggings",
+    "boots": "minecraft:leather_boots",
+    "skin": [
+      {
+        "id": "minecraft:textures/entity/player/wide/steve.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_villager": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager1.png",
+        "slim": false
+      }
+    ]
+  },
+  "gosh_civilian_trader": {
+    "aligned": [
+      "gosh_civilians"
+    ],
+    "opposed": [
+      "gosh_raiders"
+    ],
+    "skin": [
+      {
+        "id": "tacznpcs:entity/villager2.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_01_smoke": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_01_smoke.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_02_rye": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m870",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_02_rye.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_03_coyote": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:hk_mp5a5",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_03_coyote.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_04_double": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m870",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_04_double.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_05_static": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_05_static.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_06_spider": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:hk_mp5a5",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_06_spider.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_07_white": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_07_white.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_08_cuff": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:hk_mp5a5",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_08_cuff.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_09_bleach": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_09_bleach.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_10_gate": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m870",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_10_gate.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_11_fence": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:hk_mp5a5",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_11_fence.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_12_sparky": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_12_sparky.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_13_lens": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:m9a4",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_13_lens.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_14_ironclad": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:ak47",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_14_ironclad.png",
+        "slim": false
+      }
+    ]
+  },
+  "rs_15_butcher": {
+    "aligned": [
+      "gosh_raiders"
+    ],
+    "opposed": [
+      "players",
+      "gosh_civilians",
+      "villagers"
+    ],
+    "primary": "%tacz:ak47",
+    "skin": [
+      {
+        "id": "gosh:entity/enemy/rs_15_butcher.png",
+        "slim": false
+      }
+    ]
+  }
+}

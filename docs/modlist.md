@@ -1,6 +1,6 @@
 # 模组台账（Mod List）
 
-> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-26）
+> 锁定基准：**Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17**（更新日期：2026-12-27）
 > 配套文档：[项目宪法](01-constitution.md) · [风格清单](02-style-guide.md) · [GDD](03-gdd.md) · [行动清单](05-action-plan.md)
 >
 > **红线统计**：当前开发环境共 **24 个 jar**；正式打包发布时移出开发期建造工具（2 个）与单人第一章暂缓项（2 个）后为 **20 个**，严格低于 [01-constitution.md](01-constitution.md) 规定的 **25 个上限**。以后每次增删模组必须同步更新本表。
@@ -10,6 +10,8 @@
 ## 一、发布态模组清单（20 个）
 
 TacZ: NPCs 使用[枪械参数与首次开火补丁](../compat/tacznpcs-rs01/README.md)，已包含计时修复。各版 JAR 同名，安装前按补丁说明核对 SHA-256，实例 `mods/` 只保留这一版。单独的计时版只供构建和旧版排查。
+
+首次安装还需将[配装和阵营两份 JSON](../compat/tacznpcs-rs01/config/) 放到游戏实例的 `config/`，再启动游戏。已有自定义 NPC 时请先备份，按[配置说明](../compat/tacznpcs-rs01/README.md#安装-npc-配置)合并。
 
 ### 击杀提示模组
 
